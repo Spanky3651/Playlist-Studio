@@ -768,7 +768,8 @@ async function linked(request, env, ctx, url) {
         // A new playlist whose name was taken on the headset is saved under another one; remember the move
         // so Studio (and sends still on their way) follow it to the new file.
         const body = (await readJson(request, 2000)) || {};
-        await putTtl(env, ackKey(dev.lib, me.id, w.id), "1");
+        // The ack keeps when the headset took the change, so Studio can show the real arrival time.
+        await putTtl(env, ackKey(dev.lib, me.id, w.id), String(nowSec()));
         if (validFile(body.file) && body.file !== w.file) {
           // Rare (a new playlist saved under another name), so this one still rewrites the list.
           out.moved = (out.moved || []).filter((x) => x.k !== w.k).concat({ k: w.k, nk: await fileKey(body.file), file: body.file, at: nowSec() }).slice(-MAX_MOVED);
@@ -1048,7 +1049,14 @@ async function linked(request, env, ctx, url) {
           fav ? { favorites: { shared: !!fav.shared, hs: fav.hs || [], miss: fav.miss || [], n: fav.n || 0, at: fav.at || 0 } } : {},
           favp && favp.t > (inv.favApplied || 0) ? { favPending: favp } : {});
       }
-      return json(Object.assign({ items, deleted, features: feats, pending: pendingList(), moved: movedList(), updated: inv.updated || 0, seen, order: Array.isArray(ord.ks) ? ord.ks : [] }, more), 200, Object.assign({ "Cache-Control": "no-store" }, cors));
+      // ?ack=id,id: when the headset took sends Studio last saw waiting ("1" = an old ack with no time).
+      const acked = {};
+      const askIds = String(url.searchParams.get("ack") || "").split(",").filter((x) => /^[A-Za-z0-9]{6,16}$/.test(x)).slice(0, 30);
+      if (askIds.length) {
+        const ts = await Promise.all(askIds.map((x) => env.PLAYLISTS.get(ackKey(id, dv.id, x))));
+        askIds.forEach((x, i) => { const t = +ts[i]; if (t > 1) acked[x] = t; });
+      }
+      return json(Object.assign({ items, deleted, features: feats, pending: pendingList(), moved: movedList(), updated: inv.updated || 0, seen, order: Array.isArray(ord.ks) ? ord.ks : [], acked }, more), 200, Object.assign({ "Cache-Control": "no-store" }, cors));
     }
     if (m[5] === "new" && !m[6] && request.method === "POST") {
       if (!(await allowWrite(request, env, "lib", LIB_WRITE_LIMIT))) return json({ error: "Too many updates - wait a few minutes" }, 429, cors);

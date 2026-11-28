@@ -3565,7 +3565,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-11-26T23:50Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-11-28T17:54Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -8409,7 +8409,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       beforeX[d.id] = { ord: lqOrderWaiting(d.id) ? q.orderT : 0, cl: lqCleanWaiting(d.id) ? q.cleanup.id : '', gm: lqGmWaiting(d.id) ? q.getMissing.id : '', fav: lqFavWaitN(d.id) && !lqFavQ[d.id] ? q.favPending.t : 0 };
     });
     return Promise.all(devs.map(function (d) {
-      return libFetch('GET', libPath('/devices/' + encodeURIComponent(d.id) + '/playlists')).then(function (res) {
+      // Ask when the headset took each send this page last saw waiting, so "arrived" shows the real time.
+      var ackQ = (before[d.id] || []).map(function (w) { return w && w.id; }).filter(Boolean).slice(0, 30).join(',');
+      return libFetch('GET', libPath('/devices/' + encodeURIComponent(d.id) + '/playlists' + (ackQ ? '?ack=' + ackQ : ''))).then(function (res) {
         if (!res.ok || !res.j) return;
         var landed = mut === lqMut && before[d.id] && lqNoteArrivals(d.id, before[d.id], res.j);
         state.lq.quest[d.id] = res.j;
@@ -9774,12 +9776,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     (q.pending || []).forEach(function (w) { ids[w.id] = 1; ks[w.k] = 1; });
     var got = before.filter(function (w) { return w && w.id && !ids[w.id] && !ks[w.k]; });
     if (!got.length) return false;
-    var t = Date.now();
+    // t: when the headset took it (from the relay; older acks have no time, so then it's now). n: when this
+    // page noticed, which keeps the badge up for 15 minutes even when the change landed while the app was closed.
+    var n = Date.now(), ack = q.acked || {};
     state.lq.arrived = state.lq.arrived || {};
     got.forEach(function (w) {
       var k = w.k, mv = (q.moved || []).find(function (m) { return m.k === k; });
       if (mv && mv.nk) k = mv.nk;
-      state.lq.arrived[dev + '|' + k] = { t: t, kind: w.remove ? 'del' : w.restore ? 'restore' : w.create ? 'add' : 'update' };
+      var t = ack[w.id] > 0 ? Math.min(ack[w.id] * 1000, n) : n;
+      state.lq.arrived[dev + '|' + k] = { t: t, n: n, kind: w.remove ? 'del' : w.restore ? 'restore' : w.create ? 'add' : 'update' };
     });
     var dn = lqDevName(dev), w0 = got[0], nm = '“' + (w0.title || String(w0.file || '').replace(/\.bplist$/i, '')) + '”';
     toast(got.length > 1 ? got.length + ' changes arrived on ' + dn + '.' : w0.remove ? nm + ' was deleted on ' + dn + '.' : w0.restore ? nm + ' was restored on ' + dn + '.' : nm + ' arrived on ' + dn + '.', 'ok');
@@ -9824,8 +9829,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (it.at && it.ready && now - it.at < LQ_FRESH && !(first && it.at - first < 60)) return { add: false, t: it.at * 1000 };
     return null;
   }
-  function lqArrivedAt(dev, k) { var a = state.lq.arrived && state.lq.arrived[dev + '|' + k]; return a && Date.now() - a.t < 15 * 60000 ? a : null; }
-  function lqClock(ms) { try { return new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+  function lqArrivedAt(dev, k) { var a = state.lq.arrived && state.lq.arrived[dev + '|' + k]; return a && Date.now() - (a.n || a.t) < 15 * 60000 ? a : null; }
+  // A time from an earlier day also gets its date, so a change that landed yesterday doesn't read as today.
+  function lqClock(ms) {
+    try {
+      var d = new Date(ms), tm = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      return d.toDateString() === new Date().toDateString() ? tm : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ', ' + tm;
+    } catch (e) { return ''; }
+  }
 
   // ---- edits made on the headset while Studio has the playlist open ----
   // Studio remembers what it last sent. When the headset's copy changes without a send from here waiting,
