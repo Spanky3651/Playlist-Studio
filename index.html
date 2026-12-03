@@ -2258,14 +2258,6 @@ a.kofi-support:hover{transform:translateY(-2px);border-color:#ff2740;box-shadow:
 @keyframes as-spin{to{transform:rotate(360deg);}}
 .as-wait{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #2f7bff;border-top-color:transparent;animation:as-spin .8s linear infinite;flex:none;}
 .ra-hint{font-size:13px;color:var(--muted);} .ra-hint b{color:#e9edf5;font-weight:600;} .ra-hint[hidden]{display:none;}
-.om-list{display:flex;flex-direction:column;gap:6px;}
-.om-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border-2);border-radius:10px;background:var(--panel-2);}
-.om-row .t{font-size:14px;color:#e9edf5;min-width:0;overflow-wrap:anywhere;}
-.om-row .t small{display:block;font-size:12.5px;color:var(--muted);}
-.om-row .n{font:600 13px var(--mono);color:#cccdd0;white-space:nowrap;}
-.om-row .n2{display:none;white-space:nowrap;}
-.om-row button[aria-pressed="true"]{border-color:var(--blue);color:#fff;}
-.om-tc{display:flex;gap:6px;}
 .tcard{display:block;border-radius:9px;padding:6px 10px 7px;background:var(--panel-3);border:1px solid var(--border);min-width:112px;}
 .tcard > span{display:block;}
 .tcard .rl{font:600 10.5px/1.2 var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted-2);white-space:nowrap;}
@@ -2277,16 +2269,52 @@ a.kofi-support:hover{transform:translateY(-2px);border-color:#ff2740;box-shadow:
 .clan-bar > .pb-seg.as-sw{flex:none;width:100%;margin:0;order:0 !important;}
 .as-sw .play-chip{height:38px;font-size:14px;}
 .as-sw .play-chip .pc-n{font-size:12px;}
-.om-gh{display:flex;align-items:baseline;gap:8px;font:600 12px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:2px 2px 0;}
-.om-gh span{margin-left:auto;text-transform:none;letter-spacing:0;font:500 12.5px var(--sans);color:#afb6c1;}
-.om-gh span b{color:#ffd56b;font-weight:600;}
-.om-row .xp{font:600 12px var(--mono);color:#ffd56b;margin-left:8px;white-space:nowrap;}
-.om-row.done{opacity:.55;} .om-row.done .n{color:#7ff0c6;}
-.om-row .pipline{display:flex;align-items:center;gap:8px;margin-top:3px;font:700 13px var(--mono);color:#e9edf5;}
-.om-row .pipline.done{color:#7ff0c6;} .om-row .pipline.done .asm-pips i.on{background:var(--green);}
-.rb-clanc{color:#9fdcff;border-color:rgba(0,161,216,.5);background:rgba(0,161,216,.1);}
-.rb-event{color:#d4b8ff;border-color:rgba(160,100,255,.55);background:rgba(160,100,255,.12);}
-@media(max-width:720px){.cb-note.asa .as-b{margin-left:26px;width:calc(100% - 26px);}.cb-note.asa button.as-later{order:2;}.om-row{grid-template-columns:minmax(0,1fr) auto;row-gap:4px;column-gap:10px;}.om-row > .rb{grid-column:1;grid-row:1;justify-self:start;}.om-row > .t{grid-column:1;grid-row:2;}.om-row > button,.om-row > .om-sp{grid-column:2;grid-row:1 / span 2;align-self:center;}.om-row > .om-tc{grid-column:1 / -1;grid-row:3;margin-top:4px;}.tcard{flex:1 1 0;min-width:0;}.tcard .rs{white-space:normal;}.om-row > .n{display:none;}.om-row .n2{display:inline;font:600 12.5px var(--mono);color:#cccdd0;}.as-mg-sub{display:none;}}
+/* The You side of the AccSaber view: missions as rows with a map cover or an icon tile, grouped by reset */
+.om-tc{display:flex;gap:6px;}
+.ym-lv{display:flex;align-items:center;gap:10px;margin-top:6px;max-width:360px;}
+.ym-lv .bar{flex:1;min-width:60px;height:6px;border-radius:99px;background:#15181c;overflow:hidden;}
+.ym-lv .bar i{display:block;height:100%;background:linear-gradient(90deg,#1fd48f,#7ff0c6);border-radius:99px;}
+.ym-lv span{font:600 12px var(--mono);color:#afb6c1;white-space:nowrap;}
+.ym-gh{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:4px 2px 0;font:600 12px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+.ym-gh .xp{letter-spacing:0;text-transform:none;font:700 12.5px var(--mono);color:#ffd56b;}
+.ym-gh .r{margin-left:auto;text-transform:none;letter-spacing:0;font:500 12.5px var(--sans);color:#afb6c1;white-space:nowrap;} .ym-gh .r b{color:#ffd56b;font-weight:600;}
+.ym-list{display:flex;flex-direction:column;gap:8px;}
+.ym-row{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px 10px 14px;border:1px solid var(--border-2);border-radius:12px;background:var(--panel-2);overflow:hidden;--ac:#2f8cff;}
+.ym-row.wide{grid-template-columns:auto minmax(0,1fr) auto;}
+.ym-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac);}
+.ym-row.ym-w{--ac:#ffc23d;} .ym-row.ym-c{--ac:#00a1d8;} .ym-row.ym-e{--ac:#b07cff;}
+.ym-row.sel{border-color:#2f6fe0;background:linear-gradient(90deg,rgba(47,140,255,.09),rgba(47,140,255,.02));box-shadow:0 0 0 1px rgba(47,140,255,.25) inset;}
+.ym-row .t{min-width:0;}
+.ym-row .nm{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:600;color:#fff;}
+.ym-row .xpc{font:700 12px var(--mono);color:#ffd56b;background:rgba(255,194,61,.08);border:1px solid rgba(255,194,61,.3);border-radius:99px;padding:1px 8px;white-space:nowrap;}
+.ym-row small{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.4;overflow-wrap:anywhere;}
+.ym-row small b{color:#cccdd0;font-weight:600;}
+.ym-row .pipline{display:flex;align-items:center;gap:8px;margin-top:6px;font:700 13px var(--mono);color:#e9edf5;}
+.ym-pg{display:flex;align-items:center;gap:10px;margin-top:7px;}
+.ym-pg .bar{flex:1;max-width:320px;height:6px;border-radius:99px;background:#15181c;overflow:hidden;}
+.ym-pg .bar i{display:block;height:100%;background:var(--ac);border-radius:99px;}
+.ym-pg span{font:700 12.5px var(--mono);color:#cccdd0;white-space:nowrap;}
+.ym-row .ym-pick.on{border-color:var(--blue);color:#fff;background:rgba(47,140,255,.14);}
+.ym-cv{position:relative;width:52px;height:52px;border-radius:10px;border:1px solid var(--border);padding:0;min-height:0;overflow:hidden;background:#060708;cursor:pointer;display:grid;place-items:center;color:#4a5260;box-shadow:none;}
+.ym-cv svg{width:22px;height:22px;}
+.ym-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.ym-cv:focus-visible{outline:2px solid #5aa0ff;outline-offset:2px;}
+.ym-ic{width:52px;height:52px;border-radius:10px;display:grid;place-items:center;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,#08090a);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);}
+.ym-ic svg{width:24px;height:24px;}
+.ym-mp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;}
+.ym-mp .song{font-size:13.5px;color:#e9edf5;font-weight:600;}
+.ym-done{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px dashed #1f2328;border-radius:10px;color:#8a93a3;font-size:13.5px;}
+.ym-done .ck{color:#7ff0c6;font-weight:700;} .ym-done .w{min-width:0;}
+.ym-done b{color:#cccdd0;font-weight:600;} .ym-done .xp{margin-left:auto;font:700 12px var(--mono);color:#7ff0c6;white-space:nowrap;}
+@media(max-width:720px){
+  .cb-note.asa .as-b{margin-left:26px;width:calc(100% - 26px);}.cb-note.asa button.as-later{order:2;}
+  .ym-row,.ym-row.wide{grid-template-columns:auto minmax(0,1fr);row-gap:10px;column-gap:12px;}
+  .ym-row > .t{grid-column:2;grid-row:1;}
+  .ym-row > .om-tc{grid-column:1 / -1;grid-row:2;}
+  .ym-row > button.sm{grid-column:1 / -1;justify-self:stretch;justify-content:center;}
+  .ym-cv,.ym-ic{width:46px;height:46px;}
+  .tcard{flex:1 1 0;min-width:0;} .tcard .rs{white-space:normal;}
+}
 .pc-asa{border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:4px 0;padding:4px 0;}
 .pc-asa[hidden]{display:none;}
 .pc-asa .h2{display:flex;align-items:center;gap:8px;padding:6px 10px 2px;font:600 12px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--muted);}
@@ -3645,7 +3673,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-03T14:28Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-03T14:54Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -14180,30 +14208,56 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       b('out', 'Sign out of AccSaber') + b('switch', 'Switch to ' + esc(tk.name || 'that player')));
     return '';
   }
-  // One of your missions on the You side.
-  function asaRow(x) {
-    var p = String(x.pool || '').toLowerCase(), done = ascDone(x), kk = done ? '' : asaOwnKind(x), id = esc(String(x.id)), xp = +x.xpReward || 0;
-    var tagc = p === 'weekly' ? 'rb-clan-stretch' : p === 'clan' ? 'rb-clanc' : p === 'event' ? 'rb-event' : 'rb-clan-need';
-    var tc = done ? '' : asaTarget(x), name, sub, num;
-    if (p === 'clan') {
-      var par = asc.missions.filter(function (m) { return String(m.id) === String(x.parentMissionId); })[0];
-      var of = Math.max(1, Math.min(10, ascTarget(x) || 1)), n = Math.min(of, ascValue(x));
-      name = 'Your card';
-      sub = esc(par ? par.name : 'Clan mission') + (par ? ' · ' + ascValue(par) + ' / ' + ascTarget(par) + ' members done' : '') + '<span class="pipline' + (done ? ' done' : '') + '">' + asaPips(n, of) + n + ' of ' + of + '</span>';
-      num = done ? '&#10003; Done' : (of - n) + ' to go';
-    } else {
-      var s0 = asaOwnSub(x), tg = ascTarget(x);
-      num = done ? '&#10003; ' + (tg ? Math.min(ascValue(x), tg).toLocaleString('en-US') + ' / ' + tg.toLocaleString('en-US') : 'Done') : asaOwnNum(x);
-      name = esc(x.name || 'Mission');
-      sub = esc(s0) + (tc ? '' : '<span class="n2">' + (s0 ? ' · ' : '') + num + '</span>');
-    }
-    var b = kk === 'map' ? '<button type="button" class="ghost sm" data-asa-add="' + id + '">+ Add map</button>'
-      : kk ? '<button type="button" class="ghost sm" data-asa-sub="' + id + '" aria-pressed="' + (asa.sub === String(x.id)) + '">Picks</button>' : '<span class="om-sp"></span>';
-    return '<div class="om-row' + (done ? ' done' : '') + '"><span class="rb ' + tagc + '">' + (p === 'clan' ? 'CLAN' : p.toUpperCase()) + '</span>' +
-      '<span class="t">' + name + (xp ? '<span class="xp">+' + xp.toLocaleString('en-US') + ' XP</span>' : '') + '<small>' + sub + '</small></span>' + (tc || '<span class="n">' + num + '</span>') + b + '</div>';
+  // Icon tiles for missions without a map, picked from the mission type.
+  var ASA_IC = {
+    bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', up: '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>', flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+    flame: '<path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/>', note: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    play: '<path d="M7 4v16l13-8z"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>' };
+  function asaIcon(x) {
+    var t = String(x.type || '').toUpperCase(), k = String(x.pool || '').toLowerCase() === 'clan' ? 'flag' : /XP/.test(t) ? 'bolt' : /PB|_AP/.test(t) ? 'up' : /STREAK/.test(t) ? 'flame' : /PLAY/.test(t) ? 'play' : /SCORE/.test(t) ? 'note' : 'target';
+    return '<span class="ym-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ASA_IC[k] + '</svg></span>';
   }
-  // The You side: your missions grouped by when they reset (Today, This week, Event), open ones first, and
-  // finished ones dimmed at the bottom of their group.
+  function asaUnit(x) { var t = String(x.type || '').toUpperCase(); return /XP/.test(t) ? ' XP' : /PB/.test(t) ? ' PBs' : /STREAK/.test(t) ? ' streaks' : /PLAY/.test(t) ? ' plays' : /SCORE/.test(t) ? ' scores' : ''; }
+  function asaPg(v, of, unit) {
+    return '<div class="ym-pg"><span class="bar"><i style="width:' + (of > 0 ? Math.min(100, v / of * 100) : 0).toFixed(1) + '%"></i></span><span>' + v.toLocaleString('en-US') + ' / ' + of.toLocaleString('en-US') + unit + '</span></div>';
+  }
+  // One of your missions on the You side: a map mission gets its cover (it opens Song info, like song rows) with the
+  // song, difficulty and AccSaber chips; the rest get an icon tile and a progress bar. Finished ones are slim lines.
+  function asaRow(x) {
+    var p = String(x.pool || '').toLowerCase(), done = ascDone(x), id = String(x.id), xp = +x.xpReward || 0, card = p === 'clan';
+    var tg = ascTarget(x), v = tg ? Math.min(ascValue(x), tg) : ascValue(x), xpc = xp ? '+' + xp.toLocaleString('en-US') + ' XP' : '';
+    var par = card ? asc.missions.filter(function (m) { return String(m.id) === String(x.parentMissionId); })[0] : null, name = card ? 'Your card' : x.name || 'Mission';
+    if (done) {
+      var what = card ? esc(par ? par.name : 'Clan mission') + ' · ' + v + ' of ' + tg : tg > 1 ? v.toLocaleString('en-US') + ' of ' + tg.toLocaleString('en-US') + asaUnit(x) : 'done';
+      return '<div class="ym-done"><span class="ck">&#10003;</span><span class="w"><b>' + esc(name) + '</b> · ' + what + '</span>' + (xpc ? '<span class="xp">' + xpc + '</span>' : '') + '</div>';
+    }
+    var kk = asaOwnKind(x), sel = asa.sub === id, t = x.targetMap, tc = asaTarget(x), lead, body;
+    if (t) {
+      var e = asaMapEntry(x), cov = t.cdnCoverUrl || t.coverUrl || (e && e.cover) || '', dn = AS_DIFF[t.difficulty], cat = (e && e.asCat) || ascCatOf(x), cx = (e && +e.complexity) || +t.complexity || 0;
+      lead = '<button type="button" class="ym-cv" data-asa-info="' + esc(id) + '" title="Song info" aria-label="Song info for ' + esc(t.songName || 'this map') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ASA_IC.note + '</svg>' + (cov ? '<img src="' + esc(cov) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</button>';
+      body = '<span class="ym-mp"><span class="song">' + esc(t.songName || 'Unknown') + '</span>' + (dn ? '<span class="rb rb-diff dc dc-' + (DIFF_CLS[dn] || 'ep') + '">' + esc(ASA_DIFF[dn] || dn) + '</span>' : '') +
+        (AS_LABEL[cat] ? '<span class="rb rb-as">AS ' + esc(AS_LABEL[cat]) + (cx ? ' ' + cx.toFixed(1) : '') + '</span>' : '') + '</span>' +
+        '<small>' + (x.targetPlayer && x.targetPlayer.name ? 'Beat <b>' + esc(x.targetPlayer.name) + '</b>&#39;s score' : esc(x.description || '')) + '</small>';
+    } else if (card) {
+      var of = Math.max(1, Math.min(10, tg || 1)), n = Math.min(of, ascValue(x));
+      lead = asaIcon(x);
+      body = '<small>' + esc(par ? par.name : 'Clan mission') + (par ? ' · ' + ascValue(par) + ' / ' + ascTarget(par) + ' members done' : '') + '</small><span class="pipline">' + asaPips(n, of) + n + ' of ' + of + '</span>';
+    } else {
+      lead = asaIcon(x);
+      body = '<small>' + esc(asaOwnSub(x)) + '</small>' + (tg > 0 && !(+x.targetAcc > 0) ? asaPg(v, tg, asaUnit(x)) : '');
+    }
+    var b = kk === 'map' ? '<button type="button" class="ghost sm" data-asa-add="' + esc(id) + '">+ Add map</button>'
+      : kk ? '<button type="button" class="ghost sm ym-pick' + (sel ? ' on' : '') + '" data-asa-sub="' + esc(id) + '" aria-pressed="' + sel + '">' + (sel ? '&#10003; Picks below' : 'Picks') + '</button>' : '';
+    return '<div class="ym-row ym-' + (card ? 'c' : p === 'weekly' ? 'w' : p === 'event' ? 'e' : 'd') + (sel ? ' sel' : '') + (tc ? '' : ' wide') + '">' + lead +
+      '<span class="t"><span class="nm">' + esc(name) + (xpc ? '<span class="xpc">' + xpc + '</span>' : '') + '</span>' + body + '</span>' + tc + b + '</div>';
+  }
+  function asaInfo(id) {
+    var x = asaMineList().filter(function (y) { return String(y.id) === String(id); })[0], e = x && x.targetMap ? asaMapEntry(x) : null;
+    if (e && /^[0-9a-f]{40}$/i.test(e.hash || '')) { siOpen(siCtx(e)); track('as-own-info'); }
+    else toast('Couldn\'t find that map. Open it on AccSaber instead.', 'warn');
+  }
+  // The You side: your missions grouped by when they reset (Today, This week, Event) with the XP still open in each,
+  // open ones first and finished ones as slim lines at the bottom of their group.
   function asaYouSide() {
     var s = asaState(); if (s !== 'ok') return asaStatus(s);
     var all = asaMineList(), now = Date.now(), color = esc(asc.link && asc.link.clan ? ascColor((asc.info && asc.info.clan && asc.info.clan.tag) ? asc.info.clan : asc.link.clan) : '#00a1d8');
@@ -14212,7 +14266,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function order(a, b) { return (ascDone(a) ? 2 : 0) + (pool(a) === 'clan' ? 0 : 1) - ((ascDone(b) ? 2 : 0) + (pool(b) === 'clan' ? 0 : 1)); }
     var day = all.filter(function (x) { return pool(x) === 'daily'; }).sort(order), week = all.filter(function (x) { return pool(x) === 'weekly' || pool(x) === 'clan'; }).sort(order),
       ev = all.filter(function (x) { return pool(x) === 'event'; }).sort(order), h = '';
-    function grp(title, note, l) { if (l.length) h += '<div class="om-gh">' + title + (note ? '<span>' + note + '</span>' : '') + '</div><div class="om-list" style="--asc:' + color + '">' + l.map(asaRow).join('') + '</div>'; }
+    function grp(title, note, l) {
+      if (!l.length) return;
+      var xp = l.filter(function (x) { return !ascDone(x); }).reduce(function (a, x) { return a + (+x.xpReward || 0); }, 0);
+      h += '<div class="ym-gh">' + title + (xp ? '<span class="xp">+' + xp.toLocaleString('en-US') + ' XP open</span>' : '') + (note ? '<span class="r">' + note + '</span>' : '') + '</div><div class="ym-list" style="--asc:' + color + '">' + l.map(asaRow).join('') + '</div>';
+    }
     var dl = left(day), wl = left(week), vl = left(ev);
     grp('Today', dl ? 'dailies reset in <b>' + esc(dl) + '</b>' : '', day);
     grp('This week', wl ? 'resets Monday, <b>' + esc(wl) + '</b>' : '', week);
@@ -14225,11 +14283,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function asaTop() {
     var link = asc.link, p = state.player || {}, lv = asc.lvl, c = link.clan, me = asc.me;
     var nOpen = asaState() === 'ok' ? asaMineList().filter(function (x) { return !ascDone(x); }).length : 0;
-    var sub = [c ? esc(c.tag || '?') + (me && me.role ? ' · ' + esc(me.role.charAt(0).toUpperCase() + me.role.slice(1)) : '') : 'No clan'];
-    if (lv && +lv.xpForNextLevel > 0) sub.push(Math.round(+lv.xpForCurrentLevel || 0).toLocaleString('en-US') + ' of ' + Math.round(+lv.xpForNextLevel).toLocaleString('en-US') + ' XP to level ' + ((+lv.level || 0) + 1));
+    var sub = c ? esc(c.tag || '?') + (me && me.role ? ' · ' + esc(me.role.charAt(0).toUpperCase() + me.role.slice(1)) : '') : 'No clan', bar = '';
+    if (lv && +lv.xpForNextLevel > 0) {
+      var cur = Math.round(+lv.xpForCurrentLevel || 0), nx = Math.round(+lv.xpForNextLevel);
+      bar = '<div class="ym-lv" title="' + cur.toLocaleString('en-US') + ' of ' + nx.toLocaleString('en-US') + ' XP to level ' + ((+lv.level || 0) + 1) + '"><span class="bar"><i style="width:' + Math.max(1, Math.min(100, cur / nx * 100)).toFixed(1) + '%"></i></span><span>' +
+        cur.toLocaleString('en-US') + ' / ' + nx.toLocaleString('en-US') + ' XP to ' + ((+lv.level || 0) + 1) + '</span></div>';
+    }
     var av = p.avatar ? '<img class="cb-ic" src="' + esc(p.avatar) + '" alt="" style="--cb:' + esc(c ? ascColor(c) : '#00a1d8') + '" onerror="this.remove()">' : '';
     return '<div class="cb-head has-wa">' + waBtn() + av + '<div class="cb-who"><div class="cb-kick">AccSaber</div><div class="cb-name" style="color:#fff">' + esc(p.name || 'You') +
-      (lv && lv.level ? ' <span class="asw-pill ok">Level ' + esc(lv.level) + (lv.title ? ' · ' + esc(lv.title) : '') + '</span>' : '') + '</div><div class="cb-sub">' + sub.join(' · ') + '</div></div>' +
+      (lv && lv.level ? ' <span class="asw-pill ok">Level ' + esc(lv.level) + (lv.title ? ' · ' + esc(lv.title) : '') + '</span>' : '') + '</div><div class="cb-sub">' + sub + '</div>' + bar + '</div>' +
       '<div class="cb-acts"><button type="button" class="ghost sm" id="ascRecheck"' + (asc.busy ? ' disabled' : '') + ' title="Load the latest from AccSaber">&#10227; Re-check</button>' +
       '<a class="cb-link" href="https://accsaber.com/players/' + encodeURIComponent(link.aid) + '" target="_blank" rel="noopener">' + esc(p.name || 'You') + ' on AccSaber &#8599;</a>' +
       '<button type="button" class="ghost sm" id="cbExit">&larr; Back to search</button></div></div>' + waCard() +
@@ -15353,6 +15415,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     var aa = e.target.closest('[data-asa]'); if (aa) { asaAct(aa.getAttribute('data-asa')); return; }
     var ad = e.target.closest('[data-asa-add]'); if (ad) { asaAddMap(ad.getAttribute('data-asa-add')); return; }
+    var ai = e.target.closest('[data-asa-info]'); if (ai) { asaInfo(ai.getAttribute('data-asa-info')); return; }
     var sb = e.target.closest('[data-asa-sub]'); if (sb) { var sid = sb.getAttribute('data-asa-sub'); if (asa.sub !== sid) { asa.sub = sid; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-own-picks'); ascRebuild(); } return; }
     var sw = e.target.closest('[data-asa-side]'); if (sw) { var sd = sw.getAttribute('data-asa-side') === 'clan' ? 'clan' : 'you'; if (sd !== asc.side) { asc.side = sd; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-side-' + sd); ascRebuild(); } return; }
     var t = e.target.closest('[data-asm]');
