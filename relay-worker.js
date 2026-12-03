@@ -52,9 +52,9 @@ export default {
     }
     return relay(request, url);
   },
-  // Cron (worker/wrangler.toml): war alerts every 5 minutes.
+  // Cron (worker/wrangler.toml): war alerts, then mission alerts, every 5 minutes.
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(warAlerts(env).catch(() => {}));
+    ctx.waitUntil(warAlerts(env).catch(() => {}).then(() => youAlerts(env)).catch(() => {}));
     ctx.waitUntil(adminCron(env).catch(() => {}));
   },
 };
@@ -1382,7 +1382,8 @@ async function admin(request, env, url) {
 // them, their guard coming back, and the war starting, having 24 hours left, ending, plus new clan missions.
 // The browser hands Studio a push address; the Worker checks AccSaber every 5 minutes (the cron in
 // worker/wrangler.toml) and sends what changed. Kept per device: the push address and its two keys, the AccSaber
-// player and clan, the three switches and the time zone. No account, no email.
+// player and clan, the three switches and the time zone. No account, no email. A device can have mission alerts
+// only (no clan): the war check skips it. Mission alerts are their own section below.
 // Each alert names its picture (i): icons/alerts/<i>.png, a white symbol on black; the small icon stays Studio's.
 // The key pair that signs the pushes (VAPID) is made on first use and kept in KV as push:vapid.
 const PUSH_SUBJECT = "https://spanky3651.github.io/Playlist-Studio/";
@@ -1440,7 +1441,7 @@ async function pushRoute(request, env, url) {
   if (request.method === "OPTIONS") return new Response(null, { headers: cors });
   if (!env.PLAYLISTS) return json({ error: "Not set up" }, 503, cors);
   if (url.pathname === "/push/key" && request.method === "GET") return json({ key: (await pushVapid(env)).pub }, 200, Object.assign({ "Cache-Control": "no-store" }, cors));
-  if (request.method !== "POST" || !originOk(request) || !/^\/push\/(sub|prefs|del|test)$/.test(url.pathname)) return json({ error: "Not found" }, 404, cors);
+  if (request.method !== "POST" || !originOk(request) || !/^\/push\/(sub|prefs|del|test|you)$/.test(url.pathname)) return json({ error: "Not found" }, 404, cors);
   if (Number(request.headers.get("Content-Length") || 0) > 8192) return json({ error: "Too big" }, 413, cors);
   let b = null; try { b = await request.json(); } catch (e) {}
   if (!b || typeof b !== "object") return json({ error: "Bad request" }, 400, cors);
@@ -1455,24 +1456,56 @@ async function pushRoute(request, env, url) {
     let host = ""; try { const u = new URL(s.endpoint); if (u.protocol === "https:") host = u.hostname; } catch (e) {}
     if (!PUSH_HOSTS.test(host) || String(s.endpoint).length > 800 || !/^[A-Za-z0-9_-]{80,100}$/.test(k.p256dh || "") || !/^[A-Za-z0-9_-]{16,30}$/.test(k.auth || ""))
       return json({ error: "This browser's push address didn't look right." }, 400, cors);
-    if (!aidOk(b.aid) || !cidOk(b.cid)) return json({ error: "Bad request" }, 400, cors);
-    const id = (await sha256(s.endpoint)).slice(0, 24);
-    if (!subs[id] && Object.keys(subs).length >= PUSH_MAX) return json({ error: "War alerts are full right now." }, 503, cors);
-    subs[id] = { ep: s.endpoint, p256dh: k.p256dh, auth: k.auth, aid: String(b.aid), cid: String(b.cid), tag: str(b.tag, 12), prefs: prefs(b.prefs), tz: tz(b.tz), at: nowSec() };
+    if (!aidOk(b.aid) || (b.cid && !cidOk(b.cid))) return json({ error: "Bad request" }, 400, cors);
+    const id = (await sha256(s.endpoint)).slice(0, 24), had = subs[id];
+    if (!had && Object.keys(subs).length >= PUSH_MAX) return json({ error: "Alerts are full right now." }, 503, cors);
+    subs[id] = { ep: s.endpoint, p256dh: k.p256dh, auth: k.auth, aid: String(b.aid), cid: b.cid ? String(b.cid) : "", tag: b.cid ? str(b.tag, 12) : "", prefs: prefs(b.prefs), tz: tz(b.tz), at: nowSec(),
+      you: had && had.aid === String(b.aid) ? had.you || null : null };
     await save();
-    return json({ ok: true, id }, 200, cors);
+    if (had && had.aid !== String(b.aid)) await youDrop(env, subs, had.aid);
+    return json({ ok: true, id, you: youOut(subs[id].you) }, 200, cors);
   }
   const id = str(b.id, 24), s = subs[id];
   if (!s) return json({ error: "gone" }, 404, cors);
   if (url.pathname === "/push/prefs") {
+    const was = s.aid;
     s.prefs = prefs(b.prefs); if (b.tz) s.tz = tz(b.tz);
-    if (aidOk(b.aid)) s.aid = String(b.aid);
-    if (cidOk(b.cid)) { s.cid = String(b.cid); s.tag = str(b.tag, 12); }
+    if (aidOk(b.aid) && String(b.aid) !== s.aid) { s.aid = String(b.aid); s.you = null; }
+    if (cidOk(b.cid)) { s.cid = String(b.cid); s.tag = str(b.tag, 12); } else if (b.cid === "") { s.cid = ""; s.tag = ""; }
     await save();
-    return json({ ok: true }, 200, cors);
+    if (was !== s.aid) await youDrop(env, subs, was);
+    return json({ ok: true, you: youOut(s.you) }, 200, cors);
   }
-  if (url.pathname === "/push/del") { delete subs[id]; await save(); return json({ ok: true }, 200, cors); }
-  const st = await pushSend(await pushVapid(env), s, { k: "test", i: "test", t: "War alerts are on", b: "This is what a war alert looks like. Studio checks your war every 5 minutes.", tag: "ps-test", v: "1" }, 600);
+  if (url.pathname === "/push/del") { delete subs[id]; await save(); await youDrop(env, subs, s.aid); return json({ ok: true }, 200, cors); }
+  if (url.pathname === "/push/you") {
+    // Mission alerts: on (with a fresh AccSaber approval the Worker trades for its own read-only sign in), prefs, off.
+    const act = String(b.act || ""), ok = () => json({ ok: true, you: youOut(s.you) }, 200, cors);
+    if (act === "off") { s.you = null; await save(); await youDrop(env, subs, s.aid); return ok(); }
+    if (act === "prefs") {
+      if (!s.you || !s.you.on) return json({ error: "off", you: youOut(s.you) }, 409, cors);
+      s.you.p = youPrefs(b.p, s.you); s.you.lastAt = youHour(b.lastAt, youHour(s.you.lastAt, 18)); s.you.lineupAt = youHour(b.lineupAt, youHour(s.you.lineupAt, 8));
+      if (b.tz) s.tz = tz(b.tz);
+      await save(); return ok();
+    }
+    if (act !== "on") return json({ error: "Bad request" }, 400, cors);
+    if (!env.ASA_ALERT_KEY) return json({ error: "Mission alerts aren't set up on Studio's server yet." }, 503, cors);
+    const code = String(b.code || ""), ver = String(b.ver || "");
+    if (!/^[A-Za-z0-9._~-]{8,1024}$/.test(code) || !/^[A-Za-z0-9._~-]{43,128}$/.test(ver)) return json({ error: "Bad request" }, 400, cors);
+    let tok;
+    try { tok = await asxToken({ grant_type: "authorization_code", code, redirect_uri: AS_REDIRECT, client_id: AS_CLIENT, code_verifier: ver }); }
+    catch (e) { return json({ error: "AccSaber didn't accept that approval. Try again." }, 400, cors); }
+    let me = null;
+    try { const r = await fetch(PUSH_AS + "/auth/me", { headers: { Authorization: "Bearer " + tok.at, Accept: "application/json" } }); if (r.ok) me = await r.json(); } catch (e) {}
+    const uid = me && me.player && me.player.id != null ? String(me.player.id) : "";
+    if (!uid) return json({ error: "AccSaber didn't answer. Try again in a moment." }, 502, cors);
+    if (uid !== s.aid) return json({ error: "mismatch", name: str(me.player.name, 40) }, 409, cors);
+    tok.uid = uid; tok.name = str(me.player.name, 40); tok.t = nowSec();
+    await asxPut(env, uid, tok);
+    s.you = { on: true, p: youPrefs(b.p, s.you), lastAt: youHour(b.lastAt, 18), lineupAt: youHour(b.lineupAt, 8), at: nowSec() };
+    if (b.tz) s.tz = tz(b.tz);
+    await save(); return ok();
+  }
+  const st = await pushSend(await pushVapid(env), s, { k: "test", i: "test", t: "Alerts are on", b: "This is what a Studio alert looks like. Studio checks AccSaber every 5 minutes.", tag: "ps-test", v: "1" }, 600);
   if (st === 404 || st === 410) { delete subs[id]; await save(); return json({ error: "gone" }, 410, cors); }
   return json({ ok: st >= 200 && st < 300, status: st }, 200, cors);
 }
@@ -1820,7 +1853,7 @@ async function warAlerts(env) {
     return best ? best.w : null;
   };
   const out = {}, add = (id, m) => { (out[id] = out[id] || []).push(m); };
-  const byClan = {}; ids.forEach((id) => { (byClan[subs[id].cid] = byClan[subs[id].cid] || []).push(id); });
+  const byClan = {}; ids.forEach((id) => { if (subs[id].cid) (byClan[subs[id].cid] = byClan[subs[id].cid] || []).push(id); });
   const keepWars = {};
   for (const cid of Object.keys(byClan)) {
     const sids = byClan[cid], cs = cur.clans[cid] = cur.clans[cid] || {}, w = myWar(cid);
@@ -1937,6 +1970,253 @@ async function warAlerts(env) {
     await env.PLAYLISTS.put("push:subs", JSON.stringify(fresh));
   }
   if (JSON.stringify(cur) !== before) await env.PLAYLISTS.put("push:cur", JSON.stringify(cur));
+}
+
+// ---------------------------------------------------------------- Mission alerts (web push, the You side)
+// Turned on per device from the alerts card on Studio's AccSaber screen, on top of that device's push address
+// (push:subs, shared with war alerts). Missions are private on AccSaber, so the Worker keeps its own read-only sign
+// in per player (identify and missions.read), from one more AccSaber approval made just for this. It's AES-GCM
+// encrypted with the ASA_ALERT_KEY secret (npx wrangler secret put ASA_ALERT_KEY), bound to the player, and kept as
+// asx:<player>. Turning alerts off on a player's last device deletes it, and an hourly sweep drops any that no device
+// uses. AccSaber hands out a new refresh token on every refresh and refuses the old one, so a refresh is saved
+// before the new token is used.
+// The cron reads each player's newest public scores every 5 minutes. Only a new score, a reminder coming due or
+// the clan clearing their card's mission opens their missions: a mission finished since the last look, a score
+// within 0.5% of a snipe or accuracy mission's target on that map, their clan card, and at the hours they pick,
+// last call and the morning lineup. Level up reads the public level. Per-player state lives in push:you.
+const AS_CLIENT = "444f5497-c82e-41d9-8110-d7e077c63ab6";
+const AS_REDIRECT = "https://spanky3651.github.io/Playlist-Studio/as-auth.html";
+const YOU_DEF = { near: true, done: true, card: true, last: false, lineup: false, level: false };
+const YOU_MAX = 120;   // players checked per run (the rest wait for the next run)
+function youPrefs(p, old) {
+  const o = Object.assign({}, YOU_DEF, (old && old.p) || {});
+  if (p && typeof p === "object") Object.keys(YOU_DEF).forEach((k) => { if (typeof p[k] === "boolean") o[k] = p[k]; });
+  return o;
+}
+function youHour(h, d) { const n = Math.round(Number(h)); return h !== null && h !== "" && n >= 0 && n <= 23 ? n : d; }
+function youOut(y) { return y ? { on: !!y.on, lost: !!y.lost, p: youPrefs(null, y), lastAt: youHour(y.lastAt, 18), lineupAt: youHour(y.lineupAt, 8) } : null; }
+
+async function asxKey(env) {
+  const raw = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(env.ASA_ALERT_KEY)));
+  return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+async function asxPut(env, aid, tok) {
+  const te = new TextEncoder(), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: te.encode("asx:" + aid) }, await asxKey(env), te.encode(JSON.stringify(tok)));
+  await env.PLAYLISTS.put("asx:" + aid, pushB64(iv) + "." + pushB64(ct));
+}
+async function asxGet(env, aid) {
+  const v = await env.PLAYLISTS.get("asx:" + aid); if (!v) return null;
+  const p = String(v).split(".");
+  try {
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: pushUnB64(p[0]), additionalData: new TextEncoder().encode("asx:" + aid) }, await asxKey(env), pushUnB64(p[1] || ""));
+    return JSON.parse(new TextDecoder().decode(pt));
+  } catch (e) { return null; }
+}
+async function asxToken(form) {
+  const r = await fetch(PUSH_AS + "/oauth/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" }, body: new URLSearchParams(form).toString() });
+  const j = await r.json().catch(() => null);
+  if (!r.ok || !j || !j.access_token) { const e = new Error("token " + r.status); e.status = r.status; throw e; }
+  return { at: j.access_token, rt: j.refresh_token || "", exp: Date.now() + Math.max(60, (+j.expires_in || 3600) - 60) * 1000 };
+}
+// A working access token for this player. Null means the sign in is gone (AccSaber refused the refresh, or the
+// stored copy can't be read); other failures throw so the next run tries again.
+async function asxAt(env, aid, force) {
+  const t = await asxGet(env, aid); if (!t || !t.at) return null;
+  if (!force && Date.now() < (t.exp || 0)) return t.at;
+  if (!t.rt) return null;
+  let n;
+  try { n = await asxToken({ grant_type: "refresh_token", refresh_token: t.rt, client_id: AS_CLIENT }); }
+  catch (e) { if (e.status === 400 || e.status === 401) return null; throw e; }
+  t.at = n.at; if (n.rt) t.rt = n.rt; t.exp = n.exp;
+  await asxPut(env, aid, t);
+  return t.at;
+}
+async function asxJ(at, path) {
+  const r = await fetch(PUSH_AS + path, { headers: { Authorization: "Bearer " + at, Accept: "application/json" } });
+  if (r.status === 401 || r.status === 403) { const e = new Error("auth"); e.auth = true; throw e; }
+  if (!r.ok) throw new Error("accsaber " + r.status);
+  return r.json();
+}
+// Deletes a player's stored sign in once none of their devices has mission alerts on.
+async function youDrop(env, subs, aid) {
+  if (!aid || Object.keys(subs).some((k) => subs[k] && subs[k].aid === aid && subs[k].you && subs[k].you.on)) return;
+  await env.PLAYLISTS.delete("asx:" + aid);
+}
+// The player's open dailies, weeklies, event missions and clan card (AccSaber lists the card only with pool=clan).
+async function youMissions(env, aid) {
+  let at = await asxAt(env, aid); if (!at) return null;
+  const get = (a) => Promise.all([asxJ(a, "/users/me/missions"), asxJ(a, "/users/me/missions?pool=clan")]);
+  let r;
+  try { r = await get(at); }
+  catch (e) { if (!e.auth) throw e; at = await asxAt(env, aid, true); if (!at) return null; try { r = await get(at); } catch (x) { if (x.auth) return null; throw x; } }
+  const seen = {}, out = [];
+  r.forEach((j) => (Array.isArray(j) ? j : (j && j.content) || []).forEach((x) => { if (x && x.id != null && !seen[x.id]) { seen[x.id] = 1; out.push(x); } }));
+  return out;
+}
+
+async function youAlerts(env) {
+  if (!env.PLAYLISTS || !env.ASA_ALERT_KEY) return;
+  const subs = (await env.PLAYLISTS.get("push:subs", "json")) || {};
+  const st = (await env.PLAYLISTS.get("push:you", "json")) || {};
+  st.p = st.p || {}; st.c = st.c || {}; st.d = st.d || {};
+  const before = JSON.stringify(st), now = Date.now();
+  const byAid = {};
+  Object.keys(subs).forEach((id) => { const s = subs[id]; if (s && s.aid && s.you && s.you.on) (byAid[s.aid] = byAid[s.aid] || []).push(id); });
+  if (!st.sweep || now - st.sweep > 3600000) {
+    st.sweep = now;
+    try { const l = await env.PLAYLISTS.list({ prefix: "asx:" }); for (const k of l.keys) if (!byAid[k.name.slice(4)]) await env.PLAYLISTS.delete(k.name); } catch (e) {}
+    Object.keys(st.p).forEach((a) => { if (!byAid[a]) delete st.p[a]; });
+    Object.keys(st.d).forEach((id) => { if (!subs[id] || !subs[id].you) delete st.d[id]; });
+    Object.keys(st.c).forEach((c) => { if (now - (st.c[c].t || 0) > 86400000) delete st.c[c]; });
+  }
+  let aids = Object.keys(byAid);
+  if (aids.length > YOU_MAX) { const o = (st.rr || 0) % aids.length; aids = aids.slice(o).concat(aids.slice(0, o)).slice(0, YOU_MAX); st.rr = o + YOU_MAX; }
+  const pubJ = async (p) => { const r = await fetch(PUSH_AS + p, { headers: { Accept: "application/json" } }); if (!r.ok) throw new Error("accsaber " + r.status); return r.json(); };
+  const list = (j) => Array.isArray(j) ? j : (j && j.content) || [];
+  const num = (n) => Math.round(+n || 0).toLocaleString("en-US");
+  const dur = (ms) => { const m = Math.max(1, Math.round(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60); return d ? d + "d " + h + "h" : h ? h + "h " + (m % 60) + "m" : m + "m"; };
+  const pool = (x) => String((x && x.pool) || "").toLowerCase();
+  const tgt = (x) => +(x.targetXp || x.targetValue || x.targetCount) || 0;
+  const val = (x) => +(x.progressValue != null ? x.progressValue : x.progressCount) || 0;
+  const done = (x) => String(x.status || "").toLowerCase() === "completed" || (tgt(x) > 0 && val(x) >= tgt(x));
+  const isCard = (x) => pool(x) === "clan" && x.parentMissionId != null;
+  const live = (x) => !x.expiresAt || Date.parse(x.expiresAt) > now;
+  const xpOf = (l) => l.reduce((a, x) => a + (+x.xpReward || 0), 0);
+  const xpTxt = (x) => +x.xpReward > 0 ? " (+" + num(x.xpReward) + ")" : "";
+  const pct = (a) => (+a > 1 ? +a : +a * 100);
+  const names = (l) => l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l[l.length - 1] : l[0] || "";
+  const localOf = (id) => {
+    let f; try { f = new Intl.DateTimeFormat("en-CA", { timeZone: subs[id].tz || "UTC", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date(now)); } catch (e) { return null; }
+    const g = (t) => (f.find((x) => x.type === t) || {}).value;
+    return { day: g("year") + "-" + g("month") + "-" + g("day"), hour: +g("hour") };
+  };
+  const out = {}, add = (id, m) => { (out[id] = out[id] || []).push(Object.assign({ k: "you", v: "you" }, m)); };
+  const dead = [];
+  // The clans of players whose card is open: their clan missions (public) every 30 minutes, to spot the clan
+  // clearing a card's mission.
+  const clanOf = {};
+  aids.forEach((a) => { const P = st.p[a]; if (P && P.card && P.card.open && byAid[a].some((id) => subs[id].you.p.card && subs[id].cid)) byAid[a].forEach((id) => { if (subs[id].cid) clanOf[a] = subs[id].cid; }); });
+  for (const cid of Object.keys(Object.values(clanOf).reduce((o, c) => { o[c] = 1; return o; }, {}))) {
+    const C = st.c[cid] = st.c[cid] || {};
+    if (C.t && now - C.t < 30 * 60000) continue;
+    try { C.done = list(await pubJ("/clans/" + encodeURIComponent(cid) + "/missions?size=20")).filter((m) => m && done(m)).map((m) => String(m.id)); C.t = now; } catch (e) {}
+  }
+  async function one(aid) {
+    const ids = byAid[aid], P = st.p[aid] = st.p[aid] || {}, wants = (k) => ids.some((id) => subs[id].you.p[k]);
+    let fresh = [];
+    try {
+      const sc = list(await pubJ("/users/" + encodeURIComponent(aid) + "/scores?page=0&size=5&sort=timeSet,desc")).filter((x) => x && x.id != null);
+      const key = (x) => x.id + "@" + (x.timeSet || "");
+      if (P.seen) fresh = sc.filter((x) => P.seen.indexOf(key(x)) < 0);
+      P.seen = sc.map(key).concat((P.seen || []).filter((k) => !sc.some((x) => key(x) === k))).slice(0, 20);
+    } catch (e) { return; }
+    const due = [];
+    ids.forEach((id) => {
+      const y = subs[id].you, d = st.d[id] = st.d[id] || {}, L = localOf(id); if (!L) return;
+      if (y.p.last && L.hour === youHour(y.lastAt, 18) && d.last !== L.day) due.push({ id, kind: "last", day: L.day });
+      if (y.p.lineup && L.hour === youHour(y.lineupAt, 8) && d.lineup !== L.day) due.push({ id, kind: "lineup", day: L.day });
+    });
+    const cid = clanOf[aid], cleared = !!(cid && P.card && P.card.open && st.c[cid] && (st.c[cid].done || []).indexOf(P.card.par) >= 0 && P.cardNote !== P.card.par);
+    if (wants("level") && (fresh.length || !P.lvl)) {
+      try {
+        const lv = await pubJ("/users/" + encodeURIComponent(aid) + "/level");
+        if (lv && +lv.level > 0) {
+          if (P.lvl && +lv.level > P.lvl) ids.filter((id) => subs[id].you.p.level).forEach((id) => add(id, { i: "star", t: "Level " + lv.level + (lv.title ? " · " + lv.title : ""),
+            b: (+lv.xpForNextLevel > 0 ? num(lv.xpForCurrentLevel) + " of " + num(lv.xpForNextLevel) + " XP to level " + (+lv.level + 1) + "." : "You reached level " + lv.level + "."), tag: "ps-you-level", ttl: 86400 }));
+          P.lvl = +lv.level;
+        }
+      } catch (e) {}
+    }
+    if (!fresh.length && !due.length && !cleared && P.since) return;
+    let ms;
+    try { ms = await youMissions(env, aid); } catch (e) { return; }
+    if (!ms) { dead.push(aid); return; }
+    const mine = ms.filter((x) => pool(x) === "daily" || pool(x) === "weekly" || pool(x) === "event" || isCard(x));
+    const open = mine.filter((x) => !done(x) && live(x));
+    const card = mine.filter(isCard)[0] || null;
+    if (P.since) {
+      // Finished since the last look (each one alerted once).
+      const sent = P.sent || [];
+      const fin = mine.filter((x) => done(x) && sent.indexOf(String(x.id)) < 0 && (x.completedAt ? Date.parse(x.completedAt) > P.since - 120000 : P.open && P.open.indexOf(String(x.id)) >= 0));
+      if (fin.length) {
+        P.sent = fin.map((x) => String(x.id)).concat(sent).slice(0, 40);
+        ids.forEach((id) => {
+          const p = subs[id].you.p, l = fin.filter((x) => isCard(x) ? p.card : p.done); if (!l.length) return;
+          const xp = xpOf(l), left = open.length;
+          const nm = (x) => isCard(x) ? "Your clan card" : x.name || "A mission";
+          const tail = left ? " " + left + " open mission" + (left === 1 ? "" : "s") + " left." : " That's all your missions for now.";
+          if (l.length === 1) add(id, { i: "trophy", t: nm(l[0]) + " done" + (xp ? " · +" + num(xp) + " XP" : ""), b: (isCard(l[0]) ? (l[0].name || "Clan mission") + ": " + num(tgt(l[0])) + " of " + num(tgt(l[0])) + " new scores." : String(l[0].description || l[0].name || "")) + tail, tag: "ps-you-done", ttl: 43200 });
+          else add(id, { i: "trophy", t: l.length + " missions done" + (xp ? " · +" + num(xp) + " XP" : ""), b: names(l.map((x) => nm(x) + xpTxt(x))) + "." + tail, tag: "ps-you-done", ttl: 43200 });
+        });
+      }
+      // A score within 0.5% of a snipe or accuracy mission's target on that same map.
+      if (fresh.length) {
+        open.forEach((x) => {
+          const a = +x.targetAcc || 0, mid = x.targetMap && x.targetMap.id; if (!(a > 0) || !mid) return;
+          const s = fresh.filter((y) => String(y.mapDifficultyId) === String(mid) && +y.accuracy > 0).sort((u, v) => pct(v.accuracy) - pct(u.accuracy))[0]; if (!s) return;
+          const t = pct(a), m = pct(s.accuracy), gap = t - m; if (!(gap > 0 && gap <= 0.5)) return;
+          const end = Date.parse(x.expiresAt) || 0, song = (x.targetMap && x.targetMap.songName) || s.songName || "that map";
+          ids.filter((id) => subs[id].you.p.near).forEach((id) => add(id, { i: "gauge", t: m.toFixed(2) + "% on " + song + " · " + gap.toFixed(2) + "% short",
+            b: (x.name || "Your mission") + " needs " + t.toFixed(2) + "%." + (end > now ? " " + dur(end - now) + " left." : ""), tag: "ps-you-near-" + x.id, ttl: 7200 }));
+        });
+      }
+    }
+    // The clan cleared the mission while this player's card is still open.
+    const cardNow = card ? { id: String(card.id), par: String(card.parentMissionId), name: card.name || "Clan mission", n: Math.min(val(card), tgt(card)), of: tgt(card), xp: +card.xpReward || 0, open: !done(card) && live(card) } : null;
+    if (cleared && cardNow && cardNow.open && cardNow.par === P.card.par) {
+      const tag = (ids.map((id) => subs[id].tag).filter(Boolean)[0]) || "Your clan";
+      ids.filter((id) => subs[id].you.p.card).forEach((id) => add(id, { i: "missions", t: tag + " cleared " + cardNow.name,
+        b: "Your card is " + cardNow.n + " of " + cardNow.of + "." + (cardNow.xp ? " It still pays " + num(cardNow.xp) + " XP if you finish it before the weekly reset." : ""), tag: "ps-you-card", ttl: 43200 }));
+    }
+    if (cleared) P.cardNote = P.card.par;
+    // Reminders at the hours each device picked.
+    due.forEach((r) => {
+      st.d[r.id][r.kind] = r.day;
+      const day = open.filter((x) => pool(x) === "daily"), week = open.filter((x) => pool(x) === "weekly" || pool(x) === "event" || isCard(x));
+      if (r.kind === "last") {
+        const soon = week.filter((x) => x.expiresAt && Date.parse(x.expiresAt) - now < 86400000), l = day.concat(soon); if (!l.length) return;
+        const ends = l.map((x) => Date.parse(x.expiresAt) || 0).filter((t) => t > now).sort((a, b) => a - b)[0];
+        const what = [day.length ? day.length + (day.length === 1 ? " daily" : " dailies") : "", soon.length ? soon.length + (soon.length === 1 ? " weekly" : " weeklies") : ""].filter(Boolean).join(" and ");
+        add(r.id, { i: "h24", t: what + " left" + (xpOf(l) ? " · +" + num(xpOf(l)) + " XP" : ""), b: names(l.map((x) => (isCard(x) ? "Your clan card" : x.name || "Mission") + xpTxt(x))) + "." + (ends ? " Reset in " + dur(ends - now) + "." : ""), tag: "ps-you-last", ttl: 10800 });
+      } else {
+        if (!open.length) return;
+        const dxp = xpOf(day), wxp = xpOf(week);
+        add(r.id, { i: "week", t: "Today's missions" + (dxp ? " · +" + num(dxp) + " XP" : ""),
+          b: (day.length ? names(day.map((x) => (x.name || "Mission") + xpTxt(x))) + "." : "Your dailies are done.") + (week.length ? " " + week.length + " weekly mission" + (week.length === 1 ? "" : "s") + " open" + (wxp ? ", +" + num(wxp) + " XP" : "") + "." : ""), tag: "ps-you-lineup", ttl: 21600 });
+      }
+    });
+    P.card = cardNow;
+    P.open = open.map((x) => String(x.id));
+    P.since = now;
+  }
+  for (let i = 0; i < aids.length; i += 6) await Promise.all(aids.slice(i, i + 6).map((a) => one(a).catch(() => {})));
+  // Players whose sign in AccSaber no longer accepts: forget it, switch their mission alerts off and say so once.
+  const now2 = dead.length ? ((await env.PLAYLISTS.get("push:subs", "json")) || {}) : null;
+  for (const aid of dead) {
+    await env.PLAYLISTS.delete("asx:" + aid); delete st.p[aid];
+    Object.keys(now2).forEach((id) => {
+      const s = now2[id]; if (!s || s.aid !== aid || !s.you || !s.you.on) return;
+      s.you = Object.assign(youOut(s.you), { on: false, lost: true });
+      add(id, { i: "warn", t: "Mission alerts stopped", b: "AccSaber no longer lets Studio read your missions. Open the alerts card in Studio's AccSaber view to turn them back on.", tag: "ps-you-lost", ttl: 604800 });
+    });
+  }
+  const gone = [], v = Object.keys(out).length ? await pushVapid(env) : null, jwts = {};
+  for (const id of Object.keys(out)) {
+    const s = (now2 && now2[id]) || subs[id]; if (!s) continue;
+    for (const m of out[id]) {
+      const ttl = m.ttl; delete m.ttl;
+      let code = 0; try { code = await pushSend(v, s, m, ttl, jwts); } catch (e) {}
+      if (code === 404 || code === 410) { gone.push(id); break; }
+    }
+  }
+  if (dead.length || gone.length) {
+    const cur = now2 || ((await env.PLAYLISTS.get("push:subs", "json")) || {}), left = [];
+    gone.forEach((id) => { const a = cur[id] && cur[id].aid; delete cur[id]; delete st.d[id]; if (a) left.push(a); });
+    await env.PLAYLISTS.put("push:subs", JSON.stringify(cur));
+    for (const a of left) await youDrop(env, cur, a);
+  }
+  if (JSON.stringify(st) !== before) await env.PLAYLISTS.put("push:you", JSON.stringify(st));
 }
 
 // ---------------------------------------------------------------- Ko-fi (webhook in, Studio Stats out)
