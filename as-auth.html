@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Playlist Studio · AccSaber sign in</title>
+<style>
+  html,body{margin:0;background:#000;color:#e9edf5;font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+  main{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;text-align:center;}
+  p{margin:0 0 14px;} a{color:#4d8dff;font-weight:600;} [hidden]{display:none;}
+</style>
+</head>
+<body>
+<main><div><p id="msg">Signing you in to Playlist Studio…</p><p id="back" hidden><a href="./">Back to Playlist Studio</a></p></div></main>
+<script>
+// AccSaber sends the sign in result here (?code=&state=, or ?error=). This page only hands it to Playlist
+// Studio, which holds the PKCE verifier and does the token exchange: by BroadcastChannel and localStorage
+// for the popup on desktop, or by going back to Studio in this tab on phones. No analytics on this page.
+(function () {
+  var q = new URLSearchParams(location.search), r = { code: q.get('code') || '', state: q.get('state') || '', error: q.get('error') || '', t: Date.now() };
+  var pend = null;
+  try { pend = JSON.parse(localStorage.getItem('playlistStudio.asAuthPending.v1') || 'null'); } catch (e) {}
+  try { localStorage.setItem('playlistStudio.asAuthReply.v1', JSON.stringify(r)); } catch (e) {}
+  try { var bc = new BroadcastChannel('ps-asauth'); bc.postMessage(r); bc.close(); } catch (e) {}
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  if (pend && pend.mode === 'pop') {
+    setTimeout(function () { try { window.close(); } catch (e) {} }, 150);
+    setTimeout(function () {
+      document.getElementById('msg').textContent = r.code ? 'You\'re signed in. You can close this window.' : 'Sign in cancelled. You can close this window.';
+      document.getElementById('back').hidden = false;
+    }, 900);
+  } else location.replace('./');
+})();
+</script>
+</body>
+</html>

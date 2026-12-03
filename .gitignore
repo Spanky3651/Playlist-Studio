@@ -16,3 +16,6 @@ _pull*.html
 worker/node_modules/
 worker/.wrangler/
 .dev.vars
+
+# Local working notes
+notes.md
