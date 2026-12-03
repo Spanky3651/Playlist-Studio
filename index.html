@@ -2254,7 +2254,16 @@ a.kofi-support:hover{transform:translateY(-2px);border-color:#ff2740;box-shadow:
 .om-row .n{font:600 13px var(--mono);color:#cccdd0;white-space:nowrap;}
 .om-row .n2{display:none;}
 .om-row button[aria-pressed="true"]{border-color:var(--blue);color:#fff;}
-@media(max-width:720px){.cb-note.asa .as-b{margin-left:26px;width:calc(100% - 26px);}.cb-note.asa button.as-later{order:2;}.om-row{grid-template-columns:auto minmax(0,1fr) auto;gap:8px;}.om-row > .n{display:none;}.om-row .n2{display:inline;font:600 12.5px var(--mono);color:#cccdd0;}.as-mg-sub{display:none;}}
+.om-tc{display:flex;gap:6px;}
+.tcard{display:block;border-radius:9px;padding:6px 10px 7px;background:var(--panel-3);border:1px solid var(--border);min-width:112px;}
+.tcard > span{display:block;}
+.tcard .rl{font:600 10.5px/1.2 var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted-2);white-space:nowrap;}
+.tcard .rv{font:800 17px/1.15 var(--mono);margin-top:2px;color:#fff;white-space:nowrap;}
+.tcard .rs{font:500 11.5px/1.3 var(--mono);color:var(--muted);margin-top:2px;white-space:nowrap;}
+.tcard .rs b{font-weight:700;color:#cccdd0;}
+.tcard.ok{background:rgba(34,224,161,.05);border-color:rgba(34,224,161,.3);} .tcard.ok .rv,.tcard.ok .rs b{color:var(--green);}
+.tcard.st{background:rgba(255,194,61,.05);border-color:rgba(255,194,61,.35);} .tcard.st .rv,.tcard.st .rs b{color:#ffd56b;}
+@media(max-width:720px){.cb-note.asa .as-b{margin-left:26px;width:calc(100% - 26px);}.cb-note.asa button.as-later{order:2;}.om-row{grid-template-columns:minmax(0,1fr) auto;row-gap:4px;column-gap:10px;}.om-row > .rb{grid-column:1;grid-row:1;justify-self:start;}.om-row > .t{grid-column:1;grid-row:2;}.om-row > button,.om-row > .om-sp{grid-column:2;grid-row:1 / span 2;align-self:center;}.om-row > .om-tc{grid-column:1 / -1;grid-row:3;margin-top:4px;}.tcard{flex:1 1 0;min-width:0;}.tcard .rs{white-space:normal;}.om-row > .n{display:none;}.om-row .n2{display:inline;font:600 12.5px var(--mono);color:#cccdd0;}.as-mg-sub{display:none;}}
 .pc-asa{border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:4px 0;padding:4px 0;}
 .pc-asa[hidden]{display:none;}
 .pc-asa .h2{display:flex;align-items:center;gap:8px;padding:6px 10px 2px;font:600 12px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--muted);}
@@ -3613,7 +3622,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-03T13:07Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-03T13:23Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -14097,19 +14106,36 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!list.length) return '<div class="cb-note ok">' + CLAN_SVG.check + '<span>Your dailies and weeklies are all done. New dailies come at 04:00 UTC.</span></div>';
     var h = '<div class="asw-card"><div class="asw-ch"><b>Your open missions</b><span class="as-mg-sub">each one you finish adds 1 here</span></div><div class="om-list">';
     list.forEach(function (x) {
-      var p = String(x.pool).toLowerCase(), num = asaOwnNum(x), kk = asaOwnKind(x), sub = asaOwnSub(x), id = esc(String(x.id));
+      var p = String(x.pool).toLowerCase(), num = asaOwnNum(x), tc = asaTarget(x), kk = asaOwnKind(x), sub = asaOwnSub(x), id = esc(String(x.id));
       var b = kk === 'map' ? '<button type="button" class="ghost sm" data-asa-add="' + id + '">+ Add map</button>'
-        : kk ? '<button type="button" class="ghost sm" data-asa-sub="' + id + '" aria-pressed="' + (asa.sub === String(x.id)) + '">Picks</button>' : '<span></span>';
+        : kk ? '<button type="button" class="ghost sm" data-asa-sub="' + id + '" aria-pressed="' + (asa.sub === String(x.id)) + '">Picks</button>' : '<span class="om-sp"></span>';
       h += '<div class="om-row"><span class="rb ' + (p === 'weekly' ? 'rb-clan-stretch' : 'rb-clan-need') + '">' + (p === 'weekly' ? 'WEEKLY' : 'DAILY') + '</span>' +
-        '<span class="t">' + esc(x.name || 'Mission') + '<small>' + esc(sub) + '<span class="n2">' + (sub ? ' · ' : '') + num + '</span></small></span><span class="n">' + num + '</span>' + b + '</div>';
+        '<span class="t">' + esc(x.name || 'Mission') + '<small>' + esc(sub) + (tc ? '' : '<span class="n2">' + (sub ? ' · ' : '') + num + '</span>') + '</small></span>' + (tc || '<span class="n">' + num + '</span>') + b + '</div>';
     });
     return h + '</div></div>';
   }
+  function asaMapEntry(x) {
+    var t = x && x.targetMap; if (!t) return null;
+    var hm = String(t.coverUrl || '').match(/([0-9a-fA-F]{40})/), dn = AS_DIFF[t.difficulty], e = null;
+    if (hm && dn) (state.asCache || []).forEach(function (y) { if (!e && y.hash === hm[1].toLowerCase() && y.difficultyName === dn && y.modeName === (t.characteristic || 'Standard')) e = y; });
+    return e || asMapEntry(t, ascCatOf(x) || '');
+  }
+  // Snipe and accuracy missions: a To beat card (the accuracy and score to beat) next to your best there, or
+  // for a first clear your usual accuracy at that complexity, with a verdict: Likely (you're at or over it),
+  // Stretch (within 0.5%) or Long shot.
+  function asaTarget(x) {
+    var a = +x.targetAcc || 0; if (!(a > 0)) return '';
+    var tp = a > 1 ? a : a * 100, e = asaMapEntry(x), sc = e && asc.scores ? asc.scores[keyOf(e)] : null, best = sc ? +sc.accuracy * 100 : 0;
+    var cm = e && e.asCat && asc.model ? asc.model.cat(e.asCat) : null, u = cm && +e.complexity > 0 ? cm.acc(+e.complexity) : null, usual = u != null ? u * 100 : 0;
+    var me = Math.max(best, usual), gap = tp - me, v = gap <= 0 ? ['Likely', 'ok'] : gap <= 0.5 ? ['Stretch', 'st'] : ['Long shot', ''];
+    var h = '<span class="om-tc"><span class="tcard"><span class="rl">To beat</span><span class="rv">' + tp.toFixed(2) + '%</span><span class="rs">' + (+x.targetScore > 0 ? (+x.targetScore).toLocaleString('en-US') : '&nbsp;') + '</span></span>';
+    if (best) h += '<span class="tcard ' + v[1] + '"><span class="rl">Your best</span><span class="rv">' + best.toFixed(2) + '%</span><span class="rs"><b>' + v[0] + '</b>' + (tp > best ? ' · ' + (tp - best).toFixed(2) + '% short' : '') + '</span></span>';
+    else if (usual) h += '<span class="tcard ' + v[1] + '"><span class="rl">First clear</span><span class="rv">&asymp;' + usual.toFixed(1) + '%</span><span class="rs"><b>' + v[0] + '</b> · your usual</span></span>';
+    return h + '</span>';
+  }
   function asaAddMap(id) {
     var x = (asa.mine || []).filter(function (y) { return String(y.id) === String(id); })[0]; if (!x || !x.targetMap) return;
-    var t = x.targetMap, hm = String(t.coverUrl || '').match(/([0-9a-fA-F]{40})/), dn = AS_DIFF[t.difficulty], e = null;
-    if (hm && dn) (state.asCache || []).forEach(function (y) { if (!e && y.hash === hm[1].toLowerCase() && y.difficultyName === dn && y.modeName === (t.characteristic || 'Standard')) e = y; });
-    if (!e) e = asMapEntry(t, ascCatOf(x) || '');
+    var e = asaMapEntry(x);
     if (!e) { toast('Couldn\'t find that map. Open it on AccSaber instead.', 'warn'); return; }
     if (addEntry(e)) { renderAll(); toast('Added "' + e.songName + '" to Your Playlist.', 'ok'); track('as-own-add'); }
     else toast('That map is already in Your Playlist.', 'warn');
