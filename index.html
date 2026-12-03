@@ -2711,7 +2711,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
           <div class="pc-asa" id="pcAsa" hidden><div class="h2">AccSaber<em id="pcAsaWho">not signed in</em></div>
             <button type="button" role="menuitem" id="pcAsaIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg><span>Sign in to AccSaber<small>See your own clan mission card</small></span></button>
             <button type="button" role="menuitem" id="pcAsaOut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Sign out of AccSaber<small>Forgets the sign in on this browser</small></span></button>
-            <a class="mi" role="menuitem" id="pcAsaManage" href="https://accsaber.com/settings" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg><span>Manage access on AccSaber<small>Remove Playlist Studio for good</small></span></a>
+            <a class="mi" role="menuitem" id="pcAsaManage" href="https://accsaber.com/settings?section=account" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg><span>Manage access on AccSaber<small>Remove Playlist Studio for good</small></span></a>
           </div>
           <button type="button" role="menuitem" class="d" id="pcByeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Disconnect<small>Clears your scores from this browser</small></span></button>
         </div></div>
@@ -3613,7 +3613,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-03T12:46Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-03T13:07Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -14078,19 +14078,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     return s === 'off' || s === 'later' ? '' : 'This one counts your own daily and weekly missions. You count as helping with <b>2 of your own missions</b>.';
   }
+  // A daily or weekly's second line: its description, plus the map and category only when it doesn't say them.
   function asaOwnSub(x) {
-    var t = x.targetMap, parts = [];
-    if (x.description && x.description !== x.name) parts.push(x.description);
-    if (t) { if (t.songName && String(x.description || '').indexOf(t.songName) < 0) parts.push(t.songName); var dn = ASA_DIFF[AS_DIFF[t.difficulty]]; if (dn) parts.push(dn); }
-    var c = ascCatOf(x); if (c && AS_LABEL[c]) parts.push(AS_LABEL[c] + ' Acc');
+    var t = x.targetMap, d = x.description && x.description !== x.name ? String(x.description) : '', dl = d.toLowerCase(), parts = [];
+    if (d) parts.push(d);
+    if (t && !(t.songName && dl.indexOf(String(t.songName).toLowerCase()) >= 0)) { if (t.songName) parts.push(t.songName); var dn = ASA_DIFF[AS_DIFF[t.difficulty]]; if (dn) parts.push(dn); }
+    var c = ascCatOf(x); if (c && AS_LABEL[c] && dl.indexOf(AS_LABEL[c].toLowerCase() + ' acc') < 0) parts.push(AS_LABEL[c] + ' Acc');
     return parts.join(' · ');
+  }
+  // What it asks for: the accuracy to beat on snipe and accuracy missions, otherwise done / target.
+  function asaOwnNum(x) {
+    var a = +x.targetAcc || 0, tg = ascTarget(x), v = ascValue(x);
+    if (a > 0) { var pct = (a > 1 ? a : a * 100).toFixed(2) + '%'; return (String(x.type || '').toUpperCase().indexOf('SNIPE') >= 0 ? 'beat ' : 'get ') + pct; }
+    return tg ? Math.min(v, tg).toLocaleString('en-US') + ' / ' + tg.toLocaleString('en-US') : '0 / 1';
   }
   function asaOwnList() {
     var list = asaOwn();
     if (!list.length) return '<div class="cb-note ok">' + CLAN_SVG.check + '<span>Your dailies and weeklies are all done. New dailies come at 04:00 UTC.</span></div>';
     var h = '<div class="asw-card"><div class="asw-ch"><b>Your open missions</b><span class="as-mg-sub">each one you finish adds 1 here</span></div><div class="om-list">';
     list.forEach(function (x) {
-      var p = String(x.pool).toLowerCase(), tg = ascTarget(x), v = ascValue(x), num = tg ? Math.min(v, tg).toLocaleString('en-US') + ' / ' + tg.toLocaleString('en-US') : '0 / 1', kk = asaOwnKind(x), sub = asaOwnSub(x), id = esc(String(x.id));
+      var p = String(x.pool).toLowerCase(), num = asaOwnNum(x), kk = asaOwnKind(x), sub = asaOwnSub(x), id = esc(String(x.id));
       var b = kk === 'map' ? '<button type="button" class="ghost sm" data-asa-add="' + id + '">+ Add map</button>'
         : kk ? '<button type="button" class="ghost sm" data-asa-sub="' + id + '" aria-pressed="' + (asa.sub === String(x.id)) + '">Picks</button>' : '<span></span>';
       h += '<div class="om-row"><span class="rb ' + (p === 'weekly' ? 'rb-clan-stretch' : 'rb-clan-need') + '">' + (p === 'weekly' ? 'WEEKLY' : 'DAILY') + '</span>' +
