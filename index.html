@@ -2252,7 +2252,7 @@ a.kofi-support:hover{transform:translateY(-2px);border-color:#ff2740;box-shadow:
 .om-row .t{font-size:14px;color:#e9edf5;min-width:0;overflow-wrap:anywhere;}
 .om-row .t small{display:block;font-size:12.5px;color:var(--muted);}
 .om-row .n{font:600 13px var(--mono);color:#cccdd0;white-space:nowrap;}
-.om-row .n2{display:none;}
+.om-row .n2{display:none;white-space:nowrap;}
 .om-row button[aria-pressed="true"]{border-color:var(--blue);color:#fff;}
 .om-tc{display:flex;gap:6px;}
 .tcard{display:block;border-radius:9px;padding:6px 10px 7px;background:var(--panel-3);border:1px solid var(--border);min-width:112px;}
@@ -2263,6 +2263,18 @@ a.kofi-support:hover{transform:translateY(-2px);border-color:#ff2740;box-shadow:
 .tcard .rs b{font-weight:700;color:#cccdd0;}
 .tcard.ok{background:rgba(34,224,161,.05);border-color:rgba(34,224,161,.3);} .tcard.ok .rv,.tcard.ok .rs b{color:var(--green);}
 .tcard.st{background:rgba(255,194,61,.05);border-color:rgba(255,194,61,.35);} .tcard.st .rv,.tcard.st .rs b{color:#ffd56b;}
+.clan-bar > .pb-seg.as-sw{flex:none;width:100%;margin:0;order:0 !important;}
+.as-sw .play-chip{height:38px;font-size:14px;}
+.as-sw .play-chip .pc-n{font-size:12px;}
+.om-gh{display:flex;align-items:baseline;gap:8px;font:600 12px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:2px 2px 0;}
+.om-gh span{margin-left:auto;text-transform:none;letter-spacing:0;font:500 12.5px var(--sans);color:#afb6c1;}
+.om-gh span b{color:#ffd56b;font-weight:600;}
+.om-row .xp{font:600 12px var(--mono);color:#ffd56b;margin-left:8px;white-space:nowrap;}
+.om-row.done{opacity:.55;} .om-row.done .n{color:#7ff0c6;}
+.om-row .pipline{display:flex;align-items:center;gap:8px;margin-top:3px;font:700 13px var(--mono);color:#e9edf5;}
+.om-row .pipline.done{color:#7ff0c6;} .om-row .pipline.done .asm-pips i.on{background:var(--green);}
+.rb-clanc{color:#9fdcff;border-color:rgba(0,161,216,.5);background:rgba(0,161,216,.1);}
+.rb-event{color:#d4b8ff;border-color:rgba(160,100,255,.55);background:rgba(160,100,255,.12);}
 @media(max-width:720px){.cb-note.asa .as-b{margin-left:26px;width:calc(100% - 26px);}.cb-note.asa button.as-later{order:2;}.om-row{grid-template-columns:minmax(0,1fr) auto;row-gap:4px;column-gap:10px;}.om-row > .rb{grid-column:1;grid-row:1;justify-self:start;}.om-row > .t{grid-column:1;grid-row:2;}.om-row > button,.om-row > .om-sp{grid-column:2;grid-row:1 / span 2;align-self:center;}.om-row > .om-tc{grid-column:1 / -1;grid-row:3;margin-top:4px;}.tcard{flex:1 1 0;min-width:0;}.tcard .rs{white-space:normal;}.om-row > .n{display:none;}.om-row .n2{display:inline;font:600 12.5px var(--mono);color:#cccdd0;}.as-mg-sub{display:none;}}
 .pc-asa{border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:4px 0;padding:4px 0;}
 .pc-asa[hidden]{display:none;}
@@ -3622,7 +3634,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-03T13:23Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-03T13:51Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -5473,7 +5485,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       if (e.target.closest('#svAsClanBtn')) {
         var dd = sv.data, al = ascLinkFrom(dd);
-        if (al) { svClose(); track('stats-asclan'); openAsClanView(al, dd.bl && dd.bl.clans); }
+        if (al) { svClose(); track('stats-asclan'); openAsClanView(al, dd.bl && dd.bl.clans, 'clan'); }
         return;
       }
       if (e.target.closest('#svTopBtn')) {
@@ -7316,7 +7328,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (el.mPlaylistBadge) el.mPlaylistBadge.textContent = state.basket.length || '';
     if (grew) { fxPop(el.basketCount); fxPop(el.mPlaylistBadge); fxRing(document.querySelector('.sum-arrow')); }
     // What the special result views are showing (clan, versus, your plays, AccSaber): a line under the Results header.
-    var resText = !state.raw.length ? '' : state.viewMode === 'clan' && clan.kind === 'as' && asc.sel === -1
+    var resText = !state.raw.length ? '' : state.viewMode === 'clan' && clan.kind === 'as' && asc.sel === -1 && asc.side !== 'you'
       ? matched + ' war maps, best hit for you first. Add the ones you want to play.'
       : state.viewMode === 'clan' && clan.kind === 'as'
       ? (asaResText(matched) || matched + ' picks for ' + ascMissionName() + '. Add the ones you want to play.')
@@ -13820,7 +13832,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var bar = document.getElementById('clanBar'); if (!bar) return;
     bar.addEventListener('click', function (e) {
       if (clan.kind === 'as') { ascClick(e); return; }
-      if (e.target.closest('#cbToAs')) { if (clan.asLink) { track('asclan-switch'); openAsClanView(clan.asLink, clan.clans); } return; }
+      if (e.target.closest('#cbToAs')) { if (clan.asLink) { track('asclan-switch'); openAsClanView(clan.asLink, clan.clans, 'clan'); } return; }
       var t = e.target.closest('[data-ct]');
       if (t) { var tab = t.getAttribute('data-ct'); if (tab !== clan.tab) { clan.tab = tab; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track(tab === 'def' ? 'clan-defend' : 'clan-capture'); clanApply(); renderClanBar(); } return; }
       var m = e.target.closest('[data-cm]');
@@ -13845,7 +13857,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // "Usual" comes from the player's own AccSaber scores in that category. Wars aren't covered yet.
   var ASC_HELP = { scores: '2 new scores', cat: '1 new score', plays: '4 plays', xp: '1,500 XP', grind: '2 of your own missions' };
   var ASC_UNIT = { scores: 'scores', cat: 'scores', card: 'members', plays: 'plays', xp: 'XP', grind: 'missions' };
-  var asc = { busy: false, token: 0, link: null, info: null, missions: [], season: null, me: null, scores: null, nScores: 0, model: null,
+  var asc = { busy: false, token: 0, link: null, side: 'you', lvl: null, info: null, missions: [], season: null, me: null, scores: null, nScores: 0, model: null,
     sel: 0, picks: [], progress: '', err: '', t: 0, howOpen: false, selTouched: false, members: [],
     stand: null, nClans: 0, myIdx: -1, wars: null, war: null, skill: null, blWar: null };
 
@@ -13890,7 +13902,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     asaLater(false);
     var ver = asaRand(32), st = asaRand(16), tab = isMobileView(), pop = null, m = asc.missions[asc.sel];
     if (!tab) { try { pop = window.open('', 'ps-accsaber', 'popup,width=520,height=760'); } catch (e) { pop = null; } if (!pop) tab = true; }
-    try { localStorage.setItem(ASA_PEND, JSON.stringify({ st: st, ver: ver, mode: tab ? 'tab' : 'pop', t: Date.now(), mid: m && m.id != null ? String(m.id) : '' })); } catch (e) {}
+    try { localStorage.setItem(ASA_PEND, JSON.stringify({ st: st, ver: ver, mode: tab ? 'tab' : 'pop', t: Date.now(), mid: asc.side !== 'you' && m && m.id != null ? String(m.id) : '' })); } catch (e) {}
     crypto.subtle.digest('SHA-256', new TextEncoder().encode(ver)).then(function (h) {
       var url = 'https://accsaber.com/oauth/authorize?' + asaQs({ client_id: ASA_CLIENT, redirect_uri: ASA_REDIRECT, response_type: 'code', scope: 'identify missions.read', state: st, code_challenge: asaB64(new Uint8Array(h)), code_challenge_method: 'S256' });
       if (tab) { location.assign(url); return; }
@@ -13926,13 +13938,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       asa.tok = null; asaSave(); toast('AccSaber sign in didn\'t go through. Try again.', 'err'); track('as-signin-fail'); renderClanBar();
     });
   }
-  // After a same-tab sign in Studio has reloaded: reopen the AccSaber clan view on the mission you were on
-  // once your clan chips are back.
+  // After a same-tab sign in Studio has reloaded: reopen the AccSaber view where you were once your profile
+  // chips are back.
   function asaReopen() {
     var tries = 0;
     (function go() {
-      var link = pcAsLink();
-      if (link && state.player) { openAsClanView(link, pcc.bl); return; }
+      var link = pcAsMe();
+      if (link && state.player) { openAsClanView(link, pcc.bl, asa.want ? 'clan' : 'you'); return; }
       if (++tries < 60) setTimeout(go, 250); else asa.want = null;
     })();
   }
@@ -14021,7 +14033,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (asa.err) return 'err';
     return asa.mine ? 'ok' : 'load';
   }
-  function asaQuiet() { var s = asaState(); return s === 'off' || s === 'later'; }
   // The player's own card for a per-member clan mission: the mission AccSaber gives each member, which points
   // back at the clan's mission (parentMissionId) and has its own target and progress.
   function asaCard(m) {
@@ -14061,31 +14072,39 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (cd) return tag + ' finished this. Your card has <b>' + n + ' of ' + of + '</b>' + (xp ? ' and still pays you ' + xp.toLocaleString('en-US') + ' XP if you finish it before the weekly reset.' : '.') + picks;
     return 'Your card asks for <b>' + of + ' new scores</b> and you have <b>' + n + '</b>. The clan clears this once ' + tgt + ' members finish their cards, and ' + have + '.' + picks;
   }
-  // Mission grind counts every member's own dailies and weeklies, so signed in it lists yours.
-  function asaOwn() {
-    return (asa.mine || []).filter(function (x) { var p = String(x.pool || '').toLowerCase(); return (p === 'daily' || p === 'weekly') && !ascDone(x); })
-      .sort(function (a, b) { return (String(a.pool).toLowerCase() === 'daily' ? 0 : 1) - (String(b.pool).toLowerCase() === 'daily' ? 0 : 1); });
-  }
+  // The open mission of yours whose picks fill Search Results on the You side.
   function asaOwnSel() {
-    var m = asc.missions[asc.sel];
-    if (!asa.sub || !m || ascKind(m) !== 'grind' || asaState() !== 'ok') return null;
-    return asaOwn().filter(function (x) { return String(x.id) === asa.sub; })[0] || null;
+    if (!asa.sub || asc.side !== 'you' || asaState() !== 'ok') return null;
+    return asaMineList().filter(function (x) { return String(x.id) === asa.sub && !ascDone(x); })[0] || null;
   }
-  function asaOwnKind(x) { if (x && x.targetMap) return 'map'; var k = ascKind(x); return ascPickable(k) && k !== 'card' ? k : ''; }
+  // Your missions for the You side: dailies, weeklies, event missions and your clan card, open or finished
+  // in the current day or week (older finished ones from the completed list are left out).
+  function asaMineList() {
+    var seen = {}, out = [], now = Date.now();
+    (asa.mine || []).concat(asa.done || []).forEach(function (x) {
+      var p = String((x && x.pool) || '').toLowerCase();
+      if (!x || x.id == null || seen[x.id] || !(p === 'daily' || p === 'weekly' || p === 'event' || (p === 'clan' && x.parentMissionId != null))) return;
+      if (x.expiresAt && new Date(x.expiresAt).getTime() <= now) return;
+      seen[x.id] = 1; out.push(x);
+    });
+    return out;
+  }
+  // With nothing picked yet, the You side starts on your clan card, then a daily, a weekly, an event mission.
+  function asaOwnDefault() {
+    if (asaState() !== 'ok') return;
+    var rank = { clan: 0, daily: 1, weekly: 2, event: 3 }, r = function (x) { var p = String(x.pool).toLowerCase(); return p in rank ? rank[p] : 4; };
+    var l = asaMineList().filter(function (x) { var k = asaOwnKind(x); return !ascDone(x) && k && k !== 'map'; }).sort(function (a, b) { return r(a) - r(b); });
+    if (l[0]) asa.sub = String(l[0].id);
+  }
+  function asaOwnKind(x) { if (x && x.targetMap) return 'map'; var k = ascKind(x); if (k === 'card') k = 'scores'; return ascPickable(k) ? k : ''; }
   function asaGrindYou() {
-    var l = asaOwn(), d = l.filter(function (x) { return String(x.pool).toLowerCase() === 'daily'; }).length, w = l.length - d, parts = [];
-    if (!l.length) return 'Your dailies and weeklies are <b>all done</b>';
-    if (d) parts.push(d + (d === 1 ? ' daily' : ' dailies'));
-    if (w) parts.push(w + (w === 1 ? ' weekly' : ' weeklies'));
-    return 'You have <b>' + l.length + ' open</b>: ' + parts.join(', ');
+    var n = asaMineList().filter(function (x) { return !ascDone(x); }).length;
+    return n ? 'Your <b>' + n + ' open</b> mission' + (n === 1 ? ' is' : 's are') + ' under You' : 'Your own missions are <b>all done</b>';
   }
   function asaExplainGrind() {
-    var s = asaState();
-    if (s === 'ok') {
-      var own = asaOwnSel(), tag = esc((asc.link && asc.link.clan && asc.link.clan.tag) || 'your clan');
-      return 'Every daily and weekly mission anyone in ' + tag + ' finishes adds 1. Dailies reset at 04:00 UTC, weeklies on Monday.' + (own ? ' These picks are for <b>' + esc(own.name || 'your mission') + '</b>.' : '');
-    }
-    return s === 'off' || s === 'later' ? '' : 'This one counts your own daily and weekly missions. You count as helping with <b>2 of your own missions</b>.';
+    var s = asaState(), tag = esc((asc.link && asc.link.clan && asc.link.clan.tag) || 'your clan');
+    if (s === 'ok') return 'Every daily and weekly mission anyone in ' + tag + ' finishes adds 1. Yours, with picks for each, are on the You side.';
+    return s === 'off' ? '' : 'This one counts everyone\'s own daily and weekly missions. Sign in on the You side to see yours, with picks for each. You count as helping with <b>2 of your own missions</b>.';
   }
   // A daily or weekly's second line: its description, plus the map and category only when it doesn't say them.
   function asaOwnSub(x) {
@@ -14100,19 +14119,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var a = +x.targetAcc || 0, tg = ascTarget(x), v = ascValue(x);
     if (a > 0) { var pct = (a > 1 ? a : a * 100).toFixed(2) + '%'; return (String(x.type || '').toUpperCase().indexOf('SNIPE') >= 0 ? 'beat ' : 'get ') + pct; }
     return tg ? Math.min(v, tg).toLocaleString('en-US') + ' / ' + tg.toLocaleString('en-US') : '0 / 1';
-  }
-  function asaOwnList() {
-    var list = asaOwn();
-    if (!list.length) return '<div class="cb-note ok">' + CLAN_SVG.check + '<span>Your dailies and weeklies are all done. New dailies come at 04:00 UTC.</span></div>';
-    var h = '<div class="asw-card"><div class="asw-ch"><b>Your open missions</b><span class="as-mg-sub">each one you finish adds 1 here</span></div><div class="om-list">';
-    list.forEach(function (x) {
-      var p = String(x.pool).toLowerCase(), num = asaOwnNum(x), tc = asaTarget(x), kk = asaOwnKind(x), sub = asaOwnSub(x), id = esc(String(x.id));
-      var b = kk === 'map' ? '<button type="button" class="ghost sm" data-asa-add="' + id + '">+ Add map</button>'
-        : kk ? '<button type="button" class="ghost sm" data-asa-sub="' + id + '" aria-pressed="' + (asa.sub === String(x.id)) + '">Picks</button>' : '<span class="om-sp"></span>';
-      h += '<div class="om-row"><span class="rb ' + (p === 'weekly' ? 'rb-clan-stretch' : 'rb-clan-need') + '">' + (p === 'weekly' ? 'WEEKLY' : 'DAILY') + '</span>' +
-        '<span class="t">' + esc(x.name || 'Mission') + '<small>' + esc(sub) + (tc ? '' : '<span class="n2">' + (sub ? ' · ' : '') + num + '</span>') + '</small></span>' + (tc || '<span class="n">' + num + '</span>') + b + '</div>';
-    });
-    return h + '</div></div>';
   }
   function asaMapEntry(x) {
     var t = x && x.targetMap; if (!t) return null;
@@ -14140,25 +14146,92 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (addEntry(e)) { renderAll(); toast('Added "' + e.songName + '" to Your Playlist.', 'ok'); track('as-own-add'); }
     else toast('That map is already in Your Playlist.', 'warn');
   }
-  // The sign in / status row on missions you have a personal stake in (your card, Mission grind).
-  function asaNote(k) {
-    if (k !== 'card' && k !== 'grind') return '';
-    var s = asaState(), card = k === 'card', tk = asa.tok || {};
+  // The sign in / status row at the top of the You side.
+  function asaStatus(s) {
+    var tk = asa.tok || {}, inClan = !!(asc.link && asc.link.clan);
     function row(cls, icon, text, btns) { return '<div class="cb-note asa ' + cls + '">' + icon + '<span class="as-t">' + text + '</span>' + (btns ? '<span class="as-b">' + btns + '</span>' : '') + '</div>'; }
     function b(a, label, cls, icon) { return '<button type="button" class="ghost sm' + (cls ? ' ' + cls : '') + '" data-asa="' + a + '">' + (icon || '') + label + '</button>'; }
-    if (s === 'out') return row('soon', ASA_SVG.lock, card ? 'Your card is private on AccSaber. Sign in to see how many scores it still needs, right here.' : 'Your dailies and weeklies are private on AccSaber. Sign in to see the open ones here, with picks for each.',
-      b('later', 'Not now', 'as-later') + b('in', 'Sign in with AccSaber', '', ASA_SVG.signin));
+    if (s === 'off') return row('mute', CLAN_SVG.info, 'Your AccSaber missions show here on Playlist Studio\'s own site.', '');
+    if (s === 'out' || s === 'later') return row('soon', ASA_SVG.lock, 'Your dailies, weeklies' + (inClan ? ' and clan card are' : ' and event missions are') + ' private on AccSaber. Sign in to see them here, with picks for each.',
+      (inClan && s === 'out' ? b('later', 'Not now', 'as-later') : '') + b('in', 'Sign in with AccSaber', '', ASA_SVG.signin));
     if (s === 'wait') return row('soon', ASA_SVG.lock, 'Finish on AccSaber\'s page. It comes back here when you approve or cancel.', b('cancel', 'Cancel', 'as-later') + b('focus', 'Waiting for AccSaber', '', '<span class="as-wait" aria-hidden="true"></span>'));
-    if (s === 'lost') return row('soon', ASA_SVG.lock, asa.lost === 'gone' ? 'Studio no longer has access to your AccSaber missions.' : 'Your AccSaber sign in ran out, so your ' + (card ? 'card isn\'t' : 'missions aren\'t') + ' showing.', b('in', 'Sign in again', '', ASA_SVG.signin));
-    if (s === 'err') return row('err', CLAN_SVG.info, 'AccSaber didn\'t answer for your ' + (card ? 'card' : 'missions') + '. The rest of the clan view is fine.', b('retry', '&#10227; Try again'));
-    if (s === 'other') return row('mute', ASA_SVG.eye, 'Showing <b>' + esc(state.player ? state.player.name : '') + '</b>. Cards are private, so only your own (' + esc(tk.name || 'your account') + ') shows here.', b('back', 'Back to ' + esc(tk.name || 'you')));
-    if (s === 'mismatch') return row('warn', CLAN_SVG.warn, 'AccSaber says you signed in as <b>' + esc(tk.name || '?') + '</b>, but Studio has <b>' + esc(state.player ? state.player.name : '') + '</b> loaded. Studio won\'t show a card that isn\'t this player\'s.',
+    if (s === 'lost') return row('soon', ASA_SVG.lock, asa.lost === 'gone' ? 'Studio no longer has access to your AccSaber missions.' : 'Your AccSaber sign in ran out, so your missions aren\'t showing.', b('in', 'Sign in again', '', ASA_SVG.signin));
+    if (s === 'err') return row('err', CLAN_SVG.info, 'AccSaber didn\'t answer for your missions. Try again in a moment.', b('retry', '&#10227; Try again'));
+    if (s === 'load') return row('mute', '<span class="as-wait" aria-hidden="true"></span>', 'Loading your missions from AccSaber…', '');
+    if (s === 'other') return row('mute', ASA_SVG.eye, 'Showing <b>' + esc(state.player ? state.player.name : '') + '</b>. Missions are private, so only your own (' + esc(tk.name || 'your account') + ') show here.', b('back', 'Back to ' + esc(tk.name || 'you')));
+    if (s === 'mismatch') return row('warn', CLAN_SVG.warn, 'AccSaber says you signed in as <b>' + esc(tk.name || '?') + '</b>, but Studio has <b>' + esc(state.player ? state.player.name : '') + '</b> loaded. Studio won\'t show missions that aren\'t this player\'s.',
       b('out', 'Sign out of AccSaber') + b('switch', 'Switch to ' + esc(tk.name || 'that player')));
     return '';
   }
+  // One of your missions on the You side.
+  function asaRow(x) {
+    var p = String(x.pool || '').toLowerCase(), done = ascDone(x), kk = done ? '' : asaOwnKind(x), id = esc(String(x.id)), xp = +x.xpReward || 0;
+    var tagc = p === 'weekly' ? 'rb-clan-stretch' : p === 'clan' ? 'rb-clanc' : p === 'event' ? 'rb-event' : 'rb-clan-need';
+    var tc = done ? '' : asaTarget(x), name, sub, num;
+    if (p === 'clan') {
+      var par = asc.missions.filter(function (m) { return String(m.id) === String(x.parentMissionId); })[0];
+      var of = Math.max(1, Math.min(10, ascTarget(x) || 1)), n = Math.min(of, ascValue(x));
+      name = 'Your card';
+      sub = esc(par ? par.name : 'Clan mission') + (par ? ' · ' + ascValue(par) + ' / ' + ascTarget(par) + ' members done' : '') + '<span class="pipline' + (done ? ' done' : '') + '">' + asaPips(n, of) + n + ' of ' + of + '</span>';
+      num = done ? '&#10003; Done' : (of - n) + ' to go';
+    } else {
+      var s0 = asaOwnSub(x), tg = ascTarget(x);
+      num = done ? '&#10003; ' + (tg ? Math.min(ascValue(x), tg).toLocaleString('en-US') + ' / ' + tg.toLocaleString('en-US') : 'Done') : asaOwnNum(x);
+      name = esc(x.name || 'Mission');
+      sub = esc(s0) + (tc ? '' : '<span class="n2">' + (s0 ? ' · ' : '') + num + '</span>');
+    }
+    var b = kk === 'map' ? '<button type="button" class="ghost sm" data-asa-add="' + id + '">+ Add map</button>'
+      : kk ? '<button type="button" class="ghost sm" data-asa-sub="' + id + '" aria-pressed="' + (asa.sub === String(x.id)) + '">Picks</button>' : '<span class="om-sp"></span>';
+    return '<div class="om-row' + (done ? ' done' : '') + '"><span class="rb ' + tagc + '">' + (p === 'clan' ? 'CLAN' : p.toUpperCase()) + '</span>' +
+      '<span class="t">' + name + (xp ? '<span class="xp">+' + xp.toLocaleString('en-US') + ' XP</span>' : '') + '<small>' + sub + '</small></span>' + (tc || '<span class="n">' + num + '</span>') + b + '</div>';
+  }
+  // The You side: your missions grouped by when they reset (Today, This week, Event), open ones first, and
+  // finished ones dimmed at the bottom of their group.
+  function asaYouSide() {
+    var s = asaState(); if (s !== 'ok') return asaStatus(s);
+    var all = asaMineList(), now = Date.now(), color = esc(asc.link && asc.link.clan ? ascColor((asc.info && asc.info.clan && asc.info.clan.tag) ? asc.info.clan : asc.link.clan) : '#00a1d8');
+    function pool(x) { return String(x.pool || '').toLowerCase(); }
+    function left(l) { var t = 0; l.forEach(function (x) { var e = new Date(x.expiresAt || 0).getTime(); if (e > now && (!t || e < t)) t = e; }); return t ? ascLeft(new Date(t).toISOString()) : ''; }
+    function order(a, b) { return (ascDone(a) ? 2 : 0) + (pool(a) === 'clan' ? 0 : 1) - ((ascDone(b) ? 2 : 0) + (pool(b) === 'clan' ? 0 : 1)); }
+    var day = all.filter(function (x) { return pool(x) === 'daily'; }).sort(order), week = all.filter(function (x) { return pool(x) === 'weekly' || pool(x) === 'clan'; }).sort(order),
+      ev = all.filter(function (x) { return pool(x) === 'event'; }).sort(order), h = '';
+    function grp(title, note, l) { if (l.length) h += '<div class="om-gh">' + title + (note ? '<span>' + note + '</span>' : '') + '</div><div class="om-list" style="--asc:' + color + '">' + l.map(asaRow).join('') + '</div>'; }
+    var dl = left(day), wl = left(week), vl = left(ev);
+    grp('Today', dl ? 'dailies reset in <b>' + esc(dl) + '</b>' : '', day);
+    grp('This week', wl ? 'resets Monday, <b>' + esc(wl) + '</b>' : '', week);
+    grp('Event', vl ? 'ends in <b>' + esc(vl) + '</b>' : '', ev);
+    if (!h) return '<div class="cb-note ok">' + CLAN_SVG.check + '<span>No missions right now. New dailies come at 04:00 UTC.</span></div>';
+    if (asaOwnSel()) h += '<div class="cb-note warn">' + CLAN_SVG.warn + '<span>Play these without Slower Song, No Obstacles, No Bombs or Small Notes. AccSaber doesn\'t count those runs, and No Fail halves the score.</span></div>';
+    return h;
+  }
+  // Top of the AccSaber view: who you are on AccSaber, then the You / Clan switch.
+  function asaTop() {
+    var link = asc.link, p = state.player || {}, lv = asc.lvl, c = link.clan, me = asc.me;
+    var nOpen = asaState() === 'ok' ? asaMineList().filter(function (x) { return !ascDone(x); }).length : 0;
+    var sub = [c ? esc(c.tag || '?') + (me && me.role ? ' · ' + esc(me.role.charAt(0).toUpperCase() + me.role.slice(1)) : '') : 'No clan'];
+    if (lv && +lv.xpForNextLevel > 0) sub.push(Math.round(+lv.xpForCurrentLevel || 0).toLocaleString('en-US') + ' of ' + Math.round(+lv.xpForNextLevel).toLocaleString('en-US') + ' XP to level ' + ((+lv.level || 0) + 1));
+    var av = p.avatar ? '<img class="cb-ic" src="' + esc(p.avatar) + '" alt="" style="--cb:' + esc(c ? ascColor(c) : '#00a1d8') + '" onerror="this.remove()">' : '';
+    return '<div class="cb-head">' + av + '<div class="cb-who"><div class="cb-kick">AccSaber</div><div class="cb-name" style="color:#fff">' + esc(p.name || 'You') +
+      (lv && lv.level ? ' <span class="asw-pill ok">Level ' + esc(lv.level) + (lv.title ? ' · ' + esc(lv.title) : '') + '</span>' : '') + '</div><div class="cb-sub">' + sub.join(' · ') + '</div></div>' +
+      '<div class="cb-acts"><button type="button" class="ghost sm" id="ascRecheck"' + (asc.busy ? ' disabled' : '') + ' title="Load the latest from AccSaber">&#10227; Re-check</button>' +
+      '<a class="cb-link" href="https://accsaber.com/players/' + encodeURIComponent(link.aid) + '" target="_blank" rel="noopener">' + esc(p.name || 'You') + ' on AccSaber &#8599;</a>' +
+      '<button type="button" class="ghost sm" id="cbExit">&larr; Back to search</button></div></div>' +
+      '<div class="pb-seg as-sw" role="group" aria-label="Your missions or your clan"><button type="button" class="play-chip' + (asc.side === 'you' ? ' active' : '') + '" data-asa-side="you" aria-pressed="' + (asc.side === 'you') + '">You' + (nOpen ? '<span class="pc-n">' + nOpen + ' open</span>' : '') + '</button>' +
+      '<button type="button" class="play-chip' + (asc.side === 'you' ? '' : ' active') + '" data-asa-side="clan" aria-pressed="' + (asc.side !== 'you') + '">Clan<span class="pc-n">' + (c ? esc(c.tag || '?') : 'none') + '</span></button></div>';
+  }
+  function asaNoClan() {
+    return '<div class="cb-note soon">' + CLAN_SVG.info + '<span>You\'re not in an AccSaber clan, so this side is empty. Your own missions on the You side work without one. <a href="https://accsaber.com/clans" target="_blank" rel="noopener">Browse clans on AccSaber &#8599;</a></span></div>';
+  }
+  function asaBusy() {
+    return (asc.busy && asc.progress ? '<div class="cb-progress"><div class="bar"><div class="bar-fill" style="width:' + (asc.info || !asc.link.clan ? 55 : 15) + '%"></div></div><span>' + esc(asc.progress) + '</span></div>' : '') + (asc.err ? '<p class="cb-err">' + esc(asc.err) + '</p>' : '');
+  }
   function asaAct(a) {
-    if (a === 'in') asaStart(asc.missions[asc.sel] && ascKind(asc.missions[asc.sel]) === 'grind' ? 'grind' : 'card');
-    else if (a === 'later') { asaLater(true); track('as-later'); renderClanBar(); toast('You can sign in later from the menu on your name in Your Profile.', 'ok'); }
+    if (a === 'in') asaStart('you');
+    else if (a === 'later') {
+      asaLater(true); track('as-later');
+      if (asc.link && asc.link.clan) { asc.side = 'clan'; ascRebuild(); } else renderClanBar();
+      toast('You can sign in later on the You side or from the menu on your name.', 'ok');
+    }
     else if (a === 'cancel') asaCancel();
     else if (a === 'focus') { try { if (asa.pop && !asa.pop.closed) asa.pop.focus(); } catch (e) {} }
     else if (a === 'retry') { track('as-retry'); asaMine(); }
@@ -14169,17 +14242,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       asaSave(); track('as-' + a); el.playerInput.value = id; connectPlayer();
     }
   }
+  // Your clan card when it's what the picks are for: the card row on the You side, or the card mission on the Clan side.
+  function asaCardSel() {
+    if (state.viewMode !== 'clan' || clan.kind !== 'as' || asaState() !== 'ok') return null;
+    if (asc.side === 'you') { var o = asaOwnSel(); return o && String(o.pool || '').toLowerCase() === 'clan' ? o : null; }
+    var m = asc.missions[asc.sel]; return m && ascKind(m) === 'card' ? asaCard(m) : null;
+  }
   function asaResText(matched) {
-    var m = asc.missions[asc.sel], c = m && !asa.sub && ascKind(m) === 'card' && asaState() === 'ok' ? asaCard(m) : null; if (!c) return '';
-    var left = Math.max(0, ascTarget(c) - ascValue(c));
-    return ascDone(c) || !left ? matched + ' picks for ' + (m.name || 'this mission') + '. Your card is done, and new scores still help your dailies and XP.'
+    var c = asaCardSel(); if (!c) return '';
+    var left = Math.max(0, ascTarget(c) - ascValue(c)), m = asc.side === 'you' ? null : asc.missions[asc.sel];
+    return ascDone(c) || !left ? matched + ' picks for ' + ((m && m.name) || 'your card') + '. Your card is done, and new scores still help your dailies and XP.'
       : matched + ' picks for your card. You need ' + left + ' more new score' + (left === 1 ? '' : 's') + '.';
   }
-  // Signed in with an open card, Add top starts at what's left on it plus as many spares (a run you quit or
-  // fall short on doesn't count) and goes back to what it was when you leave the card.
+  // With an open card picked, Add top starts at what's left on it plus as many spares (a run you quit or fall
+  // short on doesn't count) and goes back to what it was when you leave the card.
   function asaAutoN() {
-    var m = asc.missions[asc.sel], c = state.viewMode === 'clan' && clan.kind === 'as' && m && !asa.sub && ascKind(m) === 'card' && asaState() === 'ok' ? asaCard(m) : null;
-    var left = c && !ascDone(c) ? Math.max(0, ascTarget(c) - ascValue(c)) : 0, hint = document.getElementById('raHint');
+    var c = asaCardSel(), left = c && !ascDone(c) ? Math.max(0, ascTarget(c) - ascValue(c)) : 0, hint = document.getElementById('raHint');
     if (!left) { asaResetN(); return; }
     var n = String(Math.min(500, left * 2));
     if (!asa.autoN) asa.autoN = { prev: el.addTopN.value };
@@ -14187,16 +14265,32 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (el.addTopN.value !== n) { el.addTopN.value = n; el.addTopN.dispatchEvent(new Event('input', { bubbles: true })); }
     if (hint) { hint.innerHTML = 'Need <b>' + left + '</b>, plus <b>' + left + '</b> spare for runs you quit'; hint.hidden = false; }
   }
+  // Picks on the You side when the list is empty.
+  function asaEmptyMsg() {
+    var s = asaState(), o = asaOwnSel();
+    if (asc.busy) return '<p><b>Loading your AccSaber scores…</b></p><p>Picks for your missions show up here once they\'re in.</p>';
+    if (asc.err) return '<p><b>Couldn\'t load your AccSaber scores.</b></p><p>' + esc(asc.err) + '</p>';
+    if (s === 'off') return '<p><b>No picks here.</b></p><p>Your missions show on Playlist Studio\'s own site. Switch to Clan for your clan\'s missions.</p>';
+    if (s === 'other' || s === 'mismatch') return '<p><b>No picks here.</b></p><p>Missions are private, so picks only show for your own account.</p>';
+    if (s !== 'ok') return '<p><b>Sign in to get picks for your missions.</b></p><p>Once you\'re signed in, each daily and weekly gets map picks or its exact map here.</p>';
+    if (!o) {
+      var open = asaMineList().filter(function (x) { return !ascDone(x); }).length;
+      return open ? '<p><b>No map picks for these.</b></p><p>A mission on one exact map uses + Add map above. Studio doesn\'t pick maps for the others yet.</p>'
+        : '<p><b>Your missions are all done.</b></p><p>New dailies come at 04:00 UTC.</p>';
+    }
+    if (state.raw.length) return '<p><b>No matches.</b></p><p>Your filters hide every pick here. Loosen them to see these maps.</p>';
+    return '<p><b>No picks in your range.</b></p><p>You\'ve cleared every ranked AccSaber map near your usual level' + (ascCatOf(o) ? ' in this category' : '') + '.</p>';
+  }
   function asaResetN() {
     var hint = document.getElementById('raHint'); if (hint && !hint.hidden) { hint.hidden = true; hint.innerHTML = ''; }
     if (!asa.autoN) return;
     if (el.addTopN.value === asa.autoN.set) { el.addTopN.value = asa.autoN.prev; el.addTopN.dispatchEvent(new Event('input', { bubbles: true })); }
     asa.autoN = null;
   }
-  // The AccSaber section of the account menu on your name: shown to players in an AccSaber clan (or signed in).
+  // The AccSaber section of the account menu on your name: shown to players on AccSaber (or signed in).
   function asaMenu() {
     var box = document.getElementById('pcAsa'); if (!box) return;
-    var on = asaOn() && !!state.player && (!!asa.tok || !!pcc.as || !!asa.lost);
+    var on = asaOn() && !!state.player && (!!asa.tok || !!pcc.as || !!pcc.aid || !!asa.lost);
     box.hidden = !on; if (!on) return;
     var who = document.getElementById('pcAsaWho'), t = asa.tok;
     who.textContent = t ? 'signed in' + (t.name ? ' as ' + t.name : '') : 'not signed in'; who.className = t ? 'on' : '';
@@ -14238,7 +14332,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function ascTarget(m) { return +(m.targetXp || m.targetValue || m.targetCount) || 0; }
   function ascValue(m) { return +(m.progressValue != null ? m.progressValue : m.progressCount) || 0; }
   function ascDone(m) { return String(m.status || '').toLowerCase() === 'completed' || (ascTarget(m) > 0 && ascValue(m) >= ascTarget(m)); }
-  function ascMissionName() { if (asc.sel === -1) return 'the war'; var o = asaOwnSel(); if (o) return o.name || 'your mission'; var m = asc.missions[asc.sel]; return m ? m.name || 'this mission' : 'your clan'; }
+  function ascMissionName() {
+    if (asc.side === 'you') { var o = asaOwnSel(); return o ? (String(o.pool || '').toLowerCase() === 'clan' ? 'your card' : o.name || 'your mission') : 'your missions'; }
+    if (asc.sel === -1) return 'the war'; var m = asc.missions[asc.sel]; return m ? m.name || 'this mission' : 'your clan';
+  }
   function ascLeft(ts) {
     var ms = new Date(ts).getTime() - Date.now(); if (!(ms > 0)) return '';
     var d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), mi = Math.floor(ms % 3600000 / 60000);
@@ -14328,8 +14425,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     applyClientFilters();
   }
   function ascRebuild() {
-    var m = asc.missions[asc.sel], own = asaOwnSel();
-    asc.picks = asc.sel === -1 ? aswPicks() : own && asc.model && state.asCache ? ascPicks(own) : m && asc.model && state.asCache && ascPickable(ascKind(m)) ? ascPicks(m) : [];
+    var you = asc.side === 'you';
+    if (you && !asaOwnSel()) asaOwnDefault();
+    var m = you ? null : asc.missions[asc.sel], own = you ? asaOwnSel() : null, ready = asc.model && state.asCache;
+    asc.picks = you ? (own && ready && asaOwnKind(own) && asaOwnKind(own) !== 'map' ? ascPicks(own) : []) : asc.sel === -1 ? aswPicks() : m && ready && ascPickable(ascKind(m)) ? ascPicks(m) : [];
     ascApply(); renderClanBar(); asaAutoN();
   }
   // ---- War alerts (web push) ----
@@ -14354,12 +14453,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j || {} }; }); });
   }
   function waBtn() {
-    if (!asc.link) return '';
+    if (!asc.link || !asc.link.clan) return '';
     var st = waGet();
     return '<button type="button" class="wa-bell ' + (st ? 'on' : 'new') + '" data-wa="toggle" aria-expanded="' + (wa.open ? 'true' : 'false') + '" aria-label="' + (st ? 'War alerts are on' : 'Get war alerts') + '">' + WA_BELL + (st ? '<span class="wa-bd"></span>' : '') + '</button>';
   }
   function waCard() {
-    if (!wa.open || !asc.link) return '';
+    if (!wa.open || !asc.link || !asc.link.clan || asc.side === 'you') return '';
     var st = waGet(), who = esc((state.player && state.player.name) || 'you'), tag = esc(asc.link.clan.tag || 'your clan');
     var h = '<div class="wa-card" id="waCard"><div class="wa-ch"><b>War alerts</b><span>for ' + who + ' in ' + tag + '</span></div>';
     if (!waSupported()) return h + '<p>' + (waIos() ? 'On iPhone and iPad, alerts only work once Studio is on your home screen: tap Share, then Add to Home Screen, and open Studio from there.' : 'This browser can\'t show alerts from websites. Chrome, Edge and Firefox can.') + '</p></div>';
@@ -14383,7 +14482,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var b = document.querySelector('#clanBar .wa-bell'); if (b) b.outerHTML = waBtn();
     var c = document.getElementById('waCard'), html = waCard();
     if (c) { if (html) c.outerHTML = html; else c.remove(); }
-    else if (html) { var hd = document.querySelector('#clanBar .cb-head'); if (hd) hd.insertAdjacentHTML('afterend', html); }
+    else if (html) { var hd = document.querySelector('#clanBar .cb-head.has-wa'); if (hd) hd.insertAdjacentHTML('afterend', html); }
   }
   function waReg() { return navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }); }
   function waOn() {
@@ -14433,7 +14532,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   // Keeps the Worker's player, clan and time zone in step with this device (once per session).
   function waSync(link) {
-    var st = waGet(); if (!st || !link || wa.synced === st.id) return;
+    var st = waGet(); if (!st || !link || !link.clan || wa.synced === st.id) return;
     wa.synced = st.id;
     if (st.aid === String(link.aid) && st.cid === link.clan.id) { waPost('/push/prefs', { id: st.id, prefs: st.prefs, tz: waTz() }).then(function (res) { if (res.status === 404) { waSet(null); waPaint(); } }, function () {}); return; }
     st.aid = String(link.aid); st.cid = link.clan.id; st.clan = link.clan; waSet(st);
@@ -14459,8 +14558,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var st = waGet(), link = pcAsLink() || (st && st.clan && st.clan.id ? { clan: st.clan, aid: st.aid } : null);
       if (!state.player || !link) { if (++tries < 40) setTimeout(go, 250); return; }
       if (isMobileView()) setMobileView('results');
-      if (!(clan.open && clan.kind === 'as' && asc.link && asc.link.clan.id === link.clan.id)) openAsClanView(link, pcc.bl);
-      else waClearBadge();
+      if (!(clan.open && clan.kind === 'as' && asc.link && asc.link.clan && asc.link.clan.id === link.clan.id)) openAsClanView(link, pcc.bl, 'clan');
+      else { waClearBadge(); if (asc.side !== 'clan') { asc.side = 'clan'; ascRebuild(); } }
       var bar = document.getElementById('clanBar');
       setTimeout(function () {
         var t = v === 'maps' ? document.getElementById('resultList') : bar;
@@ -14478,19 +14577,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     else if (k === 'pref') waPref(t.getAttribute('data-k'));
   });
   if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) { var d = e.data || {}; if (d.t === 'ps-war') waOpenWar(d.v === 'maps' ? 'maps' : '1'); });
-  function openAsClanView(link, blClans) {
+  // The AccSaber view: You (your own missions) or Clan (your clan's standing, wars and missions). A player in no
+  // AccSaber clan gets the You side, and a Clan side that says how to join one.
+  function openAsClanView(link, blClans, side) {
     if (!state.player) { focusProfileConnect(); return; }
-    if (!link || !link.clan || !link.clan.id) { toast('Join a clan on AccSaber to see its missions.', 'warn'); return; }
-    var bl = (blClans || []).filter(function (c) { return c && c.id != null && c.tag; });
+    if (!link || !link.aid) { toast('Studio couldn\'t find you on AccSaber.', 'warn'); return; }
+    var bl = (blClans || []).filter(function (c) { return c && c.id != null && c.tag; }), cid = link.clan && link.clan.id ? link.clan.id : null;
+    if (!cid) link = { clan: null, aid: String(link.aid) };
     if (bl.length) clan.clans = bl;
-    clan.asLink = link; clan.kind = 'as'; clan.open = true; clan.token++; clan.busy = false;
-    if (!asc.link || asc.link.clan.id !== link.clan.id) { asc.info = null; asc.missions = []; asc.sel = 0; asc.war = null; asc.wars = null; asc.stand = null; asc.myIdx = -1; asc.blWar = null; asc.members = []; }
-    asc.selTouched = false; asa.sub = '';
+    clan.asLink = cid ? link : null; clan.kind = 'as'; clan.open = true; clan.token++; clan.busy = false;
+    var same = !!asc.link && String(asc.link.aid) === String(link.aid) && (asc.link.clan ? asc.link.clan.id : null) === cid;
+    if (!same) { asc.info = null; asc.missions = []; asc.sel = 0; asc.war = null; asc.wars = null; asc.stand = null; asc.myIdx = -1; asc.blWar = null; asc.members = []; asc.lvl = null; asa.sub = ''; }
+    asc.selTouched = false;
     asc.link = link;
+    asc.side = side || (same && asc.side) || (!cid || (asaOn() && (asa.tok || !asaIsLater())) ? 'you' : 'clan');
     ensureBL();
     state.viewMode = 'clan'; state.raw = []; state.filtered = []; state.fetched = true; state.lastSig = 'clan';
     el.fSort.value = 'clanRank'; el.fOrder.value = 'asc';
-    track('asclan-open'); waSync(link); waClearBadge();
+    track('asclan-open'); if (cid) waSync(link); waClearBadge();
     applyClientFilters(); renderClanBar();
     if (isMobileView()) setMobileView('results');
     else { var bar = document.getElementById('clanBar'); if (bar && bar.scrollIntoView) bar.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -14516,14 +14620,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function ascScan() {
     var link = asc.link; if (!link || !state.player) return;
-    var token = ++asc.token, cid = encodeURIComponent(link.clan.id), aid = link.aid;
+    var token = ++asc.token, c = link.clan, cid = c ? encodeURIComponent(c.id) : '', aid = link.aid;
     function live() { return token === asc.token && state.viewMode === 'clan' && clan.kind === 'as'; }
     function soft(p) { return p.then(function (x) { return x; }, function () { return null; }); }
-    asc.busy = true; asc.err = ''; asc.picks = []; asc.progress = 'Loading ' + (link.clan.tag || 'your clan') + ' from AccSaber…';
-    ascApply(); renderClanBar(); setStatus('Loading clan missions…', 'busy');
+    asc.busy = true; asc.err = ''; asc.picks = []; asc.progress = c ? 'Loading ' + (c.tag || 'your clan') + ' from AccSaber…' : 'Loading your AccSaber scores and the ranked AccSaber maps…';
+    ascApply(); renderClanBar(); setStatus(c ? 'Loading clan missions…' : 'Loading your AccSaber missions…', 'busy');
     track('asclan-scan');
-    Promise.all([asGet('/clans/' + cid), asGet('/clans/' + cid + '/missions?size=20'), soft(asGet('/clans/' + cid + '/members?size=50')), soft(asGet('/clans/seasons'))]).then(function (r) {
-      if (!live()) return null;
+    // Your level for the top of the view, and for the AccSaber chip in Your Profile.
+    soft(asGet('/users/' + encodeURIComponent(aid))).then(function (u) {
+      if (!u || !live()) return;
+      asc.lvl = u.levelData || null;
+      if (pcc.aid && String(pcc.aid) === String(aid)) { pcc.lv = asc.lvl; pcSave(); renderPcClans(); }
+      renderClanBar();
+    });
+    var head = !c ? Promise.resolve().then(function () {
+      if (!live()) return false;
+      asc.info = null; asc.missions = []; asc.me = null; asc.members = []; asc.season = null; asc.sel = 0; asa.want = null;
+      if (asa.tok) asaMine();
+      return true;
+    }) : Promise.all([asGet('/clans/' + cid), asGet('/clans/' + cid + '/missions?size=20'), soft(asGet('/clans/' + cid + '/members?size=50')), soft(asGet('/clans/seasons'))]).then(function (r) {
+      if (!live()) return false;
       var keep = asc.sel === -1 ? 'war' : asc.missions[asc.sel] && asc.missions[asc.sel].id;
       asc.info = r[0] || null;
       asc.missions = ((r[1] && r[1].content) || []).filter(function (m) { return m && m.name; });
@@ -14537,8 +14653,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       asc.sel = keep === 'war' ? -1 : at >= 0 ? at : ascDefaultSel(asc.missions);
       if (asa.want) { asc.missions.forEach(function (m, i) { if (String(m.id) === asa.want) asc.sel = i; }); asa.want = null; }
       if (asa.tok) asaMine();
-      asc.progress = 'Loading your AccSaber scores and the ranked AccSaber maps…'; renderClanBar();
       aswLoad(live).then(null, function () {});
+      return true;
+    });
+    head.then(function (go) {
+      if (!go || !live()) return null;
+      asc.progress = 'Loading your AccSaber scores and the ranked AccSaber maps…'; renderClanBar();
       return Promise.all([ascUserScores(aid, live), asPool()]);
     }).then(function (r) {
       if (!r || !live()) return;
@@ -14547,7 +14667,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       asc.scores = map; asc.nScores = r[0].length; asc.model = ascBuildModel(r[0]);
       asc.busy = false; asc.progress = ''; asc.t = Date.now();
       ascRebuild();
-      setStatus(asc.sel === -1 ? 'War maps ranked for you' : asc.missions.length + ' clan missions this week', 'on');
+      setStatus(asc.side === 'you' || !c ? 'Your AccSaber missions' : asc.sel === -1 ? 'War maps ranked for you' : asc.missions.length + ' clan missions this week', 'on');
     }).catch(function () {
       if (!live()) return;
       asc.busy = false; asc.progress = ''; asc.err = 'AccSaber didn\'t respond. Try Re-check in a moment.';
@@ -14953,6 +15073,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return h + '</div>';
   }
   function ascEmptyMsg() {
+    if (asc.side === 'you') return asaEmptyMsg();
+    if (asc.link && !asc.link.clan) return '<p><b>No clan picks.</b></p><p>You\'re not in an AccSaber clan. Your own missions and their picks are on the You side.</p>';
     var tag = esc(asc.link ? asc.link.clan.tag : 'your clan'), m = asc.missions[asc.sel], k = ascKind(m || {});
     if (asc.busy) return '<p><b>Loading ' + tag + '\'s missions…</b></p><p>Picks show up here once your AccSaber scores are in.</p>';
     if (asc.err) return '<p><b>Couldn\'t load clan missions.</b></p><p>' + esc(asc.err) + '</p>';
@@ -14962,7 +15084,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return '<p><b>No war maps yet.</b></p><p>They show up here once the maps are picked.</p>';
     }
     if (!asc.missions.length) return '<p><b>No clan missions right now.</b></p><p>' + tag + ' gets 3 new missions every Monday at 04:00 UTC.</p>';
-    if (k === 'grind') return '<p><b>No map picks for ' + esc(m.name) + '.</b></p><p>It counts your own daily and weekly missions. You\'ll find yours in the Missions menu on accsaber.com after you log in.</p>';
+    if (k === 'grind') return '<p><b>No map picks for ' + esc(m.name) + '.</b></p><p>It counts your own daily and weekly missions, and yours are on the You side above.</p>';
     if (!ascPickable(k)) return '<p><b>No map picks for this one.</b></p><p>Studio doesn\'t know this mission type yet.</p>';
     if (state.raw.length) return '<p><b>No matches.</b></p><p>Your filters hide every pick here. Loosen them to see these maps.</p>';
     return '<p><b>No picks in your range.</b></p><p>You\'ve cleared every ranked AccSaber map near your usual level' + (k === 'cat' ? ' in this category' : '') + '.</p>';
@@ -14974,7 +15096,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var s = '';
     if (k === 'cat') s = '<b>' + esc(cat) + ' Acc</b> maps you haven\'t cleared on AccSaber' + (cm ? ', near your usual complexity there (' + cm.mid.toFixed(1) + ')' : '') + ', plus old scores below your usual accuracy. A first clear or a better score counts as a new score.';
     else if (k === 'scores') s = 'Maps from all three categories you haven\'t cleared on AccSaber, near your usual level in each, plus old scores below your usual accuracy. A first clear or a better score counts.';
-    else if (k === 'card') s = 'Everyone gets their own card asking for 3 to 6 new scores, and the clan clears this once enough members finish theirs.' + (asaQuiet() ? ' Your card is on accsaber.com.' : '') + ' These picks are first clears near your level, plus old scores below your usual accuracy.';
+    else if (k === 'card') s = 'Everyone gets their own card asking for 3 to 6 new scores, and the clan clears this once enough members finish theirs.' + (asaState() === 'off' ? ' Your card is on accsaber.com.' : /^(out|later|lost)$/.test(asaState()) ? ' Sign in on the You side to see yours.' : '') + ' These picks are first clears near your level, plus old scores below your usual accuracy.';
     else if (k === 'plays') s = 'Every finished play counts, even on maps you\'ve already cleared, so these are short maps near your level.';
     else if (k === 'xp') s = 'A first clear pays the full XP bonus' + (fx ? ' (about ' + Math.round(fx) + ' XP for you)' : '') + ' while a better score pays only a little, so these are short first clears near your level.';
     else if (k === 'grind') s = 'This one counts your own daily and weekly missions, so there are no map picks. Find yours in the Missions menu on accsaber.com after you log in.';
@@ -14996,7 +15118,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function ascRenderBar(bar) {
     var link = asc.link, on = state.viewMode === 'clan' && clan.open && !!link;
     bar.hidden = !on; if (!on) { bar.innerHTML = ''; asaResetN(); return; }
-    var c = link.clan, info = asc.info || {}, ic = info.clan || {}, color = ascColor(ic.tag ? ic : c), tag = esc(c.tag || '?');
+    var you = asc.side === 'you', h = asaTop();
+    h += you ? asaYouSide() : link.clan ? ascClanSide() : asaNoClan();
+    h += asaBusy();
+    var nHid = state.raw.length - state.filtered.length;
+    h += '<p class="cb-since-diff" id="cbHidden"' + (nHid > 0 ? '' : ' hidden') + '>' + (nHid > 0 ? nHid + (nHid === 1 ? ' map is' : ' maps are') + ' hidden by your filters (for example the Mode chips in Ranked Status &amp; Sort).' : '') + '</p>';
+    h += ascHow(you);
+    bar.innerHTML = h;
+  }
+  // The Clan side: your clan's standing, wars, War ready and this week's clan missions.
+  function ascClanSide() {
+    var link = asc.link, c = link.clan, info = asc.info || {}, ic = info.clan || {}, color = ascColor(ic.tag ? ic : c), tag = esc(c.tag || '?');
     var W = asc.war, ph = W ? aswPhase(W.w) : '', atWar = ph === 'active';
     var h = '<div class="cb-head has-wa">' + waBtn();
     var icon = ic.iconUrl || c.iconUrl;
@@ -15007,13 +15139,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (info.standing != null && !(asc.stand && asc.myIdx >= 0)) sub.push(Math.round(info.standing).toLocaleString('en-US') + ' standing');
     if (info.memberCount != null) sub.push(info.memberCount + (info.memberCap ? ' of ' + info.memberCap : '') + ' members');
     var me = asc.me, mine = me ? (me.role ? me.role.charAt(0).toUpperCase() + me.role.slice(1) : '') + (me.strengthShare > 0 ? (me.role ? ' · ' : '') + (me.strengthShare * 100).toFixed(1) + '% of the clan\'s strength' : '') : '';
-    h += '<div class="cb-who"><div class="cb-kick">AccSaber clan · ' + (W && ph !== 'ended' ? 'War' : 'Missions') + '</div><div class="cb-name" style="color:' + esc(color) + '">' + tag + ' ' + aswPill() + '</div>' +
+    h += '<div class="cb-who"><div class="cb-kick">Clan · ' + (W && ph !== 'ended' ? 'War' : 'Missions') + '</div><div class="cb-name" style="color:' + esc(color) + '">' + tag + ' ' + aswPill() + '</div>' +
       (sub.length ? '<div class="cb-sub">' + sub.join(' · ') + '</div>' : '') + (mine ? '<div class="cb-sub">You: ' + esc(mine) + '</div>' : '') + '</div>';
-    h += '<div class="cb-acts"><button type="button" class="ghost sm" id="ascRecheck"' + (asc.busy ? ' disabled' : '') + ' title="Load the latest standings, war and mission progress and your scores from AccSaber">⟳ Re-check</button>' +
-      (clan.clans && clan.clans.length ? '<button type="button" class="ghost sm" id="ascToBl" title="Maps your BeatLeader clan could defend or capture">&#9873; ' + esc(clan.clans[0].tag) + ' maps</button>' : '') +
+    h += '<div class="cb-acts">' + (clan.clans && clan.clans.length ? '<button type="button" class="ghost sm" id="ascToBl" title="Maps your BeatLeader clan could defend or capture">&#9873; ' + esc(clan.clans[0].tag) + ' maps</button>' : '') +
       '<a class="cb-link" href="https://accsaber.com/clans/' + encodeURIComponent(ic.slug || c.slug || '') + '" target="_blank" rel="noopener">' + tag + ' on AccSaber ↗</a>' +
-      (W && ph !== 'ended' ? '<a class="cb-link" href="https://accsaber.com/clans/wars/' + encodeURIComponent(W.w.id) + '" target="_blank" rel="noopener">War page ↗</a>' : '') +
-      '<button type="button" class="ghost sm" id="cbExit">← Back to search</button></div></div>';
+      (W && ph !== 'ended' ? '<a class="cb-link" href="https://accsaber.com/clans/wars/' + encodeURIComponent(W.w.id) + '" target="_blank" rel="noopener">War page ↗</a>' : '') + '</div></div>';
     h += waCard();
     h += aswTiles();
     var se = asc.season, now = Date.now();
@@ -15041,31 +15171,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (asc.sel === -1) { h += '<p class="cb-explain">' + aswExplain() + '</p>'; pickable = true; }
       else {
         var m = asc.missions[asc.sel], k = ascKind(m || {});
-        if (m) h += asaNote(k) + '<p class="cb-explain">' + ascExplain(m, k) + '</p>';
-        if (m && k === 'grind' && asaState() === 'ok') h += asaOwnList();
-        pickable = !!m && (ascPickable(k) || !!asaOwnSel());
+        if (m) h += '<p class="cb-explain">' + ascExplain(m, k) + '</p>';
+        pickable = !!m && ascPickable(k);
       }
       if (pickable) h += '<div class="cb-note warn">' + CLAN_SVG.warn + '<span>Play these without Slower Song, No Obstacles, No Bombs or Small Notes. AccSaber doesn\'t count those runs, and No Fail halves the score.</span></div>';
     }
-    if (asc.busy && asc.progress) h += '<div class="cb-progress"><div class="bar"><div class="bar-fill" style="width:' + (asc.info ? 55 : 15) + '%"></div></div><span>' + esc(asc.progress) + '</span></div>';
-    if (asc.err) h += '<p class="cb-err">' + esc(asc.err) + '</p>';
-    var nHid = state.raw.length - state.filtered.length;
-    h += '<p class="cb-since-diff" id="cbHidden"' + (nHid > 0 ? '' : ' hidden') + '>' + (nHid > 0 ? nHid + (nHid === 1 ? ' map is' : ' maps are') + ' hidden by your filters (for example the Mode chips in Ranked Status &amp; Sort).' : '') + '</p>';
+    return h;
+  }
+  function ascHow(you) {
     var grid = '', M = asc.model;
     if (M) ['true', 'standard', 'tech'].forEach(function (k2) {
       var cm = M.cat(k2); if (!cm) return;
       var ua = cm.acc(cm.mid);
       grid += '<div><span>' + AS_LABEL[k2] + '</span><b>' + cm.mid.toFixed(1) + '</b><span>up to ' + cm.hi.toFixed(1) + (ua != null ? ' · ' + (ua * 100).toFixed(1) + '% acc' : '') + '</span></div>';
     });
-    h += '<details class="cb-how" id="ascHow"' + (asc.howOpen ? ' open' : '') + '><summary>How this works</summary><div class="cb-how-body">' +
-      '<p>AccSaber clans don\'t own maps. They earn standing from weekly clan missions and, during a season, from wars. Every Monday at 04:00 UTC the clan gets 3 missions. A finished one gives the clan 70 clan XP, plus 100 standing during a season, and 150 XP to everyone who helped.</p>' +
-      '<p>In a war, breaking an enemy (taking their guard to 0) moves standing from their side\'s stake to yours. The War maps card ranks the war\'s maps by the best hit you could land at your usual accuracy, and the board shows both stakes, your guard and the enemies closest to breaking. Damage numbers are estimates from the war\'s own rules.</p>' +
+    return '<details class="cb-how" id="ascHow"' + (asc.howOpen ? ' open' : '') + '><summary>How this works</summary><div class="cb-how-body">' + (you
+      ? '<p>Dailies reset every day at 04:00 UTC and weeklies on Monday at 04:00 UTC. A mission on one exact map gets + Add map. The others get Picks, which fill the list below with maps for that mission.</p>' +
+        '<p>To beat cards show the accuracy and score to beat. Next to that is your best on the map, or for a first clear your usual accuracy at that complexity. Likely means you\'re at or over it, and Stretch means you\'re within 0.5%.</p>' +
+        '<p>Your missions and clan card are private on AccSaber, so they only show here after you sign in. Studio can only see who you are and your missions, and you can remove its access on AccSaber any time.</p>'
+      : '<p>AccSaber clans don\'t own maps. They earn standing from weekly clan missions and, during a season, from wars. Every Monday at 04:00 UTC the clan gets 3 missions. A finished one gives the clan 70 clan XP, plus 100 standing during a season, and 150 XP to everyone who helped.</p>' +
+        '<p>In a war, breaking an enemy (taking their guard to 0) moves standing from their side\'s stake to yours. The War maps card ranks the war\'s maps by the best hit you could land at your usual accuracy, and the board shows both stakes, your guard and the enemies closest to breaking. Damage numbers are estimates from the war\'s own rules.</p>') +
       '<p>Your usual level comes from your own AccSaber scores in each category. The big number is the middle of your complexity range. Under it is how far up you\'ve cleared, with your median accuracy at your usual complexity. Picks stay at or below the top of that range.</p>' +
       (grid ? '<div class="cb-acc asc-acc">' + grid + '</div>' : '') +
       '<p>On Quest, only finished plays reach AccSaber. The AccSaber plugin that also sends quits and fails is PC only.</p>' +
       (asc.t ? '<p>Checked ' + asc.nScores + ' of your AccSaber scores against ' + (state.asCache ? state.asCache.length : 0) + ' ranked AccSaber maps, ' + agoStr(asc.t / 1000) + '. Your filters still apply to these picks.</p>' : '') +
       '</div></details>';
-    bar.innerHTML = h;
   }
   function ascClick(e) {
     var rt = e.target.closest('[data-awr-tab],[data-awr-f],[data-awr-more]');
@@ -15077,11 +15207,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     var aa = e.target.closest('[data-asa]'); if (aa) { asaAct(aa.getAttribute('data-asa')); return; }
     var ad = e.target.closest('[data-asa-add]'); if (ad) { asaAddMap(ad.getAttribute('data-asa-add')); return; }
-    var sb = e.target.closest('[data-asa-sub]'); if (sb) { var sid = sb.getAttribute('data-asa-sub'); asa.sub = asa.sub === sid ? '' : sid; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-own-picks'); ascRebuild(); return; }
+    var sb = e.target.closest('[data-asa-sub]'); if (sb) { var sid = sb.getAttribute('data-asa-sub'); if (asa.sub !== sid) { asa.sub = sid; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-own-picks'); ascRebuild(); } return; }
+    var sw = e.target.closest('[data-asa-side]'); if (sw) { var sd = sw.getAttribute('data-asa-side') === 'clan' ? 'clan' : 'you'; if (sd !== asc.side) { asc.side = sd; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-side-' + sd); ascRebuild(); } return; }
     var t = e.target.closest('[data-asm]');
     if (t) {
       var i = +t.getAttribute('data-asm');
-      if (i !== asc.sel && (i === -1 ? aswHasMaps() : asc.missions[i])) { asc.sel = i; asa.sub = ''; asc.selTouched = true; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track(i === -1 ? 'asclan-war' : 'asclan-pick-' + ascKind(asc.missions[i])); ascRebuild(); }
+      if (i !== asc.sel && (i === -1 ? aswHasMaps() : asc.missions[i])) { asc.sel = i; asc.selTouched = true; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track(i === -1 ? 'asclan-war' : 'asclan-pick-' + ascKind(asc.missions[i])); ascRebuild(); }
       return;
     }
     if (e.target.closest('#ascRecheck')) { if (!asc.busy) { track('asclan-recheck'); ascScan(); } return; }
@@ -15092,8 +15223,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // clan's view), and a banner only while the AccSaber clan is in a war (from the countdown to the end).
   // Refreshed every 20 minutes, and whenever the AccSaber clan view loads.
   var PC_CLANS_KEY = 'playlistStudio.pcClans.v1';
-  var pcc = { pid: null, bl: [], as: null, aid: null, rank: null, war: null, guard: null, t: 0 }, pccBusy = false, pccTok = 0;
-  function pcReset(pid) { pcc = { pid: pid, bl: [], as: null, aid: null, rank: null, war: null, guard: null, t: 0 }; }
+  var pcc = { pid: null, bl: [], as: null, aid: null, lv: null, rank: null, war: null, guard: null, t: 0 }, pccBusy = false, pccTok = 0;
+  function pcReset(pid) { pcc = { pid: pid, bl: [], as: null, aid: null, lv: null, rank: null, war: null, guard: null, t: 0 }; }
   function pcLoadCache(pid) {
     try { var o = JSON.parse(localStorage.getItem(PC_CLANS_KEY) || 'null'); if (o && String(o.pid) === pid) { pcReset(pid); for (var k in pcc) if (o[k] !== undefined) pcc[k] = o[k]; return; } } catch (e) {}
     pcReset(pid);
@@ -15112,6 +15243,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     pcSave(); renderPcClans();
   }
   function pcAsLink() { return pcc.as ? { clan: pcc.as, aid: String(pcc.aid || (state.player && state.player.id)) } : null; }
+  // You on AccSaber, in a clan or not (the You side of the AccSaber view).
+  function pcAsMe() { return pcc.as ? pcAsLink() : pcc.aid && state.player && pcc.pid === String(state.player.id) ? { clan: null, aid: String(pcc.aid) } : null; }
   // Rank, pp and picture come back with the clan check, so the stat strip stays current
   // instead of showing the numbers from the day this browser connected.
   function pcLive(p) {
@@ -15151,7 +15284,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (u) {
         var c = u.clan;
         pcc.as = c && c.id ? { id: c.id, tag: c.tag || '?', name: c.name || '', slug: c.slug || '', iconUrl: c.iconUrl || '', tagColor: c.tagColor || '', primaryColor: c.primaryColor || '' } : null;
-        pcc.aid = String(u.id || pid);
+        pcc.aid = String(u.id || pid); pcc.lv = u.levelData || null;
       }
       if (!pcc.as) { pcc.rank = null; pcc.war = null; pcc.guard = null; return null; }
       var cid = encodeURIComponent(pcc.as.id);
@@ -15194,6 +15327,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         else { title = tag + ' is going to war with ' + opp; line = 'The war maps are being picked now.'; btn = 'Open'; }
         b = '<span class="pc-war-ic" aria-hidden="true">&#9876;</span><span class="pc-war-t"><b>' + title + '</b>' + line + '</span><button type="button" class="ghost sm" data-pcc="war">' + btn + ' ›</button>';
       }
+    } else if (on && pcc.aid) {
+      var lv = pcc.lv;
+      h += '<button type="button" class="pc-chip" data-pcc="me" style="--c:#00a1d8" title="Your AccSaber missions and level">' + pcIcon('') + '<span class="pc-ct"><b>ACCSABER</b><em>' + (lv && lv.level ? 'Level ' + esc(lv.level) + ' · ' : '') + 'no clan</em></span><span class="pc-ar" aria-hidden="true">&#8250;</span></button>';
     }
     box.innerHTML = h; box.hidden = !h;
     ban.innerHTML = b; ban.hidden = !b;
@@ -15202,7 +15338,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var t = e.target.closest('[data-pcc]'); if (!t) return;
     var k = t.getAttribute('data-pcc'), link = pcAsLink();
     if (k === 'bl') { track('profile-clan-bl'); openClanView(pcc.bl, link); return; }
-    if (link) { track(k === 'war' ? 'profile-clan-war' : 'profile-clan-as'); openAsClanView(link, pcc.bl); }
+    if (k === 'me') { var me = pcAsMe(); if (me) { track('profile-as-me'); openAsClanView(me, pcc.bl, 'you'); } return; }
+    if (link) { track(k === 'war' ? 'profile-clan-war' : 'profile-clan-as'); openAsClanView(link, pcc.bl, k === 'war' ? 'clan' : undefined); }
   }
 
     function buildTopPlays(n, forId, forName) {
