@@ -2315,6 +2315,8 @@ button.ym-ib.on{border-color:var(--blue);background:rgba(47,140,255,.16);color:#
 .ym-x .ym-xp{font-size:13px;color:#7ff0c6;}
 .ym-ck{display:inline-flex;align-items:center;gap:4px;margin-left:4px;font:600 12px var(--mono);color:#7ff0c6;white-space:nowrap;vertical-align:-1px;}
 .ym-ck svg{width:14px;height:14px;flex:none;}
+.as-mods{display:flex;gap:7px;align-items:flex-start;margin:0 2px;font-size:13px;line-height:1.5;color:#8a93a3;}
+.as-mods svg{width:14px;height:14px;flex:none;margin-top:3px;opacity:.75;}
 @media(max-width:720px){
   .cb-note.asa .as-b{margin-left:26px;width:calc(100% - 26px);}.cb-note.asa button.as-later{order:2;}
 }
@@ -3676,7 +3678,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-04T12:11Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-04T12:17Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -14307,7 +14309,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     grp('This week', wl ? 'Mon · ' + esc(wl) : '', week, 'Weeklies reset Monday, in ' + esc(wl));
     grp('Event', vl ? 'ends ' + esc(vl) : '', ev, 'Event ends in ' + esc(vl));
     if (!h) return '<div class="cb-note ok">' + CLAN_SVG.check + '<span>No missions right now. New dailies come at 04:00 UTC.</span></div>';
-    if (asaOwnSel()) h += '<div class="cb-note warn">' + CLAN_SVG.warn + '<span>Play these without Slower Song, No Obstacles, No Bombs or Small Notes. AccSaber doesn\'t count those runs, and No Fail halves the score.</span></div>';
+    if (asaOwnSel()) h += '<div class="as-mods">' + CLAN_SVG.warn + '<span>Play these without Slower Song, No Obstacles, No Bombs or Small Notes. AccSaber doesn\'t count those runs, and No Fail halves the score.</span></div>';
     return h;
   }
   // Top of the AccSaber view: who you are on AccSaber, then the You / Clan switch.
@@ -15413,7 +15415,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if (m) h += '<p class="cb-explain">' + ascExplain(m, k) + '</p>';
         pickable = !!m && ascPickable(k);
       }
-      if (pickable) h += '<div class="cb-note warn">' + CLAN_SVG.warn + '<span>Play these without Slower Song, No Obstacles, No Bombs or Small Notes. AccSaber doesn\'t count those runs, and No Fail halves the score.</span></div>';
+      if (pickable) h += '<div class="as-mods">' + CLAN_SVG.warn + '<span>Play these without Slower Song, No Obstacles, No Bombs or Small Notes. AccSaber doesn\'t count those runs, and No Fail halves the score.</span></div>';
     }
     return h;
   }
