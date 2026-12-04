@@ -2258,68 +2258,65 @@ a.kofi-support:hover{transform:translateY(-2px);border-color:#ff2740;box-shadow:
 @keyframes as-spin{to{transform:rotate(360deg);}}
 .as-wait{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #2f7bff;border-top-color:transparent;animation:as-spin .8s linear infinite;flex:none;}
 .ra-hint{font-size:13px;color:var(--muted);} .ra-hint b{color:#e9edf5;font-weight:600;} .ra-hint[hidden]{display:none;}
-.tcard{display:block;border-radius:9px;padding:6px 10px 7px;background:var(--panel-3);border:1px solid var(--border);min-width:112px;}
-.tcard > span{display:block;}
-.tcard .rl{font:600 10.5px/1.2 var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted-2);white-space:nowrap;}
-.tcard .rv{font:800 17px/1.15 var(--mono);margin-top:2px;color:#fff;white-space:nowrap;}
-.tcard .rs{font:500 11.5px/1.3 var(--mono);color:var(--muted);margin-top:2px;white-space:nowrap;}
-.tcard .rs b{font-weight:700;color:#cccdd0;}
-.tcard.ok{background:rgba(34,224,161,.05);border-color:rgba(34,224,161,.3);} .tcard.ok .rv,.tcard.ok .rs b{color:var(--green);}
-.tcard.st{background:rgba(255,194,61,.05);border-color:rgba(255,194,61,.35);} .tcard.st .rv,.tcard.st .rs b{color:#ffd56b;}
 .clan-bar > .pb-seg.as-sw{flex:none;width:100%;margin:0;order:0 !important;}
 .as-sw .play-chip{height:38px;font-size:14px;}
 .as-sw .play-chip .pc-n{font-size:12px;}
 /* The You side of the AccSaber view: missions as rows with a map cover or an icon tile, grouped by reset */
-.om-tc{display:flex;gap:6px;}
 .ym-lv{display:flex;align-items:center;gap:10px;margin-top:6px;max-width:360px;}
 .ym-lv .bar{flex:1;min-width:60px;height:6px;border-radius:99px;background:#15181c;overflow:hidden;}
 .ym-lv .bar i{display:block;height:100%;background:linear-gradient(90deg,#1fd48f,#7ff0c6);border-radius:99px;}
 .ym-lv span{font:600 12px var(--mono);color:#afb6c1;white-space:nowrap;}
-.ym-gh{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:4px 2px 0;font:600 12px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+.ym-gh{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:6px 2px 0;font:700 12.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:#afb6c1;}
 .ym-gh .xp{letter-spacing:0;text-transform:none;font:700 12.5px var(--mono);color:#ffd56b;}
-.ym-gh .r{margin-left:auto;text-transform:none;letter-spacing:0;font:500 12.5px var(--sans);color:#afb6c1;white-space:nowrap;} .ym-gh .r b{color:#ffd56b;font-weight:600;}
-.ym-list{display:flex;flex-direction:column;gap:8px;}
-.ym-row{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px 10px 14px;border:1px solid var(--border-2);border-radius:12px;background:var(--panel-2);overflow:hidden;--ac:#2f8cff;}
-.ym-row.wide{grid-template-columns:auto minmax(0,1fr) auto;}
-.ym-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac);}
-.ym-row.ym-w{--ac:#ffc23d;} .ym-row.ym-c{--ac:#00a1d8;} .ym-row.ym-e{--ac:#b07cff;}
-.ym-row.sel{border-color:#2f6fe0;background:linear-gradient(90deg,rgba(47,140,255,.09),rgba(47,140,255,.02));box-shadow:0 0 0 1px rgba(47,140,255,.25) inset;}
+.ym-gh .r{margin-left:auto;display:inline-flex;align-items:center;gap:5px;text-transform:none;letter-spacing:0;font:600 12.5px var(--mono);color:#cccdd0;white-space:nowrap;}
+.ym-gh .r svg{width:14px;height:14px;flex:none;color:#ffd56b;}
+.ym-list{display:flex;flex-direction:column;border:1px solid var(--border-2);border-radius:12px;background:var(--panel-2);overflow:hidden;}
+.ym-row{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 12px 12px 14px;}
+.ym-row+.ym-row{border-top:1px solid var(--border);}
+.ym-row.sel{background:linear-gradient(90deg,rgba(47,140,255,.10),rgba(47,140,255,0) 70%);}
+.ym-row.sel::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--blue);}
 .ym-row .t{min-width:0;}
-.ym-row .nm{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:600;color:#fff;}
-.ym-row .xpc{font:700 12px var(--mono);color:#ffd56b;background:rgba(255,194,61,.08);border:1px solid rgba(255,194,61,.3);border-radius:99px;padding:1px 8px;white-space:nowrap;}
-.ym-row small{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.4;overflow-wrap:anywhere;}
+.ym-row .nm{display:block;font-size:15px;font-weight:700;color:#fff;line-height:1.25;overflow-wrap:anywhere;}
+.ym-row small{display:block;font-size:13px;color:#9aa3b2;margin-top:2px;line-height:1.4;overflow-wrap:anywhere;}
 .ym-row small b{color:#cccdd0;font-weight:600;}
-.ym-row .pipline{display:flex;align-items:center;gap:8px;margin-top:6px;font:700 13px var(--mono);color:#e9edf5;}
-.ym-pg{display:flex;align-items:center;gap:10px;margin-top:7px;}
-.ym-pg .bar{flex:1;max-width:320px;height:6px;border-radius:99px;background:#15181c;overflow:hidden;}
-.ym-pg .bar i{display:block;height:100%;background:var(--ac);border-radius:99px;}
-.ym-pg span{font:700 12.5px var(--mono);color:#cccdd0;white-space:nowrap;}
-.ym-row .ym-pick.on{border-color:var(--blue);color:#fff;background:rgba(47,140,255,.14);}
-.ym-cv{position:relative;width:52px;height:52px;border-radius:10px;border:1px solid var(--border);padding:0;min-height:0;overflow:hidden;background:#060708;cursor:pointer;display:grid;place-items:center;color:#4a5260;box-shadow:none;}
-.ym-cv svg{width:22px;height:22px;}
+.ym-song{display:block;font-size:13.5px;font-weight:600;color:#e9edf5;margin-top:2px;line-height:1.35;overflow-wrap:anywhere;}
+.ym-mp{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px;}
+.ym-mp + small{margin-top:6px;}
+.ym-pg{display:flex;align-items:center;gap:8px;margin-top:7px;}
+.ym-pg .bar{flex:1;max-width:260px;height:5px;border-radius:99px;background:#16191e;overflow:hidden;}
+.ym-pg .bar i{display:block;height:100%;background:var(--blue);border-radius:99px;}
+.ym-pg span{font:600 12px var(--mono);color:#afb6c1;white-space:nowrap;}
+.ym-mt{display:block;margin-top:8px;max-width:340px;}
+.ym-mt .vd{display:block;font:600 12px var(--mono);color:#afb6c1;margin-bottom:6px;}
+.ym-mt .vd b{color:#fff;} .ym-mt.st .vd b{color:#ffd56b;} .ym-mt.ok .vd b{color:var(--green);}
+.ym-mt .tr{position:relative;display:block;height:6px;border-radius:99px;background:#16191e;}
+.ym-mt .fl{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#1b2433,#4d8dff);}
+.ym-mt.st .fl{background:linear-gradient(90deg,#3a2f12,#ffc23d);} .ym-mt.ok .fl{background:linear-gradient(90deg,#0d3326,#22e0a1);}
+.ym-mt .tg{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:2px;background:#fff;}
+.ym-mt .lb{display:flex;justify-content:space-between;gap:10px;margin-top:5px;font:600 12px var(--mono);color:#afb6c1;white-space:nowrap;}
+.ym-mt .lb em{font-style:normal;color:#fff;}
+.ym-rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+.ym-xp{font:800 16px/1 var(--mono);color:#ffd56b;text-align:right;white-space:nowrap;}
+.ym-xp small{display:block;margin-top:3px;font:600 10.5px var(--mono);letter-spacing:1px;color:#9c8a55;}
+.ym-xp.cl{color:#7fd6f0;} .ym-xp.cl small{color:#5f9fb3;}
+button.ym-ib{width:34px;height:34px;min-height:0;padding:0;justify-content:center;border-radius:9px;border-color:var(--border-2);color:#cccdd0;}
+button.ym-ib svg{width:17px;height:17px;flex:none;}
+button.ym-ib.on{border-color:var(--blue);background:rgba(47,140,255,.16);color:#fff;}
+.ym-cv{position:relative;width:44px;height:44px;border-radius:9px;border:1px solid var(--border-2);padding:0;min-height:0;overflow:hidden;background:#0f1114;cursor:pointer;display:grid;place-items:center;color:#4a5260;box-shadow:none;}
+.ym-cv svg{width:21px;height:21px;}
 .ym-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
 .ym-cv:focus-visible{outline:2px solid #5aa0ff;outline-offset:2px;}
-.ym-ic{width:52px;height:52px;border-radius:10px;display:grid;place-items:center;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,#08090a);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);}
-.ym-ic svg{width:24px;height:24px;}
-.ym-mp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;}
-.ym-mp .song{font-size:13.5px;color:#e9edf5;font-weight:600;}
-.ym-row.ym-x{padding-top:8px;padding-bottom:8px;border-style:dashed;background:#060708;}
-.ym-row.ym-x::before{opacity:.45;}
-.ym-x .ym-cv,.ym-x .ym-ic{width:40px;height:40px;border-radius:9px;opacity:.85;} .ym-x .ym-ic svg,.ym-x .ym-cv svg{width:19px;height:19px;}
+.ym-ic{width:44px;height:44px;border-radius:9px;display:grid;place-items:center;color:#8a93a3;background:#0f1114;border:1px solid var(--border-2);}
+.ym-ic svg{width:21px;height:21px;}
+.ym-row.ym-x{padding-top:9px;padding-bottom:9px;opacity:.6;}
+.ym-x .ym-cv,.ym-x .ym-ic{width:34px;height:34px;margin-left:5px;border-radius:8px;}
+.ym-x .ym-ic svg,.ym-x .ym-cv svg{width:17px;height:17px;}
 .ym-x .nm{font-size:14px;color:#cccdd0;}
-.ym-x .xpc{color:#7ff0c6;background:rgba(34,224,161,.06);border-color:rgba(34,224,161,.35);}
-.ym-x small b{color:#e9edf5;}
-.ym-dn{font:700 12.5px var(--mono);color:#7ff0c6;text-align:right;white-space:nowrap;}
-.ym-dn small{display:block;margin-top:2px;font:500 12px var(--sans);color:var(--muted);}
+.ym-x .ym-xp{font-size:13px;color:#7ff0c6;}
+.ym-ck{display:inline-flex;align-items:center;gap:4px;margin-left:4px;font:600 12px var(--mono);color:#7ff0c6;white-space:nowrap;vertical-align:-1px;}
+.ym-ck svg{width:14px;height:14px;flex:none;}
 @media(max-width:720px){
   .cb-note.asa .as-b{margin-left:26px;width:calc(100% - 26px);}.cb-note.asa button.as-later{order:2;}
-  .ym-row,.ym-row.wide{grid-template-columns:auto minmax(0,1fr);row-gap:10px;column-gap:12px;}
-  .ym-row > .t{grid-column:2;grid-row:1;}
-  .ym-row > .om-tc{grid-column:1 / -1;grid-row:2;}
-  .ym-row > button.sm{grid-column:1 / -1;justify-self:stretch;justify-content:center;}
-  .ym-cv,.ym-ic{width:46px;height:46px;}
-  .ym-row > .ym-dn{grid-column:2;justify-self:start;text-align:left;margin-top:-4px;} .ym-dn small{display:inline;margin:0 0 0 6px;}
-  .tcard{flex:1 1 0;min-width:0;} .tcard .rs{white-space:normal;}
 }
 .pc-asa{border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:4px 0;padding:4px 0;}
 .pc-asa[hidden]{display:none;}
@@ -3679,7 +3676,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-03T15:03Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-04T12:11Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -14177,18 +14174,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (hm && dn) (state.asCache || []).forEach(function (y) { if (!e && y.hash === hm[1].toLowerCase() && y.difficultyName === dn && y.modeName === (t.characteristic || 'Standard')) e = y; });
     return e || asMapEntry(t, ascCatOf(x) || '');
   }
-  // Snipe and accuracy missions: a To beat card (the accuracy and score to beat) next to your best there, or
-  // for a first clear your usual accuracy at that complexity, with a verdict: Likely (you're at or over it),
-  // Stretch (within 0.5%) or Long shot.
+  // Snipe and accuracy missions: a meter of your best there (or, for a first clear, your usual accuracy at that
+  // complexity) against the accuracy to beat, with a verdict: Likely (at or over it), Stretch (within 0.5%) or Long shot.
+  function asaSvg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ASA_IC[k] + '</svg>'; }
+  // The song already shows above the description, so drop "on <song> (DIFF)" from it.
+  function asaNoSong(d, song) {
+    if (!song) return d;
+    var r = new RegExp('\\s+on\\s+' + String(song).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\s*\\([A-Za-z+ ]+\\))?', 'i');
+    return d.replace(r, '');
+  }
   function asaTarget(x) {
     var a = +x.targetAcc || 0; if (!(a > 0)) return '';
     var tp = a > 1 ? a : a * 100, e = asaMapEntry(x), sc = e && asc.scores ? asc.scores[keyOf(e)] : null, best = sc ? +sc.accuracy * 100 : 0;
     var cm = e && e.asCat && asc.model ? asc.model.cat(e.asCat) : null, u = cm && +e.complexity > 0 ? cm.acc(+e.complexity) : null, usual = u != null ? u * 100 : 0;
-    var me = Math.max(best, usual), gap = tp - me, v = gap <= 0 ? ['Likely', 'ok'] : gap <= 0.5 ? ['Stretch', 'st'] : ['Long shot', ''];
-    var h = '<span class="om-tc"><span class="tcard"><span class="rl">To beat</span><span class="rv">' + tp.toFixed(2) + '%</span><span class="rs">' + (+x.targetScore > 0 ? (+x.targetScore).toLocaleString('en-US') : '&nbsp;') + '</span></span>';
-    if (best) h += '<span class="tcard ' + v[1] + '"><span class="rl">Your best</span><span class="rv">' + best.toFixed(2) + '%</span><span class="rs"><b>' + v[0] + '</b>' + (tp > best ? ' · ' + (tp - best).toFixed(2) + '% short' : '') + '</span></span>';
-    else if (usual) h += '<span class="tcard ' + v[1] + '"><span class="rl">First clear</span><span class="rv">&asymp;' + usual.toFixed(1) + '%</span><span class="rs"><b>' + v[0] + '</b> · your usual</span></span>';
-    return h + '</span>';
+    var ts = +x.targetScore > 0 ? ' (' + (+x.targetScore).toLocaleString('en-US') + ')' : '';
+    var me = Math.max(best, usual); if (!me) return '<small>Beat <b>' + tp.toFixed(2) + '%</b>' + ts + '</small>';
+    var gap = tp - me, v = gap <= 0 ? ['Likely', 'ok'] : gap <= 0.5 ? ['Stretch', 'st'] : ['Long shot', ''];
+    var mine = best || usual, lo = Math.min(mine, tp) - 1.5, hi = Math.max(mine, tp) + 0.15, pos = function (n) { return Math.max(0, Math.min(100, (n - lo) / (hi - lo) * 100)).toFixed(1); };
+    return '<span class="ym-mt ' + v[1] + '" title="To beat: ' + tp.toFixed(2) + '%' + ts + '"><span class="vd"><b>' + v[0] + '</b>' + (best ? (tp > best ? ' · ' + (tp - best).toFixed(2) + '% short' : '') : ' · first clear') + '</span>' +
+      '<span class="tr"><span class="fl" style="width:' + pos(mine) + '%"></span><span class="tg" style="left:' + pos(tp) + '%"></span></span>' +
+      '<span class="lb"><span>' + (best ? 'You <em>' + best.toFixed(2) + '%</em>' : 'Usual <em>&asymp;' + usual.toFixed(1) + '%</em>') + '</span><span>Beat <em>' + tp.toFixed(2) + '%</em></span></span></span>';
   }
   function asaAddMap(id) {
     var x = (asa.mine || []).filter(function (y) { return String(y.id) === String(id); })[0]; if (!x || !x.targetMap) return;
@@ -14218,7 +14223,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var ASA_IC = {
     bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', up: '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>', flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
     flame: '<path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/>', note: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
-    play: '<path d="M7 4v16l13-8z"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>' };
+    play: '<path d="M7 4v16l13-8z"/>', plus: '<path d="M12 5v14M5 12h14"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    list: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>' };
   function asaIcon(x) {
     var t = String(x.type || '').toUpperCase(), k = String(x.pool || '').toLowerCase() === 'clan' ? 'flag' : /XP/.test(t) ? 'bolt' : /PB|_AP/.test(t) ? 'up' : /STREAK/.test(t) ? 'flame' : /PLAY/.test(t) ? 'play' : /SCORE/.test(t) ? 'note' : 'target';
     return '<span class="ym-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ASA_IC[k] + '</svg></span>';
@@ -14238,21 +14244,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (t) {
       var e = asaMapEntry(x), cov = t.cdnCoverUrl || t.coverUrl || (e && e.cover) || '', dn = AS_DIFF[t.difficulty], cat = (e && e.asCat) || ascCatOf(x), cx = (e && +e.complexity) || +t.complexity || 0;
       lead = '<button type="button" class="ym-cv" data-asa-info="' + esc(id) + '" title="Song info" aria-label="Song info for ' + esc(t.songName || 'this map') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ASA_IC.note + '</svg>' + (cov ? '<img src="' + esc(cov) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</button>';
-      body = '<span class="ym-mp"><span class="song">' + esc(t.songName || 'Unknown') + '</span>' + (dn ? '<span class="rb rb-diff dc dc-' + (DIFF_CLS[dn] || 'ep') + '">' + esc(ASA_DIFF[dn] || dn) + '</span>' : '') +
-        (AS_LABEL[cat] ? '<span class="rb rb-as">AS ' + esc(AS_LABEL[cat]) + (cx ? ' ' + cx.toFixed(1) : '') + '</span>' : '') + '</span>' +
-        '<small>' + (x.targetPlayer && x.targetPlayer.name ? 'Beat <b>' + esc(x.targetPlayer.name) + '</b>&#39;s score' : esc(x.description || '')) + '</small>';
+      var ch = (dn ? '<span class="rb rb-diff dc dc-' + (DIFF_CLS[dn] || 'ep') + '">' + esc(ASA_DIFF[dn] || dn) + '</span>' : '') +
+        (AS_LABEL[cat] ? '<span class="rb rb-as">AS ' + esc(AS_LABEL[cat]) + (cx ? ' ' + cx.toFixed(1) : '') + '</span>' : '');
+      body = '<span class="ym-song">' + esc(t.songName || 'Unknown') + '</span>' + (ch ? '<span class="ym-mp">' + ch + '</span>' : '') +
+        '<small>' + (x.targetPlayer && x.targetPlayer.name ? 'Beat <b>' + esc(x.targetPlayer.name) + '</b>&#39;s score' : esc(asaNoSong(x.description || '', t.songName))) + '</small>';
     } else if (card) {
       var of = Math.max(1, Math.min(10, tg || 1)), n = Math.min(of, ascValue(x));
       lead = asaIcon(x);
-      body = '<small>' + esc(par ? par.name : 'Clan mission') + (par ? ' · ' + ascValue(par) + ' / ' + ascTarget(par) + ' members done' : '') + '</small><span class="pipline">' + asaPips(n, of) + n + ' of ' + of + '</span>';
+      body = '<small>' + esc(par ? par.name : 'Clan mission') + (par ? ' · ' + ascValue(par) + ' / ' + ascTarget(par) + ' members done' : '') + '</small>' + asaPg(n, of, ' new scores');
     } else {
       lead = asaIcon(x);
       body = '<small>' + esc(asaOwnSub(x)) + '</small>' + (tg > 0 && !(+x.targetAcc > 0) ? asaPg(v, tg, asaUnit(x)) : '');
     }
-    var b = kk === 'map' ? '<button type="button" class="ghost sm" data-asa-add="' + esc(id) + '">+ Add map</button>'
-      : kk ? '<button type="button" class="ghost sm ym-pick' + (sel ? ' on' : '') + '" data-asa-sub="' + esc(id) + '" aria-pressed="' + sel + '">' + (sel ? '&#10003; Picks below' : 'Picks') + '</button>' : '';
-    return '<div class="ym-row ym-' + (card ? 'c' : p === 'weekly' ? 'w' : p === 'event' ? 'e' : 'd') + (sel ? ' sel' : '') + (tc ? '' : ' wide') + '">' + lead +
-      '<span class="t"><span class="nm">' + esc(name) + (xpc ? '<span class="xpc">' + xpc + '</span>' : '') + '</span>' + body + '</span>' + tc + b + '</div>';
+    var b = kk === 'map' ? '<button type="button" class="ghost ym-ib" data-asa-add="' + esc(id) + '" title="Add to Your Playlist" aria-label="Add ' + esc((t && t.songName) || 'this map') + ' to Your Playlist">' + asaSvg('plus') + '</button>'
+      : kk ? '<button type="button" class="ghost ym-ib' + (sel ? ' on' : '') + '" data-asa-sub="' + esc(id) + '" aria-pressed="' + sel + '" title="' + (sel ? 'Picks are showing below' : 'Show picks for this mission') + '" aria-label="Picks for ' + esc(name) + '">' + asaSvg('list') + '</button>' : '';
+    var xv = xp ? '<span class="ym-xp">+' + xp.toLocaleString('en-US') + '<small>XP</small></span>' : card ? '<span class="ym-xp cl">Clan<small>CARD</small></span>' : '';
+    return '<div class="ym-row' + (sel ? ' sel' : '') + '">' + lead + '<span class="t"><span class="nm">' + esc(name) + '</span>' + body + tc + '</span><span class="ym-rt">' + xv + b + '</span></div>';
   }
   // A finished mission, dimmed: what it was (the map and your score there, or what it asked for) and when it was done.
   function asaDoneRow(x, name, par, tg, v, xpc) {
@@ -14271,8 +14278,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       d = p === 'clan' ? esc(par ? par.name : 'Clan mission') + ' · <b>' + v + ' of ' + tg + '</b> new scores'
         : esc(asaOwnSub(x)) + (tg > 1 ? ' · <b>' + v.toLocaleString('en-US') + ' of ' + tg.toLocaleString('en-US') + '</b>' + asaUnit(x) : '');
     }
-    return '<div class="ym-row ym-x wide ym-' + (p === 'clan' ? 'c' : p === 'weekly' ? 'w' : p === 'event' ? 'e' : 'd') + '">' + lead + '<span class="t"><span class="nm">' + esc(name) + (xpc ? '<span class="xpc">' + xpc + '</span>' : '') + '</span><small>' + d + '</small></span>' +
-      '<span class="ym-dn">&#10003; Done' + (when ? '<small>' + esc(when) + '</small>' : '') + '</span></div>';
+    var xp = +x.xpReward || 0;
+    return '<div class="ym-row ym-x">' + lead + '<span class="t"><span class="nm">' + esc(name) + '</span><small>' + d + ' <span class="ym-ck">' + asaSvg('check') + (when ? esc(when) : 'Done') + '</span></small></span>' +
+      '<span class="ym-rt"><span class="ym-xp">' + (xp ? '+' + xp.toLocaleString('en-US') : 'Done') + '</span></span></div>';
   }
   function asaInfo(id) {
     var x = asaMineList().filter(function (y) { return String(y.id) === String(id); })[0], e = x && x.targetMap ? asaMapEntry(x) : null;
@@ -14289,15 +14297,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function order(a, b) { return (ascDone(a) ? 2 : 0) + (pool(a) === 'clan' ? 0 : 1) - ((ascDone(b) ? 2 : 0) + (pool(b) === 'clan' ? 0 : 1)); }
     var day = all.filter(function (x) { return pool(x) === 'daily'; }).sort(order), week = all.filter(function (x) { return pool(x) === 'weekly' || pool(x) === 'clan'; }).sort(order),
       ev = all.filter(function (x) { return pool(x) === 'event'; }).sort(order), h = '';
-    function grp(title, note, l) {
+    function grp(title, note, l, tip) {
       if (!l.length) return;
       var xp = l.filter(function (x) { return !ascDone(x); }).reduce(function (a, x) { return a + (+x.xpReward || 0); }, 0);
-      h += '<div class="ym-gh">' + title + (xp ? '<span class="xp">+' + xp.toLocaleString('en-US') + ' XP open</span>' : '') + (note ? '<span class="r">' + note + '</span>' : '') + '</div><div class="ym-list" style="--asc:' + color + '">' + l.map(asaRow).join('') + '</div>';
+      h += '<div class="ym-gh">' + title + (xp ? '<span class="xp">+' + xp.toLocaleString('en-US') + ' XP open</span>' : '') + (note ? '<span class="r" title="' + tip + '">' + asaSvg('clock') + note + '</span>' : '') + '</div><div class="ym-list" style="--asc:' + color + '">' + l.map(asaRow).join('') + '</div>';
     }
     var dl = left(day), wl = left(week), vl = left(ev);
-    grp('Today', dl ? 'dailies reset in <b>' + esc(dl) + '</b>' : '', day);
-    grp('This week', wl ? 'resets Monday, <b>' + esc(wl) + '</b>' : '', week);
-    grp('Event', vl ? 'ends in <b>' + esc(vl) + '</b>' : '', ev);
+    grp('Today', dl ? esc(dl) : '', day, 'Dailies reset in ' + esc(dl));
+    grp('This week', wl ? 'Mon · ' + esc(wl) : '', week, 'Weeklies reset Monday, in ' + esc(wl));
+    grp('Event', vl ? 'ends ' + esc(vl) : '', ev, 'Event ends in ' + esc(vl));
     if (!h) return '<div class="cb-note ok">' + CLAN_SVG.check + '<span>No missions right now. New dailies come at 04:00 UTC.</span></div>';
     if (asaOwnSel()) h += '<div class="cb-note warn">' + CLAN_SVG.warn + '<span>Play these without Slower Song, No Obstacles, No Bombs or Small Notes. AccSaber doesn\'t count those runs, and No Fail halves the score.</span></div>';
     return h;
