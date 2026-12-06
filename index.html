@@ -2227,28 +2227,31 @@ a.kofi-support:hover{transform:translateY(-2px);border-color:#ff2740;box-shadow:
 .asm-num{font:600 13px var(--mono);color:#e9edf5;}
 .asm-you{font-size:13px;color:#afb6c1;line-height:1.45;} .asm-you b{color:#fff;}
 .asm-reset{margin:0;font-size:13px;color:#afb6c1;}
-/* Who helped (Dec 2026): faces on each clan mission card, and everyone's count on the picked card */
-.asm-faces{display:flex;align-items:center;gap:9px;}
-.asm-fl{font:600 12px var(--mono);color:#afb6c1;}
+/* Who helped (Dec 2026): the picked clan mission's contributors as a ranked list under the cards */
 .asm-av{position:relative;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;flex:none;overflow:hidden;background:linear-gradient(135deg,hsl(var(--h,210) 70% 52%),hsl(calc(var(--h,210) + 40) 65% 28%));}
 .asm-av i{font:800 13px var(--sans);font-style:normal;color:#fff;}
 .asm-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-.asm-av.me{box-shadow:0 0 0 2px #000,0 0 0 4px var(--blue),0 0 12px rgba(30,107,255,.5);}
-.asm-av.sm{width:26px;height:26px;}.asm-av.sm i{font-size:11.5px;}
+.asm-av.me{box-shadow:0 0 0 2px #060708,0 0 0 4px var(--blue),0 0 12px rgba(30,107,255,.5);}
 .asm-av.xs{width:22px;height:22px;}.asm-av.xs i{font-size:10px;}
 .asm-av.more{background:#14171b;border:1px solid var(--border-2);}.asm-av.more i{font:700 11px var(--mono);color:#cccdd0;}
 .asm-stack{display:inline-flex;}
-.asm-stack .asm-av{box-shadow:0 0 0 2px var(--panel-2);margin-left:-7px;}.asm-stack .asm-av:first-child{margin-left:0;}
-.asm-card[aria-selected="true"] .asm-stack .asm-av{box-shadow:0 0 0 2px #0b0c0e;}
-.asm-stack .asm-av.me,.asm-card[aria-selected="true"] .asm-stack .asm-av.me{box-shadow:0 0 0 2px #0b0c0e,0 0 0 3.5px var(--blue);}
+.asm-stack .asm-av{box-shadow:0 0 0 2px #060708;margin-left:-7px;}.asm-stack .asm-av:first-child{margin-left:0;}
 .asm-stack.dim .asm-av:not(.more){filter:grayscale(.85) brightness(.6);}
-.asm-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:2px;}
-.asm-chip{display:flex;align-items:center;gap:7px;padding:4px 9px 4px 4px;border-radius:20px;background:#0f1114;border:1px solid var(--border-2);min-width:0;}
-.asm-chip .asm-av{width:24px;height:24px;}.asm-chip .asm-av i{font-size:11px;}.asm-chip .asm-av.me{box-shadow:none;}
-.asm-chip .cn{flex:1;min-width:0;font-size:13px;color:#e9edf5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.asm-chip b{font:700 13px var(--mono);color:#fff;}
-.asm-chip.me{border-color:var(--blue);background:rgba(30,107,255,.12);}
-.asm-not{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;border-top:1px dashed var(--border-2);padding-top:9px;}
+.asm-who{border:1px solid var(--border-2);border-radius:12px;padding:12px 14px;background:#060708;display:flex;flex-direction:column;gap:10px;}
+.asm-who-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px;}
+.asm-who-h b{font-size:16px;color:#fff;}.asm-who-h span{font:600 12px var(--mono);color:#afb6c1;}
+.asm-who-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 28px;}
+.asm-who-r{display:grid;grid-template-columns:30px minmax(0,1fr) 72px 26px;align-items:center;gap:10px;font-size:14px;color:#e9edf5;padding:3px 8px;margin:0 -8px;border-radius:9px;}
+.asm-who-r.me{background:rgba(30,107,255,.10);}
+.asm-who-r .cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.asm-who-r .cn em{font:700 11px var(--mono);font-style:normal;color:#4d8dff;margin-left:7px;letter-spacing:.5px;text-transform:uppercase;}
+.asm-who-r .bar{height:6px;border-radius:3px;background:#0f1114;border:1px solid var(--border);overflow:hidden;}
+.asm-who-r .bar span{display:block;height:100%;background:var(--asc,#e8335a);}
+.asm-who-r b{font:700 15px var(--mono);color:#fff;text-align:right;}
+.asm-who-r .ok{grid-column:3/5;justify-self:end;font:700 12px var(--mono);color:#7ff0c6;}
+.asm-who-more{align-self:flex-start;background:transparent;border:1px solid var(--border-2);border-radius:9px;color:#cccdd0;font:600 13px var(--sans);padding:7px 12px;cursor:pointer;}
+.asm-who-more:hover{border-color:#414853;color:#fff;}
+.asm-not{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;border-top:1px solid var(--border);padding-top:10px;}
 .asm-not .lb{font:600 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.6px;white-space:nowrap;}
 .rb-nf{color:#ffc2cf !important;border-color:rgba(255,45,85,.55) !important;background:rgba(255,45,85,.1) !important;}
 .cb-link{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;font:600 13.5px var(--sans);border:1px solid var(--border);border-radius:8px;color:var(--text);text-decoration:none;white-space:nowrap;transition:all .14s ease;}
@@ -3701,7 +3704,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-06T00:55Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-06T01:10Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -13926,7 +13929,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var ASC_UNIT = { scores: 'scores', cat: 'scores', card: 'members', plays: 'plays', xp: 'XP', grind: 'missions' };
   var asc = { busy: false, token: 0, link: null, side: 'you', lvl: null, info: null, missions: [], season: null, me: null, scores: null, nScores: 0, model: null,
     sel: 0, picks: [], progress: '', err: '', t: 0, howOpen: false, selTouched: false, members: [],
-    stand: null, nClans: 0, myIdx: -1, wars: null, war: null, skill: null, blWar: null, contrib: {} };
+    stand: null, nClans: 0, myIdx: -1, wars: null, war: null, skill: null, blWar: null, contrib: {}, whoAll: false };
 
   // ---- AccSaber sign in (Dec 2026) ----
   // Optional sign in with AccSaber (OAuth authorization code + PKCE, a public app with no secret) so the clan
@@ -15371,8 +15374,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (ascDone(m) && ascPickable(k)) s += ' Done this week, and new scores still count for your own missions and XP.';
     return s;
   }
-  // Who helped with each clan mission: AccSaber's public contributors list, as faces on every mission card and,
-  // on the picked card, everyone with their count plus the members who haven't added to it yet.
+  // Who helped with the picked clan mission: AccSaber's public contributors list, as a ranked list under the
+  // mission cards with each member's count, plus the members who haven't added to it yet.
   function ascContribLoad(cid, live) {
     var list = asc.missions.slice(), got = {};
     Promise.all(list.map(function (m) {
@@ -15396,20 +15399,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return '<span class="asm-stack' + (dim ? ' dim' : '') + '">' + list.slice(0, more > 0 ? max : list.length).map(function (p) { return ascAv(p, cls); }).join('') +
       (more > 0 ? '<span class="asm-av ' + cls + ' more"><i>+' + more + '</i></span>' : '') + '</span>';
   }
-  function ascFaces(m, k, sel, done) {
-    var rows = asc.contrib[m.id]; if (!rows || !rows.length) return '';
-    var card = k === 'card', ppl = rows.map(function (r) { return r.player; });
-    var h = '<span class="asm-faces">' + ascStack(ppl, 5, 'sm') + '<span class="asm-fl">' + rows.length + (card ? ' cleared' : ' helped') + '</span></span>';
-    if (!sel) return h;
-    h += '<span class="asm-chips">' + rows.map(function (r) {
-      return '<span class="asm-chip' + (ascIsMe(r.player) ? ' me' : '') + '">' + ascAv(r.player) + '<span class="cn">' + esc(r.player.name || '') + '</span><b>' +
-        (card ? '&#10003;' : (+r.contribution || 0).toLocaleString('en-US')) + '</b></span>';
-    }).join('') + '</span>';
-    if (done && !card) return h;
-    var ids = {}; ppl.forEach(function (p) { ids[String(p.id)] = 1; });
-    var not = (asc.members || []).filter(function (x) { return x && x.id != null && !ids[String(x.id)]; });
-    if (not.length) h += '<span class="asm-not"><span class="lb">Not yet &middot; ' + not.length + '</span>' + ascStack(not, 12, 'xs', true) + '</span>';
-    return h;
+  function ascWho(m, k, color) {
+    var rows = m && asc.contrib[m.id]; if (!rows || !rows.length) return '';
+    var card = k === 'card', unit = ASC_UNIT[k] || '', mx = 1, tot = 0, n = rows.length, cut = asc.whoAll ? n : 8, mine = -1;
+    rows.forEach(function (r, i) { var c = +r.contribution || 0; mx = Math.max(mx, c); tot += c; if (ascIsMe(r.player)) mine = i; });
+    function row(r) {
+      var c = +r.contribution || 0, me = ascIsMe(r.player);
+      return '<div class="asm-who-r' + (me ? ' me' : '') + '">' + ascAv(r.player) + '<span class="cn">' + esc(r.player.name || '') + (me ? '<em>you</em>' : '') + '</span>' +
+        (card ? '<span class="ok">&#10003; Cleared</span>' : '<span class="bar"><span style="width:' + (c / mx * 100).toFixed(0) + '%"></span></span><b>' + c.toLocaleString('en-US') + '</b>') + '</div>';
+    }
+    var shown = rows.slice(0, cut); if (mine >= cut) shown.push(rows[mine]);
+    var h = '<div class="asm-who" style="--asc:' + esc(color) + '"><div class="asm-who-h"><b>' + (card ? 'Who cleared' : 'Who helped') + '</b><span>' + n + (n === 1 ? ' member' : ' members') +
+      (card ? '' : ' &middot; ' + tot.toLocaleString('en-US') + ' ' + esc(unit)) + '</span></div><div class="asm-who-l">' + shown.map(row).join('') + '</div>';
+    if (n > 8) h += '<button type="button" class="asm-who-more" data-asm-all>' + (asc.whoAll ? 'Show top 8' : 'Show all ' + n) + '</button>';
+    if (!ascDone(m) || card) {
+      var ids = {}; rows.forEach(function (r) { ids[String(r.player.id)] = 1; });
+      var not = (asc.members || []).filter(function (x) { return x && x.id != null && !ids[String(x.id)]; });
+      if (not.length) h += '<div class="asm-not"><span class="lb">Not yet &middot; ' + not.length + '</span>' + ascStack(not, 12, 'xs', true) + '</div>';
+    }
+    return h + '</div>';
   }
   function ascCard(m, i, sel) {
     var k = ascKind(m), tgt = ascTarget(m), val = ascValue(m), done = ascDone(m), unit = ASC_UNIT[k] || '';
@@ -15419,7 +15427,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<span class="asm-top"><span class="asm-name">' + esc(m.name) + '</span><span class="asm-state">' + (done ? '&#10003; Done' : tgt ? left.toLocaleString('en-US') + ' to go' : '') + '</span></span>' +
       '<span class="asm-bar" role="img" aria-label="' + val + ' of ' + tgt + ' ' + unit + '"><span style="width:' + pct.toFixed(1) + '%"></span></span>' +
       '<span class="asm-num">' + val.toLocaleString('en-US') + ' / ' + tgt.toLocaleString('en-US') + ' ' + unit + '</span>' +
-      '<span class="asm-you">' + you + '</span>' + ascFaces(m, k, sel, done) + '</button>';
+      '<span class="asm-you">' + you + '</span></button>';
   }
   function ascRenderBar(bar) {
     var link = asc.link, on = state.viewMode === 'clan' && clan.open && !!link;
@@ -15472,6 +15480,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       h += '<div class="asm-grid" role="tablist" aria-label="War maps and this week\'s clan missions" style="--asc:' + esc(color) + '">' + (warMaps ? aswCard(asc.sel === -1) : '') + asc.missions.map(function (m, i) { return ascCard(m, i, i === asc.sel); }).join('') + '</div>';
       var exp = asc.missions[0] && asc.missions[0].expiresAt, left = exp ? ascLeft(exp) : '';
       if (left) h += '<p class="asm-reset">New missions in ' + esc(left) + ' (Monday 04:00 UTC).</p>';
+      if (asc.sel >= 0) h += ascWho(asc.missions[asc.sel], ascKind(asc.missions[asc.sel] || {}), color);
       var pickable = false;
       if (asc.sel === -1) { h += '<p class="cb-explain">' + aswExplain() + '</p>'; pickable = true; }
       else {
@@ -15515,10 +15524,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var ai = e.target.closest('[data-asa-info]'); if (ai) { asaInfo(ai.getAttribute('data-asa-info')); return; }
     var sb = e.target.closest('[data-asa-sub]'); if (sb) { var sid = sb.getAttribute('data-asa-sub'); if (asa.sub !== sid) { asa.sub = sid; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-own-picks'); ascRebuild(); } return; }
     var sw = e.target.closest('[data-asa-side]'); if (sw) { var sd = sw.getAttribute('data-asa-side') === 'clan' ? 'clan' : 'you'; if (sd !== asc.side) { asc.side = sd; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-side-' + sd); ascRebuild(); } return; }
+    if (e.target.closest('[data-asm-all]')) { asc.whoAll = !asc.whoAll; renderClanBar(); return; }
     var t = e.target.closest('[data-asm]');
     if (t) {
       var i = +t.getAttribute('data-asm');
-      if (i !== asc.sel && (i === -1 ? aswHasMaps() : asc.missions[i])) { asc.sel = i; asc.selTouched = true; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track(i === -1 ? 'asclan-war' : 'asclan-pick-' + ascKind(asc.missions[i])); ascRebuild(); }
+      if (i !== asc.sel && (i === -1 ? aswHasMaps() : asc.missions[i])) { asc.sel = i; asc.selTouched = true; asc.whoAll = false; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track(i === -1 ? 'asclan-war' : 'asclan-pick-' + ascKind(asc.missions[i])); ascRebuild(); }
       return;
     }
     if (e.target.closest('#ascRecheck')) { if (!asc.busy) { track('asclan-recheck'); ascScan(); } return; }
