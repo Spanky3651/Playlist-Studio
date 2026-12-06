@@ -3704,7 +3704,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-06T12:10Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-06T12:11Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -11894,6 +11894,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     f.playStatus = el.playStatus ? el.playStatus.value : 'any'; f.playRecency = el.playRecency ? el.playRecency.value : 'any'; f.accMax = el.accMax ? el.accMax.value : '';
     f.modSel = (state.modSel || []).slice(); f.bandAuto = state.bandAuto !== false; f.sortTouched = !!state.sortTouched;
     var lc = document.querySelector('#lvlChips button.on'); f.lvl = lc ? lc.getAttribute('data-lvl') : '';
+    f.bsSort = el.bsSort.value; f.bsSortTouched = !!state.bsSortTouched; f.bsCurated = !!el.bsCurated.checked; f.bsNoAuto = !!el.bsNoAuto.checked;
+    f.tagCustom = el.tagCustom.value; f.rankView = el.rankInline ? el.rankInline.value : 'all';
+    f.collapse = !!(el.collapseSongs && el.collapseSongs.checked); f.hideAdded = !!(el.hideInPlaylist && el.hideInPlaylist.checked);
     return f;
   }
   function filtSel(sel, v, d) { if (!sel) return; sel.value = v || d; if (sel.value === '' && d) sel.value = d; }
@@ -11907,6 +11910,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       el.bsMinRating.value = f.bsMinRating || ''; filtSel(el.bsAge, f.bsAge, 'any');
       filtSel(el.playStatus, f.playStatus, 'any'); filtSel(el.playRecency, f.playRecency, 'any'); if (el.accMax) el.accMax.value = f.accMax || '';
       state.modSel = Array.isArray(f.modSel) ? f.modSel.slice() : [];
+      filtSel(el.bsSort, f.bsSort, 'Rating'); state.bsSortTouched = !!f.bsSortTouched; el.bsCurated.checked = !!f.bsCurated; el.bsNoAuto.checked = !!f.bsNoAuto;
+      el.tagCustom.value = f.tagCustom || ''; filtSel(el.rankInline, f.rankView, 'all');
+      if (el.collapseSongs) el.collapseSongs.checked = !!f.collapse; if (el.hideInPlaylist) el.hideInPlaylist.checked = !!f.hideAdded;
       // A band you set yourself (0-15 included) stays put; an automatic one is set from your level again by applyAutoBandQuiet.
       state.bandAuto = f.bandAuto !== false; if (!state.bandAuto && f.lvl) markLvl(String(f.lvl));
     } catch (e) {}
@@ -15782,7 +15788,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     el.starMinNum.value = '0'; el.starMaxNum.value = '15'; el.fMapper.value = ''; el.fMapperExclude.value = ''; el.fSearch.value = '';
     ['fNpsMin','fNpsMax','fNjsMin','fNjsMax','fDurMin','fDurMax','fBpmMin','fBpmMax'].forEach(function (k) { el[k].value = ''; });
     el.fType.value = savedRankType(); el.fSort.value = 'stars'; el.fOrder.value = 'desc'; el.fMaxScan.value = savedMaxScan(); state.sortTouched = false;
-    el.bsMinRating.value = ''; el.bsAge.value = 'any';
+    el.bsMinRating.value = ''; el.bsAge.value = 'any'; el.bsSort.value = 'Rating'; state.bsSortTouched = false; el.bsCurated.checked = false; el.bsNoAuto.checked = false;
+    el.tagCustom.value = ''; if (el.rankInline) el.rankInline.value = 'all';
     document.querySelectorAll('#modeChips input').forEach(function (c) { c.checked = (c.value === 'Standard'); });
     el.diffEnable.checked = false; document.querySelectorAll('#diffChips input').forEach(function (c) { c.checked = true; }); el.diffChips.classList.add('off'); setDcMin(1);
     if (el.playStatus) el.playStatus.value = 'any'; if (el.playRecency) el.playRecency.value = 'any'; if (el.accMax) el.accMax.value = '';
