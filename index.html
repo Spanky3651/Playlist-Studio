@@ -3704,7 +3704,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-06T01:12Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-06T12:05Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -11882,6 +11882,51 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var o = lsGet(); delete o[name]; lsSet(o); populatePresets(); toast('Deleted "' + name + '".', 'ok');
   }
 
+  // ---- filters survive a refresh (Dec 2026) --------------------------------------
+  // Every filter is saved as it changes and put back on load. Only a manual reset clears it: the Reset button, Clear
+  // search, the empty results' reset, Ctrl+Shift+X and the logo triple tap (all go through resetFilters). A star band
+  // Studio picked from your level stays automatic, and a BSR link's one-off search isn't kept.
+  var FILT_KEY = 'playlistStudio.filters.v1', filt = { sig: '', t: 0, on: false };
+  function filtCapture() {
+    var f = captureFilters();
+    if (/^!bsr\b/i.test(f.search || '')) f.search = '';
+    f.mapperEx = el.fMapperExclude.value; f.bsMinRating = el.bsMinRating.value; f.bsAge = el.bsAge.value;
+    f.playStatus = el.playStatus ? el.playStatus.value : 'any'; f.playRecency = el.playRecency ? el.playRecency.value : 'any'; f.accMax = el.accMax ? el.accMax.value : '';
+    f.modSel = (state.modSel || []).slice(); f.bandAuto = state.bandAuto !== false; f.sortTouched = !!state.sortTouched;
+    return f;
+  }
+  function filtSel(sel, v, d) { if (!sel) return; sel.value = v || d; if (sel.value === '' && d) sel.value = d; }
+  function filtRestore() {
+    var f = null; try { f = JSON.parse(localStorage.getItem(FILT_KEY) || 'null'); } catch (e) {}
+    if (!f || typeof f !== 'object') return;
+    try {
+      applyPreset(f);
+      state.sortTouched = !!f.sortTouched;
+      el.fMapperExclude.value = f.mapperEx || ''; renderMapperChips();
+      el.bsMinRating.value = f.bsMinRating || ''; filtSel(el.bsAge, f.bsAge, 'any');
+      filtSel(el.playStatus, f.playStatus, 'any'); filtSel(el.playRecency, f.playRecency, 'any'); if (el.accMax) el.accMax.value = f.accMax || '';
+      state.modSel = Array.isArray(f.modSel) ? f.modSel.slice() : [];
+      if (f.bandAuto !== false) state.bandAuto = true;   // applyAutoBandQuiet sets it from your level again
+    } catch (e) {}
+  }
+  function filtWrite() {
+    clearTimeout(filt.t); filt.t = 0;
+    var s = JSON.stringify(filtCapture()); if (s === filt.sig) return;
+    filt.sig = s; try { localStorage.setItem(FILT_KEY, s); } catch (e) {}
+  }
+  function filtSave() { if (!filt.on) return; clearTimeout(filt.t); filt.t = setTimeout(filtWrite, 300); }
+  function filtForget() {
+    clearTimeout(filt.t); filt.t = 0; try { localStorage.removeItem(FILT_KEY); } catch (e) {}
+    if (filt.on) filt.sig = JSON.stringify(filtCapture());
+  }
+  function setupFiltSave() {
+    filt.on = true; filt.sig = JSON.stringify(filtCapture());
+    // Any change anywhere is cheap to check: it only writes when a filter actually differs from the last save.
+    ['input', 'change', 'click'].forEach(function (ev) { document.addEventListener(ev, filtSave, true); });
+    window.addEventListener('pagehide', function () { if (filt.t) filtWrite(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden && filt.t) filtWrite(); });
+  }
+
   // ---- playlist library (save / load / import) -----------------------------
   function lsGetPl() { try { return JSON.parse(localStorage.getItem(PLIST_KEY) || '{}'); } catch (e) { return {}; } }
   function lsSetPl(o) { try { localStorage.setItem(PLIST_KEY, JSON.stringify(o)); return true; } catch (e) { return false; } }
@@ -15741,7 +15786,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (el.playStatus) el.playStatus.value = 'any'; if (el.playRecency) el.playRecency.value = 'any'; if (el.accMax) el.accMax.value = '';
     el.ppMin.value = ''; el.ppMax.value = ''; setStyleMask(0); state.modSel = []; modOpen(false);
     state.bandAuto = true; markLvl(null);
-    refreshStarUI(); applyClientFilters(); if (silent !== true) toast('Filters reset (your playlist is kept).', 'ok');
+    refreshStarUI(); applyClientFilters(); filtForget(); if (silent !== true) toast('Filters reset (your playlist is kept).', 'ok');
   }
   function clearSearch() {
     state.raw = []; state.filtered = []; state.fetched = false; state.lastSig = null;
@@ -16321,7 +16366,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try { var s = localStorage.getItem(SRC_KEY); if (s === 'beatsaver' || s === 'beatleader') state.source = s; } catch (e) {}
     bindSourceUI(); applySourceUI(); setupLevelChips(); setupForYou(); setupEggs(); setupQuestExport(); setupNewbieHint(); setupNewcomerLinks(); setupUndo(); setupLibraryBackup(); setupHosting(); setupLinkedQuest(); setupAccSaber(); setupGallery(); initLayoutV2();
     var ssb = document.getElementById('ssSyncBtn'); if (ssb) ssb.addEventListener('click', function () { ssSync(false); });
-    initTooltips(); a11yLabels(); populatePresets(); populatePlaylists(); loadPlayerCache(); renderProfile(); el.fType.value = savedRankType(); el.fMaxScan.value = savedMaxScan(); refreshStarUI(); applyAutoBandQuiet(); restoreSession(); bindSyncUI(); loadSyncCfg(); bindRefineUI(); updateCover(); renderAll(); lqKeyFromLink(location.href); window.addEventListener('hashchange', function () { /* the installed app reuses its window, so a second share link only changes the #part */ if (/[#&]pl?=/.test(location.hash)) { appOpenLink(location.href); return; } lqKeyFromLink(location.href); }); checkShareOnLoad(); var forMap = checkBsrLinkOnLoad(); setTimeout(fixOldRatings, 5000); setTimeout(function () { autoSync(10 * 60000); }, 3000); updateScanHint(); setStatus('Ready', 'on'); if (!/[?&]stats=/.test(location.search) && !forMap) showWhatsNew(); introPlace(); firstVisitIntro(); bindStatsEvent(); setupAppLaunch(); mvRestore();
+    initTooltips(); a11yLabels(); populatePresets(); populatePlaylists(); loadPlayerCache(); renderProfile(); el.fType.value = savedRankType(); el.fMaxScan.value = savedMaxScan(); filtRestore(); refreshStarUI(); applyAutoBandQuiet(); restoreSession(); bindSyncUI(); loadSyncCfg(); bindRefineUI(); updateCover(); renderAll(); setupFiltSave(); lqKeyFromLink(location.href); window.addEventListener('hashchange', function () { /* the installed app reuses its window, so a second share link only changes the #part */ if (/[#&]pl?=/.test(location.hash)) { appOpenLink(location.href); return; } lqKeyFromLink(location.href); }); checkShareOnLoad(); var forMap = checkBsrLinkOnLoad(); setTimeout(fixOldRatings, 5000); setTimeout(function () { autoSync(10 * 60000); }, 3000); updateScanHint(); setStatus('Ready', 'on'); if (!/[?&]stats=/.test(location.search) && !forMap) showWhatsNew(); introPlace(); firstVisitIntro(); bindStatsEvent(); setupAppLaunch(); mvRestore();
   }
 
   // ---- a refresh comes back where you were ------------------------------------
