@@ -3059,7 +3059,9 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
             </select></div>
           <div class="field bl-only"><label class="field-label">Sort by <span class="info" data-tip="Sorts the results. Stars = BeatLeader difficulty. Tech/Acc/Pass are the three sub-ratings that make up a map's stars. NPS/Duration/BPM sort by song metrics. Sorting is applied after filtering.">i</span></label>
             <select id="fSort">
-              <option value="stars" selected>Stars</option>
+              <option value="song" selected>Song name</option>
+              <option value="artist">Artist</option>
+              <option value="stars">Stars</option>
               <option value="techRating">Tech</option>
               <option value="accRating">Acc</option>
               <option value="passRating">Pass</option>
@@ -3079,8 +3081,8 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
         <div class="grid-2">
           <div class="field bl-only"><label class="field-label">Order</label>
             <select id="fOrder">
-              <option value="desc" selected>High → Low</option>
-              <option value="asc">Low → High</option>
+              <option value="desc">High → Low</option>
+              <option value="asc" selected>Low → High</option>
             </select></div>
           <div class="field scanf"><label class="field-label">Maps to scan <span class="info" data-tip="How many maps to pull before filtering in your browser. Higher = more thorough but slower - BeatLeader pages 100 at a time, BeatSaver 20. 2,500 is the default; drop to 300 for a quick pull.">i</span></label>
             <input type="number" id="fMaxScan" min="20" max="20000" step="20" value="1000" /></div>
@@ -3314,6 +3316,8 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
         <div class="sort-bar" id="sortBar" hidden>
           <span class="sort-bar-lbl">Sort</span>
           <select id="sortInline" title="Reorder the list below (same as the Ranked Status &amp; Sort panel)">
+            <option value="song">Song name</option>
+            <option value="artist">Artist</option>
             <option value="myDate">Last played</option>
             <option value="stars">Stars</option>
             <option value="nps">NPS</option>
@@ -3704,7 +3708,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-06T12:16Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-06T12:24Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -4925,11 +4929,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   // ---- filters --------------------------------------------------------------
+  // Song name (A to Z) is the default sort. Song name and Artist are text sorts: Low to High reads A to Z, and
+  // BeatLeader is still scanned hardest first, so flipping A/Z never changes which maps are fetched.
+  var SORT_DEF = 'song';
+  function textSort(k) { return k === 'song' || k === 'artist'; }
+  function sortDefault() { el.fSort.value = SORT_DEF; el.fOrder.value = 'asc'; }
+  // Picking a sort of the other kind starts it in its natural direction: A to Z for text, high to low for numbers.
+  function sortKindOrder(prev) { if (textSort(prev) !== textSort(el.fSort.value)) el.fOrder.value = textSort(el.fSort.value) ? 'asc' : 'desc'; }
   function getFilters() {
     var mapperTerms = el.fMapper.value.split(',').map(function (m) { return m.trim().toLowerCase(); }).filter(Boolean);
     var mapperExclude = el.fMapperExclude.value.split(',').map(function (m) { return m.trim().toLowerCase(); }).filter(Boolean);
     return {
-      type: el.fType.value, sort: el.fSort.value, order: el.fOrder.value,
+      type: el.fType.value, sort: el.fSort.value, order: el.fOrder.value, srvOrder: textSort(el.fSort.value) ? 'desc' : el.fOrder.value,
       rankView: el.rankInline ? el.rankInline.value : 'all',
       maxScan: clamp(num(el.fMaxScan, 1000), 20, 20000),
       starMin: clamp(num(el.starMinNum, 0), 0, 15), starMax: clamp(num(el.starMaxNum, 15), 0, 15),
@@ -4964,7 +4975,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function buildUrl(page, f) {
     var p = new URLSearchParams();
-    p.set('page', page); p.set('count', PAGE_SIZE); p.set('sortBy', 'stars'); p.set('order', f.order); p.set('type', f.type);
+    p.set('page', page); p.set('count', PAGE_SIZE); p.set('sortBy', 'stars'); p.set('order', f.srvOrder); p.set('type', f.type);
     if (f.type !== 'unranked') { if (f.starMin > 0) p.set('stars_from', f.starMin); if (f.starMax < 15) p.set('stars_to', f.starMax); }
     var serverSearch = f.search || (f.mapperTerms.length === 1 ? f.mapperTerms[0] : '');
     if (serverSearch) p.set('search', serverSearch);
@@ -6239,6 +6250,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if (fa !== fb) return f.order === 'asc' ? fa - fb : fb - fa;
         return (b.stars || 0) - (a.stars || 0);
       });
+    } else if (textSort(key)) {
+      // A to Z (or Z to A), every difficulty of a song together, hardest first.
+      var tx = function (e) { return String((key === 'artist' ? e.author || e.artist : e.songName) || '').trim().toLowerCase(); };
+      var dir = f.order === 'desc' ? -1 : 1;
+      out.sort(function (a, b) {
+        var c = tx(a).localeCompare(tx(b), undefined, { numeric: true, sensitivity: 'base' });
+        if (!c && key === 'artist') c = String(a.songName || '').localeCompare(String(b.songName || ''), undefined, { numeric: true, sensitivity: 'base' });
+        if (!c) c = String(a.hash || '').localeCompare(String(b.hash || ''));
+        return c ? c * dir : (b.stars || 0) - (a.stars || 0);
+      });
     } else if (isMy && state.player) {
       out.sort(function (a, b) {
         var va = myVal(scoreFor(a), key), vb = myVal(scoreFor(b), key);
@@ -6259,7 +6280,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // Signature of filters that change the SERVER query; when it drifts from the
   // last fetch, the scanned set is incomplete and a re-fetch is warranted.
   function serverSig(f) {
-    return [f.type, f.order, f.starMin, f.starMax, f.maxScan, f.mapperTerms.join(','), f.search, f.modes.slice().sort().join(',')].join('|');
+    return [f.type, f.srvOrder, f.starMin, f.starMax, f.maxScan, f.mapperTerms.join(','), f.search, f.modes.slice().sort().join(',')].join('|');
   }
   function updateStale() {
     if (state.viewMode === 'plays' || state.viewMode === 'versus' || state.viewMode === 'clan') { el.staleHint.hidden = true; el.fetchBtn.classList.remove('stale'); el.fetchBtn2.classList.remove('stale'); return; }
@@ -11842,7 +11863,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ppMin: el.ppMin.value, ppMax: el.ppMax.value, ppAcc: state.ppAcc, ppMod: state.ppMod, favOnly: !!state.favOnly, style: styleMask() };
   }
   function applyPreset(p) {
-    el.fType.value = p.type || 'ranked'; el.fSort.value = p.sort || 'stars'; el.fOrder.value = p.order || 'desc'; state.sortTouched = true; state.favOnly = !!p.favOnly;
+    el.fType.value = p.type || 'ranked'; el.fSort.value = p.sort || SORT_DEF; if (!el.fSort.value) el.fSort.value = SORT_DEF; el.fOrder.value = p.order || (textSort(el.fSort.value) ? 'asc' : 'desc'); state.sortTouched = true; state.favOnly = !!p.favOnly;
     el.fMaxScan.value = p.maxScan || savedMaxScan(); el.starMinNum.value = p.starMin || '0'; el.starMaxNum.value = p.starMax || '15';
     // A loaded preset's band is your pick, 0-15 included, so it never switches back to your level later.
     state.bandAuto = false; markLvl(null);
@@ -11906,7 +11927,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!f || typeof f !== 'object') return;
     try {
       applyPreset(f);
-      state.sortTouched = !!f.sortTouched;
+      state.sortTouched = !!f.sortTouched; if (!state.sortTouched) sortDefault();
       el.fMapperExclude.value = f.mapperEx || ''; renderMapperChips();
       el.bsMinRating.value = f.bsMinRating || ''; filtSel(el.bsAge, f.bsAge, 'any');
       filtSel(el.playStatus, f.playStatus, 'any'); filtSel(el.playRecency, f.playRecency, 'any'); if (el.accMax) el.accMax.value = f.accMax || '';
@@ -12821,15 +12842,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var showable = state.source === 'beatleader' && state.fetched && state.raw.length > 0 && state.viewMode !== 'recommend';
     el.sortBar.hidden = !showable;
     var co = el.sortInline && el.sortInline.querySelector('option[value="clanRank"]'); if (co) co.hidden = state.viewMode !== 'clan';
-    if (state.viewMode !== 'clan' && el.fSort.value === 'clanRank') { el.fSort.value = 'stars'; }
+    if (state.viewMode !== 'clan' && el.fSort.value === 'clanRank') { sortDefault(); }
     var favOk = !!lqFavDev();
     [el.fSort, el.sortInline].forEach(function (sel) { var o = sel && sel.querySelector('option[value="fav"]'); if (o) o.hidden = !favOk; });
-    if (!favOk && el.fSort.value === 'fav') { el.fSort.value = 'stars'; }
+    if (!favOk && el.fSort.value === 'fav') { sortDefault(); }
     if (!showable) return;
     var vo = el.sortInline && el.sortInline.querySelector('option[value="vsGap"]'); if (vo) vo.hidden = state.viewMode !== 'versus' || state.vsKind === 'new';
     var vp = el.sortInline && el.sortInline.querySelector('option[value="vsPp"]'); if (vp) vp.hidden = state.viewMode !== 'versus' || state.vsKind !== 'new';
-    if ((state.viewMode !== 'versus' || state.vsKind === 'new') && el.fSort.value === 'vsGap') { el.fSort.value = state.viewMode === 'versus' ? 'vsPp' : 'stars'; }
-    if ((state.viewMode !== 'versus' || state.vsKind !== 'new') && el.fSort.value === 'vsPp') { el.fSort.value = state.viewMode === 'versus' ? 'vsGap' : 'stars'; }
+    if ((state.viewMode !== 'versus' || state.vsKind === 'new') && el.fSort.value === 'vsGap') { if (state.viewMode === 'versus') el.fSort.value = 'vsPp'; else sortDefault(); }
+    if ((state.viewMode !== 'versus' || state.vsKind !== 'new') && el.fSort.value === 'vsPp') { if (state.viewMode === 'versus') el.fSort.value = 'vsGap'; else sortDefault(); }
     if (el.sortInline && el.sortInline.value !== el.fSort.value) el.sortInline.value = el.fSort.value;
     var rsg = document.getElementById('rankSeg');
     if (rsg && el.rankInline) Array.prototype.forEach.call(rsg.querySelectorAll('button[data-rv]'), function (b) {
@@ -12837,6 +12858,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     if (el.sortInlineOrder) {
       var desc = el.fOrder.value !== 'asc', dateLike = el.fSort.value === 'myDate';
+      if (textSort(el.fSort.value)) {
+        el.sortInlineOrder.innerHTML = '<span class="so-a">' + (desc ? '↑' : '↓') + '</span><span class="so-t"> ' + (desc ? 'Z → A' : 'A → Z') + '</span>';
+        el.sortInlineOrder.setAttribute('aria-label', 'Sort ' + (desc ? 'Z to A' : 'A to Z') + ', tap to flip');
+        return;
+      }
       if (el.fSort.value === 'fav') {
         el.sortInlineOrder.innerHTML = '<span class="so-a">' + (desc ? '↓' : '↑') + '</span><span class="so-t"> ' + (desc ? 'Favorites first' : 'Favorites last') + '</span>';
         el.sortInlineOrder.setAttribute('aria-label', 'Sort ' + (desc ? 'favorites first' : 'favorites last') + ', tap to flip');
@@ -12850,7 +12876,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function setupInlineSort() {
     if (!el.sortInline) return;
-    el.sortInline.addEventListener('change', function () { state.sortTouched = true; el.fSort.value = el.sortInline.value; applyClientFilters(); });
+    el.sortInline.addEventListener('change', function () { var was = el.fSort.value; state.sortTouched = true; el.fSort.value = el.sortInline.value; sortKindOrder(was); applyClientFilters(); });
     el.sortInlineOrder.addEventListener('click', function () { state.sortTouched = true; el.fOrder.value = (el.fOrder.value === 'asc' ? 'desc' : 'asc'); applyClientFilters(); });
     if (el.rankInline) el.rankInline.addEventListener('change', applyClientFilters);
     var rseg = document.getElementById('rankSeg');
@@ -13605,7 +13631,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function clanExit() {
     clan.token++; asc.token++; clan.open = false; clan.busy = false; clan.progress = null; asc.busy = false;
     state.viewMode = 'search'; state.raw = []; state.filtered = []; state.fetched = false; state.lastSig = null;
-    if (el.fSort.value === 'clanRank') el.fSort.value = 'stars';
+    if (el.fSort.value === 'clanRank') sortDefault();
     renderClanBar(); applyClientFilters(); setStatus('Ready', '');
   }
   // Page through /clan/id/{id}/maps until stop(lastItem) or maxPages.
@@ -15788,7 +15814,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function resetFilters(silent) {
     el.starMinNum.value = '0'; el.starMaxNum.value = '15'; el.fMapper.value = ''; el.fMapperExclude.value = ''; el.fSearch.value = '';
     ['fNpsMin','fNpsMax','fNjsMin','fNjsMax','fDurMin','fDurMax','fBpmMin','fBpmMax'].forEach(function (k) { el[k].value = ''; });
-    el.fType.value = savedRankType(); el.fSort.value = 'stars'; el.fOrder.value = 'desc'; el.fMaxScan.value = savedMaxScan(); state.sortTouched = false;
+    el.fType.value = savedRankType(); sortDefault(); el.fMaxScan.value = savedMaxScan(); state.sortTouched = false;
     el.bsMinRating.value = ''; el.bsAge.value = 'any'; el.bsSort.value = 'Rating'; state.bsSortTouched = false; el.bsCurated.checked = false; el.bsNoAuto.checked = false;
     el.tagCustom.value = ''; if (el.rankInline) el.rankInline.value = 'all';
     document.querySelectorAll('#modeChips input').forEach(function (c) { c.checked = (c.value === 'Standard'); });
@@ -16062,7 +16088,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ['fMapper','fMapperExclude','fSearch','fNpsMin','fNpsMax','fNjsMin','fNjsMax','fDurMin','fDurMax','fBpmMin','fBpmMax']
       .forEach(function (k) { el[k].addEventListener('input', debouncedFilter); el[k].addEventListener('change', applyClientFilters); });
     // Dropdowns are single discrete changes - no debounce needed.
-    ['fSort','fOrder'].forEach(function (k) { el[k].addEventListener('change', function () { state.sortTouched = true; applyClientFilters(); }); });
+    var sortWas = el.fSort.value;
+    el.fSort.addEventListener('focus', function () { sortWas = el.fSort.value; });
+    el.fSort.addEventListener('change', function () { state.sortTouched = true; sortKindOrder(sortWas); sortWas = el.fSort.value; applyClientFilters(); });
+    el.fOrder.addEventListener('change', function () { state.sortTouched = true; applyClientFilters(); });
     el.bsSort.addEventListener('change', function () { state.bsSortTouched = true; });
     setupInlineSort();
     el.bsNoAuto.addEventListener('change', applyClientFilters);   // client-side; re-filters without re-searching
