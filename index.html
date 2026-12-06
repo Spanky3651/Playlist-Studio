@@ -3704,7 +3704,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-06T01:10Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-06T01:12Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -14580,7 +14580,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var WA_BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
   var WA_OPTS = [['hit', 'I get hit or broken', 'Who did it, on which map and your guard left. Hits that come in together arrive as one alert.'],
     ['guard', 'My guard is back', 'When you can play for the clan again after a break, with the enemy closest to breaking.'],
-    ['war', 'War start, last 24 hours, end and missions', 'The stake score at each point, and the new clan missions each Monday.']];
+    ['war', 'War start, last 24 hours, end and missions', 'The stake score at each point, and the new clan missions each Monday.'],
+    ['cm', 'Clan mission done', 'Each clan mission the clan finishes, with what it paid and whether you helped.']];
   var WA_YOU = [['near', 'Near miss', 'A score within 0.5% of a snipe or accuracy mission\'s target, on that map.'],
     ['done', 'Mission done', 'Dailies, weeklies and event missions, with the XP they paid.'],
     ['card', 'Your clan card', 'When it\'s done, and when the clan clears the mission while yours still pays.'],
@@ -14644,14 +14645,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var err = wa.err ? '<p class="r">' + esc(errs[wa.err] || wa.err) + '</p>' : '';
     if (!st) {
       return h + '<p class="wa-intro">Studio can tell you when something happens, even with Studio closed:</p><ul class="wa-ex"><li>A score that\'s just short of a mission\'s target</li><li>A mission or your clan card is done</li>' +
-        (c ? '<li>Someone hits or breaks you in a war, and your guard is back</li>' : '') + '</ul>' + err +
+        (c ? '<li>Your clan finishes a clan mission</li><li>Someone hits or breaks you in a war, and your guard is back</li>' : '') + '</ul>' + err +
         '<div class="wa-foot"><button type="button" class="primary sm" data-wa="on"' + (wa.busy ? ' disabled' : '') + '>' + (wa.busy ? 'Turning on…' : 'Turn on') + '</button><span class="n">Your browser asks once. Nothing is sent but your AccSaber player' + (c ? ' and clan' : '') + '. ' + (waIos() ? 'On iPhone, add Studio to your home screen first.' : 'You can turn any of these off later.') + '</span></div></div>';
     }
     var denied = Notification.permission === 'denied';
     h += denied ? '<div class="wa-st r">Notifications are blocked in this browser, so alerts can\'t show. Allow them for this site to get them again.</div>' : '<div class="wa-st"><span class="wa-dot"></span>On in this browser. Studio checks AccSaber every 5 minutes.</div>';
     h += '<div class="wa-sh">Your missions</div>' + waYouHtml(st);
     if (c) {
-      h += '<div class="wa-sh">War · ' + esc(c.tag || 'your clan') + '</div>';
+      h += '<div class="wa-sh">Clan · ' + esc(c.tag || 'your clan') + '</div>';
       WA_OPTS.forEach(function (o) {
         var on = st.prefs[o[0]] !== false;
         h += '<div class="wa-opt"><div><b>' + o[1] + '</b><small>' + o[2] + '</small></div><button type="button" class="wa-sw" role="switch" aria-checked="' + on + '" aria-label="' + esc(o[1]) + '" data-wa="pref" data-k="' + o[0] + '"></button></div>';
@@ -14680,7 +14681,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return old;
       }).then(function (old) { return old || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: waU8(key) }); });
     }).then(function (sub) {
-      var prefs = { hit: true, guard: true, war: true }, c = link.clan || null;
+      var prefs = { hit: true, guard: true, war: true, cm: true }, c = link.clan || null;
       return waPost('/push/sub', { sub: sub.toJSON(), aid: String(link.aid), cid: c ? c.id : '', tag: c ? c.tag || '' : '', prefs: prefs, tz: waTz() }).then(function (res) {
         if (!res.ok || !res.j.id) throw new Error(res.j.error || 'fail');
         waSet({ id: res.j.id, prefs: prefs, aid: String(link.aid), cid: c ? c.id : '', clan: c, you: res.j.you || null });

@@ -1379,10 +1379,11 @@ async function admin(request, env, url) {
 
 // ---------------------------------------------------------------- War alerts (web push)
 // The bell on Studio's AccSaber clan screen turns on alerts for one player on one device: hits and breaks on
-// them, their guard coming back, and the war starting, having 24 hours left, ending, plus new clan missions.
+// them, their guard coming back, and the war starting, having 24 hours left, ending, plus new clan missions and
+// each clan mission the clan finishes.
 // The browser hands Studio a push address; the Worker checks AccSaber every 5 minutes (the cron in
 // worker/wrangler.toml) and sends what changed. Kept per device: the push address and its two keys, the AccSaber
-// player and clan, the three switches and the time zone. No account, no email. A device can have mission alerts
+// player and clan, the four switches and the time zone. No account, no email. A device can have mission alerts
 // only (no clan): the war check skips it. Mission alerts are their own section below.
 // Each alert names its picture (i): icons/alerts/<i>.png, a white symbol on black; the small icon stays Studio's.
 // The key pair that signs the pushes (VAPID) is made on first use and kept in KV as push:vapid.
@@ -1447,7 +1448,7 @@ async function pushRoute(request, env, url) {
   if (!b || typeof b !== "object") return json({ error: "Bad request" }, 400, cors);
   const subs = (await env.PLAYLISTS.get("push:subs", "json")) || {};
   const str = (x, n) => String(x == null ? "" : x).slice(0, n);
-  const prefs = (p) => ({ hit: !p || p.hit !== false, guard: !p || p.guard !== false, war: !p || p.war !== false });
+  const prefs = (p) => ({ hit: !p || p.hit !== false, guard: !p || p.guard !== false, war: !p || p.war !== false, cm: !p || p.cm !== false });
   const tz = (z) => { z = str(z, 60); try { new Intl.DateTimeFormat("en-US", { timeZone: z || "UTC" }); return z || "UTC"; } catch (e) { return "UTC"; } };
   const aidOk = (x) => /^\d{5,25}$/.test(String(x || "")), cidOk = (x) => /^[0-9a-f-]{36}$/i.test(String(x || ""));
   const save = () => env.PLAYLISTS.put("push:subs", JSON.stringify(subs));
@@ -1859,17 +1860,41 @@ async function warAlerts(env) {
     const sids = byClan[cid], cs = cur.clans[cid] = cur.clans[cid] || {}, w = myWar(cid);
     const wantWar = sids.filter((id) => subs[id].prefs.war);
     const tag0 = subs[sids[0]].tag || "your clan";
-    // New clan missions land on Mondays at 04:00 UTC; check then (and once to learn the current set).
-    const dt = new Date(now);
-    if (wantWar.length && (!cs.mh || (dt.getUTCDay() === 1 && dt.getUTCHours() >= 4 && dt.getUTCHours() < 10 && now - (cs.mAt || 0) > 25 * 60000))) {
+    // New clan missions land on Mondays at 04:00 UTC; check then (and once to learn the current set). Devices with
+    // Clan mission done on read them every run to catch each mission the clan finishes. The first read only learns
+    // which are done already; cs.md keeps the finished ids of the current set so each one is alerted once.
+    const dt = new Date(now), wantCm = sids.filter((id) => subs[id].prefs.cm !== false);
+    const monday = dt.getUTCDay() === 1 && dt.getUTCHours() >= 4 && dt.getUTCHours() < 10 && now - (cs.mAt || 0) > 25 * 60000;
+    const learn = wantWar.length && (!cs.mh || monday);
+    if (wantCm.length || learn) {
       try {
         const ms = ((await asJ("/clans/" + encodeURIComponent(cid) + "/missions?size=20")).content || []).filter((m) => m && m.name);
         const mh = ms.map((m) => m.id).sort().join(",");
-        if (mh && cs.mh && mh !== cs.mh) {
+        if (wantWar.length && mh && cs.mh && mh !== cs.mh) {
           const names = ms.map((m) => m.name);
           wantWar.forEach((id) => add(id, { k: "war", i: "missions", t: "New " + (subs[id].tag || tag0) + " missions", b: names.slice(0, 4).join(", ") + (names.length > 4 ? " and " + (names.length - 4) + " more" : "") + ".", tag: "ps-missions", v: "1" }));
         }
-        if (mh) cs.mh = mh; cs.mAt = now;
+        const doneNow = ms.filter((m) => String(m.status || "").toLowerCase() === "completed" || !!m.completedAt);
+        const fresh = !Array.isArray(cs.md) ? [] : doneNow.filter((m) => cs.md.indexOf(String(m.id)) < 0 && (!m.completedAt || now - Date.parse(m.completedAt) < 6 * 3600000));
+        if (fresh.length && wantCm.length) {
+          // What it paid: standing only during a season, and whether each device's player helped.
+          let live = false; const helped = {};
+          try { live = ((await asJ("/clans/seasons")).content || []).some((x) => Date.parse(x.startsAt) <= now && now < Date.parse(x.endsAt)); } catch (e) {}
+          for (const m of fresh) {
+            try { helped[m.id] = ((await asJ("/clans/" + encodeURIComponent(cid) + "/missions/" + encodeURIComponent(m.id) + "/contributors?size=50")).content || []).filter((x) => x && x.player && x.player.id != null).map((x) => String(x.player.id)); } catch (e) {}
+          }
+          fresh.forEach((m) => wantCm.forEach((id) => {
+            const h = helped[m.id], me = h ? h.indexOf(subs[id].aid) >= 0 : null;
+            add(id, { k: "cm", i: "trophy", t: (subs[id].tag || tag0) + " cleared " + m.name, v: "1",
+              b: "+" + num(+m.clanXpReward || 70) + " clan XP" + (live ? ", +100 standing" : "") + " and " + num(+m.xpReward || 150) + " XP to everyone who helped" +
+                (me === true ? ", you included" : me === false ? ". You didn't add to this one" : "") + ". " + doneNow.length + " of " + ms.length + " clan missions done this week.",
+              // A per-member card mission shares its tag with the You side's card alert, so that one replaces this one.
+              tag: m.perMember ? "ps-you-card" : "ps-cm-" + m.id });
+          }));
+        }
+        cs.md = doneNow.map((m) => String(m.id));
+        // mAt only paces the Monday check, so the every-run read leaves push:cur unwritten when nothing changed.
+        if (mh) cs.mh = mh; if (learn) cs.mAt = now;
       } catch (e) {}
     }
     if (!w) { if (cs.war && cs.phase !== "ended") cs.phase = "gone"; continue; }
