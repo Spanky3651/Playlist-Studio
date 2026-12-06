@@ -526,6 +526,10 @@ button.si-pl:hover{border-color:var(--blue);color:#fff;}
 .song-name{font-size:17px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .song-name .subname{color:var(--muted-2);font-weight:400;font-size:14px;}
 .song-mapper{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono);margin-top:1px;}
+.song-artist{font-size:14px;font-weight:600;color:#c9d1dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;}
+.song-mapby{display:flex;align-items:center;gap:5px;margin-top:6px;}
+.song-mapby svg{width:12px;height:12px;flex:none;opacity:.75;}
+.song-mapby span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .song-tags{display:flex;gap:6px;align-items:center;flex-shrink:0;}
 .tag{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:20px;font-family:var(--mono);white-space:nowrap;border:1px solid var(--border-2);color:var(--muted);}
 .tag-star{color:var(--amber);border-color:rgba(255,194,61,.4);background:rgba(255,194,61,.08);}
@@ -1271,6 +1275,9 @@ button[hidden],.filebtn[hidden]{display:none !important;}
   .song-list .song-row .song-cover{grid-column:1;grid-row:1/3;width:54px;height:54px;border-radius:9px;}
   .song-list .song-row .song-name{grid-column:2;grid-row:1;align-self:end;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;font-size:16.5px;}
   .song-list .song-row .song-mapper{grid-column:2;grid-row:2;align-self:start;margin-top:2px;}
+  .song-list .song-row .song-artist{grid-column:2;grid-row:2;align-self:start;}
+  .song-list .song-row .song-mapper.song-mapby{grid-column:1/-1;grid-row:4;margin-top:10px;}
+  .song-list .song-row:has(.song-mapby) .rcards{grid-row:5;}
   .song-list .song-row .rbadges{grid-row:3;margin-top:10px;gap:6px;}
   .song-list .song-row .song-ttl{display:contents;}
   .song-list .song-row .rcards{grid-row:4;margin-top:10px;max-width:none;}
@@ -1754,6 +1761,8 @@ body.sd-lock .toast.show{z-index:950}
   body.dense .rbadges{flex-basis:100%;margin-top:3px;gap:4px;}
   body.dense .rb{padding:1px 6px;}
   body.dense .song-ttl{display:flex;align-items:baseline;column-gap:9px;min-width:0;max-width:100%;}
+  body.dense .song-artist{margin-top:0;min-width:0;flex:0 1 auto;}
+  body.dense .song-mapby{flex-basis:100%;margin-top:3px;}
   body.dense .song-row.bk .row-link{display:none;}   /* "Open on BeatLeader" is in the row's ... menu */
 }
 /* Song stats (Oct 25 2026): facts line + Your best / At target cards. Wide lists put the cards in a column on the right,
@@ -3708,7 +3717,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-06T12:24Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-06T12:34Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -6252,7 +6261,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
     } else if (textSort(key)) {
       // A to Z (or Z to A), every difficulty of a song together, hardest first.
-      var tx = function (e) { return String((key === 'artist' ? e.author || e.artist : e.songName) || '').trim().toLowerCase(); };
+      var tx = function (e) { return String((key === 'artist' ? songArtist(e) : e.songName) || '').trim().toLowerCase(); };
       var dir = f.order === 'desc' ? -1 : 1;
       out.sort(function (a, b) {
         var c = tx(a).localeCompare(tx(b), undefined, { numeric: true, sensitivity: 'base' });
@@ -6880,9 +6889,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var m = document.getElementById('rpModal'); if (!m) return;
     m.hidden = true; m.querySelector('.rp-frame').innerHTML = ''; document.body.classList.remove('rp-open');
   }
+  // Search results (Dec 6 2026, option B): the artist sits under the title and the mapper gets its own "Mapped by"
+  // line under the facts. Your Playlist rows, and results with no artist, keep the mapper under the title.
+  var PEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+  function songArtist(e) { return String(e.artist || e.author || '').trim(); }
   function infoBlock(e, inResults, extra) {
+    var art = inResults ? songArtist(e) : '';
     return '<div class="song-info"><div class="song-ttl"><div class="song-name">' + esc(e.songName) + (e.subName ? ' <span class="subname">' + esc(e.subName) + '</span>' : '') +
-      '</div><div class="song-mapper">' + esc(e.mapper) + '</div></div><div class="rbadges">' + (extra || '') + badges(e) + (inResults && eggBomb(e) ? eggBombHtml() : '') + '</div>' + statCards(e) +
+      '</div>' + (art ? '<div class="song-artist">' + esc(art) + '</div>' : '<div class="song-mapper">' + esc(e.mapper) + '</div>') + '</div><div class="rbadges">' + (extra || '') + badges(e) + (inResults && eggBomb(e) ? eggBombHtml() : '') + '</div>' +
+      (art && e.mapper ? '<div class="song-mapper song-mapby">' + PEN_SVG + '<span>Mapped by ' + esc(e.mapper) + '</span></div>' : '') + statCards(e) +
       (inResults && state.viewMode === 'clan' ? (e._clan ? clanBlock(e) : e._asc ? ascBlock(e) : '') : '') + '</div>';
   }
   // The ≈pp estimate only means something once you know pp: show it with a profile connected,
