@@ -19,3 +19,13 @@ id = "39d6ff54b4664bcfaba148b9fe9bbd36"   # playlist-studio-hosted
 # War and mission alerts: every 5 minutes the Worker checks each subscribed clan's AccSaber war and each player's missions, and sends web push alerts.
 [triggers]
 crons = ["*/5 * * * *"]
+
+# Instant mission check (Matt only): msploit-attempts calls the Rush entrypoint after a cleared run, and one
+# RushDO per player checks AccSaber a few times over the next minutes. See "Instant mission check" in relay-worker.js.
+[[durable_objects.bindings]]
+name = "RUSH"
+class_name = "RushDO"
+
+[[migrations]]
+tag = "rush-v1"
+new_sqlite_classes = ["RushDO"]

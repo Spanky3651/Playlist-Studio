@@ -1,3 +1,5 @@
+import { DurableObject, WorkerEntrypoint } from "cloudflare:workers";
+
 const RELAY_HOSTS = ["api.beatleader.com", "api.beatsaver.com", "scoresaber.com"];
 const WRITE_ORIGINS = ["https://spanky3651.github.io"];
 const MAX_BYTES = 2000000;
@@ -1824,8 +1826,9 @@ async function adminCron(env) {
   for (const [kind, m] of out) await adminPush(env, kind, m);
 }
 
-// Every 5 minutes: what changed in each subscribed clan's war since the last run.
-async function warAlerts(env) {
+// Every 5 minutes: what changed in each subscribed clan's war since the last run. opt.cid runs just that clan
+// (the instant check after a song) and leaves the other clans' state alone.
+async function warAlerts(env, opt = {}) {
   if (!env.PLAYLISTS) return;
   const subs = (await env.PLAYLISTS.get("push:subs", "json")) || {};
   const ids = Object.keys(subs); if (!ids.length) return;
@@ -1856,7 +1859,7 @@ async function warAlerts(env) {
   const out = {}, add = (id, m) => { (out[id] = out[id] || []).push(m); };
   const byClan = {}; ids.forEach((id) => { if (subs[id].cid) (byClan[subs[id].cid] = byClan[subs[id].cid] || []).push(id); });
   const keepWars = {};
-  for (const cid of Object.keys(byClan)) {
+  for (const cid of Object.keys(byClan).filter((c) => !opt.cid || c === opt.cid)) {
     const sids = byClan[cid], cs = cur.clans[cid] = cur.clans[cid] || {}, w = myWar(cid);
     const wantWar = sids.filter((id) => subs[id].prefs.war);
     const tag0 = subs[sids[0]].tag || "your clan";
@@ -1969,11 +1972,13 @@ async function warAlerts(env) {
     }
     cs.war = w.id; cs.phase = p;
   }
-  Object.keys(cur.wars).forEach((k) => { if (!keepWars[k]) delete cur.wars[k]; });
-  Object.keys(cur.subs).forEach((k) => { if (!subs[k]) delete cur.subs[k]; });
+  if (!opt.cid) {
+    Object.keys(cur.wars).forEach((k) => { if (!keepWars[k]) delete cur.wars[k]; });
+    Object.keys(cur.subs).forEach((k) => { if (!subs[k]) delete cur.subs[k]; });
+  }
   // No quiet hours: alerts go out right away. Anything still held from before goes out with the next one, as one alert.
   const gone = [], v = await pushVapid(env), jwts = {};
-  for (const id of ids) {
+  for (const id of opt.cid ? byClan[opt.cid] || [] : ids) {
     const s = subs[id], ss = cur.subs[id] = cur.subs[id] || {};
     let msgs = out[id] || [];
     if (ss.q && ss.q.length) {
@@ -2080,7 +2085,9 @@ async function youMissions(env, aid) {
   return out;
 }
 
-async function youAlerts(env) {
+// opt (the instant check after a song): aid runs just that player, force opens their missions even with no new
+// score (plays that only count toward playtime), and out gets fresh (new scores seen) and cid (their clan).
+async function youAlerts(env, opt = {}) {
   if (!env.PLAYLISTS || !env.ASA_ALERT_KEY) return;
   const subs = (await env.PLAYLISTS.get("push:subs", "json")) || {};
   const st = (await env.PLAYLISTS.get("push:you", "json")) || {};
@@ -2088,14 +2095,15 @@ async function youAlerts(env) {
   const before = JSON.stringify(st), now = Date.now();
   const byAid = {};
   Object.keys(subs).forEach((id) => { const s = subs[id]; if (s && s.aid && s.you && s.you.on) (byAid[s.aid] = byAid[s.aid] || []).push(id); });
-  if (!st.sweep || now - st.sweep > 3600000) {
+  if (!opt.aid && (!st.sweep || now - st.sweep > 3600000)) {
     st.sweep = now;
     try { const l = await env.PLAYLISTS.list({ prefix: "asx:" }); for (const k of l.keys) if (!byAid[k.name.slice(4)]) await env.PLAYLISTS.delete(k.name); } catch (e) {}
     Object.keys(st.p).forEach((a) => { if (!byAid[a]) delete st.p[a]; });
     Object.keys(st.d).forEach((id) => { if (!subs[id] || !subs[id].you) delete st.d[id]; });
     Object.keys(st.c).forEach((c) => { if (now - (st.c[c].t || 0) > 86400000) delete st.c[c]; });
   }
-  let aids = Object.keys(byAid);
+  let aids = opt.aid ? (byAid[opt.aid] ? [opt.aid] : []) : Object.keys(byAid);
+  if (opt.out && opt.aid) opt.out.cid = (byAid[opt.aid] || []).map((id) => subs[id].cid).filter(Boolean)[0] || "";
   if (aids.length > YOU_MAX) { const o = (st.rr || 0) % aids.length; aids = aids.slice(o).concat(aids.slice(0, o)).slice(0, YOU_MAX); st.rr = o + YOU_MAX; }
   const pubJ = async (p) => { const r = await fetch(PUSH_AS + p, { headers: { Accept: "application/json" } }); if (!r.ok) throw new Error("accsaber " + r.status); return r.json(); };
   const list = (j) => Array.isArray(j) ? j : (j && j.content) || [];
@@ -2124,7 +2132,7 @@ async function youAlerts(env) {
   aids.forEach((a) => { const P = st.p[a]; if (P && P.card && P.card.open && byAid[a].some((id) => subs[id].you.p.card && subs[id].cid)) byAid[a].forEach((id) => { if (subs[id].cid) clanOf[a] = subs[id].cid; }); });
   for (const cid of Object.keys(Object.values(clanOf).reduce((o, c) => { o[c] = 1; return o; }, {}))) {
     const C = st.c[cid] = st.c[cid] || {};
-    if (C.t && now - C.t < 30 * 60000) continue;
+    if (C.t && now - C.t < (opt.aid ? 45000 : 30 * 60000)) continue;
     try { C.done = list(await pubJ("/clans/" + encodeURIComponent(cid) + "/missions?size=20")).filter((m) => m && done(m)).map((m) => String(m.id)); C.t = now; } catch (e) {}
   }
   async function one(aid) {
@@ -2136,6 +2144,7 @@ async function youAlerts(env) {
       if (P.seen) fresh = sc.filter((x) => P.seen.indexOf(key(x)) < 0);
       P.seen = sc.map(key).concat((P.seen || []).filter((k) => !sc.some((x) => key(x) === k))).slice(0, 20);
     } catch (e) { return; }
+    if (opt.out) opt.out.fresh = (opt.out.fresh || 0) + fresh.length;
     const due = [];
     ids.forEach((id) => {
       const y = subs[id].you, d = st.d[id] = st.d[id] || {}, L = localOf(id); if (!L) return;
@@ -2153,7 +2162,7 @@ async function youAlerts(env) {
         }
       } catch (e) {}
     }
-    if (!fresh.length && !due.length && !cleared && P.since) return;
+    if (!fresh.length && !due.length && !cleared && P.since && !opt.force) return;
     let ms;
     try { ms = await youMissions(env, aid); } catch (e) { return; }
     if (!ms) { dead.push(aid); return; }
@@ -2242,6 +2251,65 @@ async function youAlerts(env) {
     for (const a of left) await youDrop(env, cur, a);
   }
   if (JSON.stringify(st) !== before) await env.PLAYLISTS.put("push:you", JSON.stringify(st));
+}
+
+// ---------------------------------------------------------------- Instant mission check (Matt only)
+// MSploit Toolkit posts every run to msploit-attempts the moment the song ends. For a cleared run AccSaber could
+// rank, that Worker calls Rush.ping here through a service binding (a named entrypoint, so it isn't on the public
+// URL). One Durable Object per player then checks their missions, and their clan's missions, at RUSH_AT seconds
+// after the song, stopping RUSH_AFTER seconds after AccSaber shows the new score. A new song restarts the
+// schedule. The 5-minute cron stays the backup for everyone; the sent lists in push:you and push:cur keep the two
+// from alerting twice. Each song's delay (song end to AccSaber showing the score) goes in push:rushlog (last 50),
+// to tune RUSH_AT: npx wrangler kv key get push:rushlog --binding PLAYLISTS --remote
+const RUSH_AT = [15, 35, 60, 100, 180, 300];
+const RUSH_AFTER = 20;
+
+export class Rush extends WorkerEntrypoint {
+  async ping(p) {
+    const aid = String((p && p.aid) || "");
+    if (!/^\d{5,20}$/.test(aid) || !this.env.RUSH) return { ok: false };
+    const stub = this.env.RUSH.get(this.env.RUSH.idFromName(aid));
+    await stub.start(aid, String((p && p.song) || "").slice(0, 120));
+    return { ok: true };
+  }
+}
+
+export class RushDO extends DurableObject {
+  async start(aid, song) {
+    const now = Date.now();
+    await this.ctx.storage.put("r", { aid, song, end: now, seen: 0, clanAt: 0 });
+    await this.ctx.storage.setAlarm(now + RUSH_AT[0] * 1000);
+  }
+  async alarm() {
+    const r = await this.ctx.storage.get("r"); if (!r) return;
+    let now = Date.now();
+    // Stay out of the cron's first 40 seconds so the two don't write push:you and push:cur at the same time.
+    const into = now % 300000;
+    if (into < 40000) { await this.ctx.storage.setAlarm(now - into + 40000); return; }
+    const out = {};
+    try { await youAlerts(this.env, { aid: r.aid, force: true, out }); } catch (e) {}
+    if (out.cid && now - (r.clanAt || 0) >= 45000) { r.clanAt = now; try { await warAlerts(this.env, { cid: out.cid }); } catch (e) {} }
+    now = Date.now();
+    if (r.seen) return this.finish(r, (r.seen - r.end) / 1000);
+    if (out.fresh) {
+      r.seen = now;
+      await this.ctx.storage.put("r", r);
+      await this.ctx.storage.setAlarm(now + RUSH_AFTER * 1000);
+      return;
+    }
+    const at = RUSH_AT.map((s) => r.end + s * 1000).find((t) => t > now + 2000);
+    if (!at) return this.finish(r, null);
+    await this.ctx.storage.put("r", r);
+    await this.ctx.storage.setAlarm(at);
+  }
+  async finish(r, delay) {
+    await this.ctx.storage.deleteAll();
+    try {
+      const log = (await this.env.PLAYLISTS.get("push:rushlog", "json")) || [];
+      log.unshift({ at: new Date(r.end).toISOString(), song: r.song, delay: delay == null ? null : Math.round(delay) });
+      await this.env.PLAYLISTS.put("push:rushlog", JSON.stringify(log.slice(0, 50)));
+    } catch (e) {}
+  }
 }
 
 // ---------------------------------------------------------------- Ko-fi (webhook in, Studio Stats out)
