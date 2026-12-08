@@ -3718,7 +3718,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-06T12:44Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-08T00:59Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -5658,7 +5658,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var bsRef = detectBsrRef(el.fSearch.value);
     if (bsRef && bsRef.explicit) { track('bsr-hop'); return searchBeatSaverOnce(null, 'code'); }   // a BSR code is a BeatSaver map
     track('search-beatleader');
-    autoBandForSearch();
     defaultOrderForSearch();
     fxSlashGo();
     var f = getFilters(); state.fetching = true; state.pinnedRelay = null;
@@ -11533,11 +11532,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 
   // ---- level-aware star band ------------------------------------------------
-  // The default 0-15 band sorted high to low opens on maps most players can't touch.
-  // Searches start at the player's level instead: their comfort-to-stretch band when a
-  // profile is connected, else 4-7. state.bandAuto stays true until the player sets a
-  // band themselves, so the PP Optimizer keeps auto-centering and Build from my plays
-  // still shows every play.
+  // The star band starts cleared (0-15) and Studio never moves it on its own. My level and
+  // the other level chips set a band only when tapped. state.bandAuto stays true until the
+  // player sets a band themselves, so the PP Optimizer keeps auto-centering and Build from
+  // my plays still shows every play.
   function comfortBand() {
     if (!state.player || !state.scores) return null;
     var arr = [], k, idx = state.playIndex || {};
@@ -11567,27 +11565,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     me.hidden = !cb;
     if (cb) me.textContent = 'My level ' + cb.lo.toFixed(1) + '-' + cb.hi.toFixed(1) + '★';
   }
-  // Quietly move an untouched band to the player's level (profile connect, page load).
+  // Profile connect, page load: refresh the My level chip. An untouched band stays (or goes back to) 0-15,
+  // which also clears a level band an older version set on its own and saved with the filters.
   function applyAutoBandQuiet() {
     updateLevelUI();
     if (state.bandAuto === false) return;
-    var cb = comfortBand(); if (!cb) return;
-    setBand(cb.lo, cb.hi, true, 'me');
+    if (num(el.starMinNum, 0) <= 0 && num(el.starMaxNum, 15) >= 15) return;
+    setBand(0, 15, true, null);
     if (state.raw.length) applyClientFilters();
-  }
-  // Right before a BeatLeader search: never open on the full 0-15 band by accident.
-  function autoBandForSearch() {
-    if (state.source !== 'beatleader' || state.bandAuto === false || (el.fType.value !== 'ranked' && el.fType.value !== 'all')) return;
-    var lo = num(el.starMinNum, 0), hi = num(el.starMaxNum, 15), cb = comfortBand();
-    if (cb) {
-      if (Math.abs(cb.lo - lo) > 0.05 || Math.abs(cb.hi - hi) > 0.05) {
-        setBand(cb.lo, cb.hi, true, 'me'); track('level-auto-me');
-        toast('Searching your level: ' + cb.lo.toFixed(1) + ' to ' + cb.hi.toFixed(1) + '★, based on your top plays. Pick another level in Star Rating any time.', 'ok');
-      }
-    } else if (lo <= 0 && hi >= 15) {
-      setBand(4, 7, true, '4-7'); track('level-auto-default'); state.newbieOffer = true;
-      toast('Starting at 4 to 7★, easiest first. Pick your level in Star Rating, or connect your profile and Studio picks it for you.', 'ok');
-    }
   }
   // Without a profile, list the easiest maps first so a new player's first search isn't a wall of
   // near-7★ maps. A sort the player picked themselves is always kept.
@@ -11922,8 +11907,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   // ---- filters survive a refresh (Dec 2026) --------------------------------------
   // Every filter is saved as it changes and put back on load. Only a manual reset clears it: the Reset button, Clear
-  // search, the empty results' reset, Ctrl+Shift+X and the logo triple tap (all go through resetFilters). A star band
-  // Studio picked from your level stays automatic, and a BSR link's one-off search isn't kept.
+  // search, the empty results' reset, Ctrl+Shift+X and the logo triple tap (all go through resetFilters). An untouched
+  // star band stays at 0-15, and a BSR link's one-off search isn't kept.
   var FILT_KEY = 'playlistStudio.filters.v1', filt = { sig: '', t: 0, on: false };
   function filtCapture() {
     var f = captureFilters();
@@ -11951,7 +11936,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       filtSel(el.bsSort, f.bsSort, 'Rating'); state.bsSortTouched = !!f.bsSortTouched; el.bsCurated.checked = !!f.bsCurated; el.bsNoAuto.checked = !!f.bsNoAuto;
       el.tagCustom.value = f.tagCustom || ''; filtSel(el.rankInline, f.rankView, 'all');
       if (el.collapseSongs) el.collapseSongs.checked = !!f.collapse; if (el.hideInPlaylist) el.hideInPlaylist.checked = !!f.hideAdded;
-      // A band you set yourself (0-15 included) stays put; an automatic one is set from your level again by applyAutoBandQuiet.
+      // A band you set yourself (0-15 included) stays put; an untouched one goes back to 0-15 in applyAutoBandQuiet.
       state.bandAuto = f.bandAuto !== false; if (!state.bandAuto && f.lvl) markLvl(String(f.lvl));
     } catch (e) {}
   }
