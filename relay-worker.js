@@ -2162,7 +2162,7 @@ async function youAlerts(env, opt = {}) {
         }
       } catch (e) {}
     }
-    if (!fresh.length && !due.length && !cleared && P.since && !opt.force) return;
+    if (!fresh.length && !due.length && !cleared && !(P.pend && P.pend.length) && P.since && !opt.force) return;
     let ms;
     try { ms = await youMissions(env, aid); } catch (e) { return; }
     if (!ms) { dead.push(aid); return; }
@@ -2171,18 +2171,27 @@ async function youAlerts(env, opt = {}) {
     const card = mine.filter(isCard)[0] || null;
     if (P.since) {
       // Finished since the last look (each one alerted once).
-      const sent = P.sent || [];
-      const fin = mine.filter((x) => done(x) && sent.indexOf(String(x.id)) < 0 && (x.completedAt ? Date.parse(x.completedAt) > P.since - 120000 : P.open && P.open.indexOf(String(x.id)) >= 0));
+      // A finish only counts as alerted once a push service takes the alert (see took below). Until then it waits
+      // in P.pend and every run, cron or instant check, sends it again, for up to 12 hours.
+      const sent = P.sent || [], pend = (P.pend || []).filter((q) => now - q.at < 43200000);
+      const isPend = (x) => pend.some((q) => q.id === String(x.id));
+      const fin = mine.filter((x) => done(x) && sent.indexOf(String(x.id)) < 0 && (isPend(x) || (x.completedAt ? Date.parse(x.completedAt) > P.since - 120000 : P.open && P.open.indexOf(String(x.id)) >= 0)));
+      P.pend = pend.filter((q) => fin.some((x) => String(x.id) === q.id));
       if (fin.length) {
-        P.sent = fin.map((x) => String(x.id)).concat(sent).slice(0, 40);
+        fin.forEach((x) => { if (!isPend(x)) P.pend.push({ id: String(x.id), at: now }); });
+        const want = {};
         ids.forEach((id) => {
-          const p = subs[id].you.p, l = fin.filter((x) => isCard(x) ? p.card : p.done); if (!l.length) return;
+          const p = subs[id].you.p, l = fin.filter((x) => isCard(x) ? p.card : p.done);
+          l.forEach((x) => { want[String(x.id)] = 1; }); if (!l.length) return;
+          const lids = l.map((x) => String(x.id));
           const xp = xpOf(l), left = open.length;
           const nm = (x) => isCard(x) ? "Your clan card" : x.name || "A mission";
           const tail = left ? " " + left + " open mission" + (left === 1 ? "" : "s") + " left." : " That's all your missions for now.";
-          if (l.length === 1) add(id, { i: "trophy", t: nm(l[0]) + " done" + (xp ? " · +" + num(xp) + " XP" : ""), b: (isCard(l[0]) ? (l[0].name || "Clan mission") + ": " + num(tgt(l[0])) + " of " + num(tgt(l[0])) + " new scores." : String(l[0].description || l[0].name || "")) + tail, tag: "ps-you-done", ttl: 43200 });
-          else add(id, { i: "trophy", t: l.length + " missions done" + (xp ? " · +" + num(xp) + " XP" : ""), b: names(l.map((x) => nm(x) + xpTxt(x))) + "." + tail, tag: "ps-you-done", ttl: 43200 });
+          if (l.length === 1) add(id, { i: "trophy", t: nm(l[0]) + " done" + (xp ? " · +" + num(xp) + " XP" : ""), b: (isCard(l[0]) ? (l[0].name || "Clan mission") + ": " + num(tgt(l[0])) + " of " + num(tgt(l[0])) + " new scores." : String(l[0].description || l[0].name || "")) + tail, tag: "ps-you-done", ttl: 43200, _aid: aid, _fin: lids });
+          else add(id, { i: "trophy", t: l.length + " missions done" + (xp ? " · +" + num(xp) + " XP" : ""), b: names(l.map((x) => nm(x) + xpTxt(x))) + "." + tail, tag: "ps-you-done", ttl: 43200, _aid: aid, _fin: lids });
         });
+        // Finishes no device wants an alert for count as done right away.
+        fin.map((x) => String(x.id)).filter((f) => !want[f]).forEach((f) => { P.pend = P.pend.filter((q) => q.id !== f); P.sent = [f].concat(P.sent || []).slice(0, 40); });
       }
       // A score within 0.5% of a snipe or accuracy mission's target on that same map.
       if (fresh.length) {
@@ -2235,14 +2244,28 @@ async function youAlerts(env, opt = {}) {
       add(id, { i: "warn", t: "Mission alerts stopped", b: "AccSaber no longer lets Studio read your missions. Open the alerts card in Studio's AccSaber view to turn them back on.", tag: "ps-you-lost", ttl: 604800 });
     });
   }
-  const gone = [], v = Object.keys(out).length ? await pushVapid(env) : null, jwts = {};
+  // Every send is logged to push:sendlog (newest first, last 50): where it ran, the alert's tag, the push
+  // service's status and any error. Read it with: npx wrangler kv key get push:sendlog --binding PLAYLISTS --remote
+  const gone = [], log = [], took = {}, v = Object.keys(out).length ? await pushVapid(env) : null, jwts = {};
   for (const id of Object.keys(out)) {
     const s = (now2 && now2[id]) || subs[id]; if (!s) continue;
     for (const m of out[id]) {
-      const ttl = m.ttl; delete m.ttl;
-      let code = 0; try { code = await pushSend(v, s, m, ttl, jwts); } catch (e) {}
+      const ttl = m.ttl, fa = m._aid, ff = m._fin; delete m.ttl; delete m._aid; delete m._fin;
+      let code = 0, err = "";
+      try { code = await pushSend(v, s, m, ttl, jwts); } catch (e) { err = String((e && e.message) || e).slice(0, 160); }
+      log.push({ at: new Date().toISOString(), via: opt.aid ? "rush" : "cron", dev: id.slice(0, 8), tag: m.tag || "", code, err });
+      if (ff && code >= 200 && code < 300) ff.forEach((f) => { (took[fa] = took[fa] || {})[f] = 1; });
       if (code === 404 || code === 410) { gone.push(id); break; }
     }
+  }
+  Object.keys(took).forEach((a) => {
+    const P = st.p[a]; if (!P) return;
+    const ok = Object.keys(took[a]);
+    P.pend = (P.pend || []).filter((q) => ok.indexOf(q.id) < 0);
+    P.sent = ok.filter((f) => (P.sent || []).indexOf(f) < 0).concat(P.sent || []).slice(0, 40);
+  });
+  if (log.length) {
+    try { const old = (await env.PLAYLISTS.get("push:sendlog", "json")) || []; await env.PLAYLISTS.put("push:sendlog", JSON.stringify(log.reverse().concat(old).slice(0, 50))); } catch (e) {}
   }
   if (dead.length || gone.length) {
     const cur = now2 || ((await env.PLAYLISTS.get("push:subs", "json")) || {}), left = [];
