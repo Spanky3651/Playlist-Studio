@@ -2863,7 +2863,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
           </div>
                     <div class="pc-foot" id="pcFoot"><button class="pc-link" id="ssSyncBtn" type="button" title="Pull your ScoreSaber scores so the played and FC filters cover both leaderboards. After the first pull, Sync scores keeps them up to date.">+ ScoreSaber plays</button><span class="ss-state" id="ssState" hidden></span></div>
           <div class="divider"></div>
-          <div class="field" id="playStatusField" hidden><label class="field-label">Your play status <span class="info" data-tip="Filter results by your BeatLeader history. Near-miss FC = you've played it, didn't full-combo, but were close (few misses and a high would-be FC accuracy).">i</span></label>
+          <div class="field" id="playStatusField" hidden><label class="field-label">Your play status <span class="info" data-tip="Filter results by your BeatLeader history. Near-miss FC = you've played it, didn't full-combo, but were close (at most 2 misses and bad cuts combined, and a high would-be FC accuracy).">i</span></label>
             <select id="playStatus">
               <option value="any" selected>Any</option>
               <option value="unplayed">Not played yet</option>
@@ -2885,7 +2885,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
         <div class="field"><label class="field-label" for="fSearch">Song / keyword <span class="info bs-only" data-tip="Searches BeatSaver by title/artist/mapper (any language). Or paste a BSR code, a beatsaver.com/maps link, or a 40-char hash to fetch that exact map.">i</span></label>
           <input type="text" id="fSearch" placeholder="e.g. Elevator, camellia, or a BSR code" /></div>
         <!-- Mapper: one box with an Only / Hide switch. Names land as chips; the two hidden fields keep the comma lists the filters, saved searches and Reset already use. -->
-        <div class="field"><label class="field-label" for="fMapperAdd">Mapper <span class="info" data-tip="Type a mapper and press Enter. Only shows just their maps; Hide drops them (and 'Auto Lighter by …' style credits). Case doesn't matter. Tap × on a chip to remove it.">i</span></label>
+        <div class="field"><label class="field-label" for="fMapperAdd">Mapper <span class="info" data-tip="Type a mapper and press Enter. Only shows just their maps. Hide drops their maps, and also songs by an artist with that name (handy for an artist you never want), plus 'Auto Lighter by …' style credits. Case doesn't matter. Tap × on a chip to remove it.">i</span></label>
           <div class="mp-row"><input type="text" id="fMapperAdd" placeholder="Add a mapper" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-controls="mpAc" aria-expanded="false"><div class="mp-seg" role="group" aria-label="Show only or hide this mapper"><button type="button" data-mp="only" aria-pressed="true">Only</button><button type="button" data-mp="hide" aria-pressed="false">Hide</button></div></div>
           <div class="mp-ac" id="mpAc" role="listbox" aria-label="Mapper suggestions" hidden></div>
           <div class="mp-chips" id="mpChips" hidden></div>
@@ -3094,7 +3094,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
               <option value="desc">High → Low</option>
               <option value="asc" selected>Low → High</option>
             </select></div>
-          <div class="field scanf"><label class="field-label">Maps to scan <span class="info" data-tip="How many maps to pull before filtering in your browser. Higher = more thorough but slower - BeatLeader pages 100 at a time, BeatSaver 20. 2,500 is the default; drop to 300 for a quick pull.">i</span></label>
+          <div class="field scanf"><label class="field-label">Maps to scan <span class="info" data-tip="How many maps to pull before filtering in your browser. Higher = more thorough but slower - BeatLeader pages 100 at a time, BeatSaver 20. 1,000 is the default; drop to 300 for a quick pull.">i</span></label>
             <input type="number" id="fMaxScan" min="20" max="20000" step="20" value="1000" /></div>
         </div>
         <div class="scan-chips" id="scanChips">
@@ -3296,7 +3296,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
               <button type="button" class="play-chip" data-ps="played" title="Every map you've played">Any</button>
               <button type="button" class="play-chip" data-ps="fc" title="Only maps you've full-combo'd">FC'd</button>
               <button type="button" class="play-chip" data-ps="nofc" title="Played but not full-combo'd">Not FC</button>
-              <button type="button" class="play-chip" data-ps="nearfc" title="Played, no FC, but you were close">Near-FC</button>
+              <button type="button" class="play-chip" data-ps="nearfc" title="Played, no FC, but close: at most 2 misses and bad cuts combined">Near-FC</button>
               <button type="button" class="play-chip" data-ps="nf" title="Maps where your best BeatLeader score is a No Fail run: you failed and No Fail carried you to the end">No Fail</button>
             </div>
           </div>
@@ -3355,6 +3355,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
           <div class="rank-seg" id="rankSeg" role="group" aria-label="Show"><button type="button" data-rv="all">All maps</button><button type="button" data-rv="ranked">Ranked</button><button type="button" data-rv="unranked">Unranked</button></div>
         </div>
         <div class="newbie-hint" id="newbieHint" hidden><span class="nh-txt"><b>New to custom maps?</b> These start at 4★, easiest first. Most new players are happier starting lower.</span><button type="button" class="ghost sm" id="newbieEasier">Start easier: 0-4★</button><button type="button" class="newbie-x" id="newbieX" aria-label="Hide this tip" title="Hide this tip">×</button></div>
+        <div class="newbie-hint scan-cap" id="scanCap" role="status" hidden><span class="nh-txt" id="scanCapTxt"></span><button type="button" class="ghost sm" id="scanCapAll" hidden></button></div>
         <div class="panel-body list-body">
           <div class="song-list" id="resultList">
             <div class="empty">
@@ -3423,7 +3424,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
                 <button class="ghost sm" data-refine="keep" data-crit="unplayed" type="button">Keep unplayed</button>
                 <button class="ghost sm" data-refine="keep" data-crit="nearfc" type="button">Keep near-FC</button>
               </div>
-              <div class="field"><label class="field-label">Criteria <span class="info" data-tip="Pick a set of maps in your playlist, then Remove them or Keep only them. Near-miss FC = played, no full-combo, ≤3 misses and a would-be FC accuracy ≥90%. Star tools use each map's BeatLeader rating - run ↻ Fill data first if imported maps show no stars.">i</span></label>
+              <div class="field"><label class="field-label">Criteria <span class="info" data-tip="Pick a set of maps in your playlist, then Remove them or Keep only them. Near-miss FC = played, no full-combo, at most 2 misses and bad cuts combined, and a would-be FC accuracy ≥90%. Star tools use each map's BeatLeader rating - run ↻ Fill data first if imported maps show no stars.">i</span></label>
                 <select id="refineCrit">
                   <optgroup label="My play history">
                     <option value="played">Maps I've played</option>
@@ -3718,7 +3719,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-08T00:59Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-09T12:49Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -4775,6 +4776,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // Needed because diff-agnostic entries (BeatSaver one-per-map) have no difficultyName, so an
   // exact hash|diff|mode lookup never matches - which made "Not played yet" return maps the
   // player had actually cleared on every difficulty. Rebuilt lazily; invalidated on score changes.
+  // Near-FC (Dec 2026): no full combo, but at most 2 slips counting misses AND bad cuts, with a would-be FC
+  // accuracy of 90%+. It used to allow 3 misses and ignore bad cuts, which made it nearly the same list as Not FC.
+  function nearFc(v) { return !!v && !v.fc && ((v.m || 0) + (v.b || 0)) <= 2 && (v.fa || 0) >= 0.90; }
   function buildScoreHashIndex() {
     var idx = {}, s = state.scores || {};
     for (var k in s) {
@@ -4784,7 +4788,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!e) { e = idx[h] = { played: true, fc: false, near: false, nf: false, best: v, latestT: v.t || 0 }; }
       if (v.fc) e.fc = true;
       if (isNF(v)) e.nf = true;
-      if (!v.fc && v.m <= 3 && (v.fa || 0) >= 0.90) e.near = true;
+      if (nearFc(v)) e.near = true;
       if ((v.a || 0) > (e.best.a || 0)) e.best = v;
       if ((v.pp || 0) > ((e.bestPp && e.bestPp.pp) || 0)) e.bestPp = v;
       if ((v.t || 0) > e.latestT) e.latestT = v.t || 0;
@@ -4803,6 +4807,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return want.some(function (w) { return w === 'none' ? !l.length : l.indexOf(w) !== -1; });
   }
   function modCounts() {
+    // With results on screen, count the results (what a pick would show). With none yet, count the whole library.
+    var mv = state.modView;
+    if (mv) {
+      var cl = Object.assign({}, mv.list); (state.modSel || []).forEach(function (x) { if (x !== 'none' && cl[x] == null) cl[x] = 0; });
+      return { none: mv.none, view: true, list: Object.keys(cl).map(function (x) { return [x, cl[x]]; }).sort(function (a, b) { return b[1] - a[1]; }) };
+    }
     var c = {}, none = 0, s = state.scores || {};
     for (var k in s) if (s.hasOwnProperty(k) && s[k].src !== 'ss') { var l = String(s[k].md || '').split(',').filter(Boolean); if (!l.length) none++; l.forEach(function (x) { c[x] = (c[x] || 0) + 1; }); }
     return { none: none, list: Object.keys(c).map(function (x) { return [x, c[x]]; }).sort(function (a, b) { return b[1] - a[1]; }) };
@@ -4817,9 +4827,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function modMenuHtml() {
     var c = modCounts(), sel = state.modSel || [];
     var item = function (k, code, name, n) { var on = sel.indexOf(k) !== -1; return '<button type="button" class="ps-mi' + (on ? ' on' : '') + '" role="menuitemcheckbox" aria-checked="' + on + '" data-mod="' + esc(k) + '"><span class="md-ck">' + (on ? '\u2713' : '') + '</span><span class="md-code">' + esc(code) + '</span>' + esc(name) + '<span class="md-n">' + n.toLocaleString('en-US') + '</span></button>'; };
-    var h = '<div class="ps-h">Your best score used</div>' + item('none', '\u2014', 'No modifiers', c.none) +
+    var h = '<div class="ps-h">Your best score used' + (c.view ? ' (in these results)' : '') + '</div>' + item('none', '\u2014', 'No modifiers', c.none) +
       c.list.map(function (x) { return item(x[0], x[0], MOD_NAMES[x[0]] || x[0], x[1]); }).join('');
-    if (!c.list.length && !c.none) h += '<div class="ps-note">Sync your scores first.</div>';
+    if (!c.list.length && !c.none) h += '<div class="ps-note">' + (c.view ? 'None of these results has a score of yours.' : 'Sync your scores first.') + '</div>';
     return h + '<div class="ps-note">Pick more than one to see maps with any of them.' + (sel.length ? ' <button type="button" class="linklike" data-mod="clear">Clear</button>' : '') + '</div>';
   }
   function modPlace() {
@@ -4875,7 +4885,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!e || !e.hash) return null;
     if (e.difficultyName) {
       var sc = state.scores[e.hash.toLowerCase() + '|' + e.difficultyName + '|' + e.modeName];
-      return sc ? { played: true, fc: !!sc.fc, near: (!sc.fc && sc.m <= 3 && (sc.fa || 0) >= 0.90), nf: isNF(sc), acc: sc.a || 0, t: sc.t || 0, sc: sc } : null;
+      return sc ? { played: true, fc: !!sc.fc, near: nearFc(sc), nf: isNF(sc), acc: sc.a || 0, t: sc.t || 0, sc: sc } : null;
     }
     var mi = scoreHashIdx()[e.hash.toLowerCase()];
     return mi ? { played: true, fc: mi.fc, near: mi.near, nf: mi.nf, acc: (mi.best.a || 0), t: mi.latestT || 0, sc: mi.best } : null;
@@ -4943,6 +4953,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // BeatLeader is still scanned hardest first, so flipping A/Z never changes which maps are fetched.
   var SORT_DEF = 'song';
   function textSort(k) { return k === 'song' || k === 'artist'; }
+  // A to Z ignores leading symbols ("- Divine Light", "!!!Chaos Time!!!", "(execute.)" sort under D, C and E).
+  function sortText(t) { t = String(t || '').trim(); var u; try { u = t.replace(/^[^\p{L}\p{N}]+/u, ''); } catch (e) { u = t.replace(/^[^A-Za-z0-9]+/, ''); } return u || t; }
   function sortDefault() { el.fSort.value = SORT_DEF; el.fOrder.value = 'asc'; }
   // Picking a sort of the other kind starts it in its natural direction: A to Z for text, high to low for numbers.
   function sortKindOrder(prev) { if (textSort(prev) !== textSort(el.fSort.value)) el.fOrder.value = textSort(el.fSort.value) ? 'asc' : 'desc'; }
@@ -4950,7 +4962,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var mapperTerms = el.fMapper.value.split(',').map(function (m) { return m.trim().toLowerCase(); }).filter(Boolean);
     var mapperExclude = el.fMapperExclude.value.split(',').map(function (m) { return m.trim().toLowerCase(); }).filter(Boolean);
     return {
-      type: el.fType.value, sort: el.fSort.value, order: el.fOrder.value, srvOrder: textSort(el.fSort.value) ? 'desc' : el.fOrder.value,
+      type: el.fType.value, sort: el.fSort.value, order: el.fOrder.value, srvOrder: el.fSort.value === 'stars' ? el.fOrder.value : 'desc',
       rankView: el.rankInline ? el.rankInline.value : 'all',
       maxScan: clamp(num(el.fMaxScan, 1000), 20, 20000),
       starMin: clamp(num(el.starMinNum, 0), 0, 15), starMax: clamp(num(el.starMaxNum, 15), 0, 15),
@@ -4983,11 +4995,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     Array.prototype.forEach.call(box.querySelectorAll('.tag-chip'), function (c) { var on = !!(m & +c.dataset.style); c.dataset.state = on ? '1' : '0'; c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     var n = document.getElementById('styleCount'); if (n) n.textContent = m ? Object.keys(STYLE_NAMES).filter(function (k) { return m & k; }).map(function (k) { return STYLE_NAMES[k]; }).join(' · ') : '';
   }
-  function buildUrl(page, f) {
+  function buildUrl(page, f, q) {
     var p = new URLSearchParams();
     p.set('page', page); p.set('count', PAGE_SIZE); p.set('sortBy', 'stars'); p.set('order', f.srvOrder); p.set('type', f.type);
     if (f.type !== 'unranked') { if (f.starMin > 0) p.set('stars_from', f.starMin); if (f.starMax < 15) p.set('stars_to', f.starMax); }
-    var serverSearch = f.search || (f.mapperTerms.length === 1 ? f.mapperTerms[0] : '');
+    var serverSearch = q || f.search || (f.mapperTerms.length === 1 ? f.mapperTerms[0] : '');
     if (serverSearch) p.set('search', serverSearch);
     if (f.modes.length === 1) p.set('mode', f.modes[0]);
     return API_BASE + '/leaderboards?' + p.toString();
@@ -5667,24 +5679,37 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     el.resultList.innerHTML = fetchLoaderHTML();
     el.counterMeta.textContent = 'Scanning BeatLeader…';
     if (isMobileView()) setMobileView('results');
-    var collected = [], page = 1;
-    function step() {
-      return fetchApi(buildUrl(page, f)).then(function (data) {
-        var items = (data && data.data) || [], total = (data && data.metadata && data.metadata.total) || 0;
-        var cap = Math.min(f.maxScan, total || f.maxScan);
-        items.forEach(function (it) { collected.push(normalize(it)); });
-        var pct = cap ? Math.max(8, Math.min(100, Math.round((collected.length / cap) * 100))) : 100;
-        el.barFill.style.width = pct + '%';
-        el.fetchProgressText.textContent = 'Scanned ' + collected.length + (total ? ' of ' + Math.min(cap, total) : '') + ' maps' + (state.pinnedRelay ? ' · relay ' + state.pinnedRelay.id : '') + '…';
-        el.topLoadFill.style.width = pct + '%';
-        var fc = document.getElementById('flCount'); if (fc) fc.textContent = collected.length.toLocaleString() + (total ? ' of ' + Math.min(cap, total).toLocaleString() : '') + ' maps' + (state.pinnedRelay ? ' · via relay' : '');
-        var fb = document.getElementById('flBar'); if (fb) fb.style.width = pct + '%';
-        var more = items.length === PAGE_SIZE;
-        if (collected.length < f.maxScan && more) { page++; return delay(state.pinnedRelay ? RELAY_DELAY_MS : PAGE_DELAY_MS).then(step); }
-      });
+    // "Scan all" from the scan-limit note is a one-off: the Maps to scan setting stays as it is.
+    var sigF = f; if (state.scanOnce) { f = Object.assign({}, f, { maxScan: state.scanOnce }); state.scanOnce = 0; }
+    // Two or more Only mappers (with no keyword): one BeatLeader search per mapper, merged, so each mapper's
+    // maps come back in full instead of only the ones that happen to sit in the hardest maps scanned.
+    var queries = (!f.search && f.mapperTerms.length > 1) ? uniqTerms(f.mapperTerms) : [null];
+    var collected = [], seenLb = {}, scanTotal = 0, capped = false, plan = 0;
+    function scanOne(q) {
+      var page = 1, got = 0, total = 0;
+      function step() {
+        return fetchApi(buildUrl(page, f, q)).then(function (data) {
+          var items = (data && data.data) || [], t = (data && data.metadata && data.metadata.total) || 0;
+          if (page === 1) { total = t; scanTotal += t; plan += Math.min(f.maxScan, t || f.maxScan); }
+          items.forEach(function (it) { var e = normalize(it); got++; var id = e.leaderboardId; if (id) { if (seenLb[id]) return; seenLb[id] = 1; } collected.push(e); });
+          var cap = plan || f.maxScan;
+          var pct = cap ? Math.max(8, Math.min(100, Math.round((collected.length / cap) * 100))) : 100;
+          el.barFill.style.width = pct + '%';
+          el.fetchProgressText.textContent = 'Scanned ' + collected.length + (plan ? ' of ' + plan : '') + ' maps' + (state.pinnedRelay ? ' · relay ' + state.pinnedRelay.id : '') + '…';
+          el.topLoadFill.style.width = pct + '%';
+          var fc = document.getElementById('flCount'); if (fc) fc.textContent = collected.length.toLocaleString() + (plan ? ' of ' + plan.toLocaleString() : '') + ' maps' + (state.pinnedRelay ? ' · via relay' : '');
+          var fb = document.getElementById('flBar'); if (fb) fb.style.width = pct + '%';
+          var more = items.length === PAGE_SIZE;
+          if (got < f.maxScan && more) { page++; return delay(state.pinnedRelay ? RELAY_DELAY_MS : PAGE_DELAY_MS).then(step); }
+          if (total ? got < total : more) capped = true;
+        });
+      }
+      return step();
     }
-    step().then(function () {
-        state.raw = collected; state.fetched = true; state.lastSig = serverSig(f); el.barFill.style.width = '100%';
+    queries.reduce(function (p, q) { return p.then(function () { return scanOne(q); }); }, Promise.resolve()).then(function () {
+        state.raw = collected; state.fetched = true; state.lastSig = serverSig(sigF); el.barFill.style.width = '100%';
+        state.scanInfo = { src: 'beatleader', sig: state.lastSig, got: collected.length, total: scanTotal, capped: capped, multi: queries.length > 1,
+          order: f.sort === 'stars' && f.srvOrder === 'asc' ? 'easiest' : 'hardest', max: sigF.maxScan, each: Math.ceil(f.maxScan / PAGE_SIZE) * PAGE_SIZE };
         if (!collected.length && bsRef) {
           // "555d0" alone could be a word, so BeatLeader went first; if it's a BeatSaver code, open it there
           fetchBsMap(bsRef).then(function (map) {
@@ -5716,11 +5741,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!f.search || (f.type !== 'ranked' && f.type !== 'all')) return;
     var words = kwWords(f.search); if (!words.length) return;
     var g = Object.assign({}, f, { search: '', mapperTerms: [], type: 'ranked' });
-    var ck = buildUrl(1, g);
-    var hit = function (e) { var h = kwHay(e); return words.every(function (w) { return w.length < 3 ? h.t.indexOf(' ' + w + ' ') !== -1 : (h.t.indexOf(w) !== -1 || h.flat.indexOf(w) !== -1); }); };
-    var all = kwSweepCache[ck] ? Promise.resolve(kwSweepCache[ck]) : fetchApi(ck).then(function (d0) {
+    var u1 = buildUrl(1, g), ck = u1 + '|' + f.maxScan;
+    var hit = function (e) { var h = kwHay(e); return words.every(function (w) { return w.length < 3 ? h.t.indexOf(' ' + w + ' ') !== -1 : (h.t.indexOf(w) !== -1 || kwFlat(h, w)); }); };
+    var all = kwSweepCache[ck] ? Promise.resolve(kwSweepCache[ck]) : fetchApi(u1).then(function (d0) {
       var out = ((d0 && d0.data) || []).map(normalize);
-      var total = (d0 && d0.metadata && d0.metadata.total) || 0, pages = Math.min(60, Math.ceil(total / PAGE_SIZE)), next = 2;
+      // The subtitle sweep stays inside Maps to scan, so a keyword search costs what the setting says (10 pages at 1,000).
+      var total = (d0 && d0.metadata && d0.metadata.total) || 0, pages = Math.min(60, Math.ceil(Math.min(total, f.maxScan) / PAGE_SIZE)), next = 2;
       function run() {
         if (next > pages) return Promise.resolve();
         var pg = next++;
@@ -5866,14 +5892,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function buildBeatSaverUrl(page, f, o) {
     var p = new URLSearchParams(); o = o || {};
-    var q = f.search || (f.mapperTerms.length === 1 ? f.mapperTerms[0] : '');
+    var q = o.q || f.search || (f.mapperTerms.length === 1 ? f.mapperTerms[0] : '');
     // A text query needs Relevance to actually match by song name (Latest just returns the newest
     // uploads and buries or drops name matches - non-Latin titles especially). No query → Relevance
     // returns a junk default set, so fall back to Latest there.
     var sort = el.bsSort.value || 'Rating';
     if (q) { if (sort === 'Latest' || (sort === 'Rating' && !state.bsSortTouched)) sort = 'Relevance'; }
     else if (sort === 'Relevance') sort = 'Latest';
-    p.set('sortOrder', sort);
+    p.set('sortOrder', sort); state.bsSortUsed = sort;
     // Do NOT send automapper=false: on BeatSaver that INCLUDES AI (Beat Sage) maps. The default already excludes them.
     // automapper=true adds them; sent only after the empty-search message's Show them button.
     if (o.withAuto) p.set('automapper', 'true');
@@ -5956,38 +5982,49 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (state.fetching) return;
     track('search-beatsaver');
     fxSlashGo();
-    var f = getFilters(); state.fetching = true;
+    var f = getFilters(); state.fetching = true; var userMax = f.maxScan;
+    if (state.scanOnce) { f = Object.assign({}, f, { maxScan: state.scanOnce }); state.scanOnce = 0; }
     [el.fetchBtn, el.fetchBtn2].forEach(function (b) { b.disabled = true; b.classList.add('is-fetching'); });
     el.fetchProgress.hidden = false; el.fetchProgressText.textContent = 'Searching BeatSaver…'; el.barFill.style.width = '8%';
     el.topLoadBar.classList.add('on'); el.topLoadFill.style.width = '8%';
     el.resultList.innerHTML = fetchLoaderHTML().replace('Scanning BeatLeader…', 'Searching BeatSaver…');
     el.counterMeta.textContent = 'Searching BeatSaver…';
     if (isMobileView()) setMobileView('results');
-    var collected = [], mapsSeen = 0, page = 0, capMaps = f.maxScan, total = null, totalPages = null, rateLimited = false, bsrMode = false;
+    var collected = [], mapsSeen = 0, capMaps = f.maxScan, total = null, rateLimited = false, bsrMode = false, capped = false, seenHash = {};
     var hop = state.bsHop; state.bsHop = null; state.emptyProbe = null; bsProbeTok++;
     var withAuto = !!state.bsAutoOnce; state.bsAutoOnce = false; state.bsLastAuto = withAuto;
-    function step() {
-      return fetch(buildBeatSaverUrl(page, f, withAuto ? { withAuto: true } : null)).then(function (r) {
-        if (r.status === 429) { rateLimited = true; return null; }   // stop paging, keep what we have
-        if (!r.ok) throw new Error('BeatSaver returned HTTP ' + r.status); return r.json();
-      }).then(function (data) {
-        if (!data) return;
-        var docs = (data && data.docs) || [], info = (data && data.info) || {};
-        if (total == null && typeof info.total === 'number') total = info.total;
-        if (totalPages == null && typeof info.pages === 'number') totalPages = info.pages;
-        docs.forEach(function (m) { mapsSeen++; var e = bsSearchMapToEntry(m); if (e) collected.push(e); });
-        var target = Math.min(capMaps, total != null ? total : capMaps);
-        var pct = target ? Math.max(8, Math.min(100, Math.round((mapsSeen / target) * 100))) : 100;
-        el.barFill.style.width = pct + '%'; el.topLoadFill.style.width = pct + '%';
-        var label = mapsSeen.toLocaleString() + (total != null ? ' of ' + Math.min(capMaps, total).toLocaleString() : '') + ' maps';
-        el.fetchProgressText.textContent = 'Scanned ' + label + '…';
-        var fc = document.getElementById('flCount'); if (fc) fc.textContent = label;
-        var fb = document.getElementById('flBar'); if (fb) fb.style.width = pct + '%';
-        // Keep paging until the API's last page (info.pages) - never rely on a fixed page size.
-        var morePages = totalPages != null ? (page + 1 < totalPages) : (docs.length > 0);
-        if (docs.length && morePages && mapsSeen < capMaps) { page++; return delay(120).then(step); }
-      });
+    // Two or more Only mappers (with no keyword): one BeatSaver search per mapper, merged.
+    var queries = (!f.search && f.mapperTerms.length > 1) ? uniqTerms(f.mapperTerms) : [null], plan = 0;
+    function scanOne(q) {
+      var page = 0, seen = 0, qTotal = null, totalPages = null;
+      function step() {
+        if (rateLimited) return Promise.resolve();
+        var o = withAuto ? { withAuto: true } : {}; if (q) o.q = q;
+        return fetch(buildBeatSaverUrl(page, f, o)).then(function (r) {
+          if (r.status === 429) { rateLimited = true; return null; }   // stop paging, keep what we have
+          if (!r.ok) throw new Error('BeatSaver returned HTTP ' + r.status); return r.json();
+        }).then(function (data) {
+          if (!data) return;
+          var docs = (data && data.docs) || [], info = (data && data.info) || {};
+          if (qTotal == null && typeof info.total === 'number') { qTotal = info.total; total = (total || 0) + qTotal; plan += Math.min(capMaps, qTotal); }
+          if (totalPages == null && typeof info.pages === 'number') totalPages = info.pages;
+          docs.forEach(function (m) { mapsSeen++; seen++; var e = bsSearchMapToEntry(m); if (!e) return; var h = e.hash.toLowerCase(); if (seenHash[h]) return; seenHash[h] = 1; collected.push(e); });
+          var target = plan || capMaps;
+          var pct = target ? Math.max(8, Math.min(100, Math.round((mapsSeen / target) * 100))) : 100;
+          el.barFill.style.width = pct + '%'; el.topLoadFill.style.width = pct + '%';
+          var label = mapsSeen.toLocaleString() + (plan ? ' of ' + plan.toLocaleString() : '') + ' maps';
+          el.fetchProgressText.textContent = 'Scanned ' + label + '…';
+          var fc = document.getElementById('flCount'); if (fc) fc.textContent = label;
+          var fb = document.getElementById('flBar'); if (fb) fb.style.width = pct + '%';
+          // Keep paging until the API's last page (info.pages) - never rely on a fixed page size.
+          var morePages = totalPages != null ? (page + 1 < totalPages) : (docs.length > 0);
+          if (docs.length && morePages && seen < capMaps) { page++; return delay(120).then(step); }
+          if (docs.length && morePages) capped = true;
+        });
+      }
+      return step();
     }
+    function scanAll() { return queries.reduce(function (p, q) { return p.then(function () { return scanOne(q); }); }, Promise.resolve()); }
     function lookup(tok) {
       bsrMode = true; el.fetchProgressText.textContent = tok.vals ? 'Looking up maps…' : 'Looking up map…';
       var one = function (t) {
@@ -6001,9 +6038,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var ref = detectBsrRef(f.search);
     var run = (ref && ref.explicit)
       ? lookup(ref)                                                   // explicit link/hash/!code → resolve that one map
-      : step().then(function () { if (!collected.length && ref) return lookup(ref); }); // bare code → text search, fall back to code lookup
+      : scanAll().then(function () { if (!collected.length && ref) return lookup(ref); }); // bare code → text search, fall back to code lookup
     run.then(function () {
       state.raw = collected; state.fetched = true; state.lastSig = 'bs'; state.bsAgeFetched = f.bsAge; state.bsrLookup = bsrMode; el.barFill.style.width = '100%';
+      state.scanInfo = bsrMode ? null : { src: 'beatsaver', sig: 'bs', got: mapsSeen, total: total || 0, capped: capped, multi: queries.length > 1,
+        order: state.bsSortUsed || el.bsSort.value || 'Rating', max: userMax, each: capMaps };
       if (rateLimited && !collected.length) { setStatus('Rate-limited', 'err'); toast('BeatSaver rate-limited the search before any maps came back - wait a moment and Search again.', 'warn'); }
       else if (!collected.length) { setStatus('No maps found', 'err'); if (bsrMode) toast('No BeatSaver map matched that code or link - double-check it.', 'warn'); else emptyProbe(f); }
       else if (rateLimited) { setStatus('Loaded ' + mapsSeen + ' maps (rate-limited)', 'on'); toast('Loaded ' + mapsSeen + ' of ' + (total || '?') + ' maps, then BeatSaver rate-limited - search again to pull the rest.', 'warn'); }
@@ -6077,25 +6116,38 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function kwHay(s) {
     var h = kwCache && kwCache.get(s);
     if (!h) {
-      var t = kwNorm(s.songName + ' ' + s.subName + ' ' + s.author + ' ' + s.mapper);
-      h = { t: ' ' + t + ' ', flat: t.replace(/ /g, ''), w: t ? t.split(' ') : [] };
+      var t = kwNorm(s.songName + ' ' + s.subName + ' ' + s.author + ' ' + s.mapper), w = t ? t.split(' ') : [];
+      // flat = the words run together, with where each word starts and ends, so "8 bit" finds "8bit" and back again.
+      var bs = {}, be = {}, at = 0; w.forEach(function (x) { bs[at] = 1; at += x.length; be[at] = 1; });
+      h = { t: ' ' + t + ' ', flat: t.replace(/ /g, ''), bs: bs, be: be, w: w };
       if (kwCache) kwCache.set(s, h);
     }
     return h;
+  }
+  // A run-together match has to start and end on whole words: "dont" must not match "paiD ON Time".
+  function kwFlat(h, w) {
+    for (var i = h.flat.indexOf(w); i !== -1; i = h.flat.indexOf(w, i + 1)) if (h.bs[i] && h.be[i + w.length]) return true;
+    return false;
   }
   function kwMatch(s, words) {
     if (!words.length) return true;
     var h = kwHay(s);
     return words.every(function (w) {
-      if (h.t.indexOf(w) !== -1 || h.flat.indexOf(w) !== -1) return true;
+      if (h.t.indexOf(w) !== -1 || kwFlat(h, w)) return true;
       if (w.length < 4) return false;
       var max = w.length >= 8 ? 2 : 1;
       return h.w.some(function (x) { return kwEdits(w, x, max) <= max || (x.length > w.length && kwEdits(w, x.slice(0, w.length), max) <= max); });
     });
   }
+  // A BeatSaver row's diff count only counts the game modes picked in Mode (OneSaber alone: its OneSaber diffs).
+  function shownDiffCount(e) {
+    var ms = state.modeSel, d = e.dcByMode;
+    if (!d || !ms || !ms.length) return e.diffCount;
+    var n = 0; ms.forEach(function (m) { n += d[m] || 0; }); return n || e.diffCount;
+  }
   function applyClientFilters() {
     syncRecencyControl();
-    var f = getFilters();
+    var f = getFilters(); state.modeSel = f.modes;
     var nowSec = Date.now() / 1000;
     var recencyDays = { '1w': 7, '1m': 31, '3m': 92, '6m': 183, '1y': 366 };
     var overDays = { 'o3m': 90, 'o6m': 180, 'o1y': 365, 'o2y': 730 };
@@ -6105,7 +6157,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var exact = state.source === 'beatsaver' && state.bsrLookup;
     // Oct 25 2026: count every Your plays chip in one pass. The play status is checked last, so the counts
     // are "what each chip would show" with every other filter applied.
-    var psWant = f.playStatus, pc = { any: 0, unplayed: 0, played: 0, fc: 0, nofc: 0, nearfc: 0, nf: 0 };
+    var psWant = f.playStatus, pc = { any: 0, unplayed: 0, played: 0, fc: 0, nofc: 0, nearfc: 0, nf: 0 }, mc = { none: 0, list: {} };
+    // Does a play pass the Your plays switch? (the same test as the end of keepRow)
+    var psOk = function (pq) { return psWant === 'any' || (psWant === 'unplayed' ? !pq : psWant === 'played' ? !!pq : psWant === 'fc' ? !!(pq && pq.fc)
+      : psWant === 'nofc' ? !!(pq && !pq.fc) : psWant === 'nearfc' ? !!(pq && pq.near && !pq.fc) : psWant === 'nf' ? !!(pq && pq.nf) : true); };
     var favDev = lqFavDev(), favOnly = !!(state.favOnly && favDev);
     var modWant = state.player && state.modSel && state.modSel.length ? state.modSel : null;
     f.playStatus = 'any';
@@ -6119,7 +6174,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         // Uploaded-within window (drop maps with no known date when a window is set).
         if (ageCutoff != null) { if (!s.uploaded) return false; if ((nowSec - s.uploaded) / 86400 > ageCutoff) return false; }
       }
-      if (state.source === 'beatleader' && s.stars > 0 && !(state.bandAuto !== false && (state.viewMode === 'plays' || state.viewMode === 'versus' || state.viewMode === 'clan')) && (s.stars < f.starMin || s.stars > f.starMax)) return false;
+      if (state.source === 'beatleader' && s.stars > 0 && !(state.bandAuto !== false && (state.viewMode === 'plays' || state.viewMode === 'versus' || state.viewMode === 'clan')) && (s.stars < f.starMin || (f.starMax < 15 && s.stars > f.starMax))) return false;
       if (state.viewMode === 'accsaber' && state.asCat && state.asCat !== 'all' && s.asCat !== state.asCat) return false;
       if (state.source === 'beatleader' && f.rankView && f.rankView !== 'all' && !(state.viewMode === 'clan' && clan.kind === 'as')) {
         var isRanked = s.stars > 0 && !s.qual;
@@ -6184,12 +6239,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if (f.mapperExclude.some(function (t) { return mapperNameIn(exHay, t); })) return false;
       }
       if (favOnly && !lqIsFav(favDev, s.hash)) return false;
+      // Modifier menu counts: what each pick would show here, with every other filter (Your plays included) applied.
+      if (counting && state.player && !exact) {
+        var pmc = playInfo(s);
+        if (pmc && pmc.sc && pmc.sc.src !== 'ss' && psOk(pmc)) {
+          var mlc = String(pmc.sc.md || '').split(',').filter(Boolean);
+          if (!mlc.length) mc.none++; mlc.forEach(function (x) { mc.list[x] = (mc.list[x] || 0) + 1; });
+        }
+      }
       if (modWant && !exact) { var pmd = playInfo(s); if (!pmd || pmd.sc.src === 'ss' || !modMatch(pmd.sc.md, modWant)) return false; }
       if (state.player && !exact) {
         var pq = playInfo(s);
         if (counting) { pc.any++; if (!pq) pc.unplayed++; else { pc.played++; if (pq.fc) pc.fc++; else { pc.nofc++; if (pq.near) pc.nearfc++; } if (pq.nf) pc.nf++; } }
-        return psWant === 'any' || (psWant === 'unplayed' ? !pq : psWant === 'played' ? !!pq : psWant === 'fc' ? !!(pq && pq.fc)
-          : psWant === 'nofc' ? !!(pq && !pq.fc) : psWant === 'nearfc' ? !!(pq && pq.near && !pq.fc) : psWant === 'nf' ? !!(pq && pq.nf) : true);
+        return psOk(pq);
       }
       return true;
     }
@@ -6233,6 +6295,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       state.emptyWhy = why;
     }
     f.playStatus = psWant; state.playCounts = state.player && !exact ? pc : null;
+    state.modView = state.player && !exact && state.raw.length && state.viewMode !== 'clan' ? mc : null;
     state.favCount = favDev ? (favOnly ? out.length : out.filter(function (x) { return lqIsFav(favDev, x.hash); }).length) : null;
     var key = f.sort;
     var isMy = key === 'myAcc' || key === 'myRank' || key === 'myDate' || key === 'improve';
@@ -6261,11 +6324,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
     } else if (textSort(key)) {
       // A to Z (or Z to A), every difficulty of a song together, hardest first.
-      var tx = function (e) { return String((key === 'artist' ? songArtist(e) : e.songName) || '').trim().toLowerCase(); };
+      var tx = function (e) { return sortText((key === 'artist' ? songArtist(e) : e.songName) || '').toLowerCase(); };
       var dir = f.order === 'desc' ? -1 : 1;
       out.sort(function (a, b) {
         var c = tx(a).localeCompare(tx(b), undefined, { numeric: true, sensitivity: 'base' });
-        if (!c && key === 'artist') c = String(a.songName || '').localeCompare(String(b.songName || ''), undefined, { numeric: true, sensitivity: 'base' });
+        if (!c && key === 'artist') c = sortText(a.songName).localeCompare(sortText(b.songName), undefined, { numeric: true, sensitivity: 'base' });
         if (!c) c = String(a.hash || '').localeCompare(String(b.hash || ''));
         return c ? c * dir : (b.stars || 0) - (a.stars || 0);
       });
@@ -6298,9 +6361,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // BeatSaver: the last search only pulled maps inside its Uploaded window, so a wider window needs a new search.
     if (state.source === 'beatsaver' && state.raw.length > 0 && state.lastSig === 'bs' && !state.bsrLookup && state.bsAgeFetched &&
         (BS_AGE_DAYS[gf.bsAge] || Infinity) > (BS_AGE_DAYS[state.bsAgeFetched] || Infinity)) stale = true;
+    // A narrower window only filters what the last search pulled. When that search hit Maps to scan, the newer maps
+    // past the limit were never fetched (camellia: 4 maps in place vs 51 from a fresh search), so search again.
+    if (state.source === 'beatsaver' && state.raw.length > 0 && state.lastSig === 'bs' && !state.bsrLookup && state.bsAgeFetched &&
+        gf.bsAge !== state.bsAgeFetched && state.scanInfo && state.scanInfo.src === 'beatsaver' && state.scanInfo.capped) stale = true;
     el.staleHint.hidden = !stale;
     el.fetchBtn.classList.toggle('stale', stale);
     el.fetchBtn2.classList.toggle('stale', stale);
+    renderScanCap();
   }
 
   // ---- basket ---------------------------------------------------------------
@@ -6654,7 +6722,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       } else if (k === 'stars' && !(x.stars > 0 && y.stars > 0)) {
         c = (x.stars > 0 ? 0 : 1) - (y.stars > 0 ? 0 : 1);          // unranked maps go last either way
         if (!c) c = d * ((x.nps || 0) - (y.nps || 0));
-      } else if (txt) c = d * String(x[k] || '').localeCompare(String(y[k] || ''), undefined, { sensitivity: 'base', numeric: true });
+      } else if (txt) c = d * sortText(x[k]).localeCompare(sortText(y[k]), undefined, { sensitivity: 'base', numeric: true });
       else c = d * ((x[k] || 0) - (y[k] || 0));
       return c || a.i - b.i;
     }).map(function (o) { return o.e; });
@@ -6808,7 +6876,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var DIFF_CLS = { Easy: 'easy', Normal: 'normal', Hard: 'hard', Expert: 'expert', ExpertPlus: 'ep' };
   function badges(e) {
     var b = [], dn = e.difficultyName;
-    b.push('<span class="rb rb-diff' + (dn && DIFF_CLS[dn] ? ' dc dc-' + DIFF_CLS[dn] : '') + '">' + esc(dn ? (dn === 'ExpertPlus' ? 'Expert+' : dn) : (e.diffCount ? e.diffCount + (e.diffCount === 1 ? ' diff' : ' diffs') : 'All diffs')) + '</span>');
+    b.push('<span class="rb rb-diff' + (dn && DIFF_CLS[dn] ? ' dc dc-' + DIFF_CLS[dn] : '') + '">' + esc(dn ? (dn === 'ExpertPlus' ? 'Expert+' : dn) : (shownDiffCount(e) ? shownDiffCount(e) + (shownDiffCount(e) === 1 ? ' diff' : ' diffs') : 'All diffs')) + '</span>');
     if (e.stars > 0) b.push('<span class="rf-star">' + e.stars.toFixed(2) + '★</span>');
     else if (e.asCat) b.push('<span class="rb rb-as" title="AccSaber ' + esc(AS_LABEL[e.asCat] || e.asCat) + ' · complexity ' + (+e.complexity || 0).toFixed(1) + '">AS ' + esc(AS_LABEL[e.asCat] || e.asCat) + ' ' + (+e.complexity || 0).toFixed(1) + '</span>');
     else if (e.ssStars > 0) b.push('<span class="rb rb-ss" title="ScoreSaber star rating (not on BeatLeader\'s ranked list)">SS ' + e.ssStars.toFixed(2) + '★</span>');
@@ -6969,7 +7037,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var box = document.getElementById('mpChips'); if (!box) return;
     var inc = mpList(el.fMapper), exc = mpList(el.fMapperExclude);
     box.innerHTML = inc.map(function (n) { return '<span class="mp-chip inc">Only <b>' + esc(n) + '</b><button type="button" data-mpx="inc" data-n="' + esc(n) + '" aria-label="Remove ' + esc(n) + '">×</button></span>'; }).join('') +
-      exc.map(function (n) { return '<span class="mp-chip exc">Hide <b>' + esc(n) + '</b><button type="button" data-mpx="exc" data-n="' + esc(n) + '" aria-label="Stop hiding ' + esc(n) + '">×</button></span>'; }).join('');
+      exc.map(function (n) { return '<span class="mp-chip exc" title="Hides maps by this mapper and songs by an artist with this name">Hide <b>' + esc(n) + '</b><button type="button" data-mpx="exc" data-n="' + esc(n) + '" aria-label="Stop hiding ' + esc(n) + '">×</button></span>'; }).join('');
     box.hidden = !inc.length && !exc.length;
     renderMapperChips.sig = el.fMapper.value + '|' + el.fMapperExclude.value;
   }
@@ -7172,6 +7240,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var chid = document.getElementById('cbHidden');
     if (chid && state.viewMode === 'clan') { var nh = state.raw.length - state.filtered.length; chid.hidden = nh <= 0; chid.textContent = nh > 0 ? nh + (nh === 1 ? ' map is' : ' maps are') + ' hidden by your filters (for example the Mode chips in Ranked Status & Sort).' : ''; }
     renderNewbieHint();
+    renderScanCap();
     renderResultCount(rows, avail);
     state.resRows = rows.length; if (state.lq) lqAddToRender();   // the adds-to picker only shows once there are results
     document.body.classList.toggle('has-results', !!(rows.length || state.raw.length));
@@ -11521,10 +11590,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     el.starBandFill.style.left = (lo / 15 * 100) + '%'; el.starBandFill.style.right = ((15 - hi) / 15 * 100) + '%';
     el.starRangeLabel.textContent = lo.toFixed(1) + '★ – ' + hi.toFixed(1) + '★';
   }
-  function setStar(side, value) {
+  function setStar(side, value, swap) {
     var lo = clamp(num(el.starMinNum, 0), 0, 15), hi = clamp(num(el.starMaxNum, 15), 0, 15);
     value = clamp(value, 0, 15);
-    if (side === 'min') lo = Math.min(value, hi); else hi = Math.max(value, lo);
+    // Typing past the other end swaps them (8 then 6 gives 6-8), instead of squeezing the band to one value.
+    // The sliders still stop at the other thumb.
+    if (!swap) { if (side === 'min') lo = Math.min(value, hi); else hi = Math.max(value, lo); }
+    else if (side === 'min') { if (value > hi) { lo = hi; hi = value; } else lo = value; }
+    else { if (value < lo) { hi = lo; lo = value; } else hi = value; }
     el.starMinNum.value = lo.toFixed(1); el.starMaxNum.value = hi.toFixed(1);
     state.bandAuto = false; markLvl(null);
     refreshStarUI(); applyClientFilters();
@@ -11579,6 +11652,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function defaultOrderForSearch() {
     if (state.sortTouched || el.fSort.value !== 'stars') return;
     el.fOrder.value = state.player ? 'desc' : 'asc';
+  }
+  // Scan-limit note (Dec 2026): when Maps to scan stopped a search before the site ran out of matches, say so and
+  // offer a one-off full scan. Before this a default search (0-15, Song name) silently showed only the 1,000 hardest
+  // ranked maps (9.7 stars and up) and capped bands dropped their easiest maps with no word.
+  var SCAN_ALL_MAX = { beatleader: 20000, beatsaver: 5000 };
+  function uniqTerms(l) { var seen = {}; return l.filter(function (t) { if (seen[t]) return false; seen[t] = 1; return true; }); }
+  function renderScanCap() {
+    var box = document.getElementById('scanCap'); if (!box) return;
+    var si = state.scanInfo, src = state.source;
+    var on = !!(si && si.capped && si.src === src && state.raw.length && state.viewMode === 'search' && state.lastSig === si.sig);
+    // Search filters changed since that search: the stale hint covers it, and Scan all would run a different search.
+    if (on && src === 'beatleader' && serverSig(getFilters()) !== si.sig) on = false;
+    if (on && src === 'beatsaver' && el.staleHint && !el.staleHint.hidden) on = false;
+    box.hidden = !on; if (!on) return;
+    var n = function (x) { return Math.round(x).toLocaleString('en-US'); }, txt, btn = document.getElementById('scanCapAll');
+    if (si.multi) txt = 'Some of these mappers have more than ' + n(si.each) + ' maps, so Studio got the ' + (src === 'beatleader' ? 'hardest ' : 'first ') + n(si.each) + ' of each.';
+    else if (src === 'beatleader') txt = 'Showing the <b>' + (el.fType.value === 'unranked' ? 'first' : si.order) + ' ' + n(si.got) + '</b> of <b>' + n(si.total) + '</b> matching maps (Maps to scan is ' + n(si.max) + ').';
+    else txt = 'Showing the first <b>' + n(si.got) + '</b> of <b>' + n(si.total) + '</b> matching maps in BeatSaver\'s ' + esc(si.order) + ' order (Maps to scan is ' + n(si.max) + ').';
+    var all = !si.multi && si.total > si.got && si.total <= SCAN_ALL_MAX[src];
+    document.getElementById('scanCapTxt').innerHTML = txt + (all ? '' : ' Narrow the search or raise <b>Maps to scan</b> to see more.');
+    btn.hidden = !all; if (all) btn.textContent = 'Scan all ' + n(si.total);
+  }
+  function setupScanCap() {
+    var btn = document.getElementById('scanCapAll'); if (!btn) return;
+    btn.addEventListener('click', function () {
+      var si = state.scanInfo; if (!si || state.fetching) return;
+      // Ask for the most a scan allows: paging stops at the site's real total, so this gets everything up to that cap.
+      state.scanOnce = SCAN_ALL_MAX[si.src] || 20000; track('scan-all'); runFetch();
+    });
   }
   var NEWBIE_KEY = 'playlistStudio.newbieHint.v1';
   function renderNewbieHint() {
@@ -16357,8 +16459,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // Normalize + clamp only on change (blur/Enter).
     el.starMinNum.addEventListener('input', function () { refreshStarUI(); applyClientFilters(); });
     el.starMaxNum.addEventListener('input', function () { refreshStarUI(); applyClientFilters(); });
-    el.starMinNum.addEventListener('change', function () { setStar('min', num(el.starMinNum, 0)); });
-    el.starMaxNum.addEventListener('change', function () { setStar('max', num(el.starMaxNum, 15)); });
+    el.starMinNum.addEventListener('change', function () { setStar('min', num(el.starMinNum, 0), true); });
+    el.starMaxNum.addEventListener('change', function () { setStar('max', num(el.starMaxNum, 15), true); });
 
     // cover
     buildCoverPickers();
@@ -16404,7 +16506,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     initCollapsibles();
 
     try { var s = localStorage.getItem(SRC_KEY); if (s === 'beatsaver' || s === 'beatleader') state.source = s; } catch (e) {}
-    bindSourceUI(); applySourceUI(); setupLevelChips(); setupForYou(); setupEggs(); setupQuestExport(); setupNewbieHint(); setupNewcomerLinks(); setupUndo(); setupLibraryBackup(); setupHosting(); setupLinkedQuest(); setupAccSaber(); setupGallery(); initLayoutV2();
+    bindSourceUI(); applySourceUI(); setupLevelChips(); setupForYou(); setupEggs(); setupQuestExport(); setupNewbieHint(); setupScanCap(); setupNewcomerLinks(); setupUndo(); setupLibraryBackup(); setupHosting(); setupLinkedQuest(); setupAccSaber(); setupGallery(); initLayoutV2();
     var ssb = document.getElementById('ssSyncBtn'); if (ssb) ssb.addEventListener('click', function () { ssSync(false); });
     initTooltips(); a11yLabels(); populatePresets(); populatePlaylists(); loadPlayerCache(); renderProfile(); el.fType.value = savedRankType(); el.fMaxScan.value = savedMaxScan(); filtRestore(); refreshStarUI(); applyAutoBandQuiet(); restoreSession(); bindSyncUI(); loadSyncCfg(); bindRefineUI(); updateCover(); renderAll(); setupFiltSave(); lqKeyFromLink(location.href); window.addEventListener('hashchange', function () { /* the installed app reuses its window, so a second share link only changes the #part */ if (/[#&]pl?=/.test(location.hash)) { appOpenLink(location.href); return; } lqKeyFromLink(location.href); }); checkShareOnLoad(); var forMap = checkBsrLinkOnLoad(); setTimeout(fixOldRatings, 5000); setTimeout(function () { autoSync(10 * 60000); }, 3000); updateScanHint(); setStatus('Ready', 'on'); if (!/[?&]stats=/.test(location.search) && !forMap) showWhatsNew(); introPlace(); firstVisitIntro(); bindStatsEvent(); setupAppLaunch(); mvRestore();
   }
