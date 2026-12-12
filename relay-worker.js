@@ -1430,13 +1430,16 @@ async function pushEncrypt(s, text) {
   return pushCat(head, asPub, ct);
 }
 // Sends one alert. Returns the push service's status: 201 delivered, 404/410 the device unsubscribed.
+// High urgency wakes a sleeping phone right away (Android holds normal ones while it dozes): war hits, and mission
+// alerts that happen while you play (done, near miss, clan card, level up). The 7 AM lineup and last call stay normal.
+function pushUrgent(msg) { return msg.k === "hit" || msg.k === "key" || (msg.k === "you" && !/^ps-you-(lineup|last)$/.test(msg.tag || "")); }
 async function pushSend(v, s, msg, ttl, jwts) {
   const aud = new URL(s.ep).origin;
   jwts = jwts || {};
   if (!jwts[aud]) jwts[aud] = await pushJwt(v, aud);
   const r = await fetch(s.ep, { method: "POST", body: await pushEncrypt(s, JSON.stringify(msg)), headers: {
     Authorization: "vapid t=" + jwts[aud] + ", k=" + v.pub, "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream",
-    TTL: String(ttl || 86400), Urgency: msg.k === "hit" || msg.k === "key" ? "high" : "normal" } });
+    TTL: String(ttl || 86400), Urgency: pushUrgent(msg) ? "high" : "normal" } });
   return r.status;
 }
 async function pushRoute(request, env, url) {
@@ -1508,7 +1511,10 @@ async function pushRoute(request, env, url) {
     if (b.tz) s.tz = tz(b.tz);
     await save(); return ok();
   }
-  const st = await pushSend(await pushVapid(env), s, { k: "test", i: "test", t: "Alerts are on", b: "This is what a Studio alert looks like. Studio checks AccSaber every 5 minutes.", tag: "ps-test", v: "1" }, 600);
+  // kind "done" sends a mission-done alert shaped exactly like the real one, to check those reach the device.
+  const st = b.kind === "done"
+    ? await pushSend(await pushVapid(env), s, { k: "you", v: "you", i: "trophy", t: "Test mission done · +62 XP", b: "This is what a finished mission looks like. Studio checks AccSaber after every song.", tag: "ps-you-done" }, 43200)
+    : await pushSend(await pushVapid(env), s, { k: "test", i: "test", t: "Alerts are on", b: "This is what a Studio alert looks like. Studio checks AccSaber every 5 minutes.", tag: "ps-test", v: "1" }, 600);
   if (st === 404 || st === 410) { delete subs[id]; await save(); return json({ error: "gone" }, 410, cors); }
   return json({ ok: st >= 200 && st < 300, status: st }, 200, cors);
 }
