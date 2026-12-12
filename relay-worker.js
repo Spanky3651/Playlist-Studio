@@ -1512,9 +1512,19 @@ async function pushRoute(request, env, url) {
     await save(); return ok();
   }
   // kind "done" sends a mission-done alert shaped exactly like the real one, to check those reach the device.
-  const st = b.kind === "done"
-    ? await pushSend(await pushVapid(env), s, { k: "you", v: "you", i: "trophy", t: "Test mission done · +62 XP", b: "This is what a finished mission looks like. Studio checks AccSaber after every song.", tag: "ps-you-done" }, 43200)
-    : await pushSend(await pushVapid(env), s, { k: "test", i: "test", t: "Alerts are on", b: "This is what a Studio alert looks like. Studio checks AccSaber every 5 minutes.", tag: "ps-test", v: "1" }, 600);
+  // Kinds t1 to t5 each change one thing from the plain test, to find what keeps mission alerts off a phone.
+  const plain = { k: "test", i: "test", t: "Alerts are on", b: "This is what a Studio alert looks like. Studio checks AccSaber every 5 minutes.", tag: "ps-test", v: "1" };
+  const doneB = "This is what a finished mission looks like. Studio checks AccSaber after every song.";
+  const tests = {
+    done: [{ k: "you", v: "you", i: "trophy", t: "Test mission done · +62 XP", b: doneB, tag: "ps-you-done" }, 43200],
+    t1: [Object.assign({}, plain, { i: "trophy", t: "Test 1: trophy picture", tag: "ps-test-1" }), 600],
+    t2: [Object.assign({}, plain, { i: "week", t: "Test 2: lineup picture", tag: "ps-test-2" }), 600],
+    t3: [Object.assign({}, plain, { t: "Test 3: mission tag", tag: "ps-you-done" }), 600],
+    t4: [Object.assign({}, plain, { k: "you", v: "you", t: "Test 4: mission type", tag: "ps-test-4" }), 43200],
+    t5: [Object.assign({}, plain, { t: "Test 5 · +62 XP", b: doneB, tag: "ps-test-5" }), 600],
+  };
+  const pick = tests[b.kind] || [plain, 600];
+  const st = await pushSend(await pushVapid(env), s, pick[0], pick[1]);
   if (st === 404 || st === 410) { delete subs[id]; await save(); return json({ error: "gone" }, 410, cors); }
   return json({ ok: st >= 200 && st < 300, status: st }, 200, cors);
 }
