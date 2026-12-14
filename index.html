@@ -2263,6 +2263,22 @@ a.kofi-support:hover{transform:translateY(-2px);border-color:#ff2740;box-shadow:
 .asm-who-more:hover{border-color:#414853;color:#fff;}
 .asm-not{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;border-top:1px solid var(--border);padding-top:10px;}
 .asm-not .lb{font:600 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.6px;white-space:nowrap;}
+/* AccSaber clan roster: one stat at a time, ranked with bars (Season XP first, like accsaber.com) */
+.asr-chips{display:flex;gap:6px;flex-wrap:wrap;}
+.asr-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:4px 28px;}
+.asr-r{display:grid;grid-template-columns:22px 30px minmax(0,1fr) minmax(80px,1.1fr) 70px;align-items:center;gap:10px;padding:5px 8px;margin:0 -8px;border-radius:9px;font-size:15px;color:#e9edf5;}
+.asr-r.me{background:rgba(30,107,255,.10);}
+.asr-r .k{font:600 13px var(--mono);color:#808a9b;}
+.asr-r .nm{min-width:0;font-weight:600;}
+.asr-r .nm>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.asr-r .nm em{font:700 11px var(--mono);font-style:normal;color:#4d8dff;margin-left:7px;letter-spacing:.5px;text-transform:uppercase;}
+.asr-r .nm small{display:block;font:500 12.5px var(--mono);color:#afb6c1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.asr-r .bar{height:7px;border-radius:4px;background:#0f1114;border:1px solid var(--border);overflow:hidden;}
+.asr-r .bar span{display:block;height:100%;background:var(--asc,#e8335a);}
+.asr-r b{font:700 18px var(--mono);color:#fff;text-align:right;white-space:nowrap;}
+.asr-dt{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;background:#4a515c;}
+.asr-dt.g{background:var(--green);box-shadow:0 0 6px var(--green);}.asr-dt.a{background:var(--amber);}
+@media (max-width:760px){.asr-l{grid-template-columns:1fr;}.asr-r{grid-template-columns:20px 30px minmax(0,1fr) 64px;}.asr-r .bar{grid-column:3/5;grid-row:2;}}
 .rb-nf{color:#ffc2cf !important;border-color:rgba(255,45,85,.55) !important;background:rgba(255,45,85,.1) !important;}
 .cb-link{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;font:600 13.5px var(--sans);border:1px solid var(--border);border-radius:8px;color:var(--text);text-decoration:none;white-space:nowrap;transition:all .14s ease;}
 .cb-link:hover{border-color:var(--blue);box-shadow:0 0 0 1px var(--border-glow),0 0 14px var(--border-glow);color:#fff;}
@@ -3719,7 +3735,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-09T12:49Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-14T01:03Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -15571,6 +15587,53 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     })).then(function () { if (!live()) return; asc.contrib = got; renderClanBar(); });
   }
   function ascIsMe(p) { return !!(p && asc.link && String(p.id) === String(asc.link.aid)); }
+  // ---- Clan roster (members list already loaded with the clan; no extra AccSaber calls) ----
+  var ASR_STATS = [['xp', 'Season XP'], ['skill', 'Skill'], ['str', 'Strength'], ['hits', 'Hits'], ['breaks', 'Breaks'], ['played', 'Last played']];
+  function asrAge(m) { var t = new Date(m.lastPlayedAt || 0).getTime(); return t > 0 ? Date.now() - t : Infinity; }
+  function asrAgo(ms) {
+    if (!isFinite(ms)) return 'never';
+    var mi = Math.max(0, Math.floor(ms / 60000)), h = Math.floor(mi / 60), d = Math.floor(h / 24);
+    return d ? d + 'd ago' : h ? h + 'h ago' : mi + 'm ago';
+  }
+  function asrVal(x, k) {
+    var m = x.membership || {};
+    return k === 'xp' ? +m.seasonPlayXp || 0 : k === 'skill' ? +m.skill || 0 : k === 'str' ? +m.strengthShare || 0 : k === 'hits' ? +m.seasonHits || 0 : k === 'breaks' ? +m.seasonBreaks || 0 : -asrAge(m);
+  }
+  function asrShow(x, k) {
+    var m = x.membership || {};
+    return k === 'xp' ? Math.round(+m.seasonPlayXp || 0).toLocaleString('en-US') : k === 'skill' ? (+m.skill || 0).toFixed(1) : k === 'str' ? ((+m.strengthShare || 0) * 100).toFixed(1) + '%' :
+      k === 'hits' ? String(+m.seasonHits || 0) : k === 'breaks' ? String(+m.seasonBreaks || 0) : (m.online ? 'now' : asrAgo(asrAge(m)).replace(' ago', ''));
+  }
+  function ascRoster(color) {
+    var list = (asc.members || []).filter(function (x) { return x && x.id != null && x.membership; });
+    if (!list.length) return '';
+    var k = asc.rsort || 'xp', WEEK = 7 * 86400000;
+    list.sort(function (a, b) { return asrVal(b, k) - asrVal(a, k) || String(a.name || '').localeCompare(String(b.name || '')); });
+    var vals = list.map(function (x) { return asrVal(x, k); }), mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
+    var active = list.filter(function (x) { return asrAge(x.membership) < WEEK || x.membership.online; }).length;
+    var quiet = list.filter(function (x) { return !(asrAge(x.membership) < WEEK) && !x.membership.online; });
+    var n = list.length, cut = asc.rAll ? n : 8, mine = -1;
+    list.forEach(function (x, i) { if (ascIsMe(x)) mine = i; });
+    function pct(v) {
+      if (k === 'played') { var age = -v; return isFinite(age) ? Math.max(0, 100 - age / (30 * 86400000) * 100) : 0; }
+      return mx > 0 ? Math.max(0, v / mx * 100) : 0;
+    }
+    function row(x, i) {
+      var m = x.membership, me = ascIsMe(x), age = asrAge(m), dot = m.online || age < 86400000 ? 'g' : age < WEEK ? 'a' : '';
+      var role = m.role ? m.role.charAt(0).toUpperCase() + m.role.slice(1) : 'Member';
+      return '<div class="asr-r' + (me ? ' me' : '') + '"><span class="k">' + (i + 1) + '</span>' + ascAv(x) +
+        '<span class="nm"><span>' + esc(x.name || '') + (me ? '<em>you</em>' : '') + '</span><small>' + esc(role) + ' &middot; <i class="asr-dt ' + dot + '"></i>' + (m.online ? 'online' : esc(asrAgo(age))) + '</small></span>' +
+        '<span class="bar"><span style="width:' + pct(asrVal(x, k)).toFixed(0) + '%"></span></span><b>' + esc(asrShow(x, k)) + '</b></div>';
+    }
+    var shown = list.slice(0, cut).map(function (x, i) { return row(x, i); });
+    if (mine >= cut) shown.push(row(list[mine], mine));
+    var h = '<div class="asm-who" style="--asc:' + esc(color) + '"><div class="asm-who-h"><b>Roster</b><span>' + n + (n === 1 ? ' member' : ' members') + ' &middot; ' + active + ' active this week</span></div>' +
+      '<div class="asr-chips">' + ASR_STATS.map(function (s) { return '<button type="button" class="play-chip' + (s[0] === k ? ' active' : '') + '" data-asr="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="asr-l">' + shown.join('') + '</div>';
+    if (n > 8) h += '<button type="button" class="asm-who-more" data-asr-all>' + (asc.rAll ? 'Show top 8' : 'Show all ' + n) + '</button>';
+    if (quiet.length) h += '<div class="asm-not"><span class="lb">Quiet 7+ days &middot; ' + quiet.length + '</span>' + ascStack(quiet, 12, 'xs', true) + '</div>';
+    return h + '</div>';
+  }
   function ascAv(p, cls) {
     var n = String((p && p.name) || '?'), ch = (n.match(/[A-Za-z0-9]/) || ['?'])[0].toUpperCase(), h = 0, i;
     for (i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 360;
@@ -15659,6 +15722,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (two) h += '<div class="asw-two">' + two + '</div>';
       if (!W || ph === 'ended') h += aswReady();
     }
+    h += ascRoster(color);
     var warMaps = aswHasMaps();
     if (asc.missions.length || warMaps) {
       h += '<div class="asm-grid" role="tablist" aria-label="War maps and this week\'s clan missions" style="--asc:' + esc(color) + '">' + (warMaps ? aswCard(asc.sel === -1) : '') + asc.missions.map(function (m, i) { return ascCard(m, i, i === asc.sel); }).join('') + '</div>';
@@ -15709,6 +15773,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var sb = e.target.closest('[data-asa-sub]'); if (sb) { var sid = sb.getAttribute('data-asa-sub'); if (asa.sub !== sid) { asa.sub = sid; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-own-picks'); ascRebuild(); } return; }
     var sw = e.target.closest('[data-asa-side]'); if (sw) { var sd = sw.getAttribute('data-asa-side') === 'clan' ? 'clan' : 'you'; if (sd !== asc.side) { asc.side = sd; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-side-' + sd); ascRebuild(); } return; }
     if (e.target.closest('[data-asm-all]')) { asc.whoAll = !asc.whoAll; renderClanBar(); return; }
+    var asrB = e.target.closest('[data-asr]'); if (asrB) { var rk = asrB.getAttribute('data-asr'); if (rk !== (asc.rsort || 'xp')) { asc.rsort = rk; track('asclan-roster-' + rk); renderClanBar(); } return; }
+    if (e.target.closest('[data-asr-all]')) { asc.rAll = !asc.rAll; renderClanBar(); return; }
     var t = e.target.closest('[data-asm]');
     if (t) {
       var i = +t.getAttribute('data-asm');
