@@ -2226,7 +2226,7 @@ a.kofi-support:hover{transform:translateY(-2px);border-color:#ff2740;box-shadow:
 .asm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;}
 .asm-card{display:flex;flex-direction:column;align-items:stretch;gap:7px;text-align:left;padding:12px 14px;border-radius:11px;background:var(--panel-2);border:1px solid var(--border-2);color:#cccdd0;font:inherit;cursor:pointer;min-width:0;}
 .asm-card:hover{border-color:#414853;}
-.asm-card[aria-selected="true"]{border-color:var(--asc,#e8335a);box-shadow:0 0 0 1px var(--asc,#e8335a) inset,0 0 16px rgba(232,51,90,.16);background:#0b0c0e;}
+.asm-card[aria-selected="true"]{border-color:var(--asc,#e8335a);box-shadow:0 0 0 1px var(--asc,#e8335a) inset;background:#0b0c0e;}
 .asm-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
 .asm-name{font-size:16px;font-weight:800;color:#fff;overflow-wrap:anywhere;}
 .asm-state{font:700 12px var(--mono);letter-spacing:.4px;color:#ffd56b;white-space:nowrap;}
@@ -2390,33 +2390,21 @@ button.ym-ib.on{border-color:var(--blue);background:rgba(47,140,255,.16);color:#
 .asw-tile b{display:block;font-size:20px;color:#fff;line-height:1.3;overflow-wrap:anywhere;}
 .asw-tile b.g{color:var(--green);} .asw-tile b.a{color:var(--amber);} .asw-tile b.r{color:var(--danger);}
 .asw-tile em{display:block;font-style:normal;font-size:13px;color:#afb6c1;}
-.asw-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;align-items:start;}
 .asw-card{border:1px solid var(--border-2);border-radius:12px;padding:11px 13px;background:#060708;min-width:0;}
 .asw-ch{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
 .asw-ch b{font-size:15.5px;color:#fff;} .asw-ch span{font-size:13px;color:#afb6c1;margin-left:auto;}
 .asw-note{margin:8px 0 0;font-size:13.5px;color:#cccdd0;line-height:1.5;}
 .asw-line{margin:0;font-size:14px;color:#cccdd0;} .asw-line b{color:#fff;margin-right:6px;}
 .asw-lines{display:flex;flex-direction:column;gap:4px;}
-.asw-ladder{display:flex;flex-direction:column;gap:3px;}
-.asw-lr{display:grid;grid-template-columns:30px 66px 1fr 64px;align-items:center;gap:8px;font-size:14px;padding:4px 6px;border-radius:7px;color:#cccdd0;}
-.asw-lr b{color:#fff;overflow:hidden;text-overflow:ellipsis;} .asw-lr .n{text-align:right;font-family:var(--mono);font-size:13px;}
-.asw-lr.me{background:rgba(232,51,90,.13);}
-.asw-bar{height:8px;border-radius:4px;background:#141619;overflow:hidden;} .asw-bar i{display:block;height:100%;background:#2f333c;}
-.asw-lr.me .asw-bar i{background:var(--asc,#e8335a);}
-.asw-wars{display:flex;flex-direction:column;gap:7px;}
-.asw-w{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;border:1px solid var(--border-2);border-radius:10px;padding:8px 11px;color:#cccdd0;text-decoration:none;font-size:14px;}
-.asw-w:hover{border-color:#414853;}
-.asw-w .s b{color:#fff;} .asw-w .s small{display:block;font-size:12.5px;color:#afb6c1;} .asw-w .r{text-align:right;}
-.asw-w .vs{font:600 12px var(--mono);color:var(--muted);text-align:center;}
 .asw-bl{color:#7fd3ff;} .asw-fallen{text-decoration:line-through;color:#ff8fa3;}
 .asw-stake{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 .asw-sk small{font-size:12.5px;color:#afb6c1;} .asw-sk .big{font-size:21px;font-weight:800;color:#fff;} .asw-sk .big small{font-weight:500;}
 .asw-pb{height:8px;border-radius:4px;background:#141619;overflow:hidden;margin:5px 0 3px;} .asw-pb.big{height:11px;}
-.asw-pb i{display:block;height:100%;} .asw-pb i.us{background:var(--asc,#e8335a);} .asw-pb i.them{background:#4a89c9;} .asw-pb i.g{background:var(--green);}
-.asw-k{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px;} .asw-k.us{background:var(--asc,#e8335a);} .asw-k.them{background:#4a89c9;}
+.asw-pb i{display:block;height:100%;} .asw-pb i.us{background:var(--asc,#e8335a);} .asw-pb i.them{background:#aab1bd;} .asw-pb i.g{background:var(--green);}
+.asw-k{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px;} .asw-k.us{background:var(--asc,#e8335a);} .asw-k.them{background:#aab1bd;}
 .asw-mom{display:flex;align-items:flex-end;gap:3px;height:60px;}
 .asw-mom span{flex:1;display:flex;align-items:flex-end;gap:1px;height:100%;}
-.asw-mom i{flex:1;display:block;border-radius:2px 2px 0 0;min-height:1px;} .asw-mom i.us{background:var(--asc,#e8335a);} .asw-mom i.them{background:#4a89c9;}
+.asw-mom i{flex:1;display:block;border-radius:2px 2px 0 0;min-height:1px;} .asw-mom i.us{background:var(--asc,#e8335a);} .asw-mom i.them{background:#aab1bd;}
 .asw-tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(250px,calc(50% - 4px))),1fr));gap:8px;}
 .asw-tg .asw-note{grid-column:1/-1;margin-top:2px;}
 .asw-t{border:1px solid var(--border-2);border-radius:9px;padding:8px 11px;font-size:14px;min-width:0;}
@@ -2449,7 +2437,7 @@ button.ym-ib.on{border-color:var(--blue);background:rgba(47,140,255,.16);color:#
 .awr-fi .w{min-width:0;color:#cccdd0;}.awr-fi .w b{font-weight:600;}.awr-fi .g b{color:#7ff0c6;}.awr-fi .r b{color:#ff9fb2;}
 .awr-fi .w small{display:block;color:var(--muted-2);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .awr-fi .d{font:700 13px var(--mono);color:#cccdd0;text-align:right;white-space:nowrap;}
-.awr-fi.me{background:linear-gradient(90deg,rgba(232,51,90,.10),transparent);}
+.awr-fi.me{background:linear-gradient(90deg,color-mix(in srgb,var(--asc,#e8335a) 12%,transparent),transparent);}
 .awr-brk{font:800 10.5px var(--mono);letter-spacing:.5px;border-radius:4px;padding:1px 5px;margin-left:6px;}
 .awr-brk.g{background:rgba(34,224,161,.15);color:#7ff0c6;}.awr-brk.r{background:rgba(255,77,109,.16);color:#ff9fb2;}
 .awr-more{display:block;width:100%;margin-top:8px;background:#08090a;border:1px solid var(--border-2);color:#cccdd0;font:600 13.5px var(--sans);border-radius:9px;padding:8px;min-height:0;box-shadow:none;text-transform:none;letter-spacing:0;}
@@ -2459,18 +2447,68 @@ button.ym-ib.on{border-color:var(--blue);background:rgba(47,140,255,.16);color:#
 .awr-m small{display:block;font-size:12px;color:var(--muted-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .awr-m .asw-pb{margin:0;}.awr-m .gn{font:700 12.5px var(--mono);text-align:right;color:#cccdd0;}
 .awr-m .bk{grid-column:2/4;text-align:right;font-size:12.5px;font-weight:600;color:#ff9fb2;white-space:nowrap;}
-.awr-m.me{background:rgba(232,51,90,.12);}.awr-m.down{opacity:.7;}.awr-m.hot b{color:#ffe08a;}
+.awr-m.me{background:color-mix(in srgb,var(--asc,#e8335a) 13%,transparent);}.awr-m.down{opacity:.7;}.awr-m.hot b{color:#ffe08a;}
 .awr-you{font:700 10.5px var(--mono);color:#ff9fb2;border:1px solid rgba(255,77,109,.5);border-radius:4px;padding:0 4px;margin-left:6px;vertical-align:1px;}
 .asw-pb i.awr-hi{background:var(--green);}.asw-pb i.awr-mid{background:var(--amber);}.asw-pb i.awr-lo{background:var(--danger);}
 @media (max-width:620px){.awr-m{grid-template-columns:minmax(0,1fr) 70px 30px;gap:7px;}.awr-m .bk{white-space:normal;line-height:1.3;}.awr-stat{gap:6px 14px;}.awr-fi{grid-template-columns:58px minmax(0,1fr) auto;}}
 .asw-feed div{display:flex;gap:8px;} .asw-feed time{color:var(--muted);flex:none;width:62px;font-family:var(--mono);font-size:12.5px;}
 .asw-feed .g{color:#7ff0c6;} .asw-feed .r{color:#ff9fb2;}
 .asw-res.won{border-color:rgba(34,224,161,.45);} .asw-res.lost{border-color:rgba(255,77,109,.5);}
-.asw-mcard{border-style:solid;}
-.asw-mcard .asm-state{color:#ffb3c0;}
-.asw-mcard .asm-bar span{background:#ff4d6d;}
 .cb-note.soon b{color:#fff;}
-@media (max-width:620px){.asw-me{gap:12px;}.asw-stake{grid-template-columns:1fr;}.asw-w{grid-template-columns:1fr;}.asw-w .r,.asw-w .vs{text-align:left;}.asw-lr{grid-template-columns:24px 58px 1fr 58px;}}
+@media (max-width:620px){.asw-me{gap:12px;}.asw-stake{grid-template-columns:1fr;}}
+/* The Clan side of the AccSaber view: a strip of standings, then Missions, Roster and Wars tabs (Dec 2026) */
+.clan-bar.as-cl{background:#000;gap:14px;}
+.as-nolist > .list-actions,.as-nolist > .play-bar,.as-nolist > .sort-bar,.as-nolist > .newbie-hint,.as-nolist > .list-body,.as-nolist > .panel-head .ra-head-btn,.as-nolist > .panel-head .add-to{display:none !important;}
+.ast-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));border:1px solid var(--border-2);border-radius:12px;background:#060708;}
+.ast-strip div{padding:11px 14px;min-width:0;} .ast-strip div+div{border-left:1px solid var(--border-2);}
+.ast-strip small{display:block;font:600 12px var(--mono);letter-spacing:.4px;color:var(--muted);text-transform:uppercase;white-space:nowrap;}
+.ast-strip b{display:block;font-size:21px;line-height:1.3;color:#fff;} .ast-strip b.a{color:var(--amber);} .ast-strip b.g{color:var(--green);}
+.ast-strip em{display:block;font-style:normal;font-size:13.5px;color:#afb6c1;}
+.ast-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--border-2);}
+.ast-tabs button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 4px;margin:0 0 -1px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;transform:none;font:600 15px var(--sans);letter-spacing:0;text-transform:none;color:#afb6c1;white-space:nowrap;cursor:pointer;}
+.ast-tabs button:hover{background:none;box-shadow:none;transform:none;border-color:transparent;color:#fff;}
+.ast-tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--asc,#e8335a);}
+.ast-tabs button:focus-visible{outline:2px solid #5aa0ff;outline-offset:-3px;border-radius:6px;}
+.ast-tabs em{font:600 12.5px var(--mono);font-style:normal;color:#808a9b;} .ast-tabs em.w{color:#ffb3c0;}
+.as-cl .asm-who-h b{font-size:17px;} .as-cl .asm-who-h span{font:500 13.5px var(--sans);}
+.ast-tab{display:flex;flex-direction:column;gap:12px;}
+.ast-help{display:flex;align-items:center;gap:12px;border:1px solid var(--border-2);border-radius:12px;background:#060708;padding:10px 12px 10px 16px;}
+.ast-help .t{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:0 10px;font-size:14.5px;line-height:1.4;color:#cccdd0;} .ast-help .t b{color:#fff;}
+.ast-help .asm-who-more,.ast-less{align-self:center;flex:none;white-space:nowrap;}
+.ast-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;}
+.ast-two.one{grid-template-columns:1fr;}
+.ast-col{display:flex;flex-direction:column;gap:12px;min-width:0;} .ast-col > .ast-box:last-child{flex:1;}
+.ast-box{display:flex;flex-direction:column;border:1px solid var(--border-2);border-radius:12px;background:#060708;min-width:0;overflow:hidden;}
+.ast-h{display:flex;align-items:baseline;gap:8px;padding:13px 16px 11px;} .ast-h b{font-size:17px;color:#fff;} .ast-h span{margin-left:auto;font-size:13.5px;color:#afb6c1;white-space:nowrap;}
+.ast-r{flex:1;display:grid;grid-template-columns:22px minmax(0,1fr) auto 78px;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid #16191e;}
+.ast-r .k{font:600 13.5px var(--mono);color:#808a9b;} .ast-r b{font-size:15.5px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ast-r .g{font-size:14px;color:#afb6c1;white-space:nowrap;} .ast-r .g.a{color:var(--amber);}
+.ast-r .v{font:700 18px var(--mono);color:#fff;text-align:right;}
+.ast-r.me{background:color-mix(in srgb,var(--asc,#e8335a) 13%,transparent);} .ast-r.me b{color:color-mix(in srgb,var(--asc,#e8335a) 70%,#fff);}
+.ast-f{margin:0;padding:11px 16px 13px;border-top:1px solid #16191e;font-size:14.5px;line-height:1.5;color:#cccdd0;}
+.asw-w{display:block;padding:12px 16px 14px;border-top:1px solid #16191e;color:#cccdd0;text-decoration:none;}
+.asw-w:hover{background:#0c0d10;text-decoration:none;}
+.asw-w .avs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:end;} .asw-w .avs > span:last-child{text-align:right;}
+.asw-w small{display:block;font-size:15px;font-weight:700;color:#cccdd0;overflow-wrap:anywhere;} .asw-w b{display:block;font:700 22px/1.25 var(--mono);color:#fff;}
+.asw-w i{font:600 13px var(--mono);font-style:normal;color:#808a9b;padding-bottom:5px;}
+.asw-w .sp{display:flex;gap:3px;height:9px;margin:8px 0 9px;} .asw-w .sp u{display:block;min-width:3px;border-radius:3px;background:#4a515c;} .asw-w .sp u.l{background:#dfe4ec;}
+.asw-w em{display:block;font-style:normal;font-size:13.5px;color:#afb6c1;}
+.ast-y{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid #16191e;}
+.ast-y b{display:block;font-size:15px;font-weight:600;color:#fff;} .ast-y small{display:block;margin-top:1px;font-size:13.5px;color:#afb6c1;} .ast-y .v{font:700 20px var(--mono);color:#fff;white-space:nowrap;}
+.ast-sec{display:flex;align-items:baseline;gap:8px;margin:8px 2px -2px;} .ast-sec b{font-size:19px;color:#fff;} .ast-sec span{margin-left:auto;font-size:13.5px;color:#afb6c1;text-align:right;}
+@media(max-width:720px){
+  .ast-lg{display:none;}
+  .ast-strip div{padding:10px 11px;} .ast-strip small{letter-spacing:0;} .ast-strip em{font-size:13px;}
+  .as-cl .cb-head.one{flex-wrap:nowrap;} .as-cl .cb-head.one .cb-who{flex:1 1 0;}
+  .as-cl .asr-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px;} .as-cl .asr-chips::-webkit-scrollbar{display:none;} .as-cl .asr-chips button{flex:none;}
+  .ast-help .t{display:block;} .ast-help .t span{display:block;}
+  .ast-two{grid-template-columns:1fr;}
+  .as-cl .asm-grid{gap:0;grid-template-columns:1fr;border:1px solid var(--border-2);border-radius:12px;overflow:hidden;}
+  .as-cl .asm-card{position:relative;border:0;border-radius:0;box-shadow:none;transform:none;background:#060708;padding:12px 16px;}
+  .as-cl .asm-card+.asm-card{border-top:1px solid #1a1d22;}
+  .as-cl .asm-card[aria-selected="true"]{background:color-mix(in srgb,var(--asc,#e8335a) 9%,#060708);box-shadow:none;}
+  .as-cl .asm-card[aria-selected="true"]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--asc,#e8335a);}
+}
 /* Clans: two equal buttons across the card, tag over a quiet note; one clan takes the whole row. */
 .pc-clans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px;}
 .pc-clans[hidden]{display:none;}
@@ -3735,7 +3773,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-15T01:41Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-16T12:20Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -7252,7 +7290,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var avail = resultsAvailable(), rows = collapseList(avail), list = el.resultList;
     var ra = document.getElementById('resultActions'); if (ra) ra.hidden = !state.fetched && !state.raw.length && !state.excludeHashes;
     var rh = document.getElementById('resMoreHead'); if (rh) rh.hidden = !ra || ra.hidden;
-    var cbar = document.getElementById('clanBar'); if (cbar && !cbar.hidden && state.viewMode !== 'clan') { cbar.hidden = true; cbar.innerHTML = ''; }
+    var cbar = document.getElementById('clanBar'); if (cbar && !cbar.hidden && state.viewMode !== 'clan') { cbar.hidden = true; cbar.innerHTML = ''; ascNoListCls(); }
     var chid = document.getElementById('cbHidden');
     if (chid && state.viewMode === 'clan') { var nh = state.raw.length - state.filtered.length; chid.hidden = nh <= 0; chid.textContent = nh > 0 ? nh + (nh === 1 ? ' map is' : ' maps are') + ' hidden by your filters (for example the Mode chips in Ranked Status & Sort).' : ''; }
     renderNewbieHint();
@@ -14045,6 +14083,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function renderClanBar() {
     var bar = document.getElementById('clanBar'); if (!bar) return;
+    ascNoListCls(); bar.classList.remove('as-cl'); bar.style.removeProperty('--asc');
     if (clan.kind === 'as') { ascRenderBar(bar); return; }
     asaResetN();
     var on = state.viewMode === 'clan' && clan.open && !!clan.sel;
@@ -14133,7 +14172,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var ASC_HELP = { scores: '2 new scores', cat: '1 new score', plays: '4 plays', xp: '1,500 XP', grind: '2 of your own missions' };
   var ASC_UNIT = { scores: 'scores', cat: 'scores', card: 'members', plays: 'plays', xp: 'XP', grind: 'missions' };
   var asc = { busy: false, token: 0, link: null, side: 'you', lvl: null, info: null, missions: [], season: null, me: null, scores: null, nScores: 0, model: null,
-    sel: 0, picks: [], progress: '', err: '', t: 0, howOpen: false, selTouched: false, members: [],
+    sel: 0, picks: [], progress: '', err: '', t: 0, howOpen: false, selTouched: false, tab: 'missions', members: [],
     stand: null, nClans: 0, myIdx: -1, wars: null, war: null, skill: null, blWar: null, contrib: {}, whoAll: false };
 
   // ---- AccSaber sign in (Dec 2026) ----
@@ -14591,6 +14630,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function asaCardSel() {
     if (state.viewMode !== 'clan' || clan.kind !== 'as' || asaState() !== 'ok') return null;
     if (asc.side === 'you') { var o = asaOwnSel(); return o && String(o.pool || '').toLowerCase() === 'clan' ? o : null; }
+    if (ascNoList()) return null;
     var m = asc.missions[asc.sel]; return m && ascKind(m) === 'card' ? asaCard(m) : null;
   }
   function asaResText(matched) {
@@ -14769,11 +14809,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     state.raw = asc.picks.slice(); state.fetched = true;
     applyClientFilters();
   }
+  // The Clan side has three tabs. Missions lists picks for the picked mission, and Wars lists the war maps while
+  // the clan's war has them. Roster, and Wars without war maps, have no map list, so the list hides there.
+  function ascNoList() { return asc.side !== 'you' && !!(asc.link && asc.link.clan) && (asc.tab === 'roster' || (asc.tab === 'wars' && !aswHasMaps())); }
+  function ascNoListCls() {
+    var bar = document.getElementById('clanBar');
+    if (bar) bar.parentNode.classList.toggle('as-nolist', state.viewMode === 'clan' && clan.open && clan.kind === 'as' && ascNoList());
+  }
+  function ascSyncSel() {
+    if (asc.tab === 'wars' && aswHasMaps()) asc.sel = -1;
+    else if (asc.sel === -1) asc.sel = ascDefaultSel(asc.missions);
+  }
   function ascRebuild() {
     var you = asc.side === 'you';
+    if (!you) ascSyncSel();
     if (you && !asaOwnSel()) asaOwnDefault();
     var m = you ? null : asc.missions[asc.sel], own = you ? asaOwnSel() : null, ready = asc.model && state.asCache;
-    asc.picks = you ? (own && ready && asaOwnKind(own) && asaOwnKind(own) !== 'map' ? ascPicks(own) : []) : asc.sel === -1 ? aswPicks() : m && ready && ascPickable(ascKind(m)) ? ascPicks(m) : [];
+    asc.picks = you ? (own && ready && asaOwnKind(own) && asaOwnKind(own) !== 'map' ? ascPicks(own) : []) : ascNoList() ? [] : asc.sel === -1 ? aswPicks() : m && ready && ascPickable(ascKind(m)) ? ascPicks(m) : [];
     ascApply(); renderClanBar(); asaAutoN();
     if (state.lq) lqAddToRender();
   }
@@ -15066,6 +15118,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var same = !!asc.link && String(asc.link.aid) === String(link.aid) && (asc.link.clan ? asc.link.clan.id : null) === cid;
     if (!same) { asc.info = null; asc.missions = []; asc.sel = 0; asc.war = null; asc.wars = null; asc.stand = null; asc.myIdx = -1; asc.blWar = null; asc.members = []; asc.contrib = {}; asc.lvl = null; asa.sub = ''; }
     asc.selTouched = false;
+    asc.tab = cid && pcc.war && pcc.as && pcc.as.id === cid ? 'wars' : 'missions';   // a live war opens on its tab
     asc.link = link;
     asc.side = side || (same && asc.side) || (!cid || (asaOn() && (asa.tok || !asaIsLater())) ? 'you' : 'clan');
     ensureBL();
@@ -15129,7 +15182,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       seasons.forEach(function (s) { var a = new Date(s.startsAt).getTime(), b = new Date(s.endsAt).getTime(); if (b > now && (!asc.season || a < new Date(asc.season.startsAt).getTime())) asc.season = s; });
       var at = -1; asc.missions.forEach(function (m, i) { if (keep && m.id === keep) at = i; });
       asc.sel = keep === 'war' ? -1 : at >= 0 ? at : ascDefaultSel(asc.missions);
-      if (asa.want) { asc.missions.forEach(function (m, i) { if (String(m.id) === asa.want) asc.sel = i; }); asa.want = null; }
+      if (asa.want) { asc.missions.forEach(function (m, i) { if (String(m.id) === asa.want) { asc.sel = i; asc.tab = 'missions'; asc.selTouched = true; } }); asa.want = null; }
       if (asa.tok) asaMine();
       aswLoad(live).then(null, function () {});
       return true;
@@ -15145,7 +15198,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       asc.scores = map; asc.nScores = r[0].length; asc.model = ascBuildModel(r[0]);
       asc.busy = false; asc.progress = ''; asc.t = Date.now();
       ascRebuild();
-      setStatus(asc.side === 'you' || !c ? 'Your AccSaber missions' : asc.sel === -1 ? 'War maps ranked for you' : asc.missions.length + ' clan missions this week', 'on');
+      setStatus(asc.side === 'you' || !c ? 'Your AccSaber missions' : asc.tab === 'wars' ? 'Season and wars' : asc.missions.length + ' clan missions this week', 'on');
     }).catch(function () {
       if (!live()) return;
       asc.busy = false; asc.progress = ''; asc.err = 'AccSaber didn\'t respond. Try Re-check in a moment.';
@@ -15249,8 +15302,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if (!live() || asc.war !== W) return;
         W.ready = true; W.model = null;
         var ph = aswPhase(W.w);
-        if (!asc.selTouched && W.pool.length && (ph === 'active' || ph === 'preparing')) asc.sel = -1;
-        if (asc.sel === -1 && !W.pool.length) asc.sel = ascDefaultSel(asc.missions);
+        if (!asc.selTouched && W.pool.length && (ph === 'active' || ph === 'preparing')) asc.tab = 'wars';
         ascRebuild();
       });
     }, function () { if (live() && asc.war && asc.war.w.id === w.id) { asc.war.err = true; renderClanBar(); } });
@@ -15356,14 +15408,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (mine.length) h += aswTile('Clan up', up + ' / ' + mine.length, mine.length - up ? (mine.length - up) + ' broken' + (back ? ' · next back ' + esc(ascLeft(new Date(back).toISOString())) : '') : 'nobody broken');
       return h ? '<div class="asw-tiles">' + h + '</div>' : '';
     }
-    var ms = asc.myIdx >= 0 && asc.stand ? asc.stand[asc.myIdx] : null;
-    if (!ms) return '';
-    var above = asc.myIdx > 0 ? asc.stand[asc.myIdx - 1] : null, me = asc.me;
-    h += aswTile('Season rank', aswOrd(ms.rank || asc.myIdx + 1), 'of ' + (asc.nClans || asc.stand.length) + ' clans');
-    h += aswTile('Standing', aswNum(ms.standing), aswNum(ms.baseStanding) + ' base + ' + aswNum(ms.earned) + ' earned');
-    h += above ? aswTile('Next clan up', aswNum(above.standing - ms.standing), 'behind ' + esc(above.clan.tag), 'a') : aswTile('Next clan up', 'None', 'you lead the season', 'g');
-    if (me && me.strengthShare > 0) h += aswTile('Your share', (me.strengthShare * 100).toFixed(1) + '%', 'of clan strength');
-    return '<div class="asw-tiles">' + h + '</div>';
+    return '';
+  }
+  // Top of the Clan side: season rank, the gap to the next clan and this week's missions.
+  function ascStrip() {
+    var ms = asc.myIdx >= 0 && asc.stand ? asc.stand[asc.myIdx] : null, n = asc.missions.length, h = '';
+    function cell(l, v, sub, cls) { return '<div><small>' + l + '</small><b' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</b><em>' + sub + '</em></div>'; }
+    if (ms) {
+      var above = asc.myIdx > 0 ? asc.stand[asc.myIdx - 1] : null;
+      h += cell('Season', aswOrd(ms.rank || asc.myIdx + 1), 'of ' + (asc.nClans || asc.stand.length) + ' clans');
+      h += above ? cell('Next up', aswNum(above.standing - ms.standing), 'behind ' + esc(above.clan.tag), 'a') : cell('Next up', 'None', 'you lead', 'g');
+    }
+    if (n) h += cell('Missions', asc.missions.filter(ascDone).length + ' of ' + n, 'done this week');
+    return h ? '<div class="ast-strip">' + h + '</div>' : '';
   }
   function aswRace(compact) {
     var L = asc.stand, i = asc.myIdx; if (!L || i < 0) return '';
@@ -15372,9 +15429,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     else { var gap = above.standing - me.standing, n = Math.max(1, Math.ceil((gap + 0.01) / 100)); note = (n === 1 ? 'One finished mission (+100) puts ' : n + ' finished missions put ') + tag + ' past ' + esc(above.clan.tag) + '.'; }
     if (below && me.standing - below.standing < 100) note += ' ' + esc(below.clan.tag) + ' is ' + aswNum(me.standing - below.standing) + ' behind and can pass you with one.';
     if (compact) return '<p class="asw-line"><b>Season race</b> ' + aswOrd(me.rank || i + 1) + ' of ' + (asc.nClans || L.length) + (above ? ' · ' + aswNum(above.standing - me.standing) + ' behind ' + esc(above.clan.tag) : '') + (asc.season ? ' · ends ' + esc(ascDay(asc.season.endsAt)) : '') + '</p>';
-    var a = Math.max(0, i - 2), b = Math.min(L.length - 1, i + 2), top = +L[0].standing || 1, rows = '';
-    for (var k = a; k <= b; k++) { var x = L[k]; rows += '<div class="asw-lr' + (k === i ? ' me' : '') + '"><span>' + (x.rank || k + 1) + '</span><b>' + esc(x.clan.tag) + '</b><span class="asw-bar"><i style="width:' + Math.max(2, Math.min(100, x.standing / top * 100)).toFixed(1) + '%"></i></span><span class="n">' + aswNum(x.standing) + '</span></div>'; }
-    return '<div class="asw-card"><div class="asw-ch"><b>Season race</b>' + (asc.season ? '<span>' + esc(asc.season.name || 'Season') + ' ends ' + esc(ascDay(asc.season.endsAt)) + '</span>' : '') + '</div><div class="asw-ladder">' + rows + '</div><p class="asw-note">' + note + '</p></div>';
+    var a = Math.max(0, i - 2), b = Math.min(L.length - 1, i + 2), rows = '';
+    for (var k = a; k <= b; k++) {
+      var x = L[k], d = Math.round(x.standing) - Math.round(me.standing);
+      rows += '<div class="ast-r' + (k === i ? ' me' : '') + '"><span class="k">' + (x.rank || k + 1) + '</span><b>' + esc(x.clan.tag) + '</b><span class="g' + (k === i - 1 ? ' a' : '') + '">' +
+        (k === i ? '' : d ? aswNum(Math.abs(d)) + (d > 0 ? ' ahead' : ' behind') : 'level') + '</span><span class="v">' + aswNum(x.standing) + '</span></div>';
+    }
+    return '<div class="ast-box"><div class="ast-h"><b>Season race</b>' + (asc.season ? '<span>' + esc(asc.season.name || 'Season') + ' ends ' + esc(ascDay(asc.season.endsAt)) + '</span>' : '') + '</div>' + rows + '<p class="ast-f">' + note + '</p></div>';
   }
   function aswLiveWars(compact) {
     var W = asc.war, list = (asc.wars || []).filter(function (w) { return aswLive(w) && !(W && w.id === W.w.id); });
@@ -15385,30 +15446,30 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var blNote = '';
     if (asc.blWar) Object.keys(asc.blWar.by).forEach(function (g) { var o = asc.blWar.by[g]; blNote += '<p class="asw-note"><span class="asw-bl">' + esc(g) + '</span> is your BeatLeader clan: ' + o.up + ' up, ' + o.down + ' broken in its war.</p>'; });
     if (compact) return list.length ? '<p class="asw-line"><b>Other wars</b> ' + list.length + ' live</p>' + blNote : '';
-    if (!list.length) return '<div class="asw-card"><div class="asw-ch"><b>Live wars</b><span>none right now</span></div><p class="asw-note">No clans are at war on AccSaber at the moment.</p></div>';
+    if (!list.length) return '<div class="ast-box"><div class="ast-h"><b>Live wars</b><span>none right now</span></div><p class="ast-f">No clans are at war on AccSaber at the moment.</p></div>';
     var rows = list.slice(0, 3).map(function (w) {
-      var p = aswPhase(w), mid = esc(aswRuleName(w)) + '<br>' + (p === 'active' ? 'day ' + aswDay(w) : p === 'preparing' ? 'starts in ' + esc(ascLeft(w.startsAt)) : 'picking maps');
-      return '<a class="asw-w" href="https://accsaber.com/clans/wars/' + encodeURIComponent(w.id) + '" target="_blank" rel="noopener"><span class="s"><b>' + sideHtml(w, 'attack') + '</b><small>' + aswNum(w.attack && w.attack.stakeRemaining) + ' stake left</small></span><span class="vs">' + mid + '</span><span class="s r"><b>' + sideHtml(w, 'defend') + '</b><small>' + aswNum(w.defend && w.defend.stakeRemaining) + ' stake left</small></span></a>';
+      var p = aswPhase(w), a = Math.round((w.attack && +w.attack.stakeRemaining) || 0), d = Math.round((w.defend && +w.defend.stakeRemaining) || 0);
+      var when = p === 'active' ? 'day ' + aswDay(w) : p === 'preparing' ? 'starts in ' + esc(ascLeft(w.startsAt) || 'moments') : 'picking maps';
+      return '<a class="asw-w" href="https://accsaber.com/clans/wars/' + encodeURIComponent(w.id) + '" target="_blank" rel="noopener"><span class="avs"><span><small>' + sideHtml(w, 'attack') + '</small><b>' + aswNum(a) + '</b></span><i>vs</i><span><small>' + sideHtml(w, 'defend') + '</small><b>' + aswNum(d) + '</b></span></span>' +
+        (a + d > 0 ? '<span class="sp" aria-hidden="true"><u' + (a >= d ? ' class="l"' : '') + ' style="flex:' + a + ' 1 0"></u><u' + (d > a ? ' class="l"' : '') + ' style="flex:' + d + ' 1 0"></u></span>' : '') +
+        '<em>' + ['Stake left', esc(aswRuleName(w)), when].filter(Boolean).join(' · ') + '</em></a>';
     }).join('');
-    return '<div class="asw-card"><div class="asw-ch"><b>Live wars</b><span>' + list.length + ' live' + (list.length > 3 ? ' · showing 3' : '') + '</span></div><div class="asw-wars">' + rows + '</div>' + blNote + '</div>';
+    return '<div class="ast-box"><div class="ast-h"><b>Live wars</b><span>' + list.length + ' live' + (list.length > 3 ? ' · showing 3' : '') + '</span></div>' + rows + (blNote ? '<div class="ast-f">' + blNote + '</div>' : '') + '</div>';
   }
   function aswReady() {
     var S = asc.skill; if (!S || !(S.overall > 0)) return '';
-    var cats = ['true', 'standard', 'tech'].filter(function (k) { return S[k] > 0; }), best = cats.slice().sort(function (a, b) { return S[b] - S[a]; })[0];
-    var R = asc.ranks || {}, rk = ['true', 'standard', 'tech'].filter(function (k) { return R[k] > 0; }).sort(function (a, b) { return R[a] - R[b]; })[0];
-    var bestSub = rk ? AS_LABEL[rk] + ' is your best rank (#' + aswNum(R[rk]) + ')' : 'of the three categories';
+    var cats = ['true', 'standard', 'tech'].filter(function (k) { return S[k] > 0; });
     var hits = 0, breaks = 0; (asc.members || []).forEach(function (m) { var x = m.membership || {}; hits += +x.seasonHits || 0; breaks += +x.seasonBreaks || 0; });
-    var tag = esc(asc.link.clan.tag || 'your clan');
-    return '<div class="asw-card"><div class="asw-ch"><b>War ready</b><span>for when ' + tag + ' declares or gets called in</span></div><div class="asw-tiles" style="margin:0">' +
-      aswTile('Your skill', S.overall.toFixed(1), cats.map(function (k) { return AS_LABEL[k] + ' ' + S[k].toFixed(1); }).join(' · ')) +
-      aswTile('You can target', (S.overall * 0.8).toFixed(1) + '+', 'anyone above you, or down to 80%') +
-      (best ? aswTile('Highest skill level', AS_LABEL[best], bestSub) : '') +
-      aswTile('Season hits', aswNum(hits), 'whole clan · ' + aswNum(breaks) + (breaks === 1 ? ' break' : ' breaks')) + '</div></div>';
+    function row(l, sub, v) { return '<div class="ast-y"><span><b>' + l + '</b><small>' + sub + '</small></span><span class="v">' + v + '</span></div>'; }
+    return '<div class="ast-box"><div class="ast-h"><b>War ready</b></div>' +
+      row('Your skill', cats.map(function (k) { return AS_LABEL[k] + ' ' + S[k].toFixed(1); }).join(' · '), S.overall.toFixed(1)) +
+      row('You can target', 'this skill and up', (S.overall * 0.8).toFixed(1) + '+') +
+      row('Clan hits', aswNum(breaks) + (breaks === 1 ? ' break' : ' breaks') + ' this season', aswNum(hits)) + '</div>';
   }
   function aswBanner() {
     var W = asc.war, p = aswPhase(W.w), opp = esc(aswOpp()), they = W.team === 'defend';
     if (p === 'picking') return '<div class="cb-note soon asw-ban">' + CLAN_SVG.flag + '<span><b>' + (they ? opp + ' declared war on ' + esc(asc.link.clan.tag) : esc(asc.link.clan.tag) + ' declared war on ' + opp) + '.</b> The war maps are being picked. After that comes 48 hours of prep, then hits start counting.</span></div>';
-    return '<div class="cb-note soon asw-ban">' + CLAN_SVG.flag + '<span><b>War vs ' + opp + ' starts in ' + esc(ascLeft(W.w.startsAt) || 'moments') + '</b> (' + esc(ascWhen(W.w.startsAt)) + '). The war maps are in the War maps card below. Practice them now, since only plays after the start count.</span></div>';
+    return '<div class="cb-note soon asw-ban">' + CLAN_SVG.flag + '<span><b>War vs ' + opp + ' starts in ' + esc(ascLeft(W.w.startsAt) || 'moments') + '</b> (' + esc(ascWhen(W.w.startsAt)) + '). ' + (aswHasMaps() ? 'The war maps are listed below. Practice them now, since only' : 'Only') + ' plays after the start count.</span></div>';
   }
   function aswResult() {
     var W = asc.war, won = aswWon(W), us = aswTeamClans(W.team), net = 0, aid = String(asc.link.aid), hits = 0, brk = 0;
@@ -15508,15 +15569,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       tab('feed', 'Feed') + tab('us', usTag, mine) + tab('them', themTag, theirs) + '</div>' + body + '</div>';
   }
   function awrPaint() { var c = document.getElementById('awrCard'); if (c) c.outerHTML = aswRoom(); }
-  function aswCard(sel) {
-    var W = asc.war, p = aswPhase(W.w), X = aswModel(), top = X && X.maps[0];
-    var you = !W.ready ? 'Loading war maps…' : !X ? '' : top && top.hits.length ? 'Best for you: <b>' + esc(top.e.songName) + '</b>' + (top.best ? ' · ≈' + top.best.d.toFixed(0) + ' a hit' : '') : 'No hits at your usual accuracy yet';
-    var us = W.w[W.team] || {}, pct = +us.stake > 0 ? Math.min(100, (+us.stakeRemaining || 0) / us.stake * 100) : 0;
-    return '<button type="button" class="asm-card asw-mcard" role="tab" data-asm="-1" aria-selected="' + sel + '" title="The war\'s maps, ranked by the best hit you could land">' +
-      '<span class="asm-top"><span class="asm-name">War maps</span><span class="asm-state">' + (p === 'active' ? 'Day ' + aswDay(W.w) : p === 'preparing' ? 'Starts in ' + esc(ascLeft(W.w.startsAt)) : 'Being picked') + '</span></span>' +
-      '<span class="asm-bar" role="img" aria-label="' + pct.toFixed(0) + '% of your stake left"><span style="width:' + pct.toFixed(1) + '%"></span></span>' +
-      '<span class="asm-num">' + W.pool.length + ' maps · vs ' + esc(aswOpp()) + (X && p === 'active' ? ' · ' + X.open + ' with hits' : '') + '</span>' +
-      '<span class="asm-you">' + you + '</span></button>';
+  function aswMapsHead() {
+    var W = asc.war, p = aswPhase(W.w), X = aswModel(), top = X && X.maps[0], best = '';
+    if (!W.ready) best = 'Loading the war maps…';
+    else if (X) best = top && top.hits.length ? 'Best for you: <b>' + esc(top.e.songName) + '</b>' + (top.best ? ', about ' + top.best.d.toFixed(0) + ' a hit' : '') + '.' : 'No hits at your usual accuracy yet.';
+    return '<div class="ast-sec"><b>War maps</b><span>' + W.pool.length + ' maps' + (X && p === 'active' ? ' · ' + X.open + ' with hits' : '') + '</span></div>' + (best ? '<p class="cb-explain">' + best + '</p>' : '');
   }
   function aswExplain() {
     var W = asc.war, R = (W && W.rules) || {}, X = aswModel();
@@ -15572,15 +15629,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (k === 'grind') { var ag = asaExplainGrind(); if (ag) return ag; }
     var cat = AS_LABEL[ascCatOf(m)] || '', help = ASC_HELP[k], M = asc.model, fx = M && M.firstXp, cm = cat && M ? M.cat(ascCatOf(m)) : null;
     var s = '';
-    if (k === 'cat') s = '<b>' + esc(cat) + ' Acc</b> maps you haven\'t cleared on AccSaber' + (cm ? ', near your usual complexity there (' + cm.mid.toFixed(1) + ')' : '') + ', plus old scores below your usual accuracy. A first clear or a better score counts as a new score.';
-    else if (k === 'scores') s = 'Maps from all three categories you haven\'t cleared on AccSaber, near your usual level in each, plus old scores below your usual accuracy. A first clear or a better score counts.';
-    else if (k === 'card') s = 'Everyone gets their own card asking for 3 to 6 new scores, and the clan clears this once enough members finish theirs.' + (asaState() === 'off' ? ' Your card is on accsaber.com.' : /^(out|later|lost)$/.test(asaState()) ? ' Sign in on the You side to see yours.' : '') + ' These picks are first clears near your level, plus old scores below your usual accuracy.';
-    else if (k === 'plays') s = 'Every finished play counts, even on maps you\'ve already cleared, so these are short maps near your level.';
-    else if (k === 'xp') s = 'A first clear pays the full XP bonus' + (fx ? ' (about ' + Math.round(fx) + ' XP for you)' : '') + ' while a better score pays only a little, so these are short first clears near your level.';
+    if (k === 'cat') s = '<b>' + esc(cat) + ' Acc</b> maps near your usual complexity' + (cm ? ' (' + cm.mid.toFixed(1) + ')' : '') + '. A first clear or a better score is a new score.';
+    else if (k === 'scores') s = 'Maps near your usual level in all three categories. A first clear or a better score is a new score.';
+    else if (k === 'card') s = 'Everyone gets their own card asking for 3 to 6 new scores.' + (asaState() === 'off' ? ' Your card is on accsaber.com.' : /^(out|later|lost)$/.test(asaState()) ? ' Sign in on the You side to see yours.' : '') + ' These maps are near your usual level.';
+    else if (k === 'plays') s = 'Short maps near your level. Every finished play counts, even on maps you\'ve cleared.';
+    else if (k === 'xp') s = 'Short first clears near your level. They pay the full XP bonus' + (fx ? ' (about ' + Math.round(fx) + ' XP for you)' : '') + ', and a better score pays only a little.';
     else if (k === 'grind') s = 'This one counts your own daily and weekly missions, so there are no map picks. Find yours in the Missions menu on accsaber.com after you log in.';
     else s = esc(m.description || '');
-    if (help) s += ' You count as helping with <b>' + help + '</b>' + (k === 'xp' && fx ? ', about ' + Math.ceil(1500 / fx) + ' first clears' : '') + '.';
-    if (ascDone(m) && ascPickable(k)) s += ' Done this week, and new scores still count for your own missions and XP.';
+    if (help) s += ' <b>' + help + '</b>' + (k === 'xp' && fx ? ' (about ' + Math.ceil(1500 / fx) + ' first clears)' : '') + (k === 'cat' ? ' counts' : ' count') + ' as helping.';
     return s;
   }
   // Who helped with the picked clan mission: AccSaber's public contributors list, as a ranked list under the
@@ -15657,23 +15713,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function ascWho(m, k, color) {
     var rows = m && asc.contrib[m.id]; if (!rows || !rows.length) return '';
-    var card = k === 'card', unit = ASC_UNIT[k] || '', mx = 1, tot = 0, n = rows.length, cut = asc.whoAll ? n : 8, mine = -1;
+    var card = k === 'card', unit = ASC_UNIT[k] || '', mx = 1, tot = 0, n = rows.length, mine = -1;
     rows.forEach(function (r, i) { var c = +r.contribution || 0; mx = Math.max(mx, c); tot += c; if (ascIsMe(r.player)) mine = i; });
     function row(r) {
       var c = +r.contribution || 0, me = ascIsMe(r.player);
       return '<div class="asm-who-r' + (me ? ' me' : '') + '">' + ascAv(r.player) + '<span class="cn">' + esc(r.player.name || '') + (me ? '<em>you</em>' : '') + '</span>' +
         (card ? '<span class="ok">&#10003; Cleared</span>' : '<span class="bar"><span style="width:' + (c / mx * 100).toFixed(0) + '%"></span></span><b>' + c.toLocaleString('en-US') + '</b>') + '</div>';
     }
-    var shown = rows.slice(0, cut); if (mine >= cut) shown.push(rows[mine]);
-    var h = '<div class="asm-who" style="--asc:' + esc(color) + '"><div class="asm-who-h"><b>' + (card ? 'Who cleared' : 'Who helped') + '</b><span>' + n + (n === 1 ? ' member' : ' members') +
-      (card ? '' : ' &middot; ' + tot.toLocaleString('en-US') + ' ' + esc(unit)) + '</span></div><div class="asm-who-l">' + shown.map(row).join('') + '</div>';
-    if (n > 8) h += '<button type="button" class="asm-who-more" data-asm-all>' + (asc.whoAll ? 'Show top 8' : 'Show all ' + n) + '</button>';
+    if (!asc.whoAll) {
+      var mc = mine >= 0 ? +rows[mine].contribution || 0 : 0;
+      return '<div class="ast-help">' + ascStack(rows.map(function (r) { return r.player; }), isMobileView() ? 4 : 8, '') + '<span class="t"><b>' + n + (card ? ' cleared' : ' helped') + '</b><span>' +
+        (card ? (mine >= 0 ? 'you too' : 'not you yet') : 'you ' + mc.toLocaleString('en-US') + ' of ' + tot.toLocaleString('en-US')) + '</span></span><button type="button" class="asm-who-more" data-asm-all aria-expanded="false">See all</button></div>';
+    }
+    var h = '<div class="asm-who"><div class="asm-who-h"><b>' + (card ? 'Who cleared' : 'Who helped') + '</b><span>' + n + (n === 1 ? ' member' : ' members') +
+      (card ? '' : ' &middot; ' + tot.toLocaleString('en-US') + ' ' + esc(unit)) + '</span></div><div class="asm-who-l">' + rows.map(row).join('') + '</div>';
     if (!ascDone(m) || card) {
       var ids = {}; rows.forEach(function (r) { ids[String(r.player.id)] = 1; });
       var not = (asc.members || []).filter(function (x) { return x && x.id != null && !ids[String(x.id)]; });
       if (not.length) h += '<div class="asm-not"><span class="lb">Not yet &middot; ' + not.length + '</span>' + ascStack(not, 12, 'xs', true) + '</div>';
     }
-    return h + '</div>';
+    return h + '<button type="button" class="asm-who-more" data-asm-all aria-expanded="true">Show less</button></div>';
   }
   function ascCard(m, i, sel) {
     var k = ascKind(m), tgt = ascTarget(m), val = ascValue(m), done = ascDone(m), unit = ASC_UNIT[k] || '';
@@ -15689,6 +15748,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var link = asc.link, on = state.viewMode === 'clan' && clan.open && !!link;
     bar.hidden = !on; if (!on) { bar.innerHTML = ''; asaResetN(); return; }
     var you = asc.side === 'you', h = asaTop();
+    if (!you && link.clan) { var ic = asc.info && asc.info.clan; bar.classList.add('as-cl'); bar.style.setProperty('--asc', ascColor(ic && ic.tag ? ic : link.clan)); }
     h += you ? asaYouSide() : link.clan ? ascClanSide() : asaNoClan();
     h += asaBusy();
     var nHid = state.raw.length - state.filtered.length;
@@ -15696,25 +15756,50 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     h += ascHow(you);
     bar.innerHTML = h;
   }
-  // The Clan side: your clan's standing, wars, War ready and this week's clan missions.
+  // The Clan side: your clan's standing, then Missions, Roster and Wars tabs.
+  function ascTabs() {
+    var W = asc.war, p = W ? aswPhase(W.w) : '', n = asc.missions.length, mem = (asc.members || []).length;
+    var note = p === 'active' ? 'day ' + aswDay(W.w) : p === 'preparing' || p === 'picking' ? 'soon' : '';
+    return '<div class="ast-tabs" role="tablist" aria-label="Clan">' + [['missions', 'Missions', n ? asc.missions.filter(ascDone).length + '/' + n : ''], ['roster', 'Roster', mem || ''], ['wars', 'Wars', note]].map(function (t) {
+      return '<button type="button" role="tab" data-asc-tab="' + t[0] + '" aria-selected="' + (asc.tab === t[0]) + '">' + t[1] + (t[2] ? '<em' + (t[0] === 'wars' ? ' class="w"' : '') + '>' + t[2] + '</em>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+  function ascModsNote() { return '<div class="as-mods">' + CLAN_SVG.warn + '<span>Play these without Slower Song, No Obstacles, No Bombs or Small Notes. AccSaber doesn\'t count those runs, and No Fail halves the score.</span></div>'; }
+  function ascTabMissions(color) {
+    if (!asc.missions.length) return '';
+    var m = asc.missions[asc.sel], k = ascKind(m || {}), exp = asc.missions[0].expiresAt, left = exp ? ascLeft(exp) : '';
+    var h = '<div class="asm-grid" role="tablist" aria-label="This week\'s clan missions">' + asc.missions.map(function (x, i) { return ascCard(x, i, i === asc.sel); }).join('') + '</div>';
+    if (left) h += '<p class="asm-reset">New missions in ' + esc(left) + ' (Monday 04:00 UTC).</p>';
+    if (m) h += ascWho(m, k, color) + '<p class="cb-explain">' + ascExplain(m, k) + '</p>' + (ascPickable(k) ? ascModsNote() : '');
+    return h;
+  }
+  function ascTabWars() {
+    var W = asc.war, ph = W ? aswPhase(W.w) : '', h = '';
+    if (!asc.wars) return asc.err ? '' : '<p class="asw-note" style="margin:0">' + 'Loading the season and wars…' + '</p>';
+    if (W && (ph === 'picking' || ph === 'preparing')) h += aswBanner();
+    if (W && ph === 'ended') h += aswResult();
+    if (W && W.err) h += '<p class="cb-err">Couldn\'t load the war from AccSaber. Try Re-check in a moment.</p>';
+    if (ph === 'active') h += aswTiles() + aswBoard() + '<div class="asw-lines">' + aswRace(true) + aswLiveWars(true) + '</div>';
+    else { var race = aswRace(false); h += '<div class="ast-two' + (race ? '' : ' one') + '">' + race + '<div class="ast-col">' + aswLiveWars(false) + aswReady() + '</div></div>'; }
+    if (aswHasMaps()) h += aswMapsHead() + '<p class="cb-explain">' + aswExplain() + '</p>' + ascModsNote();
+    return h;
+  }
   function ascClanSide() {
     var link = asc.link, c = link.clan, info = asc.info || {}, ic = info.clan || {}, color = ascColor(ic.tag ? ic : c), tag = esc(c.tag || '?');
-    var W = asc.war, ph = W ? aswPhase(W.w) : '', atWar = ph === 'active';
-    var h = '<div class="cb-head">';
+    var W = asc.war, ph = W ? aswPhase(W.w) : '', bl = clan.clans && clan.clans.length, warPage = W && ph !== 'ended';
+    var h = '<div class="cb-head' + (bl || warPage ? '' : ' one') + '">';
     var icon = ic.iconUrl || c.iconUrl;
     if (icon) h += '<img class="cb-ic" src="' + esc(icon) + '" alt="' + tag + ' clan icon" style="--cb:' + esc(color) + '" onerror="this.remove()">';
     var sub = [];
     if (c.name || ic.name) sub.push(esc(ic.name || c.name));
     if (info.level && info.level.level != null) sub.push('Level ' + info.level.level);
     if (info.standing != null && !(asc.stand && asc.myIdx >= 0)) sub.push(Math.round(info.standing).toLocaleString('en-US') + ' standing');
-    if (info.memberCount != null) sub.push(info.memberCount + (info.memberCap ? ' of ' + info.memberCap : '') + ' members');
-    var me = asc.me, mine = me ? (me.role ? me.role.charAt(0).toUpperCase() + me.role.slice(1) : '') + (me.strengthShare > 0 ? (me.role ? ' · ' : '') + (me.strengthShare * 100).toFixed(1) + '% of the clan\'s strength' : '') : '';
-    h += '<div class="cb-who"><div class="cb-kick">Clan · ' + (W && ph !== 'ended' ? 'War' : 'Missions') + '</div><div class="cb-name" style="color:' + esc(color) + '">' + tag + ' ' + aswPill() + '</div>' +
-      (sub.length ? '<div class="cb-sub">' + sub.join(' · ') + '</div>' : '') + (mine ? '<div class="cb-sub">You: ' + esc(mine) + '</div>' : '') + '</div>';
-    h += '<div class="cb-acts">' + (clan.clans && clan.clans.length ? '<button type="button" class="ghost sm" id="ascToBl" title="Maps your BeatLeader clan could defend or capture">&#9873; ' + esc(clan.clans[0].tag) + ' maps</button>' : '') +
-      '<a class="cb-link" href="https://accsaber.com/clans/' + encodeURIComponent(ic.slug || c.slug || '') + '" target="_blank" rel="noopener">' + tag + ' on AccSaber ↗</a>' +
-      (W && ph !== 'ended' ? '<a class="cb-link" href="https://accsaber.com/clans/wars/' + encodeURIComponent(W.w.id) + '" target="_blank" rel="noopener">War page ↗</a>' : '') + '</div></div>';
-    h += aswTiles();
+    h += '<div class="cb-who"><div class="cb-kick">Clan</div><div class="cb-name" style="color:' + esc(color) + '">' + tag + ' ' + aswPill() + '</div>' +
+      (sub.length ? '<div class="cb-sub">' + sub.join(' · ') + (info.memberCount != null ? '<span class="ast-lg"> · ' + info.memberCount + (info.memberCap ? ' of ' + info.memberCap : '') + ' members</span>' : '') + '</div>' : '') + '</div>';
+    h += '<div class="cb-acts">' + (bl ? '<button type="button" class="ghost sm" id="ascToBl" title="Maps your BeatLeader clan could defend or capture">&#9873; ' + esc(clan.clans[0].tag) + ' maps</button>' : '') +
+      '<a class="cb-link" href="https://accsaber.com/clans/' + encodeURIComponent(ic.slug || c.slug || '') + '" target="_blank" rel="noopener"><span><span class="ast-lg">' + tag + ' on </span>AccSaber ↗</span></a>' +
+      (warPage ? '<a class="cb-link" href="https://accsaber.com/clans/wars/' + encodeURIComponent(W.w.id) + '" target="_blank" rel="noopener">War page ↗</a>' : '') + '</div></div>';
+    h += ascStrip();
     var se = asc.season, now = Date.now();
     if (se && !(asc.stand && asc.myIdx >= 0)) {
       var live = new Date(se.startsAt).getTime() <= now;
@@ -15722,32 +15807,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ? esc(se.name) + ' is live until ' + esc(ascDay(se.endsAt)) + '. Each finished clan mission also adds 100 standing.'
         : esc(se.name) + ' starts ' + esc(ascWhen(se.startsAt)) + '. From then on, each finished clan mission also adds 100 standing.') + '</span></div>';
     }
-    if (W && (ph === 'picking' || ph === 'preparing')) h += aswBanner();
-    if (W && ph === 'ended') h += aswResult();
-    if (W && W.err) h += '<p class="cb-err">Couldn\'t load the war from AccSaber. Try Re-check in a moment.</p>';
-    if (atWar) h += aswBoard() + '<div class="asw-lines">' + aswRace(true) + aswLiveWars(true) + '</div>';
-    else if (asc.wars) {
-      var two = aswRace(false) + aswLiveWars(false);
-      if (two) h += '<div class="asw-two">' + two + '</div>';
-      if (!W || ph === 'ended') h += aswReady();
-    }
-    h += ascRoster(color);
-    var warMaps = aswHasMaps();
-    if (asc.missions.length || warMaps) {
-      h += '<div class="asm-grid" role="tablist" aria-label="War maps and this week\'s clan missions" style="--asc:' + esc(color) + '">' + (warMaps ? aswCard(asc.sel === -1) : '') + asc.missions.map(function (m, i) { return ascCard(m, i, i === asc.sel); }).join('') + '</div>';
-      var exp = asc.missions[0] && asc.missions[0].expiresAt, left = exp ? ascLeft(exp) : '';
-      if (left) h += '<p class="asm-reset">New missions in ' + esc(left) + ' (Monday 04:00 UTC).</p>';
-      if (asc.sel >= 0) h += ascWho(asc.missions[asc.sel], ascKind(asc.missions[asc.sel] || {}), color);
-      var pickable = false;
-      if (asc.sel === -1) { h += '<p class="cb-explain">' + aswExplain() + '</p>'; pickable = true; }
-      else {
-        var m = asc.missions[asc.sel], k = ascKind(m || {});
-        if (m) h += '<p class="cb-explain">' + ascExplain(m, k) + '</p>';
-        pickable = !!m && ascPickable(k);
-      }
-      if (pickable) h += '<div class="as-mods">' + CLAN_SVG.warn + '<span>Play these without Slower Song, No Obstacles, No Bombs or Small Notes. AccSaber doesn\'t count those runs, and No Fail halves the score.</span></div>';
-    }
-    return h;
+    return h + ascTabs() + '<div class="ast-tab" role="tabpanel">' + (asc.tab === 'roster' ? ascRoster(color) || (asc.busy ? '' : '<p class="asw-note" style="margin:0">The roster didn\'t load. Try Re-check in a moment.</p>') : asc.tab === 'wars' ? ascTabWars() : ascTabMissions(color)) + '</div>';
   }
   function ascHow(you) {
     var grid = '', M = asc.model;
@@ -15761,7 +15821,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<p>To beat cards show the accuracy and score to beat. Next to that is your best on the map, or for a first clear your usual accuracy at that complexity. Likely means you\'re at or over it, and Stretch means you\'re within 0.5%.</p>' +
         '<p>Your missions and clan card are private on AccSaber, so they only show here after you sign in. Studio can only see who you are and your missions, and you can remove its access on AccSaber any time.</p>'
       : '<p>AccSaber clans don\'t own maps. They earn standing from weekly clan missions and, during a season, from wars. Every Monday at 04:00 UTC the clan gets 3 missions. A finished one gives the clan 70 clan XP, plus 100 standing during a season, and 150 XP to everyone who helped.</p>' +
-        '<p>In a war, breaking an enemy (taking their guard to 0) moves standing from their side\'s stake to yours. The War maps card ranks the war\'s maps by the best hit you could land at your usual accuracy, and the board shows both stakes, your guard and the enemies closest to breaking. Damage numbers are estimates from the war\'s own rules.</p>') +
+        '<p>In a war, breaking an enemy (taking their guard to 0) moves standing from their side\'s stake to yours. The Wars tab ranks the war\'s maps by the best hit you could land at your usual accuracy, and the board shows both stakes, your guard and the enemies closest to breaking. Damage numbers are estimates from the war\'s own rules.</p>') +
       '<p>Your usual level comes from your own AccSaber scores in each category. The big number is the middle of your complexity range. Under it is how far up you\'ve cleared, with your median accuracy at your usual complexity. Picks stay at or below the top of that range.</p>' +
       (grid ? '<div class="cb-acc asc-acc">' + grid + '</div>' : '') +
       '<p>On Quest, only finished plays reach AccSaber. The AccSaber plugin that also sends quits and fails is PC only.</p>' +
@@ -15781,13 +15841,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var ai = e.target.closest('[data-asa-info]'); if (ai) { asaInfo(ai.getAttribute('data-asa-info')); return; }
     var sb = e.target.closest('[data-asa-sub]'); if (sb) { var sid = sb.getAttribute('data-asa-sub'); if (asa.sub !== sid) { asa.sub = sid; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-own-picks'); ascRebuild(); } return; }
     var sw = e.target.closest('[data-asa-side]'); if (sw) { var sd = sw.getAttribute('data-asa-side') === 'clan' ? 'clan' : 'you'; if (sd !== asc.side) { asc.side = sd; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-side-' + sd); ascRebuild(); } return; }
+    var tb = e.target.closest('[data-asc-tab]'); if (tb) { var tn = tb.getAttribute('data-asc-tab'); if (tn !== asc.tab) { asc.tab = tn; asc.selTouched = true; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('asclan-tab-' + tn); var y0 = tb.getBoundingClientRect().top; ascRebuild(); var t2 = document.querySelector('#clanBar [data-asc-tab=' + tn + ']'); if (t2) { t2.focus({ preventScroll: true }); window.scrollBy(0, t2.getBoundingClientRect().top - y0); } } return; }
     if (e.target.closest('[data-asm-all]')) { asc.whoAll = !asc.whoAll; renderClanBar(); return; }
     var asrB = e.target.closest('[data-asr]'); if (asrB) { var rk = asrB.getAttribute('data-asr'); if (rk !== (asc.rsort || 'xp')) { asc.rsort = rk; track('asclan-roster-' + rk); renderClanBar(); } return; }
     if (e.target.closest('[data-asr-all]')) { asc.rAll = !asc.rAll; renderClanBar(); return; }
     var t = e.target.closest('[data-asm]');
     if (t) {
       var i = +t.getAttribute('data-asm');
-      if (i !== asc.sel && (i === -1 ? aswHasMaps() : asc.missions[i])) { asc.sel = i; asc.selTouched = true; asc.whoAll = false; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track(i === -1 ? 'asclan-war' : 'asclan-pick-' + ascKind(asc.missions[i])); ascRebuild(); }
+      if (i !== asc.sel && asc.missions[i]) { asc.sel = i; asc.selTouched = true; asc.whoAll = false; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('asclan-pick-' + ascKind(asc.missions[i])); ascRebuild(); }
       return;
     }
     if (e.target.closest('#ascRecheck')) { if (!asc.busy) { track('asclan-recheck'); ascScan(); } return; }
