@@ -468,6 +468,7 @@ html.si-open,html.si-open body{overflow:hidden;}
 .si-tag{display:inline-flex;align-items:center;gap:5px;font:600 12px var(--mono);border-radius:999px;padding:2px 9px;border:1px solid #2b2f37;color:#cccdd0;}
 .si-tag svg{width:12px;height:12px;}
 .si-tag.rk{border-color:#1f6b4f;color:#9ff5d6;background:rgba(34,224,161,.08);}
+.si-tag.as{border-color:rgba(255,77,106,.5);color:#ffb3c0;background:rgba(255,77,106,.14);}
 .si-tag.fv{border-color:#6b2333;color:#ffb3c2;background:rgba(255,77,109,.08);}
 .si-tag.fv .fav-h{color:#ff4d6d;}
 .si-x{width:36px;height:36px;min-height:0;border-radius:10px;padding:0;display:grid;place-items:center;font-size:20px;line-height:1;}
@@ -1049,7 +1050,7 @@ a.ss-btn svg{width:16px;height:16px;flex:none;}
 .rb-new{color:var(--muted);border-color:var(--border-2);border-style:dashed;}
 .rb-ago{color:#aab1bd;border-color:var(--border-2);}
 .rb-up{color:#7ee2a8;border-color:#1c5c37;background:#0e2a1a;font-weight:700;}
-.rb-as{color:#ffb3c0;border-color:rgba(255,77,106,.45);background:rgba(255,77,106,.10);font-weight:700;}
+.rb.rb-as{color:#ffb3c0;border-color:rgba(255,77,106,.5);background:rgba(255,77,106,.14);font-weight:700;}
 .rb-ss{color:#ffd56b;border-color:rgba(255,194,61,.45);background:rgba(255,194,61,.10);}
 .ss-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;}
 .ss-state{font-size:12.5px;font-family:var(--mono);}
@@ -1966,7 +1967,7 @@ body.rp-open{overflow:hidden;}
   .sort-bar .sort-order{grid-column:3;grid-row:1;height:44px;width:44px;padding:0;display:grid;place-items:center;border-radius:0 10px 10px 0;border-left:0;background:rgba(30,107,255,.12);color:#cfe0ff;font-size:16px;}
   .sort-bar .so-t{display:none;}
   .sort-bar-sep,.sort-bar > .sort-bar-lbl:not(:first-child),.sort-bar #rankInline{display:none;}
-  .rank-seg{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+  .rank-seg{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;}
   .rank-seg button{display:flex;align-items:center;justify-content:center;text-align:center;height:38px;padding:0;border-radius:9px;border:1px solid var(--border-2);background:#0f1114;color:var(--muted);font:600 13px var(--mono);box-shadow:none;}
   .rank-seg button.on{border-color:var(--blue);color:#fff;background:rgba(30,107,255,.16);}
 }
@@ -3401,12 +3402,13 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
           <button type="button" class="sort-order" id="sortInlineOrder" title="Flip the sort direction">↓ Newest first</button>
           <span class="sort-bar-sep"></span>
           <span class="sort-bar-lbl">Show</span>
-          <select id="rankInline" title="Filter by ranked status - ranked means the map has a BeatLeader star rating">
+          <select id="rankInline" title="Filter by ranked status - ranked means the map has a BeatLeader star rating, AccSaber means it's ranked on AccSaber">
             <option value="all">All maps</option>
             <option value="ranked">Ranked only</option>
             <option value="unranked">Unranked only</option>
+            <option value="accsaber">AccSaber only</option>
           </select>
-          <div class="rank-seg" id="rankSeg" role="group" aria-label="Show"><button type="button" data-rv="all">All maps</button><button type="button" data-rv="ranked">Ranked</button><button type="button" data-rv="unranked">Unranked</button></div>
+          <div class="rank-seg" id="rankSeg" role="group" aria-label="Show"><button type="button" data-rv="all">All maps</button><button type="button" data-rv="ranked">Ranked</button><button type="button" data-rv="unranked">Unranked</button><button type="button" data-rv="accsaber">AccSaber</button></div>
         </div>
         <div class="newbie-hint" id="newbieHint" hidden><span class="nh-txt"><b>New to custom maps?</b> These start at 4★, easiest first. Most new players are happier starting lower.</span><button type="button" class="ghost sm" id="newbieEasier">Start easier: 0-4★</button><button type="button" class="newbie-x" id="newbieX" aria-label="Hide this tip" title="Hide this tip">×</button></div>
         <div class="newbie-hint scan-cap" id="scanCap" role="status" hidden><span class="nh-txt" id="scanCapTxt"></span><button type="button" class="ghost sm" id="scanCapAll" hidden></button></div>
@@ -3773,7 +3775,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-16T12:20Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-16T12:27Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -6232,6 +6234,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (state.viewMode === 'accsaber' && state.asCat && state.asCat !== 'all' && s.asCat !== state.asCat) return false;
       if (state.source === 'beatleader' && f.rankView && f.rankView !== 'all' && !(state.viewMode === 'clan' && clan.kind === 'as')) {
         var isRanked = s.stars > 0 && !s.qual;
+        if (f.rankView === 'accsaber' && !asOf(s)) return false;
         if (f.rankView === 'ranked' && !isRanked) return false;
         if (f.rankView === 'unranked' && isRanked) return false;
       }
@@ -6931,10 +6934,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function badges(e) {
     var b = [], dn = e.difficultyName;
     b.push('<span class="rb rb-diff' + (dn && DIFF_CLS[dn] ? ' dc dc-' + DIFF_CLS[dn] : '') + '">' + esc(dn ? (dn === 'ExpertPlus' ? 'Expert+' : dn) : (shownDiffCount(e) ? shownDiffCount(e) + (shownDiffCount(e) === 1 ? ' diff' : ' diffs') : 'All diffs')) + '</span>');
+    // AccSaber gets its own chip, next to BeatLeader's stars or on its own (Dec 16 2026, option A). Rows from the AccSaber
+    // lists keep the complexity on the chip when there are no stars; elsewhere it's in the tooltip and the song info.
+    var as = asOf(e);
     if (e.stars > 0) b.push('<span class="rf-star">' + e.stars.toFixed(2) + '★</span>');
-    else if (e.asCat) b.push('<span class="rb rb-as" title="AccSaber ' + esc(AS_LABEL[e.asCat] || e.asCat) + ' · complexity ' + (+e.complexity || 0).toFixed(1) + '">AS ' + esc(AS_LABEL[e.asCat] || e.asCat) + ' ' + (+e.complexity || 0).toFixed(1) + '</span>');
-    else if (e.ssStars > 0) b.push('<span class="rb rb-ss" title="ScoreSaber star rating (not on BeatLeader\'s ranked list)">SS ' + e.ssStars.toFixed(2) + '★</span>');
-    else b.push('<span class="rb rb-ur">UR</span>');
+    if (as) b.push('<span class="rb rb-as" title="' + esc(('Ranked on AccSaber: ' + (AS_LABEL[as[0]] || '')).replace(/: $/, '') + (as[1] > 0 ? ' · complexity ' + as[1].toFixed(1) : '')) + '">AS' + (AS_LABEL[as[0]] ? ' ' + AS_LABEL[as[0]] : '') + (e.asCat && !(e.stars > 0) && as[1] > 0 ? ' ' + as[1].toFixed(1) : '') + '</span>');
+    if (!(e.stars > 0) && !as && e.ssStars > 0) b.push('<span class="rb rb-ss" title="ScoreSaber star rating (not on BeatLeader\'s ranked list)">SS ' + e.ssStars.toFixed(2) + '★</span>');
+    else if (!(e.stars > 0) && !as) b.push('<span class="rb rb-ur">UR</span>');
     if (e.modeName && e.modeName !== 'Standard') b.push('<span class="rb rb-mode">' + esc(e.modeName) + '</span>');
     if (e.ai) b.push('<span class="rb rb-ai" title="Marked as auto-generated (AI) on BeatSaver">AI</span>');
     var t = [];
@@ -7064,7 +7070,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     mapperEx: ['Hidden mapper', function () { el.fMapperExclude.value = ''; fireChange(el.fMapperExclude); }],
     style: ['Map style', function () { setStyleMask(0); applyClientFilters(); }],
     stars: ['Star rating', function () { setBand(0, 15, false, '0-15'); applyClientFilters(); }],
-    rank: ['Show: ranked / unranked', function () { el.rankInline.value = 'all'; fireChange(el.rankInline); }],
+    rank: ['Show filter', function () { el.rankInline.value = 'all'; fireChange(el.rankInline); }],
     mode: ['Game mode', function () { document.querySelectorAll('#modeChips input').forEach(function (c) { c.checked = true; }); applyClientFilters(); }],
     diff: ['Difficulty', function () { el.diffEnable.checked = false; fireChange(el.diffEnable); }],
     dcount: ['Diff count', function () { setDcMin(1); applyClientFilters(); }],
@@ -7287,6 +7293,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     track(pr.steps.some(function (x) { return x.k === 'auto'; }) ? 'empty-auto' : 'empty-loosen'); runFetch();
   }
   function renderResults() {
+    if (state.raw.length) asIdxNeed();
     var avail = resultsAvailable(), rows = collapseList(avail), list = el.resultList;
     var ra = document.getElementById('resultActions'); if (ra) ra.hidden = !state.fetched && !state.raw.length && !state.excludeHashes;
     var rh = document.getElementById('resMoreHead'); if (rh) rh.hidden = !ra || ra.hidden;
@@ -7317,6 +7324,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         } else {
           msg = '<p><b>BeatLeader returned no maps.</b></p><p>Nothing matched this query. Try a different mapper or keyword, loosen your filters, or raise <b>Maps to scan</b>.</p>' + (emptyBsBtn() ? '<p>' + emptyBsBtn() + '</p>' : '');
         }
+      } else if (el.rankInline && el.rankInline.value === 'accsaber' && !asIdxGet()) {
+        msg = asIdx.busy ? '<p><b>Loading the AccSaber list…</b></p><p>AccSaber maps show up here in a moment.</p>'
+          : '<p><b>Couldn\'t reach AccSaber.</b></p><p>Studio needs its ranked list for this filter.</p><p class="empty-fix"><button type="button" class="ghost sm" data-as-retry>Try again</button></p>';
       } else if (state.player && el.playStatus.value === 'nf' && (state.syncing || needsModifierSync())) {
         msg = '<p><b>Refreshing your scores…</b></p><p>Studio is re-reading your BeatLeader scores so it can tell which ones are No Fail runs. They show up here when it finishes.</p>';
       } else if (state.player && el.playStatus.value === 'nf' && (state.viewMode === 'plays' || !nfCount())) {
@@ -7345,6 +7355,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       Array.prototype.forEach.call(list.querySelectorAll('[data-empty-clear]'), function (b) {
         b.addEventListener('click', function () { var k = b.getAttribute('data-empty-clear'); track('empty-clear-' + k); EMPTY_CLEAR[k][1](); });
       });
+      var _ar = list.querySelector('[data-as-retry]'); if (_ar) _ar.addEventListener('click', function () { asIdx.tried = 0; renderResults(); });
       var _rs = list.querySelector('[data-empty-reset]'); if (_rs) _rs.addEventListener('click', function () { track('empty-reset'); resetFilters(); });
       return;
     }
@@ -7426,6 +7437,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (tag) tag.hidden = !(un && state.basket.length && !inp.value.trim());
   }
   function renderBasket() {
+    if (state.basket.length) asIdxNeed();
     noteBasketChange(); plNameSync();
     var list = el.basketList, n = state.basket.length;
     var fab = document.getElementById('favAddBtn'); if (fab) fab.hidden = !lqFavDev();
@@ -11473,6 +11485,39 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       bpm: 0, duration: (m.metadata && m.metadata.duration) || 0, cover: m.coverUrl || '', stars: 0, difficultyName: dn, modeName: m.characteristic || 'Standard',
       nps: +m.nps || 0, notes: 0, techRating: 0, accRating: 0, passRating: 0, asCat: cat || '', complexity: +m.complexity || 0, key: m.beatsaverCode || '' };
   }
+  // Which difficulties are ranked on AccSaber, for the AS chip and the Show filter: key -> [category, complexity].
+  // Kept on the device and refreshed after 12 hours; an old copy keeps working while a new one loads.
+  var AS_IDX_KEY = 'playlistStudio.asRanked.v1', asIdx = { map: null, t: 0, busy: false, tried: 0, read: false };
+  function asIdxGet() {
+    if (!asIdx.map && !asIdx.read) {
+      asIdx.read = true;
+      try { var o = JSON.parse(localStorage.getItem(AS_IDX_KEY) || 'null'); if (o && o.t > 0 && o.m && typeof o.m === 'object') { asIdx.map = o.m; asIdx.t = o.t; } } catch (e) {}
+    }
+    return asIdx.map;
+  }
+  function asIdxSet(list) {
+    var m = {}; list.forEach(function (e) { m[keyOf(e)] = [e.asCat || '', +e.complexity || 0]; });
+    asIdx.map = m; asIdx.t = Date.now();
+    try { localStorage.setItem(AS_IDX_KEY, JSON.stringify({ t: asIdx.t, m: m })); } catch (e) {}
+  }
+  function asOf(e) {
+    if (!e || !e.hash || !e.difficultyName) return null;
+    var m = asIdxGet(), x = m && m[e.hash.toLowerCase() + '|' + e.difficultyName + '|' + (e.modeName || 'Standard')];
+    return x || (e.asCat ? [e.asCat, +e.complexity || 0] : null);
+  }
+  function asIdxNeed() {
+    var now = Date.now();
+    if (asIdx.busy || (asIdxGet() && now - asIdx.t < 12 * 3600e3) || now - asIdx.tried < 5 * 60e3) return;
+    asIdx.busy = true; asIdx.tried = now; var was = asIdx.map;
+    var done = function () {
+      asIdx.busy = false;
+      var showing = el.rankInline && el.rankInline.value === 'accsaber';
+      if (asIdx.map === was) { if (showing && !was && state.raw.length) renderResults(); return; }
+      if (state.raw.length) { if (showing) applyClientFilters(); else renderResults(); }
+      if (state.basket.length) renderBasket();
+    };
+    asPool().then(done, done);
+  }
   function asPool() {
     if (state.asCache && state.asCache.length) return Promise.resolve(state.asCache);
     if (asPoolP) return asPoolP;
@@ -11495,7 +11540,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           return delay(120).then(step);
         });
       }
-      return step().then(function () { if (!out.length) throw new Error('empty'); state.asCache = out; state.asCounts = counts; });
+      return step().then(function () { if (!out.length) throw new Error('empty'); state.asCache = out; state.asCounts = counts; asIdxSet(out); });
     }).then(function () { asPoolP = null; return state.asCache; }, function (err) { asPoolP = null; throw err; });
     return asPoolP;
   }
@@ -12605,6 +12650,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var name = meta.songName || si.name || 'Unknown song', sub = meta.songSubName || '', art = meta.songAuthorName || si.artist || '', mpr = meta.levelAuthorName || si.mapper || (d && d.bl && d.bl.mapper) || '';
     var tags = [];
     if (list.some(function (x) { return x.pass > 0; })) tags.push('<span class="si-tag rk">Ranked</span>');
+    var sas = o ? asOf({ hash: si.h, difficultyName: o.dn, modeName: o.mode }) : null;
+    if (sas) tags.push('<span class="si-tag as" title="This difficulty is ranked on AccSaber' + (sas[1] > 0 ? ', complexity ' + sas[1].toFixed(1) : '') + '">AccSaber' + (AS_LABEL[sas[0]] ? ' ' + AS_LABEL[sas[0]] : '') + (sas[1] > 0 ? ' ' + sas[1].toFixed(1) : '') + '</span>');
     if (state.lq && state.lq.devices) state.lq.devices.forEach(function (dv) { if (lqFavShared(dv.id) && lqIsFav(dv.id, si.h)) tags.push('<span class="si-tag fv">' + favHeartSvg(true) + 'Favorite on ' + esc(lqDevName(dv.id)) + '</span>'); });
     var h = '<div class="si-grab" aria-hidden="true"></div><div class="si-hd"><img class="si-cv" src="' + esc(si.cover) + '" alt="" onerror="this.style.visibility=\'hidden\'"><div class="si-tt"><h4 id="siTitle">' + esc(name) + (sub ? ' <small>' + esc(sub) + '</small>' : '') + '</h4>' +
       (art ? '<p>' + esc(art) + '</p>' : '') + (mpr ? '<p class="mp">mapped by ' + esc(mpr) + '</p>' : '') + (tags.length ? '<div class="si-tags">' + tags.join('') + '</div>' : '') + '</div>' +

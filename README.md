@@ -44,7 +44,7 @@ In BeatSaver mode, the **Tags** panel filters the whole catalog by BeatSaver's o
 - **Optional difficulty filter** (Easy → Expert+) - off by default so every difficulty comes through until you want to narrow it
 - **NPS, NJS, duration and BPM** bounds, and every row shows the map's NPS and NJS (note jump speed)
 - **PP range** - keep only ranked maps worth a target PP at your accuracy and speed (see below)
-- **Sort by** - Stars, Tech, Acc, Pass, NPS, NJS, Duration, BPM, **PP at your target accuracy** or **AccSaber complexity**, from the **Sort** bar right above the results (your plays open newest-first) or the **Search Scope & Sort** panel. A **Show** filter next to it narrows the list to ranked or unranked maps
+- **Sort by** - Stars, Tech, Acc, Pass, NPS, NJS, Duration, BPM, **PP at your target accuracy** or **AccSaber complexity**, from the **Sort** bar right above the results (your plays open newest-first) or the **Search Scope & Sort** panel. A **Show** filter next to it narrows the list to ranked, unranked or AccSaber maps
 - **Adjustable scan depth** - pull anywhere from 300 up to 20,000 maps per search (quick-pick chips: 300 / 1k / 2.5k / 5k / 10k / Max), **default 2.5k**. Bigger scans dig deeper for matches - handy for wide star ranges or "unplayed" hunts - at the cost of a longer search; drop to 300 for a quick pull
 - Live client-side filtering: tweak a value and the match count updates instantly, no re-search
 - Press **Enter** in any filter to search; the Search button flags when your filters have drifted from your last pull
