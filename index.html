@@ -500,6 +500,20 @@ html.si-open,html.si-open body{overflow:hidden;}
 .si-acts a{border:1px solid var(--border);background:var(--panel-3);color:var(--text);}
 .si-acts a:hover{border-color:var(--blue);color:#fff;}
 .si-acts svg{width:14px;height:14px;}
+/* + Your Playlist next to + Existing playlist, and the list it opens */
+.si-acts .si-half{flex:1 1 0;min-width:0;white-space:nowrap;}
+.si-brk{flex:1 0 100%;height:0;margin-top:-8px;}
+.si-ex svg{transition:transform .15s;}.si-ex[aria-expanded="true"] svg{transform:rotate(180deg);}
+.si-ex[aria-expanded="true"]{border-color:var(--blue);color:#fff;}
+.si-pick{flex:1 1 100%;min-width:0;max-height:310px;overflow:auto;overscroll-behavior:contain;border:1px solid #272b31;border-radius:12px;background:#090a0b;}
+.si-ph{font:700 12px var(--mono);letter-spacing:1px;text-transform:uppercase;color:#808a9b;padding:10px 12px 7px;}
+.si-pr{display:flex;align-items:center;gap:11px;min-height:54px;padding:7px 12px;box-sizing:border-box;border-top:1px solid #16181c;}
+.si-pr .lq-cov{width:38px;height:38px;}
+.si-pt{flex:1;min-width:0;font-size:15px;line-height:1.25;color:#e6edf6;overflow-wrap:anywhere;}
+.si-pt small{display:block;font-size:13px;color:#8a93a3;}
+.si-acts .si-pa{flex:none;width:36px;height:36px;min-height:0;padding:0;border-radius:9px;color:#cfe0ff;}
+.si-acts .si-pa svg{width:16px;height:16px;}
+.si-acts .si-pa.in{display:grid;place-items:center;box-sizing:border-box;border:1px solid #1f6b4f;background:rgba(34,224,161,.1);color:#9ff5d6;}
 .si-msg{margin:14px 0 0;color:#8a93a3;font-size:14px;}
 .si-arc{margin-top:10px;border:1px solid #1e2126;border-radius:12px;overflow:hidden;background:#000;}
 .si-arc iframe{display:block;width:100%;aspect-ratio:16/9;border:0;}
@@ -519,7 +533,7 @@ button.si-pl:hover{border-color:var(--blue);color:#fff;}
   .si-hd{grid-template-columns:84px minmax(0,1fr) auto;}
   .si-cv{width:84px;height:84px;}
   .si-fc{padding:6px 7px;}.si-fc b{white-space:normal;font-size:15px;line-height:1.25;}
-  .si-acts .si-add{flex-basis:100%;}
+  .si-acts .si-add:not(.si-half){flex-basis:100%;}
   .si-acts a,.si-acts .si-bsr{flex:1;padding:9px 8px;}
 }
 .song-cover.ph{display:flex;align-items:center;justify-content:center;color:var(--muted-2);font-size:20px;}
@@ -3776,7 +3790,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-16T13:20Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-17T12:41Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -9978,7 +9992,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // Built only once it's used (search results or a map preview), after the panel's redraw, so covers being read fill it
   // instead of a second read.
   var lqIdxSoon = debounce(function () { lqIdxNeed(); }, 1500);
-  var lqIdxRedraw = debounce(function () { if (state.raw && state.raw.length) renderResults(); pvOnQuest(); }, 200);
+  var lqIdxRedraw = debounce(function () { if (state.raw && state.raw.length) renderResults(); pvOnQuest(); if (si && si.pick) siRender(); }, 200);
   // Headset playlists with this map: [{ title, diffs: [...], devs: [names], dev, k }], same title on several headsets merged.
   function lqIdxFind(hash) {
     if (!hash || !libGet() || !lqActive() || !state.lq.devices.length) return [];
@@ -10322,7 +10336,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return libFetch('GET', lqPlPath(dev, k, '?latest=1'), null, null, true).then(function (res) {
       var pl = null; try { pl = JSON.parse(res.text); } catch (e) {}
       if (!res.ok || !pl || !Array.isArray(pl.songs)) throw new Error('That playlist couldn\u2019t be read from the headset.');
-      lqPeekCache[dev + '|' + k] = { pl: pl, t: Date.now() };
+      lqPeekCache[dev + '|' + k] = { pl: JSON.parse(res.text), t: Date.now() };   // its own copy: lqChange edits pl before the send, and a failed send must not show as done
       return { pl: pl, v: res.v || '', text: res.text };
     });
   }
@@ -12645,6 +12659,44 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       leaderboardId: o.lb || '', passRating: o.pass || 0, accRating: o.acc || 0, techRating: o.tech || 0, mods: o.mods || {}, _rk: o.pass > 0, author: meta.songAuthorName || base.author || '', mapper: meta.levelAuthorName || base.mapper || si.mapper || '' });
   }
   function siFmtTime(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+  // "+ Existing playlist": the headsets' playlists, each with a + that adds this map at the picked difficulty.
+  var SI_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var SI_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  var SI_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function siLists() {
+    if (!state.lq || !state.lq.devices || !lqActive() || !libGet()) return [];
+    return state.lq.devices.map(function (d) {
+      return { d: d, items: lqSortList(lqQuestItems(d.id), '', d.id).filter(function (x) { return x.ready && !x.waiting && !lqGoing(d.id, x.k); }) };
+    }).filter(function (g) { return g.items.length; });
+  }
+  // The copy Studio last read or sent, unless the headset has written a newer one that the map index already covers.
+  function siHeld(dev, it) {
+    var key = dev + '|' + it.k, c = lqPeekCache[key], x = lqIdxStore()[key];
+    if (!c || !c.pl) return null;
+    return !lqPendingFor(dev, it.k) && x && x.at === it.at && it.at > c.t ? null : c.pl;
+  }
+  function siInList(dev, it, e) {
+    if (lqIsEditing(dev, it.k)) return inBasket(e);
+    var pl = siHeld(dev, it);
+    if (pl) { var hit = lqEntryIn(pl, e); return !!(hit && hit.has); }
+    lqIdxFind(si.h);   // fills the index memo
+    return ((lqIdxMemo && lqIdxMemo[si.h]) || []).some(function (x) {
+      return x.dev === dev && x.k === it.k && (!x.diffs.length || x.diffs.some(function (t) {
+        var i = t.indexOf(' '); return lqDiffMatch({ name: i < 0 ? t : t.slice(0, i), characteristic: i < 0 ? 'Standard' : t.slice(i + 1) }, e.modeName, BplistExporter.mapDifficultyName(e.difficultyName));
+      }));
+    });
+  }
+  function siPickHtml(groups, e) {
+    return '<div class="si-pick" id="siPick">' + groups.map(function (g) {
+      return '<div class="si-ph">On ' + esc(lqDevName(g.d.id)) + '</div>' + g.items.map(function (it) {
+        var key = g.d.id + '|' + it.k, name = lqTitleOf(g.d.id, it.k), ed = lqIsEditing(g.d.id, it.k), pl = siHeld(g.d.id, it), busy = !!si.busy[key];
+        var size = ed ? 'editing now' : pl ? mapsLabel(Object.keys(lqKeysOf(pl.songs)).length) : lqSizeLabel(g.d.id, it);
+        return '<div class="si-pr">' + lqThumbHtml(key, lqThumbFor(g.d, it)) + '<div class="si-pt">' + esc(name) + '<small>' + (busy ? 'Adding\u2026' : size) + '</small></div>' +
+          (siInList(g.d.id, it, e) ? '<span class="si-pa in" role="img" aria-label="Already in ' + esc(name) + '" title="Already in this playlist">' + SI_CHECK + '</span>'
+            : '<button type="button" class="ghost si-pa" data-si="addto" data-k="' + esc(key) + '"' + (busy ? ' disabled' : '') + ' aria-label="Add to ' + esc(name) + '" title="Add to ' + esc(name) + '">' + SI_PLUS + '</button>') + '</div>';
+      }).join('');
+    }).join('') + '</div>';
+  }
   function siRender() {
     var card = document.getElementById('siCard'); if (!card || !si) return;
     var d = si.d, bsm = d && d.bs, meta = (bsm && bsm.metadata) || {}, list = si.list || [], o = list[si.sel];
@@ -12690,16 +12742,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
       h += '<div class="si-lab">In your playlists</div>' + (hits.length ? '<div class="si-pls">' + hits.map(function (x) { return '<button type="button" class="si-pl" data-pv-open="' + esc(x.dev + '|' + x.k) + '" title="Edit this playlist">' + esc(x.title) + (many && x.devs && x.devs.length ? ' · ' + esc(x.devs.join(', ')) : '') + '</button>'; }).join('') + '</div>' : '<div class="si-none">Not in any playlist on your headset' + (many ? 's' : '') + '.</div>');
     }
-    var tgo = state.lq && state.lq.addTo, tIt = tgo ? lqQuestItems(tgo.dev).filter(function (x) { return x.k === tgo.k; })[0] : null;
-    var tName = tIt ? lqTitleOf(tgo.dev, tgo.k) + ' on ' + lqDevName(tgo.dev) : 'Your Playlist';
-    var inPl = tIt ? lqInTarget(e) : inBasket(e);
-    h += '<div class="si-acts"><button type="button" class="primary si-add" data-si="add"' + (inPl || si.adding ? ' disabled' : '') + '>' + (si.adding ? 'Adding…' : inPl ? '✓ In ' + esc(tName) : '+ Add to ' + esc(tName)) + '</button>' +
+    // With headset playlists to pick from: Your Playlist and Existing playlist side by side. Without: one full button.
+    var groups = siLists(), inPl = inBasket(e), half = groups.length ? ' si-half' : '';
+    h += '<div class="si-acts"><button type="button" class="primary si-add' + half + '" data-si="add"' + (inPl ? ' disabled' : '') + '>' + (inPl ? '✓ In Your Playlist' : half ? '+ Your Playlist' : '+ Add to Your Playlist') + '</button>' +
+      (half ? '<button type="button" class="ghost si-half si-ex" data-si="pick" aria-expanded="' + !!si.pick + '">+ Existing playlist' + SI_DOWN + '</button>' + (si.pick ? siPickHtml(groups, e) : '<span class="si-brk" aria-hidden="true"></span>') : '') +
       (bsm && bsm.id ? '<a href="https://beatsaver.com/maps/' + esc(bsm.id) + '" target="_blank" rel="noopener">BeatSaver' + SI_EXT + '</a>' : '') +
       (o.lb ? '<a href="https://beatleader.com/leaderboard/global/' + esc(o.lb) + '" target="_blank" rel="noopener">Leaderboard' + SI_EXT + '</a>' : '') +
       (bsm && bsm.id ? '<button type="button" class="ghost si-bsr" data-si="bsr">!bsr ' + esc(bsm.id) + '</button>' : '') +
       (bsm && bsm.id ? '<button type="button" class="ghost" data-si="arc" aria-pressed="' + si.arc + '">' + (si.arc ? 'Hide map viewer' : 'Map viewer') + '</button>' : '') +
       (ranked && e.stars > 0 ? '<button type="button" class="ghost" data-si="sim" title="Find ranked maps like this one">\u2726 Similar</button>' : '') + '</div>';
-    var top = card.scrollTop; card.innerHTML = h; card.scrollTop = top;
+    var top = card.scrollTop, pk0 = document.getElementById('siPick'), ptop = pk0 ? pk0.scrollTop : 0, py = pk0 ? pk0.getBoundingClientRect().top : 0;
+    card.innerHTML = h; card.scrollTop = top;
+    var pk1 = document.getElementById('siPick'); if (pk1 && pk0) { pk1.scrollTop = ptop; card.scrollTop += pk1.getBoundingClientRect().top - py; }   // a new chip above must not move the list under your finger
     // The map viewer and the PP calculator live outside the redraw, so playing the preview or opening a section never reloads them.
     var aslot = document.getElementById('siArcSlot');
     if (aslot && si.arc && bsm && bsm.id) {
@@ -12731,7 +12785,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       siSwipe(document.getElementById('siCard'));
     }
     siStop();
-    si = { h: o.h, name: o.name || '', artist: o.artist || '', mapper: o.mapper || '', cover: (o.entry && o.entry.cover) || 'https://eu.cdn.beatsaver.com/' + o.h + '.jpg', want: o.want || [], entry: o.entry || null, d: null, list: [], sel: 0, back: document.activeElement, arc: !!o.arc, arcEl: null, ppKey: '' };
+    si = { h: o.h, name: o.name || '', artist: o.artist || '', mapper: o.mapper || '', cover: (o.entry && o.entry.cover) || 'https://eu.cdn.beatsaver.com/' + o.h + '.jpg', want: o.want || [], entry: o.entry || null, d: null, list: [], sel: 0, back: document.activeElement, arc: !!o.arc, arcEl: null, ppKey: '', pick: false, busy: {} };
     wrap.hidden = false; document.documentElement.classList.add('si-open');
     var card = document.getElementById('siCard'); card.scrollTop = 0; siRender(); try { card.focus({ preventScroll: true }); } catch (e) {}
     track('song-info');
@@ -12802,11 +12856,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     else if (a === 'seek') { if (siAudio && siAudio.duration) { var r = b.getBoundingClientRect(); siAudio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * siAudio.duration; siTick(); } }
     else if (a === 'add') {
-      var en = siEntry(si.list[si.sel]), tg = state.lq && state.lq.addTo, mine = si;
-      if (tg && lqQuestItems(tg.dev).some(function (x) { return x.k === tg.k; })) {
-        si.adding = true; siRender(); track('song-info-add');
-        Promise.resolve(lqAddTo(tg.dev, tg.k, en, 'info')).catch(function () {}).then(function () { if (si === mine) { si.adding = false; siRender(); } });
-      } else if (addEntry(en)) { renderAll(); toast('Added ' + (en.songName || 'it') + ' to Your Playlist.', 'ok'); track('song-info-add'); siRender(); }
+      var en = siEntry(si.list[si.sel]);
+      if (addEntry(en)) { renderAll(); toast('Added ' + (en.songName || 'it') + ' to Your Playlist.', 'ok'); track('song-info-add'); siRender(); }
+    }
+    else if (a === 'pick') {
+      si.pick = !si.pick; if (si.pick) { lqIdxNeed(); track('song-info-existing'); }
+      siRender();
+      var pb = document.querySelector('#siCard .si-ex'), pk = document.getElementById('siPick');
+      if (pb) pb.focus({ preventScroll: true }); if (pk) pk.scrollIntoView({ block: 'nearest' });
+    }
+    else if (a === 'addto') {
+      var ak = b.getAttribute('data-k'), ap = ak.split('|'), ae = siEntry(si.list[si.sel]), mine = si;
+      if (si.busy[ak]) return;
+      si.busy[ak] = 1; siRender();
+      lqAddTo(ap[0], ap[1], ae, 'info').catch(function () {}).then(function () { delete mine.busy[ak]; if (si === mine) siRender(); });
     }
     else if (a === 'bsr') {
       var id = si.d && si.d.bs && si.d.bs.id; if (!id) return;
