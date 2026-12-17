@@ -3790,7 +3790,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-17T12:41Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-17T13:17Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -12666,14 +12666,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function siLists() {
     if (!state.lq || !state.lq.devices || !lqActive() || !libGet()) return [];
     return state.lq.devices.map(function (d) {
-      return { d: d, items: lqSortList(lqQuestItems(d.id), '', d.id).filter(function (x) { return x.ready && !x.waiting && !lqGoing(d.id, x.k); }) };
+      return { d: d, items: lqSortList(lqQuestItems(d.id), '', d.id).filter(function (x) { return !x.waiting && !lqGoing(d.id, x.k); }) };
     }).filter(function (g) { return g.items.length; });
   }
   // The copy Studio last read or sent, unless the headset has written a newer one that the map index already covers.
   function siHeld(dev, it) {
     var key = dev + '|' + it.k, c = lqPeekCache[key], x = lqIdxStore()[key];
     if (!c || !c.pl) return null;
-    return !lqPendingFor(dev, it.k) && x && x.at === it.at && it.at > c.t ? null : c.pl;
+    return !lqPendingFor(dev, it.k) && x && x.at === it.at && it.at * 1000 > c.t ? null : c.pl;
+  }
+  // A playlist the headset changed but hasn't shared again yet can still take a map while a send is waiting: that send is its newest version.
+  function siCanAdd(dev, it) { var pw = lqPendingFor(dev, it.k); return it.ready || lqIsEditing(dev, it.k) || !!(pw && pw.v); }
+  // Opening the list reads the versions still waiting for the headset, so counts and checks match what's on its way.
+  var siSeen = {};
+  function siReadWaiting() {
+    siLists().forEach(function (g) {
+      g.items.forEach(function (it) {
+        var key = g.d.id + '|' + it.k, pw = lqPendingFor(g.d.id, it.k); if (!pw || !pw.v || siSeen[key] === pw.v) return;
+        siSeen[key] = pw.v;
+        lqLatest(g.d.id, it.k).then(function () { if (si && si.pick) siRender(); }, function () { delete siSeen[key]; });
+      });
+    });
   }
   function siInList(dev, it, e) {
     if (lqIsEditing(dev, it.k)) return inBasket(e);
@@ -12689,11 +12702,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function siPickHtml(groups, e) {
     return '<div class="si-pick" id="siPick">' + groups.map(function (g) {
       return '<div class="si-ph">On ' + esc(lqDevName(g.d.id)) + '</div>' + g.items.map(function (it) {
-        var key = g.d.id + '|' + it.k, name = lqTitleOf(g.d.id, it.k), ed = lqIsEditing(g.d.id, it.k), pl = siHeld(g.d.id, it), busy = !!si.busy[key];
-        var size = ed ? 'editing now' : pl ? mapsLabel(Object.keys(lqKeysOf(pl.songs)).length) : lqSizeLabel(g.d.id, it);
+        var key = g.d.id + '|' + it.k, name = lqTitleOf(g.d.id, it.k), ed = lqIsEditing(g.d.id, it.k), pl = siHeld(g.d.id, it), busy = !!si.busy[key], can = siCanAdd(g.d.id, it), pw = lqPendingFor(g.d.id, it.k);
+        var size = ed ? 'editing now' : pl ? mapsLabel(Object.keys(lqKeysOf(pl.songs)).length) : pw && typeof pw.maps === 'number' ? mapsLabel(pw.maps) : lqSizeLabel(g.d.id, it);
+        if (!can) size = 'Press Sync now in game first';
         return '<div class="si-pr">' + lqThumbHtml(key, lqThumbFor(g.d, it)) + '<div class="si-pt">' + esc(name) + '<small>' + (busy ? 'Adding\u2026' : size) + '</small></div>' +
           (siInList(g.d.id, it, e) ? '<span class="si-pa in" role="img" aria-label="Already in ' + esc(name) + '" title="Already in this playlist">' + SI_CHECK + '</span>'
-            : '<button type="button" class="ghost si-pa" data-si="addto" data-k="' + esc(key) + '"' + (busy ? ' disabled' : '') + ' aria-label="Add to ' + esc(name) + '" title="Add to ' + esc(name) + '">' + SI_PLUS + '</button>') + '</div>';
+            : '<button type="button" class="ghost si-pa" data-si="addto" data-k="' + esc(key) + '"' + (busy || !can ? ' disabled' : '') + ' aria-label="Add to ' + esc(name) + '" title="Add to ' + esc(name) + '">' + SI_PLUS + '</button>') + '</div>';
       }).join('');
     }).join('') + '</div>';
   }
@@ -12860,7 +12874,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (addEntry(en)) { renderAll(); toast('Added ' + (en.songName || 'it') + ' to Your Playlist.', 'ok'); track('song-info-add'); siRender(); }
     }
     else if (a === 'pick') {
-      si.pick = !si.pick; if (si.pick) { lqIdxNeed(); track('song-info-existing'); }
+      si.pick = !si.pick; if (si.pick) { lqIdxNeed(); siReadWaiting(); track('song-info-existing'); }
       siRender();
       var pb = document.querySelector('#siCard .si-ex'), pk = document.getElementById('siPick');
       if (pb) pb.focus({ preventScroll: true }); if (pk) pk.scrollIntoView({ block: 'nearest' });
