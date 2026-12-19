@@ -3790,7 +3790,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-18T13:13Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-19T21:44Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -5172,6 +5172,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function svOk(j) { return !!j; }
   function blGet(path, isValid) { return relayFetch(API_BASE + path, isValid || svOk); }
   function ssGet(path, isValid) { return anyRelay(SS_API + path, isValid || svOk, 8000); }
+  // ScoreSaber 2 ranks players on the PPv3 realm (from Dec 14 2026). The old /api player endpoints stay on the
+  // retired Default realm, so rank, pp and ranked scores come from /api/v2 and are mapped to the old shapes.
+  // PPv3 holds ranked scores only, so play history (Sync scores) stays on the old API, which has unranked plays too.
+  var SS_REALM = 'PPv3';
+  function ssV2(path, isValid) { return anyRelay(SS_API + '/v2' + path + (path.indexOf('?') < 0 ? '?' : '&') + 'realmId=' + SS_REALM, isValid || svOk, 8000); }
+  function ssV2List(j) { return j && Array.isArray(j.data); }
+  function ssPlayerV1(j, hist) {
+    var st = (j && j.stats) || {};
+    return { id: String(j.id), name: j.name, country: j.country, profilePicture: j.avatar, pp: +st.totalPP || 0, rank: st.rank || 0, countryRank: st.countryRank || 0,
+      histories: (hist || []).map(function (h) { return (h && h.rank) || 0; }).join(','),
+      scoreStats: { averageRankedAccuracy: +st.averageAccuracy || 0, totalRankedScore: +st.totalRankedScore || 0, rankedPlayCount: st.totalPlayedRankedLeaderboards || 0 } };
+  }
+  function ssScoreV1(x) {
+    var s = (x && x.score) || {}, lb = (x && x.leaderboard) || {}, m = lb.map || {}, rl = lb.realm || {}, d = lb.difficulty || {};
+    return { score: { pp: +s.pp || 0, baseScore: s.unmodifiedScore || 0, modifiedScore: s.modifiedScore || 0, fullCombo: !!s.fullCombo, missedNotes: s.missedNotes || 0, badCuts: s.badCuts || 0, rank: s.rank || 0, timeSet: s.createdAt },
+      leaderboard: { id: lb.id, songHash: m.hash || '', songName: m.songName, songSubName: m.songSubName, songAuthorName: m.songAuthorName, levelAuthorName: m.levelAuthorName, coverImage: m.coverUrl,
+        difficulty: { difficulty: d.difficulty, gameMode: d.gameMode }, maxScore: lb.maxScore || 0, ranked: rl.leaderboardStatus === 'RANKED', stars: +rl.stars || 0 } };
+  }
+  // A player's PPv3 profile plus rank history; a failed history read only costs the sparkline.
+  function ssPlayerFull(id) {
+    return ssV2('/players/' + id, function (j) { return j && j.id && j.stats; }).then(function (j) {
+      return ssV2('/players/' + id + '/history', function (h) { return Array.isArray(h); })
+        .then(function (h) { return ssPlayerV1(j, h); }, function () { return ssPlayerV1(j, []); });
+    });
+  }
   function asGet(path) { return fetchTimeout(AS_API + path, 12000).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }); }
   function firstOk(ids, fn) {
     var i = 0;
@@ -5216,7 +5241,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function ssGaps(rank, pp) {
     if (!rank || rank <= 1) return Promise.resolve(null);
     var mile = Math.floor((rank - 1) / svStep(rank)) * svStep(rank);
-    var pg = function (r) { return ssGet('/players?page=' + Math.ceil(r / 50), function (j) { return j && Array.isArray(j.players); }).then(function (j) { return j.players; }); };
+    var pg = function (r) { return ssV2('/players?page=' + Math.ceil(r / 50) + '&limit=50', ssV2List).then(function (j) { return j.data.map(function (p) { return ssPlayerV1(p); }); }); };
     return pg(rank - 1).then(function (list) {
       var g = gapFrom(list, rank, pp, 'rank', 'pp', 'name');
       if (mile < 1 || mile >= rank - 1) return g;
@@ -5267,11 +5292,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     D.ssState = 'loading'; D.ss = null; D.sss = null; D.ssg = null;
     var notFound = false;
     firstOk(D.ids, function (x) {
-      return ssGet('/player/' + x + '/full', function (j) { return j && j.id && !j.errorMessage; })
+      return ssPlayerFull(x)
         .catch(function (e) { if (/http 404/.test(e && e.message)) notFound = true; throw e; });
     }).then(function (ss) {
       D.ss = ss; D.ssState = 'ok'; svPaint(D);
-      ssGet('/player/' + ss.id + '/scores?sort=recent&limit=40', function (j) { return j && Array.isArray(j.playerScores); }).then(function (j) { D.sss = j.playerScores; svPaint(D); }, svNull);
+      ssV2('/players/' + ss.id + '/scores?sort=recent&limit=40', ssV2List).then(function (j) { D.sss = j.data.map(ssScoreV1); svPaint(D); }, svNull);
       ssGaps(ss.rank, ss.pp).then(function (g) { D.ssg = g; svPaint(D); }, svNull);
     }, function () { D.ssState = notFound ? 'none' : 'down'; svPaint(D); });
   }
