@@ -2313,6 +2313,41 @@ button.asa-back:focus-visible{outline:2px solid #5aa0ff;outline-offset:2px;borde
 .asa-tools .wa-bell{position:relative;top:auto;right:auto;}
 .cb-head.has-wa.asa-hd{padding-right:0;}
 .cb-head.has-wa.asa-hd > .cb-who{padding-right:0;}
+/* Dec 20 2026 (Matt): BeatLeader clan view header, option A (Your clan chip, stat chips, one since card, full-width Defend / Capture) */
+button.asa-tl.asa-tx{width:auto;display:inline-flex;align-items:center;gap:7px;padding:0 12px;font:600 13.5px var(--sans);color:#e9edf5;}
+.asa-tl.asa-tx svg{width:16px;height:16px;color:#ff8da1;}
+.asa-tl.asa-tx em{font-style:normal;font:600 12px var(--mono);color:#ffb3c0;}
+.ch-row{display:flex;flex-direction:column;gap:12px;}
+@media(min-width:720px){.ch-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center;}}
+.cb-head.ch-hd{align-items:flex-start;flex-wrap:nowrap;}
+.ch-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.ch-yc{display:inline-flex;align-items:center;gap:5px;font:700 12px var(--mono);letter-spacing:.3px;color:#9ff0c4;border:1px solid rgba(34,224,161,.45);background:rgba(34,224,161,.06);border-radius:99px;padding:3px 9px;}
+.ch-yc svg{width:12px;height:12px;flex:none;}
+.ch-yc.wi{color:#ffe2a3;border-color:rgba(255,194,61,.45);background:rgba(255,194,61,.06);}
+.ch-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.ch-chip{font:600 13px var(--mono);color:#cccdd0;background:#0f1114;border:1px solid var(--border-2);border-radius:7px;padding:4px 9px;white-space:nowrap;}
+.ch-chip b{color:#fff;}
+.ch-line{font-size:13.5px;color:#afb6c1;margin-top:6px;}
+.ch-line b{color:#fff;}
+.ch-pick{display:inline-block;margin-top:8px;}
+.cs-card{display:flex;align-items:center;gap:14px;border:1px solid var(--border-2);border-radius:12px;background:#08090a;padding:12px 14px;min-width:0;}
+.cs-l{flex:1;min-width:0;}
+.cs-cap{font:600 12px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:#8a93a3;}
+.cs-gl{display:flex;gap:14px;align-items:baseline;margin-top:4px;font-size:14px;color:#afb6c1;}
+.cs-gl b{font:800 20px var(--mono);}
+.cs-gl .g{color:var(--green);} .cs-gl .r{color:#ff5c7a;}
+.cs-card small{display:block;font-size:13px;color:#8a93a3;margin-top:3px;line-height:1.4;}
+.cs-spark{flex:none;text-align:right;}
+.cs-spark svg{width:130px;height:38px;display:block;}
+.cs-spark span{display:block;font:600 12px var(--mono);color:#8a93a3;margin-top:2px;}
+.cb-tabs.ch-tabs{display:flex;flex-wrap:nowrap;gap:0;border:1px solid var(--border-2);border-radius:10px;overflow:hidden;background:#0f1114;}
+.ch-tabs .cb-tab{flex:1 1 0;min-width:0;justify-content:center;gap:8px;height:44px;padding:0 8px;border:0;border-radius:0;background:transparent;box-shadow:none;}
+.ch-tabs .cb-tab+.cb-tab{border-left:1px solid var(--border-2);}
+.ch-tabs .cb-tab:hover{border-color:var(--border-2);box-shadow:none;color:#fff;}
+.ch-tabs .cb-tab[aria-selected="true"]{background:rgba(47,140,255,.2);box-shadow:none;color:#fff;}
+.ch-tabs .cb-tab .cb-n{border:0;background:#121417;color:#8a93a3;font-size:12px;border-radius:5px;padding:1px 7px;white-space:nowrap;}
+.ch-tabs .cb-tab[aria-selected="true"] .cb-n{background:rgba(30,107,255,.45);color:#d6e5ff;}
+@media(max-width:420px){.ch-ir{display:none;} .ch-tabs .cb-tab{font-size:13.5px;gap:6px;} .asa-tl.asa-tx em{display:none;}}
 .asc-acc{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
 .cb-note.soon{background:rgba(47,140,255,.07);border:1px solid rgba(47,140,255,.4);color:#cfe0ff;}
 .cb-note.soon svg{color:#8fbaff;}
@@ -3813,7 +3848,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-20T12:08Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-20T12:16Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -14241,18 +14276,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (clan.tab === 'def') return '<p><b>Nothing to defend right now.</b></p><p>None of ' + tag + '\'s thin leads in your range moves much with one run of yours. Maps where ' + tag + ' has few scores are where single runs count.</p>';
     return '<p><b>No capture targets in range.</b></p><p>Every map another clan owns needs more than one realistic run from you.</p>';
   }
+  // Since your last visit: gained / lost on the left, the clan's maps-held trend on the right, in one card.
   function clanSinceHtml(color) {
-    var hs = clan.hist, s = clan.since, out = '';
+    var hs = clan.hist, s = clan.since, l = '', r = '';
+    if (s && s.first) l = '<div class="cs-cap">Since your last visit</div><small>Map-by-map gains and losses show from your next visit.</small>';
+    else if (s) l = '<div class="cs-cap" title="Since your last visit">Since ' + esc(clanDay(s.prevT / 1000)) + '</div><div class="cs-gl"><span><b class="g">+' + s.gained + '</b> gained</span><span><b class="r">' + s.lost + '</b> lost</span></div>' +
+      (s.lostPlayed ? '<small>' + s.lostPlayed + ' of the lost maps ' + (s.lostPlayed === 1 ? 'is one' : 'are ones') + ' you\'ve played</small>' : '');
     if (hs && hs.length >= 2) {
-      var last = hs[hs.length - 1], prev = hs[hs.length - 2], net = (last.captureLeaderboardsCount || 0) - (prev.captureLeaderboardsCount || 0);
       var vals = hs.map(function (x) { return x.captureLeaderboardsCount || 0; }), mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), span = (mx - mn) || 1;
-      var pts = vals.map(function (v, i) { return (i * 118 / (vals.length - 1) + 1).toFixed(1) + ',' + (31 - (v - mn) / span * 27).toFixed(1); }).join(' ');
-      out += '<div class="cb-since"><span><b class="' + (net < 0 ? 'neg' : '') + '">' + (net > 0 ? '+' : '') + net + '</b> maps since ' + esc(clanDay(prev.timestamp)) + '</span>' +
-        '<svg viewBox="0 0 120 34" role="img" aria-label="Maps held over the last ' + vals.length + ' days, from ' + vals[0] + ' to ' + vals[vals.length - 1] + '"><polyline points="' + pts + '" fill="none" stroke="' + esc(color) + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></div>';
+      var p = vals.map(function (v, i) { return [(i * 126 / (vals.length - 1) + 2).toFixed(1), (35 - (v - mn) / span * 31).toFixed(1)]; }), pl = p.map(function (x) { return x.join(','); }).join(' '), e = p[p.length - 1];
+      r = '<div class="cs-spark"><svg viewBox="0 0 130 38" role="img" aria-label="Maps held over the last ' + vals.length + ' days, from ' + vals[0] + ' to ' + vals[vals.length - 1] + '"><polygon points="2,38 ' + pl + ' 128,38" fill="' + esc(color) + '" fill-opacity=".12"/>' +
+        '<polyline points="' + pl + '" fill="none" stroke="' + esc(color) + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + e[0] + '" cy="' + e[1] + '" r="3" fill="' + esc(color) + '"/></svg><span>' + vals.length + ' days · ' + vals[vals.length - 1].toLocaleString('en-US') + '</span></div>';
     }
-    if (s && s.first) out += '<div class="cb-since-diff">Map-by-map gains and losses show from your next visit.</div>';
-    else if (s) out += '<div class="cb-since-diff">Since your last visit (' + esc(clanDay(s.prevT / 1000)) + '): <b>+' + s.gained + '</b> gained, <b>' + s.lost + '</b> lost' + (s.lostPlayed ? ' (' + s.lostPlayed + ' you\'ve played)' : '') + '</div>';
-    return out ? '<div class="cb-sincewrap">' + out + '</div>' : '';
+    return l || r ? '<div class="cs-card">' + (l ? '<div class="cs-l">' + l + '</div>' : '<div class="cs-l"><div class="cs-cap">Maps held</div></div>') + r + '</div>' : '';
   }
   function renderClanBar() {
     var bar = document.getElementById('clanBar'); if (!bar) return;
@@ -14262,33 +14298,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var on = state.viewMode === 'clan' && clan.open && !!clan.sel;
     bar.hidden = !on; if (!on) { bar.innerHTML = ''; return; }
     var c = clan.sel, info = clan.info || {}, color = info.color || c.color || '#45adde', M = clan.model;
-    var h = '<div class="cb-head">';
-    if (info.icon) h += '<img class="cb-ic" src="' + esc(info.icon) + '" alt="' + esc(c.tag) + ' clan icon" style="--cb:' + esc(color) + '" onerror="this.remove()">';
-    var sub = [];
-    if (info.rank) sub.push('Rank ' + info.rank);
-    if (info.captureLeaderboardsCount != null) sub.push(info.captureLeaderboardsCount.toLocaleString('en-US') + ' maps' + (info.rankedPoolPercentCaptured != null ? ' (' + (info.rankedPoolPercentCaptured * 100).toFixed(1) + '%)' : ''));
-    if (clan.primaryCount != null && info.playersCount) sub.push(clan.primaryCount + ' of ' + info.playersCount + ' members count here');
-    if (clan.top && clan.top.id !== c.id && clan.top.tag) sub.push('Rank 1: ' + esc(clan.top.tag) + ' ' + (clan.top.captureLeaderboardsCount || 0).toLocaleString('en-US'));
-    h += '<div class="cb-who"><div class="cb-kick">Clan maps · Global Map</div><div class="cb-name" style="color:' + esc(color) + '">' + esc(c.tag) + '</div>' +
-      (sub.length ? '<div class="cb-sub">' + sub.join(' · ') + '</div>' : '') + '</div>';
-    if (clan.clans.length > 1) h += '<label class="cb-pick"><select id="cbClanSel" aria-label="Clan">' + clan.clans.map(function (x, i) { return '<option value="' + i + '"' + (x.id === c.id ? ' selected' : '') + '>' + esc(x.tag) + (i === 0 ? ' (your scores count here)' : ' (what-if)') + '</option>'; }).join('') + '</select></label>';
-    h += clanSinceHtml(color);
-    h += '<div class="cb-acts"><button type="button" class="ghost sm" id="cbRecheck"' + (clan.busy ? ' disabled' : '') + ' title="Load the latest leads from BeatLeader, for example after a session">⟳ Re-check</button>' +
-      (clan.asLink ? '<button type="button" class="ghost sm" id="cbToAs" title="Your AccSaber clan\'s missions this week">&#9873; AccSaber clan · ' + esc(clan.asLink.clan.tag || '?') + '</button>' : '') +
-      '<button type="button" class="ghost sm" id="cbExit">← Back to search</button></div></div>';
-    var first = clan.clans[0];
-    h += (first && first.id === c.id)
-      ? '<div class="cb-note ok">' + CLAN_SVG.check + '<span>Your scores count for ' + esc(c.tag) + '. It\'s your first clan on BeatLeader.</span></div>'
-      : '<div class="cb-note warn">' + CLAN_SVG.warn + '<span><b>Your scores count for ' + esc(first ? first.tag : '?') + ', not ' + esc(c.tag) + '.</b> Only your first clan gets your scores on the Global Map, so this is a what-if. You can change clan order on BeatLeader once every 7 days, and switching moves every map you\'ve played at once.</span></div>';
+    var first = clan.clans[0], mine = !!(first && first.id === c.id);
+    var ic = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    var h = '<div class="asa-top"><button type="button" class="asa-back" id="cbExit">' + ic('<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>') + 'Back to search</button><span class="asa-tools">' +
+      (clan.asLink ? '<button type="button" class="asa-tl asa-tx" id="cbToAs" title="Your AccSaber clan\'s missions this week">' + ic('<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/>') + 'AccSaber<em>' + esc(clan.asLink.clan.tag || '?') + '</em></button>' : '') +
+      '<button type="button" class="asa-tl' + (clan.busy ? ' busy' : '') + '" id="cbRecheck"' + (clan.busy ? ' disabled' : '') + ' title="Re-check: load the latest leads from BeatLeader, for example after a session" aria-label="Re-check">' + ic('<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>') + '</button></span></div>';
+    var hd = '<div class="cb-head ch-hd">';
+    if (info.icon) hd += '<img class="cb-ic" src="' + esc(info.icon) + '" alt="' + esc(c.tag) + ' clan icon" style="--cb:' + esc(color) + '" onerror="this.remove()">';
+    var chips = [];
+    if (info.rank) chips.push('Rank <b>' + info.rank + '</b>');
+    if (info.captureLeaderboardsCount != null) chips.push('<b>' + info.captureLeaderboardsCount.toLocaleString('en-US') + '</b> maps' + (info.rankedPoolPercentCaptured != null ? ' · ' + (info.rankedPoolPercentCaptured * 100).toFixed(1) + '%' : ''));
+    if (clan.primaryCount != null && info.playersCount) chips.push('<b>' + clan.primaryCount + '</b>/' + info.playersCount + ' count here');
+    var ahead = clan.top && clan.top.id !== c.id && clan.top.tag ? (clan.top.captureLeaderboardsCount || 0) - (info.captureLeaderboardsCount || 0) : null;
+    hd += '<div class="cb-who"><div class="cb-kick">BeatLeader clan · Global Map</div><div class="cb-name ch-name" style="color:' + esc(color) + '">' + esc(c.tag) +
+      (mine ? '<span class="ch-yc">' + ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + 'Your clan</span>' : '<span class="ch-yc wi">What-if</span>') + '</div>' +
+      (chips.length ? '<div class="ch-chips">' + chips.map(function (x) { return '<span class="ch-chip">' + x + '</span>'; }).join('') + '</div>' : '') +
+      (ahead != null ? '<div class="ch-line">Rank 1 <b>' + esc(clan.top.tag) + '</b> is ' + (ahead > 0 ? ahead.toLocaleString('en-US') + ' map' + (ahead === 1 ? '' : 's') + ' ahead' : (clan.top.captureLeaderboardsCount || 0).toLocaleString('en-US') + ' maps') + '</div>' : '') +
+      (clan.clans.length > 1 ? '<label class="cb-pick ch-pick"><select id="cbClanSel" aria-label="Clan">' + clan.clans.map(function (x, i) { return '<option value="' + i + '"' + (x.id === c.id ? ' selected' : '') + '>' + esc(x.tag) + (i === 0 ? ' (your scores count here)' : ' (what-if)') + '</option>'; }).join('') + '</select></label>' : '') + '</div></div>';
+    var sc = clanSinceHtml(color);
+    h += sc ? '<div class="ch-row">' + hd + sc + '</div>' : hd;
+    if (!mine) h += '<div class="cb-note warn">' + CLAN_SVG.warn + '<span><b>Your scores count for ' + esc(first ? first.tag : '?') + ', not ' + esc(c.tag) + '.</b> Only your first clan gets your scores on the Global Map, so this is a what-if. You can change clan order on BeatLeader once every 7 days, and switching moves every map you\'ve played at once.</span></div>';
     var inReach = clanInReach();
-    h += '<div class="cb-tabs" role="tablist" aria-label="Clan map lists">' +
+    h += '<div class="cb-tabs ch-tabs" role="tablist" aria-label="Clan map lists">' +
       '<button type="button" class="cb-tab" role="tab" data-ct="def" aria-selected="' + (clan.tab === 'def') + '">' + CLAN_SVG.shield + 'Defend <span class="cb-n">' + clan.def.length + '</span></button>' +
-      '<button type="button" class="cb-tab" role="tab" data-ct="cap" aria-selected="' + (clan.tab === 'cap') + '">' + CLAN_SVG.flag + 'Capture <span class="cb-n">' + inReach + ' in reach</span></button>';
-    if (clan.tab === 'cap') h += '<span class="cb-mods"><span class="lbl">Needed acc for</span><button type="button" class="ghost sm" data-cm="" aria-pressed="' + (clan.mod !== 'ss') + '">No mods</button><button type="button" class="ghost sm" data-cm="ss" aria-pressed="' + (clan.mod === 'ss') + '">Slower Song</button></span>';
-    h += '</div>';
+      '<button type="button" class="cb-tab" role="tab" data-ct="cap" aria-selected="' + (clan.tab === 'cap') + '">' + CLAN_SVG.flag + 'Capture <span class="cb-n">' + inReach + '<span class="ch-ir"> in reach</span></span></button></div>';
+    if (clan.tab === 'cap') h += '<div class="cb-tabs"><span class="cb-mods"><span class="lbl">Needed acc for</span><button type="button" class="ghost sm" data-cm="" aria-pressed="' + (clan.mod !== 'ss') + '">No mods</button><button type="button" class="ghost sm" data-cm="ss" aria-pressed="' + (clan.mod === 'ss') + '">Slower Song</button></span></div>';
     h += '<p class="cb-explain">' + (clan.tab === 'def'
-      ? esc(c.tag) + ' maps with a thin lead, ranked by how much of that lead <b>your</b> realistic run would add. Maps where ' + esc(c.tag) + ' has few scores are where one run moves the number.'
-      : 'Maps another clan owns, with the exact score and accuracy <b>you</b> would need, where you\'d land in ' + esc(c.tag) + '\'s list, and the clanmate who is closest.') + '</p>';
+      ? 'Thin ' + esc(c.tag) + ' leads, ranked by how much <b>your</b> realistic run would add.'
+      : 'Maps another clan owns, with the score <b>you</b> would need and the closest clanmate.') + '</p>';
     if (clan.busy && clan.progress) {
       var pr = clan.progress, pct = pr.total ? Math.round(pr.done / pr.total * 100) : 5;
       h += '<div class="cb-progress"><div class="bar"><div class="bar-fill" style="width:' + pct + '%"></div></div><span>' + esc(pr.label) + (pr.total ? ' ' + pr.done + ' of ' + pr.total : '') + '</span></div>';
