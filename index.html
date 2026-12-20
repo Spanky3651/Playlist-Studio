@@ -2297,6 +2297,22 @@ a.kofi-support:hover{transform:translateY(-2px);border-color:#ff2740;box-shadow:
 .rb-nf{color:#ffc2cf !important;border-color:rgba(255,45,85,.55) !important;background:rgba(255,45,85,.1) !important;}
 .cb-link{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;font:600 13.5px var(--sans);border:1px solid var(--border);border-radius:8px;color:var(--text);text-decoration:none;white-space:nowrap;transition:all .14s ease;}
 .cb-link:hover{border-color:var(--blue);box-shadow:0 0 0 1px var(--border-glow),0 0 14px var(--border-glow);color:#fff;}
+/* Dec 20 2026 (Matt): AccSaber view top line: Back to search link left, Re-check / AccSaber icon buttons and the bell right */
+.asa-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:-2px;}
+button.asa-back{background:none;border:0;padding:6px 4px 6px 0;min-height:0;gap:6px;font:600 13.5px var(--sans);color:#afb6c1;box-shadow:none;}
+button.asa-back:hover{color:#fff;border:0;box-shadow:none;}
+button.asa-back svg{width:15px;height:15px;flex:none;}
+button.asa-back:focus-visible{outline:2px solid #5aa0ff;outline-offset:2px;border-radius:6px;}
+.asa-tools{display:flex;align-items:center;gap:8px;flex:none;}
+.asa-tl{position:relative;width:40px;height:40px;min-height:0;padding:0;border-radius:12px;display:grid;place-items:center;border:1px solid var(--border-2);background:#0f1114;color:#cccdd0;box-shadow:none;text-decoration:none;}
+.asa-tl svg{width:19px;height:19px;display:block;}
+.asa-tl:hover{border-color:var(--blue);color:#fff;box-shadow:0 0 0 1px var(--border-glow),0 0 14px var(--border-glow);}
+.asa-tl:focus-visible{outline:2px solid #5aa0ff;outline-offset:2px;}
+.asa-tl.busy svg{animation:pcs-spin 1s linear infinite;}
+@media(prefers-reduced-motion:reduce){.asa-tl.busy svg{animation:none;}}
+.asa-tools .wa-bell{position:relative;top:auto;right:auto;}
+.cb-head.has-wa.asa-hd{padding-right:0;}
+.cb-head.has-wa.asa-hd > .cb-who{padding-right:0;}
 .asc-acc{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
 .cb-note.soon{background:rgba(47,140,255,.07);border:1px solid rgba(47,140,255,.4);color:#cfe0ff;}
 .cb-note.soon svg{color:#8fbaff;}
@@ -3797,7 +3813,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-20T12:04Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-20T12:08Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -14769,11 +14785,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         cur.toLocaleString('en-US') + ' / ' + nx.toLocaleString('en-US') + ' XP to ' + ((+lv.level || 0) + 1) + '</span></div>';
     }
     var av = p.avatar ? '<img class="cb-ic" src="' + esc(p.avatar) + '" alt="" style="--cb:' + esc(c ? ascColor(c) : '#00a1d8') + '" onerror="this.remove()">' : '';
-    return '<div class="cb-head has-wa">' + waBtn() + av + '<div class="cb-who"><div class="cb-kick">AccSaber</div><div class="cb-name" style="color:#fff">' + esc(p.name || 'You') +
-      (lv && lv.level ? ' <span class="asw-pill ok">Level ' + esc(lv.level) + (lv.title ? ' · ' + esc(lv.title) : '') + '</span>' : '') + '</div><div class="cb-sub">' + sub + '</div>' + bar + '</div>' +
-      '<div class="cb-acts"><button type="button" class="ghost sm" id="ascRecheck"' + (asc.busy ? ' disabled' : '') + ' title="Load the latest from AccSaber">&#10227; Re-check</button>' +
-      '<a class="cb-link" href="https://accsaber.com/players/' + encodeURIComponent(link.aid) + '" target="_blank" rel="noopener">' + esc(p.name || 'You') + ' on AccSaber &#8599;</a>' +
-      '<button type="button" class="ghost sm" id="cbExit">&larr; Back to search</button></div></div>' + waCard() +
+    var ic = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    return '<div class="asa-top"><button type="button" class="asa-back" id="cbExit">' + ic('<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>') + 'Back to search</button><span class="asa-tools">' +
+      '<button type="button" class="asa-tl' + (asc.busy ? ' busy' : '') + '" id="ascRecheck"' + (asc.busy ? ' disabled' : '') + ' title="Re-check: load the latest from AccSaber" aria-label="Re-check">' + ic('<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>') + '</button>' +
+      '<a class="asa-tl" href="https://accsaber.com/players/' + encodeURIComponent(link.aid) + '" target="_blank" rel="noopener" title="' + esc(p.name || 'You') + ' on AccSaber" aria-label="' + esc(p.name || 'You') + ' on AccSaber">' + ic('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>') + '</a>' + waBtn() + '</span></div>' +
+      '<div class="cb-head has-wa asa-hd">' + av + '<div class="cb-who"><div class="cb-kick">AccSaber</div><div class="cb-name" style="color:#fff">' + esc(p.name || 'You') +
+      (lv && lv.level ? ' <span class="asw-pill ok">Level ' + esc(lv.level) + (lv.title ? ' · ' + esc(lv.title) : '') + '</span>' : '') + '</div><div class="cb-sub">' + sub + '</div>' + bar + '</div></div>' + waCard() +
       '<div class="pb-seg as-sw" role="group" aria-label="Your missions or your clan"><button type="button" class="play-chip' + (asc.side === 'you' ? ' active' : '') + '" data-asa-side="you" aria-pressed="' + (asc.side === 'you') + '">You' + (nOpen ? '<span class="pc-n">' + nOpen + ' open</span>' : '') + '</button>' +
       '<button type="button" class="play-chip' + (asc.side === 'you' ? '' : ' active') + '" data-asa-side="clan" aria-pressed="' + (asc.side !== 'you') + '">Clan<span class="pc-n">' + (c ? esc(c.tag || '?') : 'none') + '</span></button></div>';
   }
