@@ -742,6 +742,7 @@ html:not(.no-quest-usb) [data-no-usb]{display:none!important;}
 .lq-favlist .lq-peek .pk-s,.lq-peek li.pk-row .pk-s{font-size:12.5px;color:#8a93a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .lq-favlist .lq-peek .pk-s .g,.lq-peek li.pk-row .pk-s .g{color:#3ddc84;}.lq-favlist .lq-peek .pk-s .r,.lq-peek li.pk-row .pk-s .r{color:#ff8fa3;}
 .lq-favlist .lq-peek li.off .pk-s{opacity:.5;}
+.lq-peek .pk-s .rb{margin-right:6px;padding:0 6px;font-size:11.5px;vertical-align:1px;}
 .lq-peek ol{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto;}
 @media (pointer:coarse){.lq-peek ol{scrollbar-width:none;}.lq-peek ol::-webkit-scrollbar{display:none;}}
 .lq-peek li{display:flex;align-items:center;gap:10px;padding:5px 2px;border-top:1px solid #14161a;font-size:13.5px;}
@@ -3848,7 +3849,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-20T12:16Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-20T19:27Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -9594,7 +9595,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!state.player) return i && i.m ? 'by ' + esc(i.m) : '';
     var mi = scoreHashIdx()[String(h).toLowerCase()];
     if (!mi) return 'Not played yet';
-    var sc = mi.bestPp || mi.best, out = [];
+    return lqScoreText(mi.bestPp || mi.best);
+  }
+  // Accuracy (green with FC, red without), pp or misses and rank, and how long ago, for one score.
+  function lqScoreText(sc) {
+    var out = [];
     out.push('<span class="' + (sc.fc ? 'g' : 'r') + '">' + ((sc.a || 0) * 100).toFixed(2) + '%' + (sc.fc ? ' FC' : '') + '</span>');
     if (sc.pp > 0) out.push(Math.round(sc.pp) + 'pp');
     else {
@@ -9605,6 +9610,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     if (sc.t) out.push(agoStr(sc.t));
     return out.join(' &middot; ');
+  }
+  // A playlist song's stats line follows the difficulty the playlist highlights (the song's first `difficulties` entry,
+  // name + characteristic): that difficulty's score, or "Not played yet" when it has none, even if another difficulty
+  // does. It leads with a badge styled like the difficulty badge on song rows. A song with no entry keeps the
+  // map-wide line from lqFavScoreLine.
+  function lqPkScoreLine(sg, h, mpr) {
+    var ds = Array.isArray(sg.difficulties) ? sg.difficulties.filter(function (x) { return x && x.name; }) : [];
+    if (!ds.length) return lqFavScoreLine(h, { m: mpr });
+    var dn = BplistExporter.mapDifficultyName(ds[0].name), mode = ds[0].characteristic || 'Standard';
+    var badge = '<span class="rb rb-diff' + (DIFF_CLS[dn] ? ' dc dc-' + DIFF_CLS[dn] : '') + '">' + esc(dn === 'ExpertPlus' ? 'Expert+' : dn) + '</span>' +
+      (mode !== 'Standard' ? '<span class="rb rb-mode">' + esc(mode) + '</span>' : '');
+    if (!state.player) return mpr ? 'by ' + esc(mpr) : badge;
+    var sc = state.scores[h + '|' + dn + '|' + mode];
+    return badge + (sc ? lqScoreText(sc) : 'Not played yet');
   }
   var LQ_FAVSORT = 'playlistStudio.lqFavSort.v1';
   // The Favorites list sort menu: the song, your scores on it (with a profile connected), and the map.
@@ -10546,7 +10565,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ds.forEach(function (x) {
         var st = lqPkStars(h, BplistExporter.mapDifficultyName(x.name), x.characteristic || 'Standard'); if (st > 0 && !gone) { smin = Math.min(smin, st); smax = Math.max(smax, st); }
       });
-      var fi = lqFavInfo[h], art = sg.songAuthorName || (inf && inf.a) || (fi && fi.a) || '', mpr = sg.levelAuthorName || (inf && inf.m) || (fi && fi.m) || '', sl = lqFavScoreLine(h, { m: mpr });
+      var fi = lqFavInfo[h], art = sg.songAuthorName || (inf && inf.a) || (fi && fi.a) || '', mpr = sg.levelAuthorName || (inf && inf.m) || (fi && fi.m) || '', sl = lqPkScoreLine(sg, h, mpr);
       var nm = sg.songName || sg.hash || '';
       if (gone) {
         rows.push('<li class="pk-gone"><img src="https://eu.cdn.beatsaver.com/' + esc(h) + '.jpg" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span class="pk-n">' + esc(nm) + '</span><span class="pk-gone-l">Removed</span>' +
