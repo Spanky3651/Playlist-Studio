@@ -2373,11 +2373,18 @@ button.ym-ib.on{border-color:var(--blue);background:rgba(47,140,255,.16);color:#
 .ym-cv svg{width:21px;height:21px;}
 .ym-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
 .ym-cv:focus-visible{outline:2px solid #5aa0ff;outline-offset:2px;}
-.ym-ic{width:44px;height:44px;border-radius:9px;display:grid;place-items:center;color:#8a93a3;background:#0f1114;border:1px solid var(--border-2);}
-.ym-ic svg{width:21px;height:21px;}
+.ym-ic{position:relative;width:44px;height:44px;display:grid;place-items:center;color:var(--c,#8a93a3);}
+.ym-ic svg.rg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:3;}
+.ym-ic .tk{stroke:#1a1d22;}
+.ym-ic .ac{stroke:var(--c,#8a93a3);stroke-linecap:round;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--c,#8a93a3) 55%,transparent));}
+.ym-ic svg.gl{width:19px;height:19px;}
+.ym-x .ym-ic{color:#7ff0c6;}
+.ym-x .ym-ic .ac{stroke:#22e0a1;filter:none;opacity:.6;}
+.ym-x .ym-ic svg.gl{opacity:.75;}
 .ym-row.ym-x{padding-top:9px;padding-bottom:9px;opacity:.6;}
 .ym-x .ym-cv,.ym-x .ym-ic{width:34px;height:34px;margin-left:5px;border-radius:8px;}
-.ym-x .ym-ic svg,.ym-x .ym-cv svg{width:17px;height:17px;}
+.ym-x .ym-cv svg{width:17px;height:17px;}
+.ym-x .ym-ic svg.gl{width:14px;height:14px;}
 .ym-x .nm{font-size:14px;color:#cccdd0;}
 .ym-x .ym-xp{font-size:13px;color:#7ff0c6;}
 .ym-ck{display:inline-flex;align-items:center;gap:4px;margin-left:4px;font:600 12px var(--mono);color:#7ff0c6;white-space:nowrap;vertical-align:-1px;}
@@ -3790,7 +3797,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-19T21:44Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-20T12:04Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -14652,9 +14659,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     flame: '<path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/>', note: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
     play: '<path d="M7 4v16l13-8z"/>', plus: '<path d="M12 5v14M5 12h14"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     list: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>' };
-  function asaIcon(x) {
+  // Mission icons: a glyph in the type's color inside a ring that fills with progress; done is a full green ring.
+  var ASA_MI = {
+    flame: '<path fill="currentColor" stroke="none" d="M12.6 2.2c.4 2.9 3.6 4.6 4.6 8.2.3-1 .3-1.9.1-2.8 2 1.7 3 4 3 6.4A8.3 8.3 0 0 1 12 22a8 8 0 0 1-8-7.9c0-3.4 2-5.6 3.6-7.3.1 1.7.7 3 1.8 3.8-.4-3.6 1.4-6.6 3.2-8.4zm-.4 10.4c-1.6 1.4-2.6 2.6-2.6 4.2a2.5 2.5 0 0 0 5 0c0-1.5-1-2.8-2.4-4.2z"/>',
+    bolt: '<path fill="currentColor" stroke="none" d="M13.8 1.8 4.6 13.4c-.3.4 0 1 .5 1h5.6l-1.3 7.2c-.1.6.6.9 1 .4l9.1-11.5c.3-.4 0-1-.5-1h-5.6l1.4-7.3c.1-.6-.6-.9-1-.4z"/>',
+    up: '<path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V5"/><path d="M14.5 5.5 17 3l2.5 2.5"/>',
+    note: '<path fill="currentColor" stroke="none" d="M20 2.6v12.9a3.3 3.3 0 1 1-2-3V7.3l-8 1.6v8.6a3.3 3.3 0 1 1-2-3V5.3a1 1 0 0 1 .8-1l10-2a1 1 0 0 1 1.2 1z"/>',
+    play: '<circle cx="12" cy="12" r="9.2"/><path fill="currentColor" stroke="none" d="M10 8.2v7.6c0 .5.6.8 1 .5l5.6-3.8c.4-.3.4-.8 0-1L11 7.7c-.4-.3-1 0-1 .5z"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
+    flag: '<path d="M5 21V4"/><path fill="currentColor" d="M5 4h11l-2 4 2 4H5"/>' };
+  var ASA_MC = { flame: '#ff7a3d', bolt: '#ffd56b', up: '#22e0a1', note: '#d94bff', play: '#4d8dff', target: '#5fd3f0', flag: '#7fd6f0' };
+  function asaIcon(x, done, pct) {
     var t = String(x.type || '').toUpperCase(), k = String(x.pool || '').toLowerCase() === 'clan' ? 'flag' : /XP/.test(t) ? 'bolt' : /PB|_AP/.test(t) ? 'up' : /STREAK/.test(t) ? 'flame' : /PLAY/.test(t) ? 'play' : /SCORE/.test(t) ? 'note' : 'target';
-    return '<span class="ym-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ASA_IC[k] + '</svg></span>';
+    if (pct == null) { var tg = ascTarget(x); pct = tg > 0 ? ascValue(x) / tg : 0; }
+    var p = done ? 1 : Math.max(0, Math.min(1, pct || 0)), c = 125.66;
+    return '<span class="ym-ic" style="--c:' + ASA_MC[k] + '" aria-hidden="true"><svg class="rg" viewBox="0 0 44 44"><circle class="tk" cx="22" cy="22" r="20"/>' +
+      (p > 0 ? '<circle class="ac" cx="22" cy="22" r="20" stroke-dasharray="' + (c * p).toFixed(1) + ' ' + c + '"/>' : '') + '</svg>' +
+      '<svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ASA_MI[k] + '</svg></span>';
   }
   function asaUnit(x) { var t = String(x.type || '').toUpperCase(); return /XP/.test(t) ? ' XP' : /PB/.test(t) ? ' PBs' : /STREAK/.test(t) ? ' streaks' : /PLAY/.test(t) ? ' plays' : /SCORE/.test(t) ? ' scores' : ''; }
   function asaPg(v, of, unit) {
@@ -14677,7 +14698,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<small>' + (x.targetPlayer && x.targetPlayer.name ? 'Beat <b>' + esc(x.targetPlayer.name) + '</b>&#39;s score' : esc(asaNoSong(x.description || '', t.songName))) + '</small>';
     } else if (card) {
       var of = Math.max(1, Math.min(10, tg || 1)), n = Math.min(of, ascValue(x));
-      lead = asaIcon(x);
+      lead = asaIcon(x, false, n / of);
       body = '<small>' + esc(par ? par.name : 'Clan mission') + (par ? ' · ' + ascValue(par) + ' / ' + ascTarget(par) + ' members done' : '') + '</small>' + asaPg(n, of, ' new scores');
     } else {
       lead = asaIcon(x);
@@ -14701,7 +14722,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       d = esc(t.songName || 'Unknown') + (dn ? ' (' + esc(ASA_DIFF[dn] || dn) + ')' : '') + ' · ' + (sc ? 'your <b>' + (+sc.accuracy * 100).toFixed(2) + '%</b>' + (tp > 0 ? ' beat ' + tp.toFixed(2) + '%' : '')
         : x.targetPlayer && x.targetPlayer.name ? 'beat ' + esc(x.targetPlayer.name) + '&#39;s score' : esc(x.description || ''));
     } else {
-      lead = asaIcon(x);
+      lead = asaIcon(x, true);
       d = p === 'clan' ? esc(par ? par.name : 'Clan mission') + ' · <b>' + v + ' of ' + tg + '</b> new scores'
         : esc(asaOwnSub(x)) + (tg > 1 ? ' · <b>' + v.toLocaleString('en-US') + ' of ' + tg.toLocaleString('en-US') + '</b>' + asaUnit(x) : '');
     }
