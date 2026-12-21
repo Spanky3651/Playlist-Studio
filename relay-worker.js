@@ -4467,7 +4467,7 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
     bl: { name: 'BeatLeader profile', icon: 'me', color: '#d9dd26', tab: 'bl', unit: 'views', home: 'Your BeatLeader profile' },
     hsv: { name: 'HSV Config', icon: 'm:hsv', color: '#194efc', tab: 'hsv', unit: 'visitors', home: 'HSV Config Generator home' },
     rs: { name: 'ReeSaber Studio', icon: 'm:rs', color: '#fc1919', tab: 'rs', unit: 'visitors', home: 'ReeSaber Studio home' },
-    fs: { name: 'Flick Saber', icon: 'm:fs', color: '#ffc23d', tab: 'fs', unit: 'visitors', home: 'Flick Saber home' }
+    fs: { name: 'Flick Saber', icon: 'm:fs', color: '#ffffff', tab: 'fs', unit: 'visitors', home: 'Flick Saber home' }
   };
   var allData = null, allBusy = false, allTok = 0, meAvatar = '';
   try { meAvatar = localStorage.getItem('studioStatsMeAv') || ''; } catch (e) {}
