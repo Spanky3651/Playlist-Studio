@@ -2251,7 +2251,7 @@ a.kofi-support:hover{transform:translateY(-2px);border-color:#ff2740;box-shadow:
 .asm-bar span{display:block;height:100%;background:var(--asc,#e8335a);}
 .asm-card.done .asm-bar span{background:var(--green);}
 .asm-num{font:600 13px var(--mono);color:#e9edf5;}
-.asm-you{font-size:13px;color:#afb6c1;line-height:1.45;} .asm-you b{color:#fff;}
+.asm-you{font-size:13px;color:#afb6c1;line-height:1.45;} .asm-you b{color:#fff;} .asm-you .ok{color:#4fd18b;font-weight:700;}
 .asm-reset{margin:0;font-size:13px;color:#afb6c1;}
 /* Who helped (Dec 2026): the picked clan mission's contributors as a ranked list under the cards */
 .asm-av{position:relative;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;flex:none;overflow:hidden;background:linear-gradient(135deg,hsl(var(--h,210) 70% 52%),hsl(calc(var(--h,210) + 40) 65% 28%));}
@@ -3849,7 +3849,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-20T19:27Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-21T18:28Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -14399,6 +14399,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // new score and pays the full XP bonus), and old scores below their usual accuracy there.
   // "Usual" comes from the player's own AccSaber scores in that category. Wars aren't covered yet.
   var ASC_HELP = { scores: '2 new scores', cat: '1 new score', plays: '4 plays', xp: '1,500 XP', grind: '2 of your own missions' };
+  var ASC_HELP_N = { scores: 2, cat: 1, plays: 4, xp: 1500, grind: 2 };
   var ASC_UNIT = { scores: 'scores', cat: 'scores', card: 'members', plays: 'plays', xp: 'XP', grind: 'missions' };
   var asc = { busy: false, token: 0, link: null, side: 'you', lvl: null, info: null, missions: [], season: null, me: null, scores: null, nScores: 0, model: null,
     sel: 0, picks: [], progress: '', err: '', t: 0, howOpen: false, selTouched: false, tab: 'missions', members: [],
@@ -16001,10 +16002,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     return h + '<div class="ast-btns">' + (n > 8 ? '<button type="button" class="asm-who-more" data-asm-all>' + (asc.whoAll ? 'Show top 8' : 'Show all ' + n) + '</button>' : '') + '<button type="button" class="asm-who-more" data-asm-hide aria-expanded="true">Hide</button></div></div>';
   }
+  // A clan mission card's last line: what you added so far, against the least AccSaber counts as helping.
+  function ascMine(m, k) {
+    var min = ASC_HELP_N[k], done = ascDone(m), rows = asc.contrib[m.id], unit = ASC_UNIT[k] || '', c = 0;
+    var need = '<b>' + ASC_HELP[k] + '</b>' + (k === 'cat' ? ' counts' : ' count') + ' as helping';
+    if (!rows) return need;
+    rows.forEach(function (r) { if (ascIsMe(r.player)) c = +r.contribution || 0; });
+    function amt(n) { return n.toLocaleString('en-US') + ' ' + (n === 1 ? unit.replace(/s$/, '') : unit); }
+    if (c >= min) return 'You added <b>' + amt(c) + '</b> <span class="ok" title="Counts as helping">&#10003;</span>';
+    if (done) return c ? 'You added <b>' + amt(c) + '</b>' : 'You didn\'t add to this one';
+    return c ? 'You added <b>' + c.toLocaleString('en-US') + ' of ' + amt(min) + '</b> to count as helping' : 'Add <b>' + ASC_HELP[k] + '</b> to count as helping';
+  }
   function ascCard(m, i, sel) {
     var k = ascKind(m), tgt = ascTarget(m), val = ascValue(m), done = ascDone(m), unit = ASC_UNIT[k] || '';
     var pct = tgt > 0 ? Math.min(100, val / tgt * 100) : (done ? 100 : 0), left = Math.max(0, tgt - val);
-    var you = k === 'card' ? asaYou(m) : k === 'grind' && asaState() === 'ok' ? asaGrindYou() : ASC_HELP[k] ? 'You help with <b>' + ASC_HELP[k] + '</b>' : esc(m.description || '');
+    var you = k === 'card' ? asaYou(m) : k === 'grind' && asaState() === 'ok' ? asaGrindYou() : ASC_HELP[k] ? ascMine(m, k) : esc(m.description || '');
     return '<button type="button" class="asm-card' + (done ? ' done' : '') + '" role="tab" data-asm="' + i + '" aria-selected="' + sel + '" title="' + esc(m.description || '') + '">' +
       '<span class="asm-top"><span class="asm-name">' + esc(m.name) + '</span><span class="asm-state">' + (done ? '&#10003; Done' : tgt ? left.toLocaleString('en-US') + ' to go' : '') + '</span></span>' +
       '<span class="asm-bar" role="img" aria-label="' + val + ' of ' + tgt + ' ' + unit + '"><span style="width:' + pct.toFixed(1) + '%"></span></span>' +
