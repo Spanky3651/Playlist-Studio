@@ -1320,7 +1320,7 @@ async function admin(request, env, url) {
   const nocache = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex", "Referrer-Policy": "no-referrer" };
   if (url.pathname === "/admin" && request.method === "GET") {
     return new Response(ADMIN_PAGE, { headers: Object.assign({ "Content-Type": "text/html; charset=utf-8",
-      "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self' https://spanky3651.github.io https://cdn.assets.beatleader.com https://avatars.steamstatic.com https://avatars.akamai.steamstatic.com https://avatars.cloudflare.steamstatic.com; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src https://beatleader.com https://www.beatleader.com; base-uri 'none'; form-action 'none'; frame-ancestors https://spanky3651.github.io" }, nocache) });
+      "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self' https://spanky3651.github.io https://cdn.beatsaver.com https://*.cdn.beatsaver.com https://cdn.assets.beatleader.com https://avatars.steamstatic.com https://avatars.akamai.steamstatic.com https://avatars.cloudflare.steamstatic.com; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src https://beatleader.com https://www.beatleader.com; base-uri 'none'; form-action 'none'; frame-ancestors https://spanky3651.github.io" }, nocache) });
   }
   if (url.pathname === "/admin/icon" && request.method === "GET") return gcIcon(url);
   if (url.pathname === "/admin/manifest.webmanifest" && request.method === "GET") return new Response(ADMIN_MANIFEST, { headers: { "Content-Type": "application/manifest+json; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
@@ -1354,7 +1354,7 @@ async function admin(request, env, url) {
     if (!env.GC_TOKEN) return json({ error: "GoatCounter isn't connected yet", setup: true }, 503, nocache);
     try { return json(await gcStats(env, url.searchParams.get("range") || "7d", url.searchParams.get("fresh") === "1", url.searchParams.get("site") || "", url.searchParams.get("tz")), 200, nocache); }
     catch (e) {
-      if (e && e.message === "gc-auth") return json({ error: "GoatCounter refused the API key (" + e.gc + "). " + ({ bl: "For the BeatLeader profile site, check that the key can read blprofile, or set GC_TOKEN_BL.", hsv: "For HSV Config Generator, check that the key can read hsv-generator, or set GC_TOKEN_HSV.", rs: "For ReeSaber Studio, check that the key can read reesaberstudio, or set GC_TOKEN_RS." }[url.searchParams.get("site")] || "Check that GC_TOKEN has the Read statistics permission.") }, 502, nocache);
+      if (e && e.message === "gc-auth") return json({ error: "GoatCounter refused the API key (" + e.gc + "). " + ({ bl: "For the BeatLeader profile site, check that the key can read blprofile, or set GC_TOKEN_BL.", hsv: "For HSV Config Generator, check that the key can read hsv-generator, or set GC_TOKEN_HSV.", rs: "For ReeSaber Studio, check that the key can read reesaberstudio, or set GC_TOKEN_RS.", fs: "For Flick Saber, check that the key can read flick-saber, or set GC_TOKEN_FS." }[url.searchParams.get("site")] || "Check that GC_TOKEN has the Read statistics permission.") }, 502, nocache);
       if (e && e.message === "gc-busy") return json({ error: "GoatCounter is rate limiting right now. Try again in a minute." }, 502, nocache);
       return json({ error: "GoatCounter didn't respond. Try again in a moment." }, 502, nocache);
     }
@@ -1691,7 +1691,7 @@ async function adminCron(env) {
   }
   const offS = (Number(subs[ids[0]].off) || 0) * 60, today0 = Math.floor((nowS - offS) / DAY) * DAY + offS, dk = gcDay(today0 - offS);
   if (env.GC_TOKEN && (want("spike") || want("broke"))) {
-    const SITES = [["studio", "Playlist Studio", { code: env.GC_SITE || "playliststudio", token: env.GC_TOKEN }, "vis"], ["bl", "BeatLeader profile", GC_OTHER.bl(env), "bl"], ["hsv", "HSV Config", GC_OTHER.hsv(env), "hsv"], ["rs", "ReeSaber Studio", GC_OTHER.rs(env), "rs"]];
+    const SITES = [["studio", "Playlist Studio", { code: env.GC_SITE || "playliststudio", token: env.GC_TOKEN }, "vis"], ["bl", "BeatLeader profile", GC_OTHER.bl(env), "bl"], ["hsv", "HSV Config", GC_OTHER.hsv(env), "hsv"], ["rs", "ReeSaber Studio", GC_OTHER.rs(env), "rs"], ["fs", "Flick Saber", GC_OTHER.fs(env), "fs"]];
     for (const [key, name, cfg, tab] of SITES) {
       const e = Object.assign({}, env, { GC_SITE: cfg.code, GC_TOKEN: cfg.token || env.GC_TOKEN });
       try {
@@ -1811,7 +1811,7 @@ async function adminCron(env) {
       const w0 = today0 - 7 * DAY, parts = [];
       let visits = 0;
       if (env.GC_TOKEN) {
-        const SITES = [["Playlist Studio", { code: env.GC_SITE || "playliststudio", token: env.GC_TOKEN }], ["ReeSaber Studio", GC_OTHER.rs(env)], ["HSV Config", GC_OTHER.hsv(env)], ["BeatLeader profile", GC_OTHER.bl(env)]];
+        const SITES = [["Playlist Studio", { code: env.GC_SITE || "playliststudio", token: env.GC_TOKEN }], ["ReeSaber Studio", GC_OTHER.rs(env)], ["HSV Config", GC_OTHER.hsv(env)], ["BeatLeader profile", GC_OTHER.bl(env)], ["Flick Saber", GC_OTHER.fs(env)]];
         for (const [name, cfg] of SITES) {
           try { const v = gcVisitors(await gcGet(Object.assign({}, env, { GC_SITE: cfg.code, GC_TOKEN: cfg.token || env.GC_TOKEN }), "/stats/total", { start: gcIso(w0), end: gcIso(today0) })); visits += v; parts.push([name, v]); } catch (e) {}
         }
@@ -2628,11 +2628,12 @@ const ADMIN_LOGO = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My
 // The BeatLeader profile tab reads a second GoatCounter site: GC_SITE_BL (blprofile by default) with GC_TOKEN_BL,
 // or GC_TOKEN when both sites are under the same GoatCounter account. The HSV Config Generator and ReeSaber Studio
 // tabs work the same way: GC_SITE_HSV (hsv-generator) and GC_SITE_RS (reesaberstudio), with GC_TOKEN_HSV / GC_TOKEN_RS
-// only if those sites sit under a different account.
+// only if those sites sit under a different account. Flick Saber: GC_SITE_FS (flick-saber), GC_TOKEN_FS.
 const GC_OTHER = {
   bl: (env) => ({ code: env.GC_SITE_BL || "blprofile", token: env.GC_TOKEN_BL, tool: false }),
   hsv: (env) => ({ code: env.GC_SITE_HSV || "hsv-generator", token: env.GC_TOKEN_HSV, tool: true }),
-  rs: (env) => ({ code: env.GC_SITE_RS || "reesaberstudio", token: env.GC_TOKEN_RS, tool: true })
+  rs: (env) => ({ code: env.GC_SITE_RS || "reesaberstudio", token: env.GC_TOKEN_RS, tool: true }),
+  fs: (env) => ({ code: env.GC_SITE_FS || "flick-saber", token: env.GC_TOKEN_FS, tool: true })
 };
 const GC_RANGES = { today: 1, "7d": 7, "30d": 30, "90d": 90, all: 730 };   // all time looks back up to two years
 const GC_CACHE_SEC = 300;
@@ -2790,9 +2791,28 @@ async function gcSiteStats(env, key, range, fresh, tz) {
     out.eventVisitors = (total && total.total_events) || 0;
     out.campaigns = campaigns;
     out.events = hits.filter((h) => h.event).map((h) => ({ name: h.path.replace(/^app\//, ""), count: h.count, days: h.days }));
+    if (key === "fs") { out.songs = await gcSongs(hits); out.events = out.events.filter((x) => !/^(play|done)\//.test(x.name)); }
   }
   await env.PLAYLISTS.put(ck, JSON.stringify(out), { expirationTtl: 3600 });
   return out;
+}
+// Flick Saber's most played songs: play/<BeatSaver key> and done/<key> events, with the artist and cover from BeatSaver
+// (without them the row falls back to the title the game sent).
+async function gcSongs(hits) {
+  const done = {}, list = [];
+  for (const h of hits) { const m = h.event && /^(play|done)\/([0-9a-f]{1,8})$/.exec(h.path); if (!m || !(h.count > 0)) continue; if (m[1] === "done") done[m[2]] = h.count; else list.push({ id: m[2], title: h.title && h.title !== h.path ? h.title : "!bsr " + m[2], artist: "", cover: "", count: h.count }); }
+  const top = list.sort((a, b) => b.count - a.count).slice(0, 8);
+  top.forEach((x) => { x.done = Math.min(x.count, done[x.id] || 0); });
+  if (top.length) try {
+    const r = await fetch("https://api.beatsaver.com/maps/ids/" + top.map((x) => x.id).join(","), { headers: { "User-Agent": "PlaylistStudioStats" } });
+    const docs = r.ok ? await r.json() : {}; if (!r.ok) await r.body?.cancel();
+    for (const x of top) {
+      const d = docs[x.id] || docs[x.id.toUpperCase()]; if (!d || !d.metadata) continue;
+      x.title = d.metadata.songName || x.title; x.artist = d.metadata.songAuthorName || "";
+      const c = String((((d.versions || [])[0]) || {}).coverURL || ""); if (/^https:\/\/([a-z0-9-]+\.)*beatsaver\.com\/[a-z0-9._\/-]+$/i.test(c)) x.cover = c;
+    }
+  } catch (e) {}
+  return top;
 }
 async function gcStats(env, range, fresh, site, tz) {
   if (!GC_RANGES[range]) range = "7d";
@@ -2897,7 +2917,7 @@ async function gcFlag(cc) {
   if (cache) await cache.put(key, r.clone());
   return r;
 }
-// "All sites" tab: visitors for Playlist Studio, the BeatLeader profile, HSV Config Generator and ReeSaber Studio side by
+// "All sites" tab: visitors for Playlist Studio, the BeatLeader profile, HSV Config Generator, ReeSaber Studio and Flick Saber side by
 // side. Only what that tab needs per site (totals, page views per day, busiest pages), so it stays a few calls per site.
 // A site's full cache is reused when it's fresh. GC_ME_ID (optional) is your BeatLeader ID for your picture.
 async function gcMe(env) {
@@ -2914,7 +2934,7 @@ async function gcAllStats(env, range, fresh, tz) {
   if (cached && nowSec() - cached.generated < (fresh ? 60 : GC_CACHE_SEC)) return cached;
   const { now, DAY, n, start, end, day } = gcWindow(range, tz);
   const SITES = [["studio", { code: env.GC_SITE || "playliststudio", token: env.GC_TOKEN }, "gc:cache:" + range + (gcTz(tz) ? ":" + gcTz(tz) : "")]]
-    .concat(["bl", "hsv", "rs"].map((k) => [k, GC_OTHER[k](env), "gc:cache:" + k + ":" + range + (gcTz(tz) ? ":" + gcTz(tz) : "")]));
+    .concat(["bl", "hsv", "rs", "fs"].map((k) => [k, GC_OTHER[k](env), "gc:cache:" + k + ":" + range + (gcTz(tz) ? ":" + gcTz(tz) : "")]));
   const sites = [];
   for (const [key, cfg, fullKey] of SITES) {
     if (key === "studio") {
@@ -3343,6 +3363,19 @@ section.loading{opacity:.45;pointer-events:none;transition:opacity .15s}
 .tabs{justify-content:space-between}
 .tabs.short .tab-long{display:none}.tabs.short .tab-short{display:inline}
 .tabs.tight{gap:2px}.tabs.tight button{padding:10px 4px}
+.tabs.two{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;overflow:visible;border-bottom:0}
+.tabs.two button{flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:8px 0 7px;font-size:12px;letter-spacing:-.2px;border:1px solid transparent;border-radius:12px}
+.tabs.two button[aria-selected="true"]{background:rgba(47,123,255,.16);border-color:var(--blue)}
+.tabs.two .ti,.tabs.two .ti img{width:24px;height:24px}.tabs.two .ti svg{width:22px;height:22px}.tabs.two .tab-mid{display:none}
+.seg{display:flex;gap:4px;background:#0a0e16;border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 14px}
+.seg button{flex:1;background:none;border:0;color:var(--muted);font-size:15px;font-weight:700;padding:8px;border-radius:9px;min-height:40px}
+.seg button[aria-pressed="true"]{background:rgba(47,123,255,.2);color:#fff;box-shadow:inset 0 0 0 1px var(--blue)}
+.bars.tl .bar{grid-template-columns:minmax(0,1.6fr) minmax(60px,1fr) 40px;margin-top:9px;margin-bottom:9px}.bars.tl .lab{white-space:normal}
+section[data-sec="fs"] .two>.blk{display:flex;flex-direction:column;min-width:0}section[data-sec="fs"] .two .bars{flex:1}
+section[data-sec="fs"] .two:has(>.blk.hidden)>.blk{grid-column:1/-1}
+.kd{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 6px}.gr{display:inline-block;min-width:36px;font-weight:800}
+.sep{height:1px;background:var(--line);margin:12px 0}.cv{flex:none;width:34px;height:34px;border-radius:7px;object-fit:cover;background:#121a2a}
+.sites.four{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.sites.four{grid-template-columns:1fr 1fr}}
 .tabs.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
 /* Desktop: a little tighter top to bottom, so the All tab's Plan strip shows without scrolling */
@@ -3453,9 +3486,10 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
 <button role="tab" data-tab="feat" aria-selected="false">Features</button>
 <button role="tab" data-tab="src" aria-selected="false">Sources</button>
 <button role="tab" data-tab="sync" aria-selected="false"><span class="tab-long">Studio Sync</span><span class="tab-short">Sync</span></button>
-<button role="tab" data-tab="bl" aria-selected="false"><span class="tab-long">BeatLeader</span><span class="tab-short">BeatLeader</span></button>
+<button role="tab" data-tab="bl" aria-selected="false" aria-label="BeatLeader"><span class="tab-long">BeatLeader</span><span class="tab-short">B<span class="tab-mid">eat</span>L<span class="tab-mid">eader</span></span></button>
 <button role="tab" data-tab="hsv" aria-selected="false"><span class="tab-long">HSV Config</span><span class="tab-short">HSV</span></button>
 <button role="tab" data-tab="rs" aria-selected="false">ReeSaber</button>
+<button role="tab" data-tab="fs" aria-selected="false"><span class="tab-long">Flick Saber</span><span class="tab-short">Flick</span></button>
 <button role="tab" data-tab="kofi" aria-selected="false">Ko-fi</button>
 </div>
 <div class="range" id="range"><span>Range</span><button data-r="today" aria-pressed="false">Today</button><button data-r="7d" aria-pressed="true">7 days</button><button data-r="30d" aria-pressed="false">30 days</button><button data-r="90d" aria-pressed="false">90 days</button><button data-r="all" aria-pressed="false">All time</button><span class="rbusy" id="rangeBusy" aria-live="polite"></span><button type="button" class="kchip hidden" id="kChip"></button></div>
@@ -3642,6 +3676,48 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
 <h2>New headsets per week</h2><div class="bars" id="linksBars"></div>
 <h2>Headsets by last sync</h2><div class="bars" id="activeBars"></div>
 <p class="when" id="when"></p>
+</section>
+
+<section data-sec="fs" class="hidden">
+<div id="fk-msg" class="gcmsg hidden"></div>
+<div class="seg" id="fk-seg" role="group" aria-label="What to show"><button type="button" data-v="game" aria-pressed="true">Game</button><button type="button" data-v="site" aria-pressed="false">Site</button></div>
+<div class="grid">
+<div class="card hero" data-keep><div class="label">Visitors</div><div class="value" id="fk-vis">-</div><div class="note" id="fk-visn"></div><div class="spark" id="fk-spark"></div></div>
+<div class="card" style="--accent:var(--cyan)"><div class="label">Played a song</div><div class="value" id="fk-play">-</div><div class="note" id="fk-playn"></div></div>
+<div class="card" style="--accent:var(--blue)"><div class="label">Finished a song</div><div class="value" id="fk-end">-</div><div class="note" id="fk-endn"></div></div>
+<div class="card"><div class="label">Came back</div><div class="value" id="fk-back">-</div><div class="note" id="fk-backn"></div></div>
+</div>
+<div id="fk-game">
+<h2 id="fk-charth">Visitors per day</h2>
+<div class="chart"><svg id="fk-chart" viewBox="0 0 700 220" preserveAspectRatio="none" role="img" aria-label="Visitors and players per day"></svg></div>
+<p class="empty hidden" id="fk-empty">Nobody played a song in this range.</p>
+<div class="blk"><h2>From visit to finished song <small>about, since each step counts people per event</small></h2><div class="bars funnel" id="fk-fun"></div></div>
+<div class="two">
+<div class="blk"><h2>Most played songs <small>people</small></h2><div class="bars tl" id="fk-songs"></div></div>
+<div class="blk"><h2>Grades <small>people who got each one</small></h2><div class="bars" id="fk-grades"></div></div>
+</div>
+<div class="two">
+<div class="blk"><h2>How songs end</h2><div class="bars tl" id="fk-ends"></div></div>
+<div class="blk"><h2>Difficulty and notes</h2><div class="bars" id="fk-diff"></div></div>
+</div>
+<div class="two">
+<div class="blk"><h2>Setup</h2><div class="bars tl" id="fk-setup"></div></div>
+<div class="blk"><h2>Problems</h2><div class="bars tl" id="fk-probs"></div></div>
+</div>
+</div>
+<div id="fk-site" class="hidden">
+<div class="two">
+<div class="blk"><h2>Where your links were posted <small>utm_source</small></h2><div class="bars tl" id="fk-srcs"></div></div>
+<div class="blk"><h2>Sites sending people</h2><div class="bars tl" id="fk-refs"></div></div>
+</div>
+<div class="blk"><h2>Your campaigns <small>utm_campaign</small></h2><div class="bars" id="fk-camps"></div></div>
+<div class="blk"><h2>Where visitors are <small>hover or tap a country</small></h2><div class="map" id="fk-map"></div></div>
+<div class="two">
+<div class="blk"><h2>Phone or computer</h2><div class="bars tl" id="fk-dev"></div></div>
+<div class="blk"><h2>Top countries</h2><div class="bars tl" id="fk-geo"></div></div>
+</div>
+</div>
+<p class="when" id="fk-when"></p>
 </section>
 
 <section data-sec="kofi" class="hidden">
@@ -4232,7 +4308,7 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
     el.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="1,' + h + ' ' + pts.join(' ') + ' ' + (w - 1) + ',' + h + '" fill="' + color + '" opacity=".14"/><polyline points="' + pts.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
   }
   // Hover or tap the chart to read a day's number.
-  function chartHover(svg, days, X, Y, unit, d) {
+  function chartHover(svg, days, X, Y, unit, d, made) {
     var box = svg.parentNode, tip = box.querySelector('.ctip');
     if (!tip) { tip = document.createElement('div'); tip.className = 'ctip'; tip.hidden = true; box.appendChild(tip); }
     var mark = svg.querySelector('.cmark');
@@ -4242,7 +4318,7 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
       var p = days[best]; if (!p) return;
       if (mark) { mark.setAttribute('x1', X(best)); mark.setAttribute('x2', X(best)); mark.style.display = ''; }
       var lab = d.range === 'today' ? (p.h % 12 || 12) + (p.h < 12 ? ' AM' : ' PM') : dshort(p.day);
-      tip.innerHTML = '<b>' + fmt(p.n) + '</b> ' + esc(unit) + '<span>' + esc(lab) + (p.built != null ? ' · ' + fmt(p.built) + ' built' : '') + '</span>';
+      tip.innerHTML = '<b>' + fmt(p.n) + '</b> ' + esc(unit) + '<span>' + esc(lab) + (p.built != null ? ' · ' + fmt(p.built) + ' ' + (made || 'built') : '') + '</span>';
       var px = X(best) / vb.width * r.width;
       tip.style.left = Math.max(4, Math.min(r.width - 140, px - 60)) + 'px'; tip.hidden = false;
     }
@@ -4286,7 +4362,7 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
   };
   var AREA_GLYPH = { 'Search': 'search', 'For You': 'star', 'Results': 'rows', 'Playlist': 'note', 'Save and send': 'download', 'Share': 'share', 'Sharing': 'share', 'Library': 'books',
     'Studio Sync': 'headset', 'Quest': 'headset', 'Profile': 'person', 'Stats': 'chart', 'Clans': 'shield', 'Starters': 'sparkle', 'First visit': 'hand', 'Start': 'play', 'App': 'phone',
-    'Links': 'link', 'Problems': 'warn', 'Export': 'download', 'Import': 'upload', 'Editing': 'pencil', 'Layers': 'layers', 'Textures': 'image', 'Preview': 'eye', 'Compare': 'compare',
+    'Links': 'link', 'Songs': 'note', 'Setup': 'hand', 'Problems': 'warn', 'Export': 'download', 'Import': 'upload', 'Editing': 'pencil', 'Layers': 'layers', 'Textures': 'image', 'Preview': 'eye', 'Compare': 'compare',
     'Gallery': 'grid', 'Layout': 'layout', 'Replays': 'replay', 'Templates': 'sparkle', 'Other': 'dot' };
   var AREA_COLOR = { 'Problems': '#ff6b7d', 'Studio Sync': '#3ddc84', 'Quest': '#3ddc84', 'For You': '#ffc23d', 'Search': '#5aa0ff', 'Profile': '#a78bfa', 'Clans': '#a78bfa', 'Links': '#38bdf8' };
   function glyph(k, color) { return '<svg viewBox="0 0 24 24" fill="none" stroke="' + (color || 'currentColor') + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (GLYPH[k] || GLYPH.dot) + '</svg>'; }
@@ -4328,7 +4404,7 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
     [/^lq-(link|first-.*|key-.*|qr-show|rekey)$/, 'lq-link'], [/^(lq-.*|tab-lqPanel|onquest-open|studiosync-.*|mbf-link)$/, 'studio-sync']
   ];
   function featSpot(name) { for (var i = 0; i < FEAT_SPOT.length; i++) if (FEAT_SPOT[i][0].test(name)) return FEAT_SPOT[i][1]; return ''; }
-  var TOOL_HOME = { hsv: ['HSV Config Generator', 'https://spanky3651.github.io/HSV-Config-Generator/'], rs: ['ReeSaber Studio', 'https://spanky3651.github.io/ReeSaber-Studio/'] };
+  var TOOL_HOME = { hsv: ['HSV Config Generator', 'https://spanky3651.github.io/HSV-Config-Generator/'], rs: ['ReeSaber Studio', 'https://spanky3651.github.io/ReeSaber-Studio/'], fs: ['Flick Saber', 'https://spanky3651.github.io/Flick-Saber/'] };
   function featData(site, name) {
     var d = site === 'studio' ? gc : toolData[site], ev = null;
     ((d && d.events) || []).forEach(function (e) { if (e.name === name) ev = e; });
@@ -4349,7 +4425,7 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
     var h = '<div class="fs-top"><span class="fs-area">' + areaIcon(f.area) + esc(f.area) + '</span><button class="fs-x" id="fsClose" aria-label="Close">✕</button></div>' +
       '<h3 id="fsTitle">' + esc(f.label) + '</h3>' +
       (f.desc ? '<p class="fs-desc">' + esc(f.desc) + '</p>' : '') +
-      (spot && SPOT_WHERE[spot] ? '<div class="fs-where">' + iconSpan('m:ps', 'P') + '<div><span>Where in Playlist Studio</span>' + esc(SPOT_WHERE[spot]).replace(/ › ([^›]+)$/, ' › <b>$1</b>') + '</div></div>' : site !== 'studio' ? '<div class="fs-where">' + iconSpan(site === 'hsv' ? 'm:hsv' : 'm:rs', 'T') + '<div><span>Where</span>' + esc(TOOL_HOME[site][0]) + '</div></div>' : '') +
+      (spot && SPOT_WHERE[spot] ? '<div class="fs-where">' + iconSpan('m:ps', 'P') + '<div><span>Where in Playlist Studio</span>' + esc(SPOT_WHERE[spot]).replace(/ › ([^›]+)$/, ' › <b>$1</b>') + '</div></div>' : site !== 'studio' ? '<div class="fs-where">' + iconSpan('m:' + site, 'T') + '<div><span>Where</span>' + esc(TOOL_HOME[site][0]) + '</div></div>' : '') +
       (spot ? '<a class="fs-shot" href="' + SHOT_BASE + spot + '.webp" target="_blank" rel="noopener"><img src="' + SHOT_BASE + spot + '.webp" alt="Where ' + esc(f.label) + ' is in Playlist Studio, outlined"></a><p class="fs-cap">Tap the picture to open it full size.</p>' : '') +
       '<div class="fs-nums' + (sp ? '' : ' two') + '"><div><b>' + fmt(ev.count) + '</b><span>visitors, ' + esc(rng) + '</span></div><div><b>' + (first ? esc(dshort(first)) : '-') + '</b><span>' + (ev.first ? 'first used' : 'first in this range') + '</span></div>' + (sp ? '<div class="fs-sp">' + sp + '<span>per day</span></div>' : '') + '</div>' +
       '<div class="fs-acts">' + (spot ? '<button class="fs-go" id="fsGo" data-spot="' + spot + '">Show me in Studio ↗</button>' : site !== 'studio' ? '<a class="fs-go" href="' + TOOL_HOME[site][1] + '" target="_blank" rel="noopener">Open ' + esc(TOOL_HOME[site][0]) + ' ↗</a>' : '<span class="fs-none">Nothing on screen for this one</span>') + '<code>' + esc(name) + '</code></div>';
@@ -4390,7 +4466,8 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
     studio: { name: 'Playlist Studio', icon: 'm:ps', color: '#3ddc84', tab: 'vis', unit: 'visitors', home: 'Playlist Studio home' },
     bl: { name: 'BeatLeader profile', icon: 'me', color: '#d9dd26', tab: 'bl', unit: 'views', home: 'Your BeatLeader profile' },
     hsv: { name: 'HSV Config', icon: 'm:hsv', color: '#194efc', tab: 'hsv', unit: 'visitors', home: 'HSV Config Generator home' },
-    rs: { name: 'ReeSaber Studio', icon: 'm:rs', color: '#fc1919', tab: 'rs', unit: 'visitors', home: 'ReeSaber Studio home' }
+    rs: { name: 'ReeSaber Studio', icon: 'm:rs', color: '#fc1919', tab: 'rs', unit: 'visitors', home: 'ReeSaber Studio home' },
+    fs: { name: 'Flick Saber', icon: 'm:fs', color: '#ffc23d', tab: 'fs', unit: 'visitors', home: 'Flick Saber home' }
   };
   var allData = null, allBusy = false, allTok = 0, meAvatar = '';
   try { meAvatar = localStorage.getItem('studioStatsMeAv') || ''; } catch (e) {}
@@ -4634,7 +4711,7 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
       rest += '<button type="button" class="site" data-go="' + I.S.tab + '" style="--c:' + I.S.color + '"><span class="sh">' + siteIcon(s.key) + '<b>' + esc(I.S.name) + '</b><span class="go" aria-hidden="true">›</span></span>' +
         '<span class="arow"><span class="sv" data-k="a:' + s.key + '">' + I.num + '</span>' + chgTag(I.ch, true) + '</span><span class="sn">' + (I.err || I.S.unit + today) + '</span><span class="ssp">' + (I.err ? '' : allSpark(v, I.S.color)) + '</span></button>';
     });
-    if (rest) h += '<div class="sites three">' + rest + '</div>';
+    if (rest) h += '<div class="sites four">' + rest + '</div>';
     swapHtml($('a-sites'), h);
     var tch = prevOk && prevT > 0 && before ? Math.round((total - prevT) / prevT * 100) : null;
     $('a-totch').innerHTML = tch == null ? '' : chgTag(tch) + '<span>vs the ' + before + ' before</span>';
@@ -4966,7 +5043,7 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
       ply: '<span class="ti gl">' + glyph('people', '#2f7bff') + '</span>', feat: '<span class="ti gl">' + glyph('sparkle', '#d64556') + '</span>',
       src: '<span class="ti gl">' + glyph('link', '#2f7bff') + '</span>', sync: '<span class="ti"><img src="' + MY_ICONS.ss + '" alt=""></span>',
       bl: meAvatar ? '<span class="ti me"><img src="' + esc(meAvatar) + '" alt=""></span>' : '<span class="ti"><img src="/admin/icon?d=beatleader.com" alt=""></span>',
-      hsv: '<span class="ti"><img src="' + MY_ICONS.hsv + '" alt=""></span>', rs: '<span class="ti"><img src="' + MY_ICONS.rs + '" alt=""></span>', kofi: '<span class="ti gl">' + KOFI_CUP + '</span>' };
+      hsv: '<span class="ti"><img src="' + MY_ICONS.hsv + '" alt=""></span>', rs: '<span class="ti"><img src="' + MY_ICONS.rs + '" alt=""></span>', fs: '<span class="ti"><img src="' + MY_ICONS.fs + '" alt=""></span>', kofi: '<span class="ti gl">' + KOFI_CUP + '</span>' };
     Array.prototype.forEach.call(document.querySelectorAll('#tabs button[data-tab]'), function (b) {
       var k = b.getAttribute('data-tab'), old = b.querySelector('.ti'); if (old) old.remove();
       if (TI[k]) b.insertAdjacentHTML('afterbegin', TI[k]);
@@ -5103,10 +5180,10 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
   }
   // ---- small site icons next to sources and browsers ----
   // Other sites: their own icon, fetched once by the Worker (/admin/icon) and cached. Your tools: their real icons.
-  var MY_ICONS = {"ps": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212.5%22%20fill%3D%22%2308090c%22%2F%3E%3Cpath%20d%3D%22M8.06%2030.33A24%2024%200%200%201%2051.90%2018.58%22%20stroke%3D%22%23ff2740%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M55.94%2033.67A24%2024%200%200%201%2012.10%2045.42%22%20stroke%3D%22%232f7bff%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213.8%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M28.12%2024.24L40.05%2032L28.12%2039.76Z%22%20fill%3D%22%2308090c%22%20stroke%3D%22%2308090c%22%20stroke-width%3D%221.87%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E", "rs": "data:image/png;base64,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", "hsv": "data:image/png;base64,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", "ce": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%206%20L94%2084%20Q96%2090%2090%2090%20L10%2090%20Q4%2090%206%2084%20Z%22%20fill%3D%22%239a4a12%22%2F%3E%3Cpath%20d%3D%22M50%206%20L50%2090%20L10%2090%20Q4%2090%206%2084%20Z%22%20fill%3D%22%23e8822a%22%2F%3E%3Cpath%20d%3D%22M50%206%20L94%2084%20Q96%2090%2090%2090%20L50%2090%20Z%22%20fill%3D%22%23ffb347%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2280%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%22%20font-weight%3D%22900%22%20font-size%3D%2240%22%20fill%3D%22%231a0f00%22%3E4%3C%2Ftext%3E%3C%2Fsvg%3E", "ss": "data:image/png;base64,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"};
-  var REPO_ICON = { 'playlist-studio': 'ps', 'reesaber-studio': 'rs', 'hsv-config-generator': 'hsv', 'chesters-escape': 'ce', 'studio-sync': 'ss' };
+  var MY_ICONS = {"fs": "data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212.5%22%20fill%3D%22%2308090c%22%2F%3E%3Cpath%20d%3D%22M8.06%2030.33A24%2024%200%200%201%2051.90%2018.58%22%20stroke%3D%22%23ff2740%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M55.94%2033.67A24%2024%200%200%201%2012.10%2045.42%22%20stroke%3D%22%232f7bff%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213.8%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M24.2%2035.6L32%2026.4L39.8%2035.6%22%20stroke%3D%22%2308090c%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E", "ps": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212.5%22%20fill%3D%22%2308090c%22%2F%3E%3Cpath%20d%3D%22M8.06%2030.33A24%2024%200%200%201%2051.90%2018.58%22%20stroke%3D%22%23ff2740%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M55.94%2033.67A24%2024%200%200%201%2012.10%2045.42%22%20stroke%3D%22%232f7bff%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213.8%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M28.12%2024.24L40.05%2032L28.12%2039.76Z%22%20fill%3D%22%2308090c%22%20stroke%3D%22%2308090c%22%20stroke-width%3D%221.87%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E", "rs": "data:image/png;base64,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", "hsv": "data:image/png;base64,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", "ce": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%206%20L94%2084%20Q96%2090%2090%2090%20L10%2090%20Q4%2090%206%2084%20Z%22%20fill%3D%22%239a4a12%22%2F%3E%3Cpath%20d%3D%22M50%206%20L50%2090%20L10%2090%20Q4%2090%206%2084%20Z%22%20fill%3D%22%23e8822a%22%2F%3E%3Cpath%20d%3D%22M50%206%20L94%2084%20Q96%2090%2090%2090%20L50%2090%20Z%22%20fill%3D%22%23ffb347%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2280%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%22%20font-weight%3D%22900%22%20font-size%3D%2240%22%20fill%3D%22%231a0f00%22%3E4%3C%2Ftext%3E%3C%2Fsvg%3E", "ss": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAOCklEQVR42uWbe4xd1XXGf2vvc859zsOesWd4hVdcUjAOEYWUlqapAiqxgDRFqZK2tDQONCpFSlupaf+oVDWhOGlCCCSuCq1IkFAMqKpKa4xDWomEliohECfYEPFwAXuwzdjzuq9zz9l79Y9z7vWMPX7MzB0XnC1djWbumXPO+va31vrW2nsLoBxnGGPAWKwYEIMxBhHh7TRUFe89qMepB++y348z5FgAGBtgbYC1Nr/0nTQU7xypS/EuXRgAYixhEGG6hivvzCFdIJK0jXp3fACMDQjDwtuO4r1wkSSJj2DDHACMDYjCApxixs9CgfZhIJguEmIIT2XjMyNzdpvDARCCU5D282OQ2ToHAGNtHul/Noa1FmODDgBCYEN+1oa1IYgQGGPydLe8yUhyHaGzko7O+n72dZpfp7O+02VggUsNgRizrIZbhBQlVodHERUCAaNgJDPMKTgUl/+XEYjEYBHq6ghFCHJgevp+xhIYsctiuAESlKZPicSyJihwYVjiquIAa4IiJWOomACnnpp3jPuU7e0Gz7XrvJLGvJzGtNRxS3U121pTvO7alMWSoj3TpEYMUiiUtZcssAgOpeUdQybgmtIA15RW8KFiP6cFUc5pOWqeBmFfGvPt1hQ/atf5k/7TeLbd4Mbxl6mrUhTB9ehdvfNIoVjRXqU/i9BQR6TwO5Vh/nhglPdFZTAW1OPVQ5fKOg9zMl1m8qIL72mrIzIhj9Te4uYDu6iroyCmJyCoKkEvja/7lJ8PS9w+eBYfrawEEbx61KW5xhBUFaTDgcxk3w2Pismv8T5TaxGG1Kd8rDoMwM0HdlFTR1EsbolRQUQIeuXvdZ+wvrSCrw2dw7lhGacpormJIiialdPG5lTXLuVtDk72N0+qihVB8jQQIKTq+Fh1GIPwqQOvMqOOYg+Y0BMA6t5xc3WEu4bOpmwsqU8JJKO67xiOZV/aYmfa4pV2kzHXZtylhGIYtSHnBgXODCLWRWXKNgT1OUCdF81AuKE6jBHYMJ6BUFgiE4Kl0T4z/sbKMJuGziUQwanPfqJYBCuWXUmLb9b281hjkueTJk118wRCZdCEXB5V+GCxnxsrw5wZRnO0QAZCykcrQzhVPnVgFzX1FETwi53AYqmqS/H5DxT6eHTkAvpNgMd3s4AVQ8N77pvez50zY7yetkGgKBY7b49BSFDa3oF6Plkd4b5V5yGHQXWIVZbNtXFuGX+VOp6imEWBECyW9m31DJmQL608mwEb4tTNMf6n7SafOfC/PN6cJDCWiskelQkenbeDY4F+E1LzCeeHBUweRGWWCOpA59Tz8f4R+sRwy4FdvDXL7ZYdAIOQqOPPB8/kslJ/5vNd4y3Px3U+/tZL7EgaVG2IP6rRh0MAaX7dJVEFJcv5qoqRQxkjkIC6T3iqNs5TrRk8oHKSYoBFaHjHpVGFDX2r8N5jyHzQiuHNtMWG8VfYkTTpMyHJLMONMcdsVAoQ4xkNIs4MCwhCmGsC5x0OJUT4bmuSL06N8XhzEocQGiFcpFReMAAexQA3VYcZsgWcT7G5OktV+ezEG3w/rlG1c41XVRqNBuVyObvPPEAYBOcdlxTKvDsoMO7avNiu8+3mNE/HMySqFER4pt3goE8pG5sXTosvloKFUR9a6rkgLPKJ6jCqDiOCU8XagM0z+9lcP0DJBnMor6pYa1i79iKe37EDayzFYhHvfSaMZrmAAerq+ZuJPTzanOCNNKbW1QzZCDt1RA/KowUXAV7h14r9DJmw+3gjwpRLuHdmP4lm6U9nqa0OvTd9/evcfdddDA2toF6byoGxc9gVGcv34hm+ML2HF9OYRISyZAZ3Pp1405OCaOEZQLm6ONBVdx5FxPBsXOOpeJqSsd1ANltyevUMDg5w22238p3vPMGNv/f7eO+p12ayDs2sgqwghooJKYlg8sDXyR5uTkfhJAIgQBtlxIb8XFSa2+hQ5T+aUyR69OUTQXAuW625eO1aHvjmN3j44c384hVXUK9N0W63sTZA8lTm0Cy6L3NnaEEApKqcbQsMdfX8IWCebM3kHWU5ZvFhjCFNU7z3fOT669iy5d/42zs2snr1Kuq1ySzlncT+5AIAyGZ61IYMGpvPTZaba96xz7VP+GbGZOuLzjlWrljBX/7FZ9n2+FZuuumTeOdo1GrY/Jq3DQCdOF0VQ5S3uZwqXoSxNGZGMz2wENJaa1FVnHOsXXsR99//TzzyyENc/v7LqddnaMfx8bvVx2FdzwDQXOj8OGky5lICExCKwYjlP5vTjPuUcBFFiYhkDco8Plx//XVse3wrd2zcyOqRVdRrU/OvV4jJQnJeOyCLY4sNwuivTxSAUIQ9vs0LSYMhY5n0KQ/Xxtk4PUYjr+HnM7AzURs2bGB0dARVPcKoDt2995TLJa688pe57trrmKnV2b79x9n3cmjWNW2jPsEEZVQ9mjQQGy2vEPJASSxbW9M82ZqhIIYpdQhZF7fXEdvYw+KAZjOvaUzQfxYrL/sMxZFL8fEkB394D/Vd2zBhJWPEcklhBcp5E6KunoKYWW2txQ/nPCJZXJienuYf7r2Pr371bvbsfp1SuW+WYlRUlaH3/xmrrvw0aR1MBMWRdbz20HqS8Z1IWDphEBZVDXbqAUSWpMM7Mtl73w12/75lC7fffgf/8/R/Y4OISnUA51zX7zWNsaUhSqf/Eq7uIXV4J9jyKMVV64j3bSeIKuhyAtCrlRrnHDZfl9y58wW+fOdXePDBB4lbLcqVvu41hwNmwirhwBnZNJgcGNfCJzVEWJBWDPh/GJ1K0FrL5NQU9957H/fc8zV2v/EaxVKVcrWKd0ebQYetrMYWKnMSgq8fJJ3ZjcwSaW87ADp0D4LssVu2PMYdG7/Afz31XYKwSKVvEO/cMYwHvKN81pWILaCpRzVrNLv4IO3J1xBbWBA/lxmAvFowFlWHzaP6zp07+bsvfZnN33qIVqtBpTqQCaI0PT6IEtF37lWIFXySBU4U4v07cc1xbKG6vFng6LZmW+dUs5yvqvlWtRTfjgmLRaamZ9i06e/53Oc+z969YxRLFSrV/iP8fP7bB7jWFJVzrqJ4xmX4RPOdHooq1F59ApGFR6beAGAsmrTwaZwvfDgQiwQlwv7zqbz7WtLx5/ijT9/C8y+8hAEq1QG89ydkfEfxSVBi5aW3EpQHcC2HGAMipLX9NHZ/D0xwkgHI5advTREOnEe4Yg2+dRAT9VM68woq51xNcfQ9mKCf3f/yCX7y/A7K1RWg7gQNPzT7aWOCwff+Af3vuRYfu8ytvMMWLQd3PEQy8SomKi6I/ksAQEBTfNJA1VA9bz0jH/oi0aqLcPWD2GIfthiiCUgAzb07iPf/iHKphO9o9xM2PsQ1JyiefhmrPvh5UJvJLlXECkltkqmd3wIcIgZVt8wAiIBLMKUhBi/8XSpn/yrld/0KtlhFE09YXokquGZmqLUBycwe2tN7sOECZijvBqeNCQqrL+aM675BNHA62naZy/kUGwUc/MEDNMe+jy1U590IuQwMkGyLgkLlXR9g4OIP42oO3+7QMl/9NRZUUC+03tyOqENsiLrk2GlKsnUj72J80qJ6/jWM/vrdFIbXzDLeYaKAxu7tjD+9ERMsfo/TwmtI9YgNcc397PnX32bimYcxke0k+sPqc0G9ks7swTuPa07mpas98pMHMN+u4eIpbGk1o1fdyVm/9c8Uhtbgc+PxDrEW15xi7xN/imvsxdjCgn1/weXw4UJYbIS6mNqubYQDayidcRGaujmbEDsuUxx9H0F1GFRxjXFccwJ1MepicDE+jdGkhZiQwup1DL53A6NXf4X+C9aDhmjqM0Z5B9aivs3Ylj+k/vKjmEL/oo2HJSyOgoIJ0KSJhH2ctv4fGVz7G7hWisxKR0q2GUoKkM7Uice3k0y9QXvyNdL6XtQlBKUhgr4zKAyfT7TyQqIVo2gC3jmELNWpSzFRgIvr7N12G1M/uX/Jxi8RgMNBqHLah+9jcO1v4uJDICggqqg6xAaYME8inWSg3XgHhszw1GUNk0xRAYopWOKJ3by59VZqLz2KLQ4cusESxhKFkGQ+GZTQpMberTcDyuDFN+RMsOB9BoJY8IprZS/d2TKTdXeyGl/zDlKmKBURkNCgCtMvbmH/k39FvO85bGkgc4cejGC+9tTCieCQsIRP67z52M0ADF58A2kzwRbCLHYloM4f+SzvM0ZIp8csiBVMCL6tNMd+yMFnNjG1czPi25hi74xXVSSKympsj9rPYlHXQkyJ0z/yAKXRX+DgD+6mMLKOytlXEQ6s6jL2qP1j9bQn9tDc8xQzL2+l9spj+NYBJKxkbqW92iSXleUShkW1Qa9qoiwm+HaNoO9dVM9bz+Rzm8AWiQbPJ1q5huLIJRRWryMorcIUy1kVOLOPtDZGfPCntPY+Szq9m2TmdXy7mdX9Juiqv14O51LEBpGGYdTTGyMG9Qm4FBOVUe/waSujrkimj8VmcUEVNM02ymonPgRIUEBMkKu75VkgS5I2YozVqFBanl6A0N0Kx5ytcId3EqWrGbLtMPNd0/vRjpsE3nucd1gT9PiBOut2Og995cgOo+pJOp4leJfmu1tQXJpw8k+GLXVvx9KeneY1icnabGlen5/6R2boLNPnB6e6+S9N4hPupb+Th6onTeIjq0FVT9KO37lnJE/Q65L23Ik2c4VBSpK05mxcOnVmPj846Y9xcPJQBWsIowhjAk6Jo7PeHTHzxwSg2yywISaweYp85w3nUrxzOJccB6LjtY2MxViLEZuJlfzzdqO4aqY3fH50/nC6zzf+D9fTBZ1mUNWYAAAAAElFTkSuQmCC"};
+  var REPO_ICON = { 'playlist-studio': 'ps', 'reesaber-studio': 'rs', 'hsv-config-generator': 'hsv', 'chesters-escape': 'ce', 'studio-sync': 'ss', 'flick-saber': 'fs' };
   var SRC_ICON = { beatleader: 'd:beatleader.com', github: 'd:github.com', discord: 'd:discord.com', reddit: 'd:reddit.com', youtube: 'd:youtube.com', twitch: 'd:twitch.tv', x: 'd:x.com', twitter: 'd:x.com',
-    bsmg: 'd:bsmg.wiki', goatcounter: 'd:goatcounter.com', 'reesaber-studio': 'm:rs', 'playlist-studio': 'm:ps', pwa: 'm:ps', bplist: 'm:ps', 'studio-sync': 'm:ss', 'hsv-generator': 'm:hsv', 'chesters-escape': 'm:ce', chester: 'm:ce' };
+    bsmg: 'd:bsmg.wiki', goatcounter: 'd:goatcounter.com', 'reesaber-studio': 'm:rs', 'playlist-studio': 'm:ps', pwa: 'm:ps', bplist: 'm:ps', 'studio-sync': 'm:ss', 'flick-saber': 'm:fs', 'hsv-generator': 'm:hsv', 'chesters-escape': 'm:ce', chester: 'm:ce' };
   var LABEL_HOST = { 'Google search': 'google.com', 'Bing': 'bing.com', 'DuckDuckGo': 'duckduckgo.com', 'Yahoo': 'yahoo.com', 'Yandex': 'yandex.com', 'Ecosia': 'ecosia.org', 'Brave Search': 'search.brave.com',
     'Startpage': 'startpage.com', 'Baidu': 'baidu.com', 'Qwant': 'qwant.com', 'Naver': 'naver.com', 'Reddit': 'reddit.com', 'Discord': 'discord.com', 'Gmail app': 'mail.google.com', 'Facebook': 'facebook.com',
     'X (Twitter)': 'x.com', 'YouTube': 'youtube.com', 'Instagram': 'instagram.com', 'TikTok': 'tiktok.com', 'Gemini': 'gemini.google.com', 'ChatGPT': 'chatgpt.com', 'Perplexity': 'perplexity.ai', 'Claude': 'claude.ai',
@@ -5268,9 +5345,28 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
     'share-link': ['Sharing', 'Made a share link', 'Copied a link to their saber'],
     'share-open': ['Sharing', 'Opened a shared saber', 'Opened a saber someone shared']
   };
+  var FS_FEAT = {
+    'song-saved': ['Songs', 'Saved a song', 'Downloaded a song or added a map zip'],
+    'zip-added': ['Import', 'Added a map zip', 'From a file on their phone'],
+    'song-start': ['Songs', 'Started a song', 'Got into a song'],
+    'song-end': ['Songs', 'Finished', 'Reached the results screen'],
+    'full-combo': ['Songs', 'Full combo', 'Finished with no misses, wrong ways or bombs'],
+    'quit-early': ['Songs', 'Quit in the first 30 s', 'Too hard, or the timing is off'],
+    'quit-late': ['Songs', 'Quit later', 'Left after the first 30 seconds'],
+    'came-back': ['Songs', 'Came back another day', 'Opened the game again on a later day'],
+    'calibrated': ['Setup', 'Calibrated', 'Tapped along with all the clicks'],
+    'calibrate-skip': ['Setup', 'Skipped calibration', 'Tapped Play anyway'],
+    'touch-message': ['Setup', 'Saw the touch message', 'Opened it on a computer'],
+    'mouse-play': ['Setup', 'Played with a mouse', 'Tapped Play anyway on a computer'],
+    'err-download': ['Problems', 'Download failed', 'A song would not download from BeatSaver'],
+    'err-beatsaver': ['Problems', 'BeatSaver didn’t answer', 'Search or the starter songs didn’t load'],
+    'err-map': ['Problems', 'Map couldn’t be read', 'A download or zip the game can’t play'],
+    'err-arena': ['Problems', '3D arena turned itself off', 'The phone was too slow for it']
+  };
   var TOOLS = {
     hsv: { p: 'h', code: 'hsv-generator', name: 'HSV Config Generator', home: 'HSV Config Generator home', feat: HSV_FEAT },
-    rs: { p: 'r', code: 'reesaberstudio', name: 'ReeSaber Studio', home: 'ReeSaber Studio home', feat: RS_FEAT }
+    rs: { p: 'r', code: 'reesaberstudio', name: 'ReeSaber Studio', home: 'ReeSaber Studio home', feat: RS_FEAT },
+    fs: { p: 'fk', code: 'flick-saber', name: 'Flick Saber', home: 'Flick Saber home', feat: FS_FEAT }
   };
   var TPROB = /(^js-error|error|fail|no-answer)/;
   function toolFeat(t, name) {
@@ -5283,13 +5379,14 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
     var f = toolFeat(t, e.name);
     return ['<span class="sl" data-ev="' + esc(e.name) + '" data-site="' + t + '">' + areaIcon(f.area) + '<span class="fl"><b>' + esc(f.label) + '</b><span class="fd">' + esc(f.desc ? f.desc : f.area) + '<span class="fdc"> · <code>' + esc(e.name) + '</code></span></span></span></span>', e.count, cls || ''];
   }
-  // Tabs: tighter, with short names, when they don't fit in one row; a fade on the right when they still scroll.
+  // Tabs: tighter, with short names, when they don't fit in one row; two rows of icons with names when that's still too wide.
   function fitTabs() {
     var tb = $('tabs'); if (!tb) return;
     // full names first, then short names with the usual spacing, then a little less spacing; the rest of the line is shared out evenly
-    tb.classList.remove('short', 'tight', 'more');
+    tb.classList.remove('short', 'tight', 'more', 'two');
     if (tb.scrollWidth > tb.clientWidth + 1) tb.classList.add('short');
     if (tb.scrollWidth > tb.clientWidth + 1) tb.classList.add('tight');
+    if (tb.scrollWidth > tb.clientWidth + 1) { tb.classList.remove('tight'); tb.classList.add('short', 'two'); }   // still too wide: two rows, icon over name
     var more = function () { tb.classList.toggle('more', tb.scrollWidth > tb.clientWidth + 1 && tb.scrollLeft + tb.clientWidth < tb.scrollWidth - 2); };
     more(); if (!tb._fitBound) { tb._fitBound = 1; tb.addEventListener('scroll', more, { passive: true }); }
   }
@@ -5322,7 +5419,67 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
       toolData[t] = res.j; toolMsg(t, ''); renderTool(t);
     }).catch(function () { if (tok !== toolTok[t]) return; toolBusy[t] = false; busyUi(); toolMsg(t, 'Couldn’t reach the Worker.'); });
   }
+  // Flick Saber's tab: what people do in the game, and a Game / Site switch for the visits side.
+  var fkView = ls('studioStatsFlick') === 'site' ? 'site' : 'game';
+  function fkShow() {
+    Array.prototype.forEach.call(document.querySelectorAll('#fk-seg button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === fkView ? 'true' : 'false'); });
+    $('fk-game').classList.toggle('hidden', fkView !== 'game'); $('fk-site').classList.toggle('hidden', fkView !== 'site');
+  }
+  $('fk-seg').addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (!b) return; fkView = b.getAttribute('data-v'); ls('studioStatsFlick', fkView); fkShow(); if (toolData.fs) renderFlick(); });
+  function visNote(id, d) {
+    if (d.prevVisitors != null && d.prevVisitors > 0) { var ch = Math.round((d.visitors - d.prevVisitors) / d.prevVisitors * 100); $(id).innerHTML = '<span class="' + (ch >= 0 ? 'up' : 'down') + '">' + (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch) + '%</span> vs the ' + ({ today: 'day', '7d': '7 days', '30d': '30 days', '90d': '90 days' }[d.range] || 'period') + ' before'; }
+    else txt(id, d.range === 'all' ? 'since ' + dshort(d.start) : d.range === 'today' ? 'so far today' : dshort(d.start) + ' to ' + dshort(d.end));
+  }
+  function renderFlick() {
+    var d = toolData.fs; if (!d) return;
+    fkShow();
+    var by = {}; (d.events || []).forEach(function (e) { by[e.name] = e; });
+    function n(k) { return by[k] ? by[k].count : 0; }
+    function pct(a, b) { return b ? Math.min(100, Math.round(a / b * 100)) + '%' : ''; }
+    txt('fk-vis', fmt(d.visitors)); visNote('fk-visn', d);
+    var play = n('song-start'), end = n('song-end'), back = n('came-back');
+    txt('fk-play', fmt(play)); txt('fk-playn', pct(play, d.visitors) + ' of visitors');
+    txt('fk-end', fmt(end)); txt('fk-endn', pct(end, play) + ' of players');
+    txt('fk-back', fmt(back)); txt('fk-backn', 'opened it on another day');
+    var last = d.days.length ? d.days[d.days.length - 1] : null, daily = {};
+    ((by['song-start'] || {}).days || []).forEach(function (x) { daily[x[0]] = x[1]; });
+    spark('fk-spark', d.range === 'today' ? ((last || {}).hourly || []) : d.days.map(function (x) { return x.n; }), '#3ddc84');
+    if (fkView === 'game') {
+      chart(d, daily, { svg: 'fk-chart', head: 'fk-charth', what: 'Visitors', dots: false, built: 'played' });
+      if (d.range !== 'today') $('fk-charth').innerHTML = 'Visitors per day <small><i class="kd" style="background:#2f7bff"></i>visitors <i class="kd" style="background:#3ddc84"></i>played a song</small>';
+    }
+    $('fk-empty').classList.toggle('hidden', !!play);
+    function row(k, g, c, cls) {
+      var f = toolFeat('fs', k);
+      return ['<span class="sl" data-ev="' + k + '" data-site="fs"><span class="ic gl">' + glyph(g, c) + '</span><span class="fl"><b>' + esc(f.label) + '</b><span class="fd">' + esc(k === 'mouse-play' ? 'of ' + fmt(n('touch-message')) + ' who saw the touch message' : f.desc) + '</span></span></span>', n(k), cls || ''];
+    }
+    function some(rows) { return rows.filter(function (r) { return r[1] > 0; }); }
+    var F = [['Opened the game', d.visitors, 'eye', '#9fb3d9'], ['Saved a song', n('song-saved'), 'download', '#5aa0ff'], ['Started a song', play, 'play', '#a78bfa'], ['Finished a song', end, 'note', '#38bdf8'], ['Came back another day', back, 'replay', '#3ddc84']];
+    $('fk-fun').closest('.blk').classList.toggle('hidden', !d.visitors || !(play || F[1][1]));
+    $('fk-fun').innerHTML = F.map(function (f, i) { var p = d.visitors ? Math.min(100, Math.round(f[1] / d.visitors * 100)) : 0; return '<div class="bar"><span class="lab"><span class="sl"><span class="ic gl">' + glyph(f[2], f[3]) + '</span><span class="fl"><b>' + f[0] + '</b></span></span></span><span class="track"><span class="fill' + (i === F.length - 1 ? ' g' : '') + '" style="width:' + p + '%"></span></span><span class="num">' + fmt(f[1]) + '<small>' + p + '%<span class="ofv"> of visitors</span></small></span></div>'; }).join('');
+    bars('fk-songs', (d.songs || []).map(function (s) {
+      return ['<span class="sl">' + (s.cover ? '<img class="cv" src="' + esc(s.cover) + '" alt="" loading="lazy" decoding="async">' : '<span class="ic gl">' + glyph('note', '#9fb3d9') + '</span>') + '<span class="fl"><b>' + esc(s.title) + '</b><span class="fd">' + (s.artist ? esc(s.artist) + ' · ' : '') + pct(s.done, s.count) + ' finished</span></span></span>', s.count];
+    }));
+    function gr(l, t) { return '<b class="gr">' + l + '</b> <span class="fd">' + t + '</span>'; }
+    bars('fk-grades', some([[gr('SS', '90%+'), n('grade-SS'), 'g'], [gr('S', '80 to 90'), n('grade-S'), 'g'], [gr('A', '65 to 80'), n('grade-A')], [gr('B', '50 to 65'), n('grade-B')], [gr('C', '35 to 50'), n('grade-C'), 'a'], [gr('D', '20 to 35'), n('grade-D'), 'alt'], [gr('E', 'under 20'), n('grade-E'), 'alt']]));
+    bars('fk-ends', some([row('song-end', 'note', '#38bdf8'), row('full-combo', 'star', '#ffc23d', 'a'), row('quit-early', 'warn', '#ff6b7d', 'alt'), row('quit-late', 'replay', '#9fb3d9', 'alt')]));
+    var df = some(['Easy', 'Normal', 'Hard', 'Expert', 'Expert+'].map(function (x) { return [x, n('diff-' + x)]; })), nt = some([['All notes', n('notes-all'), 'g'], ['Fewer', n('notes-fewer'), 'g'], ['Fewest', n('notes-fewest'), 'g']]);
+    bars('fk-diff', df.concat(nt));
+    var nb = $('fk-diff').children; if (df.length && nt.length && nb[df.length]) nb[df.length].insertAdjacentHTML('beforebegin', '<div class="sep"></div>');
+    bars('fk-setup', some([row('calibrated', 'hand', '#3ddc84', 'g'), row('calibrate-skip', 'play', '#9fb3d9'), row('zip-added', 'upload', '#5aa0ff'), row('mouse-play', 'monitor', '#9fb3d9')]));
+    bars('fk-probs', some([row('err-download', 'download', '#ff6b7d', 'alt'), row('err-beatsaver', 'search', '#ff6b7d', 'alt'), row('err-arena', 'layers', '#ff6b7d', 'alt'), row('err-map', 'warn', '#ff6b7d', 'alt')]));
+    var refs = d.refs || [], dev = devSplit(d.sizes);
+    bars('fk-srcs', refs.filter(function (r) { return r.name && isMyLink(r); }).map(function (r) { return refRow(r, 'g'); }));
+    bars('fk-refs', refs.filter(function (r) { return r.name && !isMyLink(r); }).map(function (r) { return refRow(r); }));
+    bars('fk-camps', (d.campaigns || []).filter(function (c) { return c.count > 0; }).map(campRow));
+    worldMap('fk-map', d.locations, 'visitors');
+    bars('fk-geo', (d.locations || []).filter(function (s) { return s.count > 0; }).slice(0, 8).map(function (s) { return [countryLabel(s), s.count]; }));
+    bars('fk-dev', devRows(dev));
+    hideEmptyCards('fs');
+    txt('fk-when', 'GoatCounter (' + (d.code || TOOLS.fs.code) + ') ' + dshort(d.start) + (d.start !== d.end ? ' to ' + dshort(d.end) : '') + '. Updated ' + new Date(d.generated * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ', kept for 5 minutes.');
+  }
   function renderTool(t) {
+    if (t === 'fs') { renderFlick(); return; }
     var d = toolData[t], T = TOOLS[t], p = T.p; if (!d) return;
     function id(x) { return p + '-' + x; }
     txt(id('vis'), fmt(d.visitors));
@@ -5380,7 +5537,7 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
     labs.forEach(function (l, j) { g += '<text x="' + X(l[0]) + '" y="' + (H + 16) + '" fill="#9aa6b8" font-size="12" text-anchor="' + (j === 0 ? 'start' : j === 2 ? 'end' : 'middle') + '">' + esc(l[1]) + '</text>'; });
     svg.innerHTML = g;
     days.forEach(function (x) { x.built = d.range !== 'today' && built ? Math.min(x.n, built[x.day] || 0) : null; });
-    chartHover(svg, days, X, Y, ids.what.toLowerCase(), d);
+    chartHover(svg, days, X, Y, ids.what.toLowerCase(), d, ids.built);
   }
   // ---- BeatLeader profile (second GoatCounter site) ----
   var bl = null, blBusy = false, BLIDS = { svg: 'b-chart', head: 'b-charth', what: 'Views', dots: false };
@@ -5523,7 +5680,7 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
   $('p-more').addEventListener('click', function () { pShown += 40; renderPlayers(); });
   $('p-list').addEventListener('click', function (e) { var b = e.target.closest('[data-pk]'); if (!b) return; var k = b.getAttribute('data-pk'); pOpen[k] = !pOpen[k]; renderPlayers(); });
   $('u-list').addEventListener('click', function (e) { var b = e.target.closest('[data-uk]'); if (!b || !sync) return; var k = b.getAttribute('data-uk'); uOpen[k] = !uOpen[k]; renderUsers(sync); });
-  Object.keys(TOOLS).forEach(function (t) { $(TOOLS[t].p + '-more').addEventListener('click', function () { this.setAttribute('data-all', this.getAttribute('data-all') === '1' ? '0' : '1'); renderTool(t); }); });
+  Object.keys(TOOLS).forEach(function (t) { if ($(TOOLS[t].p + '-more')) $(TOOLS[t].p + '-more').addEventListener('click', function () { this.setAttribute('data-all', this.getAttribute('data-all') === '1' ? '0' : '1'); renderTool(t); }); });
   $('f-more').addEventListener('click', function () { this.setAttribute('data-all', this.getAttribute('data-all') === '1' ? '0' : '1'); renderGc(); });
   // ---- Studio Sync ----
   function sago(sec) { return sec ? 'synced ' + agoAt(sec) : 'never synced'; }
@@ -5637,7 +5794,7 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
   setInterval(autoRefresh, 30000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) touched(); });
   $('forget').addEventListener('click', function () { setKey(''); gc = null; sync = null; bl = null; toolData = {}; kofi = null; signedIn(false); say('Key forgotten on this device.'); keyIn.focus(); });
-  var rz = null; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (gc && tab === 'vis') chart(gc, dailyWhere(BUILD)); if (bl && tab === 'bl') chart(bl, null, BLIDS); if (isTool(tab) && toolData[tab]) chart(toolData[tab], null, toolIds(tab)); }, 150); });
+  var rz = null; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (gc && tab === 'vis') chart(gc, dailyWhere(BUILD)); if (bl && tab === 'bl') chart(bl, null, BLIDS); if (tab === 'fs') renderFlick(); else if (isTool(tab) && toolData[tab]) chart(toolData[tab], null, toolIds(tab)); }, 150); });
   tabIcons(); showRange(); showTab(tab); logoSpin();
   if (getKey()) loadSync(); else $('keyrow').classList.remove('hidden');
 })();
