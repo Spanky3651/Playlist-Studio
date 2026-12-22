@@ -2420,6 +2420,7 @@ button.asa-tl.asa-tx{width:auto;display:inline-flex;align-items:center;gap:7px;p
 .ym-xp.cl{color:#7fd6f0;} .ym-xp.cl small{color:#5f9fb3;}
 button.ym-ib{width:34px;height:34px;min-height:0;padding:0;justify-content:center;border-radius:9px;border-color:var(--border-2);color:#cccdd0;}
 button.ym-ib svg{width:17px;height:17px;flex:none;}
+button.ym-ib.ym-maps{width:auto;min-width:34px;padding:0 10px;font-size:13px;font-weight:600;line-height:1;}
 button.ym-ib.on{border-color:var(--blue);background:rgba(47,140,255,.16);color:#fff;}
 .ym-cv{position:relative;width:44px;height:44px;border-radius:9px;border:1px solid var(--border-2);padding:0;min-height:0;overflow:hidden;background:#0f1114;cursor:pointer;display:grid;place-items:center;color:#4a5260;box-shadow:none;}
 .ym-cv svg{width:21px;height:21px;}
@@ -3849,7 +3850,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-21T18:28Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-22T12:01Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -14778,7 +14779,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       body = '<small>' + esc(asaOwnSub(x)) + '</small>' + (tg > 0 && !(+x.targetAcc > 0) ? asaPg(v, tg, asaUnit(x)) : '');
     }
     var b = kk === 'map' ? '<button type="button" class="ghost ym-ib" data-asa-add="' + esc(id) + '" title="Add to ' + esc(lqAddToLabel()) + '" aria-label="Add ' + esc((t && t.songName) || 'this map') + ' to ' + esc(lqAddToLabel()) + '">' + asaSvg('plus') + '</button>'
-      : kk ? '<button type="button" class="ghost ym-ib' + (sel ? ' on' : '') + '" data-asa-sub="' + esc(id) + '" aria-pressed="' + sel + '" title="' + (sel ? 'Picks are showing below' : 'Show picks for this mission') + '" aria-label="Picks for ' + esc(name) + '">' + asaSvg('list') + '</button>' : '';
+      : kk ? '<button type="button" class="ghost ym-ib ym-maps' + (sel ? ' on' : '') + '" data-asa-sub="' + esc(id) + '" aria-pressed="' + sel + '" title="' + (sel ? 'Go to the maps for this mission' : 'Show maps for this mission') + '" aria-label="Maps for ' + esc(name) + '">Maps</button>' : '';
     var xv = xp ? '<span class="ym-xp">+' + xp.toLocaleString('en-US') + '<small>XP</small></span>' : card ? '<span class="ym-xp cl">Clan<small>CARD</small></span>' : '';
     return '<div class="ym-row' + (sel ? ' sel' : '') + '">' + lead + '<span class="t"><span class="nm">' + esc(name) + '</span>' + body + tc + '</span><span class="ym-rt">' + xv + b + '</span></div>';
   }
@@ -14802,6 +14803,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var xp = +x.xpReward || 0;
     return '<div class="ym-row ym-x">' + lead + '<span class="t"><span class="nm">' + esc(name) + '</span><small>' + d + ' <span class="ym-ck">' + asaSvg('check') + (when ? esc(when) : 'Done') + '</span></small></span>' +
       '<span class="ym-rt"><span class="ym-xp">' + (xp ? '+' + xp.toLocaleString('en-US') : 'Done') + '</span></span></div>';
+  }
+  // Scrolls down to the map list under your missions, stopping below the sticky top bar.
+  function asaToMaps() {
+    var a = document.getElementById('resultActions'), l = document.getElementById('resultList'), t = a && a.offsetParent ? a : l, tb = document.querySelector('.topbar');
+    if (!t) return;
+    l.scrollTop = 0;
+    t.style.scrollMarginTop = ((tb ? tb.offsetHeight : 0) + 12) + 'px';
+    t.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function asaInfo(id) {
     var x = asaMineList().filter(function (y) { return String(y.id) === String(id); })[0], e = x && x.targetMap ? asaMapEntry(x) : null;
@@ -16096,7 +16105,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       grid += '<div><span>' + AS_LABEL[k2] + '</span><b>' + cm.mid.toFixed(1) + '</b><span>up to ' + cm.hi.toFixed(1) + (ua != null ? ' · ' + (ua * 100).toFixed(1) + '% acc' : '') + '</span></div>';
     });
     return '<details class="cb-how" id="ascHow"' + (asc.howOpen ? ' open' : '') + '><summary>How this works</summary><div class="cb-how-body">' + (you
-      ? '<p>Dailies reset every day at 04:00 UTC and weeklies on Monday at 04:00 UTC. A mission on one exact map gets + Add map. The others get Picks, which fill the list below with maps for that mission.</p>' +
+      ? '<p>Dailies reset every day at 04:00 UTC and weeklies on Monday at 04:00 UTC. A mission on one exact map gets + Add map. The others get a Maps button, which takes you to maps for that mission in the list below.</p>' +
         '<p>To beat cards show the accuracy and score to beat. Next to that is your best on the map, or for a first clear your usual accuracy at that complexity. Likely means you\'re at or over it, and Stretch means you\'re within 0.5%.</p>' +
         '<p>Your missions and clan card are private on AccSaber, so they only show here after you sign in. Studio can only see who you are and your missions, and you can remove its access on AccSaber any time.</p>'
       : '<p>AccSaber clans don\'t own maps. They earn standing from weekly clan missions and, during a season, from wars. Every Monday at 04:00 UTC the clan gets 3 missions. A finished one gives the clan 70 clan XP, plus 100 standing during a season, and 150 XP to everyone who helped.</p>' +
@@ -16118,7 +16127,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var aa = e.target.closest('[data-asa]'); if (aa) { asaAct(aa.getAttribute('data-asa')); return; }
     var ad = e.target.closest('[data-asa-add]'); if (ad) { asaAddMap(ad.getAttribute('data-asa-add')); return; }
     var ai = e.target.closest('[data-asa-info]'); if (ai) { asaInfo(ai.getAttribute('data-asa-info')); return; }
-    var sb = e.target.closest('[data-asa-sub]'); if (sb) { var sid = sb.getAttribute('data-asa-sub'); if (asa.sub !== sid) { asa.sub = sid; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-own-picks'); ascRebuild(); } return; }
+    var sb = e.target.closest('[data-asa-sub]'); if (sb) { var sid = sb.getAttribute('data-asa-sub'); if (asa.sub !== sid) { asa.sub = sid; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-own-picks'); ascRebuild(); } asaToMaps(); return; }
     var sw = e.target.closest('[data-asa-side]'); if (sw) { var sd = sw.getAttribute('data-asa-side') === 'clan' ? 'clan' : 'you'; if (sd !== asc.side) { asc.side = sd; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-side-' + sd); ascRebuild(); } return; }
     var tb = e.target.closest('[data-asc-tab]'); if (tb) { var tn = tb.getAttribute('data-asc-tab'); if (tn !== asc.tab) { asc.tab = tn; asc.selTouched = true; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('asclan-tab-' + tn); var y0 = tb.getBoundingClientRect().top; ascRebuild(); var t2 = document.querySelector('#clanBar [data-asc-tab=' + tn + ']'); if (t2) { t2.focus({ preventScroll: true }); window.scrollBy(0, t2.getBoundingClientRect().top - y0); } } return; }
     if (e.target.closest('[data-asm-hide]')) { asc.whoHide = !asc.whoHide; renderClanBar(); return; }
