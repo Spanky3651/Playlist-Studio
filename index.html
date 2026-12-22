@@ -727,6 +727,18 @@ html:not(.no-quest-usb) [data-no-usb]{display:none!important;}
   .panel-head .add-to{order:9;flex:1 1 100%;margin-left:0;}
   .panel-head .add-to select{flex:1 1 auto;max-width:none;}
 }
+/* the same picker as one line right above the maps in the AccSaber view, where the header is far up the page */
+.add-line{display:flex;align-items:center;gap:8px;padding:10px 14px 0;font:13.5px var(--mono);color:#9aa3b2;}
+.add-line[hidden]{display:none;}
+.add-line .al-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.add-line b{color:#e9edf5;font-weight:600;}
+.add-line .al-c{position:relative;flex:none;display:inline-flex;align-items:center;gap:4px;padding:4px 0;border-radius:6px;color:var(--blue);}
+.add-line .al-c span{text-decoration:underline;text-underline-offset:2px;}
+.add-line .al-c svg{width:14px;height:14px;}
+.add-line .al-c:hover{color:#8fbaff;}
+.add-line .al-c:focus-within{outline:2px solid var(--blue);outline-offset:3px;}
+.add-line select{position:absolute;inset:-6px -8px;width:calc(100% + 16px);height:calc(100% + 12px);min-height:0;margin:0;padding:0;opacity:0;cursor:pointer;font-size:16px;}
+@media(max-width:720px){.add-line .al-c{margin-left:auto;}}
 /* a peek at a headset playlist's maps, under its row */
 .lq-peek{margin:0 10px 10px 14px;border:1px solid #1e2126;border-radius:10px;background:#090a0b;padding:8px 10px;}
 .lq-peek-h{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:4px;flex-wrap:wrap;}
@@ -2533,7 +2545,7 @@ button.ym-ib.on{border-color:var(--blue);background:rgba(47,140,255,.16);color:#
 @media (max-width:620px){.asw-me{gap:12px;}.asw-stake{grid-template-columns:1fr;}}
 /* The Clan side of the AccSaber view: a strip of standings, then Missions, Roster and Wars tabs (Dec 2026) */
 .clan-bar.as-cl{background:#000;gap:14px;}
-.as-nolist > .list-actions,.as-nolist > .play-bar,.as-nolist > .sort-bar,.as-nolist > .newbie-hint,.as-nolist > .list-body,.as-nolist > .panel-head .ra-head-btn,.as-nolist > .panel-head .add-to{display:none !important;}
+.as-nolist > .list-actions,.as-nolist > .play-bar,.as-nolist > .sort-bar,.as-nolist > .newbie-hint,.as-nolist > .list-body,.as-nolist > .add-line,.as-nolist > .panel-head .ra-head-btn,.as-nolist > .panel-head .add-to{display:none !important;}
 .ast-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));border:1px solid var(--border-2);border-radius:12px;background:#060708;}
 .ast-strip div{padding:11px 14px;min-width:0;} .ast-strip div+div{border-left:1px solid var(--border-2);}
 .ast-strip small{display:block;font:600 12px var(--mono);letter-spacing:.4px;color:var(--muted);text-transform:uppercase;white-space:nowrap;}
@@ -3487,6 +3499,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
         </div>
         <div class="newbie-hint" id="newbieHint" hidden><span class="nh-txt"><b>New to custom maps?</b> These start at 4★, easiest first. Most new players are happier starting lower.</span><button type="button" class="ghost sm" id="newbieEasier">Start easier: 0-4★</button><button type="button" class="newbie-x" id="newbieX" aria-label="Hide this tip" title="Hide this tip">×</button></div>
         <div class="newbie-hint scan-cap" id="scanCap" role="status" hidden><span class="nh-txt" id="scanCapTxt"></span><button type="button" class="ghost sm" id="scanCapAll" hidden></button></div>
+        <div class="add-line" id="addToLine" hidden><span class="al-t">+ adds to <b id="addToName">Your Playlist</b></span><span class="al-c"><span aria-hidden="true">Change</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><select id="addToSel2" aria-label="Playlist that + adds to" title="Where + sends a map"></select></span></div>
         <div class="panel-body list-body">
           <div class="song-list" id="resultList">
             <div class="empty">
@@ -3850,7 +3863,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-22T12:01Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-22T12:11Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -10517,9 +10530,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return !!lqTarget.keys[h + '|' + String(e.modeName || 'Standard').toLowerCase() + '|' + BplistExporter.mapDifficultyName(e.difficultyName).toLowerCase()] || !!lqTarget.keys[h + '|*'];
   }
   function lqAddToRender() {
-    var bar = document.getElementById('addToBar'), sel = document.getElementById('addToSel'); if (!bar || !sel) return;
+    var bar = document.getElementById('addToBar'), sel = document.getElementById('addToSel'), line = document.getElementById('addToLine'), sel2 = document.getElementById('addToSel2'); if (!bar || !sel) return;
     var ok = lqActive() && !!libGet() && state.lq.devices.some(function (d) { return lqQuestItems(d.id).length; });
-    if (!ok) { bar.hidden = true; if (state.lq.addTo) { state.lq.addTo = null; lqTarget.keys = null; renderResults(); } return; }
+    if (!ok) { bar.hidden = true; line.hidden = true; if (state.lq.addTo) { state.lq.addTo = null; lqTarget.keys = null; renderResults(); } return; }
     var opts = [['', 'Your Playlist']], groups = [];
     state.lq.devices.forEach(function (d) {
       var list = lqSortList(lqQuestItems(d.id), '', d.id).filter(function (x) { return !x.waiting; });
@@ -10528,12 +10541,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var sig = JSON.stringify(groups);
     if (sel.getAttribute('data-sig') !== sig) {
       sel.innerHTML = '<option value="">Your Playlist</option>' + groups.map(function (g) { return '<optgroup label="' + esc(g.label) + '">' + g.items.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('') + '</optgroup>'; }).join('');
-      sel.setAttribute('data-sig', sig);
+      sel.setAttribute('data-sig', sig); sel2.innerHTML = sel.innerHTML;
     }
     var tg = state.lq.addTo, want = tg ? tg.dev + '|' + tg.k : '';
     if (want && !sel.querySelector('option[value="' + want + '"]')) { state.lq.addTo = null; lqTarget.keys = null; want = ''; renderResults(); }
     sel.value = want;
     bar.hidden = !state.resRows && !asYouView(); bar.classList.toggle('on', !!want);
+    sel2.value = want; document.getElementById('addToName').textContent = lqAddToLabel();
+    line.hidden = !state.resRows || !(state.viewMode === 'clan' && clan.open && clan.kind === 'as');
   }
   // The AccSaber view's You side: its + on a mission map goes where the picker points, so the picker shows there with no results too.
   function asYouView() { return state.viewMode === 'clan' && clan.open && clan.kind === 'as' && asc.side === 'you'; }
@@ -11435,6 +11450,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     var bar = document.getElementById('lqEditBar'); if (bar) bar.addEventListener('click', onClick);
     var ats = document.getElementById('addToSel'); if (ats) ats.addEventListener('change', function () { lqAddToPick(this.value); });
+    var ats2 = document.getElementById('addToSel2'); if (ats2) ats2.addEventListener('change', function () { lqAddToPick(this.value); });
     // Desktop: drag a search result onto a headset playlist's row to add it there.
     var PSM = 'application/x-playlist-studio-map';
     el.resultList.addEventListener('dragstart', function (e) {
