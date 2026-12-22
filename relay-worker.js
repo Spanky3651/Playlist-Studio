@@ -3367,6 +3367,8 @@ section.loading{opacity:.45;pointer-events:none;transition:opacity .15s}
 .tabs.two button{flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:8px 0 7px;font-size:12px;letter-spacing:-.2px;border:1px solid transparent;border-radius:12px}
 .tabs.two button[aria-selected="true"]{background:rgba(47,123,255,.16);border-color:var(--blue)}
 .tabs.two .ti,.tabs.two .ti img{width:24px;height:24px}.tabs.two .ti svg{width:22px;height:22px}.tabs.two .tab-mid{display:none}
+/* phones: one row that scrolls sideways; five and a half tabs show, so it's clear there are more */
+@media(max-width:760px){.tabs.two{display:flex;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain}.tabs.two button{flex:0 0 max(58px,min(84px,calc((100% - 20px)/5.5)))}}
 .seg{display:flex;gap:4px;background:#0a0e16;border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 14px}
 .seg button{flex:1;background:none;border:0;color:var(--muted);font-size:15px;font-weight:700;padding:8px;border-radius:9px;min-height:40px}
 .seg button[aria-pressed="true"]{background:rgba(47,123,255,.2);color:#fff;box-shadow:inset 0 0 0 1px var(--blue)}
@@ -3376,7 +3378,7 @@ section[data-sec="fs"] .two:has(>.blk.hidden)>.blk{grid-column:1/-1}
 .kd{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 6px}.gr{display:inline-block;min-width:36px;font-weight:800}
 .sep{height:1px;background:var(--line);margin:12px 0}.cv{flex:none;width:34px;height:34px;border-radius:7px;object-fit:cover;background:#121a2a}
 .sites.four{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.sites.four{grid-template-columns:1fr 1fr}}
-.tabs.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.tabs.fade{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
 /* Desktop: a little tighter top to bottom, so the All tab's Plan strip shows without scrolling */
 @media(min-width:761px){
@@ -5379,16 +5381,17 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
     var f = toolFeat(t, e.name);
     return ['<span class="sl" data-ev="' + esc(e.name) + '" data-site="' + t + '">' + areaIcon(f.area) + '<span class="fl"><b>' + esc(f.label) + '</b><span class="fd">' + esc(f.desc ? f.desc : f.area) + '<span class="fdc"> · <code>' + esc(e.name) + '</code></span></span></span></span>', e.count, cls || ''];
   }
-  // Tabs: tighter, with short names, when they don't fit in one row; two rows of icons with names when that's still too wide.
+  // Tabs: tighter, with short names, when they don't fit in one row; icons over names when that's still too wide (one row that scrolls on phones, two rows above that).
   function fitTabs() {
     var tb = $('tabs'); if (!tb) return;
     // full names first, then short names with the usual spacing, then a little less spacing; the rest of the line is shared out evenly
-    tb.classList.remove('short', 'tight', 'more', 'two');
+    var at = tb.scrollLeft;   // kept, so a resize (a phone's address bar hiding) doesn't move the row
+    tb.classList.remove('short', 'tight', 'fade', 'two');
     if (tb.scrollWidth > tb.clientWidth + 1) tb.classList.add('short');
     if (tb.scrollWidth > tb.clientWidth + 1) tb.classList.add('tight');
-    if (tb.scrollWidth > tb.clientWidth + 1) { tb.classList.remove('tight'); tb.classList.add('short', 'two'); }   // still too wide: two rows, icon over name
-    var more = function () { tb.classList.toggle('more', tb.scrollWidth > tb.clientWidth + 1 && tb.scrollLeft + tb.clientWidth < tb.scrollWidth - 2); };
-    more(); if (!tb._fitBound) { tb._fitBound = 1; tb.addEventListener('scroll', more, { passive: true }); }
+    if (tb.scrollWidth > tb.clientWidth + 1) { tb.classList.remove('tight'); tb.classList.add('short', 'two'); }   // still too wide: icon over name
+    var more = function () { tb.classList.toggle('fade', tb.scrollWidth > tb.clientWidth + 1 && tb.scrollLeft + tb.clientWidth < tb.scrollWidth - 2); };
+    tb.scrollLeft = at; more(); if (!tb._fitBound) { tb._fitBound = 1; tb.addEventListener('scroll', more, { passive: true }); }
   }
   window.addEventListener('resize', function () { fitTabs(); });
   function tabIntoView() {
