@@ -1320,7 +1320,7 @@ async function admin(request, env, url) {
   const nocache = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex", "Referrer-Policy": "no-referrer" };
   if (url.pathname === "/admin" && request.method === "GET") {
     return new Response(ADMIN_PAGE, { headers: Object.assign({ "Content-Type": "text/html; charset=utf-8",
-      "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self' https://spanky3651.github.io https://cdn.beatsaver.com https://*.cdn.beatsaver.com https://cdn.assets.beatleader.com https://avatars.steamstatic.com https://avatars.akamai.steamstatic.com https://avatars.cloudflare.steamstatic.com; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src https://beatleader.com https://www.beatleader.com; base-uri 'none'; form-action 'none'; frame-ancestors https://spanky3651.github.io" }, nocache) });
+      "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self' https://spanky3651.github.io https://*.beatsaver.com https://cdn.assets.beatleader.com https://avatars.steamstatic.com https://avatars.akamai.steamstatic.com https://avatars.cloudflare.steamstatic.com; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src https://beatleader.com https://www.beatleader.com; base-uri 'none'; form-action 'none'; frame-ancestors https://spanky3651.github.io" }, nocache) });
   }
   if (url.pathname === "/admin/icon" && request.method === "GET") return gcIcon(url);
   if (url.pathname === "/admin/manifest.webmanifest" && request.method === "GET") return new Response(ADMIN_MANIFEST, { headers: { "Content-Type": "application/manifest+json; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
@@ -5213,7 +5213,7 @@ html.bigspin .bs-arcs{animation:bsspin 1.1s cubic-bezier(.55,.1,.45,.9) infinite
     return ['<span class="sl">' + iconSpan(src, nm) + '<span class="fl"><b>' + esc(nm) + '</b></span></span>', b.count];
   }
   // An icon that can't load turns into the site's first letter.
-  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('ic')) { var p = t.parentNode; p.classList.add('mono'); p.textContent = t.getAttribute('data-l') || '?'; } }, true);
+  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.classList.contains('cv')) { t.insertAdjacentHTML('afterend', '<span class="ic gl">' + glyph('note', '#9fb3d9') + '</span>'); t.remove(); return; } if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('ic')) { var p = t.parentNode; p.classList.add('mono'); p.textContent = t.getAttribute('data-l') || '?'; } }, true);
 
   // ---- your other tools (more GoatCounter sites under the same key) ----
   // Events shared by the tools: Quest over USB, share links, footer links, page errors.
