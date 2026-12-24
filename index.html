@@ -3880,7 +3880,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-24T18:50Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-24T18:55Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -7117,6 +7117,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // profile connected, two cards: your best (score, misses or FC, when) and what the PP Range target adds. pp shows once.
   var DIFF_CLS = { Easy: 'easy', Normal: 'normal', Hard: 'hard', Expert: 'expert', ExpertPlus: 'ep' };
   var BSR_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>';
+  // Search Results only: playlist rows have Copy !bsr in their ... menu.
   function bsrChip(bsr) { return '<button type="button" class="rb rb-bsr" data-act="bsr" title="Copy !bsr ' + esc(bsr) + '">!bsr ' + esc(bsr) + BSR_COPY + '</button>'; }
   function badges(e, noBsr) {
     var b = [], dn = e.difficultyName;
@@ -7216,7 +7217,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function infoBlock(e, inResults, extra) {
     var art = inResults ? songArtist(e) : '';
     return '<div class="song-info"><div class="song-ttl"><div class="song-name">' + esc(e.songName) + (e.subName ? ' <span class="subname">' + esc(e.subName) + '</span>' : '') +
-      '</div>' + (art ? '<div class="song-artist">' + esc(art) + '</div>' : '<div class="song-mapper">' + esc(e.mapper) + '</div>') + '</div><div class="rbadges">' + (extra || '') + badges(e, !!(art && e.mapper)) + (inResults && eggBomb(e) ? eggBombHtml() : '') + '</div>' +
+      '</div>' + (art ? '<div class="song-artist">' + esc(art) + '</div>' : '<div class="song-mapper">' + esc(e.mapper) + '</div>') + '</div><div class="rbadges">' + (extra || '') + badges(e, !inResults || !!(art && e.mapper)) + (inResults && eggBomb(e) ? eggBombHtml() : '') + '</div>' +
       (art && e.mapper ? '<div class="song-mapper song-mapby">' + PEN_SVG + '<span>Mapped by <b>' + esc(e.mapper) + '</b></span>' + (bsrOf(e) ? bsrChip(bsrOf(e)) : '') + '</div>' : '') + statCards(e) +
       (inResults && state.viewMode === 'clan' ? (e._clan ? clanBlock(e) : e._asc ? ascBlock(e) : '') : '') + '</div>';
   }
@@ -16911,8 +16912,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var btn = e.target.closest('[data-act]'); if (!btn) return;
       var row = e.target.closest('.song-row'); if (!row) return;
       var key = row.dataset.key, act = btn.dataset.act;
-      if (act === 'bsr') { var bb = basketIndex(key); if (bb >= 0) { copyBsr(bsrOf(state.basket[bb])); track('row-bsr'); } }
-      else if (act === 'remove') removeBasket(key);
+      if (act === 'remove') removeBasket(key);
       else if (act === 'up') moveBasket(key, -1);
       else if (act === 'down') moveBasket(key, 1);
       else if (act === 'preview') { var bi = basketIndex(key); if (bi >= 0) openPreview(state.basket[bi]); }
