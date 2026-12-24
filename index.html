@@ -1239,6 +1239,20 @@ button[hidden],.filebtn[hidden]{display:none !important;}
 .song-name{font-size:16px;}
 .rbadges{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;}
 .rb{font-size:12px;font-weight:700;font-family:var(--mono);padding:2px 7px;border-radius:5px;border:1px solid var(--border-2);color:var(--muted);white-space:nowrap;letter-spacing:.2px;}
+/* !bsr code on a song row: tap to copy */
+.rb-bsr{display:inline-flex;align-items:center;gap:5px;min-height:0;box-shadow:none;background:#0f1114;color:#cfe0ff;line-height:1.35;cursor:pointer;}
+.rb-bsr:hover{border-color:var(--blue);color:#fff;transform:none;box-shadow:none;}
+.rb-bsr svg{width:12px;height:12px;color:var(--muted);}
+@media(max-width:720px){.rb-bsr{min-height:32px;padding:4px 10px;font-size:13px;}}
+.song-mapby .rb-bsr{flex:none;margin-left:6px;}
+@media(min-width:721px){.song-row.bk .rf-njs{display:none;}}
+/* Search Results while they show Your Playlist */
+.pl-src{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border);background:#0b0c0e;font-size:14px;color:var(--muted);line-height:1.4;}
+.pl-src[hidden]{display:none;}
+.pl-src>svg{width:16px;height:16px;color:var(--blue-text);flex:none;}
+.pl-src>span{flex:1;min-width:0;overflow-wrap:anywhere;}
+.pl-src b{color:#fff;font-weight:600;}
+.pl-src button{flex:none;}
 .rb-star{color:var(--amber);border-color:rgba(255,194,61,.4);background:rgba(255,194,61,.08);}
 .rb-ur{color:var(--muted);}
 .rb-ai{color:#c9b3ff;}
@@ -1962,6 +1976,7 @@ body.rp-open{overflow:hidden;}
 /* NEW strip for maps you haven't played */
 .rnew{display:flex;align-items:center;gap:10px;border-radius:9px;padding:8px 12px;background:rgba(34,224,161,.05);border:1px solid rgba(34,224,161,.28);font-family:var(--mono);min-width:0;grid-column:1/-1;}
 .rnew-tag{font-size:10.5px;font-weight:800;letter-spacing:1px;color:#cfe0ff;background:rgba(30,107,255,.18);border:1px solid rgba(77,141,255,.45);border-radius:5px;padding:2px 6px;flex:none;}
+.rnew-tag.alt{letter-spacing:.2px;font-size:12px;color:#ffd9a0;background:rgba(255,194,61,.1);border-color:rgba(255,194,61,.4);white-space:nowrap;}
 .rnew b{color:var(--green);font-size:17px;font-weight:800;white-space:nowrap;}
 .rnew-s{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
 .rnew > .rnew-s:first-of-type:last-child{font-size:12.5px;}
@@ -3397,6 +3412,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
         <div class="panel-head"><span class="ph-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><h2>Search Results</h2><span class="count rc-pill" id="resultCount" aria-live="polite"></span><div class="add-to" id="addToBar" hidden title="Where + sends a map"><label for="addToSel" aria-label="Plus adds to">+</label><select id="addToSel"></select></div><button type="button" class="ghost sm ra-head-btn" id="resMoreHead" aria-haspopup="true" aria-expanded="false" aria-controls="resMore" title="Add maps from these results, and more list options" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button><button type="button" class="ghost sm dens-btn" data-density title="Compact rows: more maps on screen" aria-label="Toggle compact rows" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="4" y1="14" x2="20" y2="14"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button></div>
         <div class="res-meta" id="resMeta" hidden></div>
         <div class="clan-bar" id="clanBar" hidden></div>
+        <div class="pl-src" id="plSrc" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span id="plSrcTxt"></span><button type="button" class="ghost sm" id="plSrcAll" hidden title="Clear the search filters so every map in this playlist shows">Show all</button><button type="button" class="ghost sm" id="plSrcX" title="Stop showing this playlist here. The playlist itself stays.">Close</button></div>
         <div class="list-actions" id="resultActions" hidden>
           <div class="ra-main">
             <div class="addtop ra-add"><button class="primary sm" id="addTopBtn" disabled title="Add the top results to Your Playlist">+ Add top</button><input type="number" id="addTopN" min="1" max="500" step="1" value="20" title="How many of the top results to add / pick at random" aria-label="How many to add" /></div>
@@ -3516,6 +3532,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
           <div class="list-actions">
             <button class="ghost sm" id="favAddBtn" type="button" hidden title="Add every favorite on your Quest to this playlist"><svg class="fav-h" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-.4 0-.8-.15-1.1-.42C6.2 16.5 2 12.9 2 8.6 2 5.5 4.4 3 7.4 3c1.9 0 3.5.95 4.6 2.4C13.1 3.95 14.7 3 16.6 3 19.6 3 22 5.5 22 8.6c0 4.3-4.2 7.9-8.9 11.98-.3.27-.7.42-1.1.42z" fill="currentColor"/></svg>Add favorites</button>
             <button class="ghost sm" id="shuffleBtn" disabled aria-haspopup="menu" aria-expanded="false" title="Shuffle or sort this playlist">⇅ <span id="plSortLbl">Sort</span> <span class="ps-car" aria-hidden="true">▾</span></button>
+            <button class="ghost sm" id="plToResBtn" type="button" hidden title="Show this playlist in Search Results, where every filter works on it (played, unplayed, stars and more)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Filter in results</button>
             <button class="ghost sm" id="enrichBtn" disabled title="Fill in missing data (stars, NPS, duration, cover) for imported maps from BeatLeader">↻ Fill data</button>
             <button class="ghost sm" id="refreshStarsBtn" disabled title="Refresh every map's stars &amp; NPS from BeatLeader - catches rating changes">★ Refresh ratings</button>
             <button class="ghost sm danger" id="clearBasketBtn" disabled hidden title="Empty this playlist and reset its name, cover and sync to a fresh start">Clear playlist</button>
@@ -3863,7 +3880,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-23T15:06Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-24T18:50Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -4915,6 +4932,53 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function checkedValues(id) { return Array.prototype.slice.call(document.querySelectorAll('#' + id + ' input:checked')).map(function (c) { return c.value; }); }
   function fmtDur(s) { s = Math.round(s || 0); var h = Math.floor(s/3600), m = Math.floor((s%3600)/60), ss = s%60; var mm = (h && m<10?'0':'')+m; return (h?h+':':'')+mm+':'+(ss<10?'0':'')+ss; }
+  // Playlist files spell the mode every which way ("standard", "onesaber"). Scores and BeatLeader use one spelling, so
+  // an odd one never matched and a played map read as NEW.
+  var MODE_CANON = { standard: 'Standard', onesaber: 'OneSaber', noarrows: 'NoArrows', '90degree': '90Degree', '360degree': '360Degree', lightshow: 'Lightshow', lawless: 'Lawless', legacy: 'Legacy' };
+  function canonMode(m) { m = String(m || 'Standard'); return MODE_CANON[m.toLowerCase().replace(/[\s_-]+/g, '')] || m; }
+  // BeatLeader's leaderboard id = song id + difficulty value + mode number. The id on a /map/hash difficulty is a
+  // different number, and links built from it are a 404.
+  function blLbId(d, map) { var sid = d.songId || (map && map.id) || ''; return sid && d.value && d.mode ? String(sid) + d.value + d.mode : ''; }
+  // Entries saved before those two fixes: right mode spelling, and no dead leaderboard ids (those were stored as numbers).
+  function fixEntries(list) {
+    var redo = false;
+    (list || []).forEach(function (e) {
+      if (!e) return;
+      var m = canonMode(e.modeName); if (m !== e.modeName) { e.modeName = m; e._enriched = false; redo = true; }
+      if (typeof e.leaderboardId === 'number') { e.leaderboardId = ''; e._enriched = false; redo = true; }
+    });
+    if (redo) setTimeout(function () { if (!state.enriching && needsEnrich().length) enrichImported(); }, 1200);
+    return list;
+  }
+  // The map's BeatSaver key. BeatLeader's song id is the key plus an x per re-upload.
+  function bsrFromSong(id) { var m = /^([0-9a-f]{1,8})x*$/i.exec(String(id || '')); return m ? m[1].toLowerCase() : ''; }
+  function bsrOf(e) {
+    if (e.key) return String(e.key);
+    var m = typeof e.leaderboardId === 'string' && MODE_CANON[String(e.modeName || '').toLowerCase()] ? /^(.+)\d\d$/.exec(e.leaderboardId) : null;
+    return m ? bsrFromSong(m[1]) : '';
+  }
+  function copyBsr(id) {
+    if (!id) return;
+    var txt = '!bsr ' + id, ok = function () { toast('Copied ' + txt + '.', 'ok'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { prompt('Copy this:', txt); }); else prompt('Copy this:', txt);
+  }
+  // Maps BeatLeader doesn't know: ask BeatSaver for the key, 50 at a time, once per map.
+  var bsrAsk = {}, bsrT = null;
+  function bsrNeed() {
+    clearTimeout(bsrT);
+    bsrT = setTimeout(function () {
+      if (state.enriching) return;   // its redraw calls this again
+      var seen = {}, need = [];
+      state.basket.forEach(function (e) { var h = String(e.hash || '').toLowerCase(); if (/^[0-9a-f]{40}$/.test(h) && !seen[h] && !bsrAsk[h] && !bsrOf(e)) { seen[h] = 1; need.push(h); } });
+      if (!need.length) return;
+      var ch = need.slice(0, 50); ch.forEach(function (h) { bsrAsk[h] = 1; });
+      fetchTimeout(BS_API + '/maps/hash/' + ch.join(','), 10000).then(function (r) { if (r.status === 404) return {}; if (!r.ok) throw new Error('http'); return r.json(); }).then(function (j) {
+        var by = {}; if (j && j.versions) by[ch[0]] = j; else Object.keys(j || {}).forEach(function (k) { by[k.toLowerCase()] = j[k]; });
+        state.basket.forEach(function (e) { var mp = by[String(e.hash || '').toLowerCase()]; if (mp && mp.id && !e.key) e.key = mp.id; });
+        renderBasketArea(); if (state.viewMode === 'playlist') renderResults();
+      }).catch(function () { ch.forEach(function (h) { setTimeout(function () { delete bsrAsk[h]; }, 120000); }); });
+    }, 600);
+  }
   function keyOf(e) { return e.hash.toLowerCase() + '|' + e.difficultyName + '|' + e.modeName; }
   // Map-level score index: aggregates a player's scores by song hash across ALL difficulties.
   // Needed because diff-agnostic entries (BeatSaver one-per-map) have no difficultyName, so an
@@ -4929,7 +4993,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!s.hasOwnProperty(k)) continue;
       var h = k.slice(0, k.indexOf('|')), v = s[k];
       var e = idx[h];
-      if (!e) { e = idx[h] = { played: true, fc: false, near: false, nf: false, best: v, latestT: v.t || 0 }; }
+      if (!e) { e = idx[h] = { played: true, fc: false, near: false, nf: false, best: v, latestT: v.t || 0, diffs: [] }; }
+      e.diffs.push(k.slice(h.length + 1));
       if (v.fc) e.fc = true;
       if (isNF(v)) e.nf = true;
       if (nearFc(v)) e.near = true;
@@ -5033,6 +5098,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     var mi = scoreHashIdx()[e.hash.toLowerCase()];
     return mi ? { played: true, fc: mi.fc, near: mi.near, nf: mi.nf, acc: (mi.best.a || 0), t: mi.latestT || 0, sc: mi.best } : null;
+  }
+  // The other difficulties of this song you've played, hardest first: ["Hard", "OneSaber Expert"].
+  function playedDiffs(e) {
+    var mi = e && e.hash && e.difficultyName ? scoreHashIdx()[e.hash.toLowerCase()] : null; if (!mi) return [];
+    return mi.diffs.map(function (k) { var i = k.indexOf('|'); return { d: k.slice(0, i), m: k.slice(i + 1) }; })
+      .sort(function (a, b) { return (a.m === e.modeName ? 0 : 1) - (b.m === e.modeName ? 0 : 1) || (SI_ORDER[b.d] || 0) - (SI_ORDER[a.d] || 0); })
+      .map(function (x) { return (x.m === 'Standard' ? '' : x.m + ' ') + (x.d === 'ExpertPlus' ? 'Expert+' : x.d); });
   }
   function scoreFor(e) { var pi = playInfo(e); return pi ? pi.sc : null; }
   function myVal(sc, key) { if (!sc) return null; if (key === 'myAcc') return sc.a; if (key === 'myRank') return sc.rk; if (key === 'myDate') return sc.t; return (sc.fa || 0) - sc.a; }
@@ -5814,7 +5886,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var st = diff.status, rk = st == null || st === 3, qual = st === 1 || st === 2;
     if (!rk) diff = Object.assign({}, diff, { techRating: 0, accRating: 0, passRating: 0, modifiersRating: null, stars: qual ? diff.stars : 0 });
     return {
-      leaderboardId: item.id || '', hash: (song.hash || '').toString(),
+      leaderboardId: item.id || '', key: bsrFromSong(song.id), hash: (song.hash || '').toString(),
       songName: song.name || 'Unknown', subName: song.subName || '',
       mapper: song.mapper || song.author || 'Unknown', author: song.author || '',
       bpm: song.bpm || 0, duration: song.duration || 0, cover: song.coverImage || '',
@@ -6343,7 +6415,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         // Uploaded-within window (drop maps with no known date when a window is set).
         if (ageCutoff != null) { if (!s.uploaded) return false; if ((nowSec - s.uploaded) / 86400 > ageCutoff) return false; }
       }
-      if (state.source === 'beatleader' && s.stars > 0 && !(state.bandAuto !== false && (state.viewMode === 'plays' || state.viewMode === 'versus' || state.viewMode === 'clan')) && (s.stars < f.starMin || (f.starMax < 15 && s.stars > f.starMax))) return false;
+      if (state.source === 'beatleader' && s.stars > 0 && !(state.bandAuto !== false && (state.viewMode === 'playlist' || state.viewMode === 'plays' || state.viewMode === 'versus' || state.viewMode === 'clan')) && (s.stars < f.starMin || (f.starMax < 15 && s.stars > f.starMax))) return false;
       if (state.viewMode === 'accsaber' && state.asCat && state.asCat !== 'all' && s.asCat !== state.asCat) return false;
       if (state.source === 'beatleader' && f.rankView && f.rankView !== 'all' && !(state.viewMode === 'clan' && clan.kind === 'as')) {
         var isRanked = s.stars > 0 && !s.qual;
@@ -6525,7 +6597,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return [f.type, f.srvOrder, f.starMin, f.starMax, f.maxScan, f.mapperTerms.join(','), f.search, f.modes.slice().sort().join(',')].join('|');
   }
   function updateStale() {
-    if (state.viewMode === 'plays' || state.viewMode === 'versus' || state.viewMode === 'clan') { el.staleHint.hidden = true; el.fetchBtn.classList.remove('stale'); el.fetchBtn2.classList.remove('stale'); return; }
+    if (state.viewMode === 'playlist' || state.viewMode === 'plays' || state.viewMode === 'versus' || state.viewMode === 'clan') { el.staleHint.hidden = true; el.fetchBtn.classList.remove('stale'); el.fetchBtn2.classList.remove('stale'); return; }
     var gf = getFilters();
     var stale = state.source === 'beatleader' && state.raw.length > 0 && state.lastSig !== null && serverSig(gf) !== state.lastSig;
     // BeatSaver: the last search only pulled maps inside its Uploaded window, so a wider window needs a new search.
@@ -6543,7 +6615,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   // ---- basket ---------------------------------------------------------------
   function collapseOn() { return el.collapseSongs.checked; }
-  function hideAddedOn() { return el.hideInPlaylist && el.hideInPlaylist.checked; }
+  function hideAddedOn() { return state.viewMode !== 'playlist' && el.hideInPlaylist && el.hideInPlaylist.checked; }
   // Results matching the filters, minus ones already in Your Playlist ("Hide added") and minus any
   // maps loaded via "Hide from file" (a reference .bplist to exclude).
   function resultsAvailable() {
@@ -7022,7 +7094,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (s && s.ppAcc) { state.ppAcc = Math.max(1, Math.min(100, s.ppAcc)); if (el.ppFilterAcc) el.ppFilterAcc.value = state.ppAcc; }
       if (s && s.ppMod) { state.ppMod = s.ppMod; buildGlobalPpMods(); }
       if (s && Array.isArray(s.entries) && s.entries.length) {
-        state.basket = s.entries; state.publish = s.pub || null;
+        state.basket = fixEntries(s.entries); state.publish = s.pub || null;
         if (s.meta) { if (s.meta.title) el.metaTitle.value = s.meta.title; state.titleFixed = !!s.meta.titleFixed; if (s.meta.author) el.metaAuthor.value = s.meta.author; if (s.meta.description) el.metaDescription.value = s.meta.description; state.descAuto = (s.meta.descAuto !== undefined) ? !!s.meta.descAuto : isAutoDesc(s.meta.description || ''); }
         var rl = s.lq && s.lq.ed && s.lq.ed.dev && s.lq.ed.k && state.lq ? s.lq : null;
         if (rl) {
@@ -7044,7 +7116,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // Song rows (Oct 25 2026): one facts line (difficulty in Beat Saber's colours, stars, NPS, NJS, length) and, with a
   // profile connected, two cards: your best (score, misses or FC, when) and what the PP Range target adds. pp shows once.
   var DIFF_CLS = { Easy: 'easy', Normal: 'normal', Hard: 'hard', Expert: 'expert', ExpertPlus: 'ep' };
-  function badges(e) {
+  var BSR_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>';
+  function bsrChip(bsr) { return '<button type="button" class="rb rb-bsr" data-act="bsr" title="Copy !bsr ' + esc(bsr) + '">!bsr ' + esc(bsr) + BSR_COPY + '</button>'; }
+  function badges(e, noBsr) {
     var b = [], dn = e.difficultyName;
     b.push('<span class="rb rb-diff' + (dn && DIFF_CLS[dn] ? ' dc dc-' + DIFF_CLS[dn] : '') + '">' + esc(dn ? (dn === 'ExpertPlus' ? 'Expert+' : dn) : (shownDiffCount(e) ? shownDiffCount(e) + (shownDiffCount(e) === 1 ? ' diff' : ' diffs') : 'All diffs')) + '</span>');
     // AccSaber gets its own chip, next to BeatLeader's stars or on its own (Dec 16 2026, option A). Rows from the AccSaber
@@ -7060,7 +7134,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (e.nps) t.push('<b>' + e.nps.toFixed(1) + '</b> NPS');
     if (e.njs) t.push('<span title="Note jump speed"><b>' + (Math.round(e.njs * 10) / 10) + '</b> NJS</span>');
     if (e.duration) t.push('<b>' + fmtDur(e.duration) + '</b>');
-    if (t.length) b.push('<span class="rf-txt">' + t.join(' · ') + '</span>');
+    if (t.length) b.push('<span class="rf-txt">' + t.join(' · ').replace(/(<span title="Note jump speed">.*?<\/span>)( · )?/, '<span class="rf-njs">$1$2</span>') + '</span>');
+    var bsr = bsrOf(e);
+    if (bsr && !noBsr) b.push(bsrChip(bsr));
     if (!state.player && PP.isRanked(e) && ppBadgesOn()) { var pp = PP.ppFor(e, state.ppAcc, state.ppMod); if (pp != null) b.push('<span class="rb rb-pp" title="Raw PP at ' + state.ppAcc + '%' + (state.ppMod ? ' with ' + modCode(state.ppMod) : '') + ' - set in the PP Range panel; open the map for the full calculator">≈' + PP.fmtShort(pp) + 'pp' + (state.ppMod ? ' ' + modCode(state.ppMod) : '') + '</span>'); }
     if (e.vsAcc) b.push('<span class="rb rb-vs" title="' + esc(e.vsName) + (e.vsGap != null ? '\'s accuracy, ' + e.vsGap.toFixed(2) + ' points ahead of yours' : '\'s score on a map you haven\'t played') + '">' + esc(String(e.vsName).slice(0, 14)) + ' ' + (e.vsAcc * 100).toFixed(2) + '%' + (e.vsGap == null && e.vsPp ? ' \u00b7 ' + Math.round(e.vsPp) + 'pp' : '') + '</span>');
     if (e._sim != null) b.push('<span class="rb rb-sim" title="How closely this matches the map you searched from">' + e._sim + '% match</span>');
@@ -7096,6 +7172,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (rpl ? 'Watch this replay' : '') + (sc.rk ? (rpl ? ' · ' : '') + 'Rank #' + sc.rk : '') + (isNF(sc) ? (rpl || sc.rk ? ' · ' : '') + 'No Fail run: you failed and No Fail carried you to the end' : ''), rpl);
     } else {
       // Unplayed: one strip instead of a "Not played" card next to the pp card (Oct 25 2026)
+      var od = playedDiffs(e), dl = e.difficultyName === 'ExpertPlus' ? 'Expert+' : e.difficultyName;
+      if (od.length) return '<div class="rcards rnewwrap"><div class="rnew" title="' + esc('You\'ve played ' + od.join(', ') + ', not ' + dl) + (tgt != null ? ' · raw pp at ' + esc(at) : '') + '"><span class="rnew-tag alt">Played on ' + esc(od[0]) + '</span>' +
+        (tgt != null ? '<b>+' + PP.fmtShort(tgt) + 'pp</b><span class="rnew-s">at ' + esc(at) + '</span>' : '<span class="rnew-s">not on ' + esc(dl) + '</span>') + '</div></div>';
       return '<div class="rcards rnewwrap"><div class="rnew" title="You haven\'t played this yet' + (tgt != null ? ' · raw pp at ' + esc(at) : '') + '"><span class="rnew-tag">NEW</span>' +
         (tgt != null ? '<b>+' + PP.fmtShort(tgt) + 'pp</b><span class="rnew-s">at ' + esc(at) + '<span class="rnew-x"> · not played yet</span></span>' : '<span class="rnew-s">not played yet</span>') + '</div></div>';
     }
@@ -7137,8 +7216,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function infoBlock(e, inResults, extra) {
     var art = inResults ? songArtist(e) : '';
     return '<div class="song-info"><div class="song-ttl"><div class="song-name">' + esc(e.songName) + (e.subName ? ' <span class="subname">' + esc(e.subName) + '</span>' : '') +
-      '</div>' + (art ? '<div class="song-artist">' + esc(art) + '</div>' : '<div class="song-mapper">' + esc(e.mapper) + '</div>') + '</div><div class="rbadges">' + (extra || '') + badges(e) + (inResults && eggBomb(e) ? eggBombHtml() : '') + '</div>' +
-      (art && e.mapper ? '<div class="song-mapper song-mapby">' + PEN_SVG + '<span>Mapped by <b>' + esc(e.mapper) + '</b></span></div>' : '') + statCards(e) +
+      '</div>' + (art ? '<div class="song-artist">' + esc(art) + '</div>' : '<div class="song-mapper">' + esc(e.mapper) + '</div>') + '</div><div class="rbadges">' + (extra || '') + badges(e, !!(art && e.mapper)) + (inResults && eggBomb(e) ? eggBombHtml() : '') + '</div>' +
+      (art && e.mapper ? '<div class="song-mapper song-mapby">' + PEN_SVG + '<span>Mapped by <b>' + esc(e.mapper) + '</b></span>' + (bsrOf(e) ? bsrChip(bsrOf(e)) : '') + '</div>' : '') + statCards(e) +
       (inResults && state.viewMode === 'clan' ? (e._clan ? clanBlock(e) : e._asc ? ascBlock(e) : '') : '') + '</div>';
   }
   // The ≈pp estimate only means something once you know pp: show it with a profile connected,
@@ -7414,6 +7493,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var chid = document.getElementById('cbHidden');
     if (chid && state.viewMode === 'clan') { var nh = state.raw.length - state.filtered.length; chid.hidden = nh <= 0; chid.textContent = nh > 0 ? nh + (nh === 1 ? ' map is' : ' maps are') + ' hidden by your filters (for example the Mode chips in Ranked Status & Sort).' : ''; }
     renderNewbieHint();
+    plSrcRender();
     renderScanCap();
     renderResultCount(rows, avail);
     state.resRows = rows.length; if (state.lq) lqAddToRender();   // the adds-to picker only shows once there are results
@@ -7578,7 +7658,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (up && up.disabled !== (i === 0)) up.disabled = i === 0;
       if (dn && dn.disabled !== (i === last)) dn.disabled = i === last;
     });
-    plAfterRender();
+    plAfterRender(); bsrNeed();
     if (bkMenuKey) bkMenuFollow();
   }
   // ---- phones: the "..." menu on a playlist row ----
@@ -7612,7 +7692,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (a === 'diff') { bkDiffMenu(k); return; }   // the menu turns into the list of difficulties
       bkMenuClose();
       if (a === 'setdiff') bkSetDiff(k, b.getAttribute('data-d'), b.getAttribute('data-m'));
-      else if (a !== 'bl') bkMenuAct(k, a);   // the BeatLeader link just opens
+      else if (a !== 'bl' && a !== 'bs') bkMenuAct(k, a);   // the BeatLeader and BeatSaver links just open
     });
     return m;
   }
@@ -7627,7 +7707,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var it = function (act, ico, label, off, cls) { return '<button type="button" class="bk-mi' + (cls ? ' ' + cls : '') + '" role="menuitem" data-bk="' + act + '"' + (off ? ' disabled' : '') + '><span class="bk-mic">' + ico + '</span>' + label + '</button>'; };
     var h = it('up', BK_ICO.up, 'Move up', i === 0) + it('down', BK_ICO.down, 'Move down', i === last) + it('top', BK_ICO.top, 'Move to top', i === 0) + it('bottom', BK_ICO.bottom, 'Move to bottom', i === last);
     if (e.hash) h += '<div class="bk-hr"></div>' + it('diff', BK_ICO.diff, 'Change difficulty…', false);
-    if (e.leaderboardId) h += '<div class="bk-hr"></div><a class="bk-mi" role="menuitem" data-bk="bl" href="https://beatleader.com/leaderboard/global/' + esc(e.leaderboardId) + '" target="_blank" rel="noopener"><span class="bk-mic">' + BK_ICO.out + '</span>Open on BeatLeader</a>';
+    var bsr = bsrOf(e);
+    if (bsr || e.leaderboardId) h += '<div class="bk-hr"></div>';
+    if (bsr) h += it('bsr', BSR_COPY, 'Copy !bsr ' + esc(bsr), false) + '<a class="bk-mi" role="menuitem" data-bk="bs" href="https://beatsaver.com/maps/' + esc(bsr) + '" target="_blank" rel="noopener"><span class="bk-mic">' + BK_ICO.out + '</span>Open on BeatSaver</a>';
+    if (e.leaderboardId) h += '<a class="bk-mi" role="menuitem" data-bk="bl" href="https://beatleader.com/leaderboard/global/' + esc(e.leaderboardId) + '" target="_blank" rel="noopener"><span class="bk-mic">' + BK_ICO.out + '</span>Open on BeatLeader</a>';
     h += '<div class="bk-hr"></div>' + it('remove', BK_ICO.rm, 'Remove from playlist', false, 'danger');
     m.innerHTML = h; m.hidden = false; bkMenuKey = key; m.removeAttribute('data-sub');
     Array.prototype.forEach.call(el.basketList.querySelectorAll('.bk-more.on'), function (x) { x.classList.remove('on'); x.setAttribute('aria-expanded', 'false'); });
@@ -7659,7 +7742,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function bkMenuAct(key, a) {
     var i = basketIndex(key); if (i < 0) return;
     var e = state.basket[i];
-    if (a === 'up') moveBasket(key, -1);
+    if (a === 'bsr') { copyBsr(bsrOf(e)); track('row-bsr'); }
+    else if (a === 'up') moveBasket(key, -1);
     else if (a === 'down') moveBasket(key, 1);
     else if (a === 'top' || a === 'bottom') {
       state.basket.splice(i, 1);
@@ -7732,6 +7816,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     el.addAllBtn.disabled = !hasResults; el.addTopBtn.disabled = !hasResults; el.addRandomBtn.disabled = !hasResults; el.fillRuntimeBtn.disabled = !hasResults;
     el.clearResultsBtn.disabled = state.raw.length === 0;
     el.shuffleBtn.disabled = el.clearBasketBtn.disabled = !hasBasket;
+    var p2r = document.getElementById('plToResBtn'); if (p2r) p2r.hidden = !hasBasket;
     if (!hasBasket) psOpen(false); psRender();
     // Fill data / Re-check only make sense once there ARE maps (and something to fill) - hide otherwise.
     var canFill = needsEnrich().length > 0;
@@ -7770,6 +7855,41 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     el.exportValidation.innerHTML = items.map(function (i) { return '<div class="valitem ' + i.level + '"><span class="ico">' + i.ico + '</span><span>' + i.msg + '</span></div>'; }).join('');
     renderQuestUI(); renderPubUI();
+  }
+  // "Filter in results" (Dec 24 2026): Your Playlist's maps shown in Search Results, so every filter and the Your plays
+  // chips work on an imported list. The playlist itself doesn't change; the check on a row takes that map out of it.
+  function plToResults() {
+    if (!state.basket.length) return;
+    if (state.fetching) { toast('Hang on - a fetch is already running.', 'warn'); return; }
+    if (state.source !== 'beatleader') {
+      var saved = null; try { saved = localStorage.getItem(SRC_KEY); } catch (e) {}
+      state.source = 'beatleader'; applySourceUI();
+      try { if (saved) localStorage.setItem(SRC_KEY, saved); else localStorage.removeItem(SRC_KEY); } catch (e) {}
+    }
+    if (state.viewMode === 'clan') clanExit();
+    state.viewMode = 'playlist'; state.bsrLookup = false; state.raw = state.basket.slice(); state.fetched = true; state.lastSig = 'playlist';
+    state.plViewName = (el.metaTitle.value || '').trim() || 'Your Playlist';
+    applyClientFilters(); track('playlist-to-results');
+    if (isMobileView()) setMobileView('results');
+    else { var p = el.resultList.closest('.panel'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+  function plViewClose() {
+    state.viewMode = 'search'; state.raw = []; state.filtered = []; state.fetched = false; state.lastSig = null;
+    applyClientFilters();
+    if (isMobileView()) setMobileView('playlist');
+  }
+  function plViewAll() {
+    resetFilters(true);
+    document.querySelectorAll('#modeChips input').forEach(function (c) { c.checked = true; });
+    state.favOnly = false; applyClientFilters();
+  }
+  function plSrcRender() {
+    var bar = document.getElementById('plSrc'); if (!bar) return;
+    var on = state.viewMode === 'playlist' && state.raw.length > 0; bar.hidden = !on; if (!on) return;
+    // Hidden by the search filters, not by the Your plays chips (those show their own counts).
+    var hid = state.raw.length - (state.playCounts ? state.playCounts.any : state.filtered.length);
+    document.getElementById('plSrcTxt').innerHTML = 'Showing <b>' + esc(state.plViewName) + '</b>' + (hid > 0 ? ' · ' + mapsLabel(hid) + ' hidden by your filters' : '');
+    document.getElementById('plSrcAll').hidden = hid <= 0;
   }
   function renderAll() { if (document.body) document.body.classList.toggle('vm-rec', state.viewMode === 'recommend'); renderResults(); renderBasket(); renderSummary(); renderControls(); renderExport(); if (!state.usingCustom) updateCover(); updateRefineUI(); featRefresh(); saveSession(); if (typeof lqRender === 'function') lqRender(); }
   // Lighter path for playlist-order changes (reorder / shuffle / sort): membership
@@ -7842,7 +7962,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var payload; try { payload = JSON.parse(b64dec(raw)); } catch (e) { toast("That doesn't look like a Playlist Studio share link.", 'err'); return 0; }
     if (!payload || !Array.isArray(payload.s)) { toast('That share link is empty or invalid.', 'err'); return 0; }
     var before = state.basket.length;
-    payload.s.forEach(function (row) { var h = row && row[0]; if (!h) return; addEntryStrict({ leaderboardId: '', hash: h, songName: 'Loading\u2026', subName: '', mapper: '', author: '', bpm: 0, duration: 0, cover: '', stars: 0, difficultyName: row[1] || '', modeName: row[2] || 'Standard', nps: 0, notes: 0, techRating: 0, accRating: 0, passRating: 0 }); });
+    payload.s.forEach(function (row) { var h = row && row[0]; if (!h) return; addEntryStrict({ leaderboardId: '', hash: h, songName: 'Loading\u2026', subName: '', mapper: '', author: '', bpm: 0, duration: 0, cover: '', stars: 0, difficultyName: row[1] || '', modeName: canonMode(row[2]), nps: 0, notes: 0, techRating: 0, accRating: 0, passRating: 0 }); });
     var added = state.basket.length - before;
     if (payload.t && (!el.metaTitle.value.trim() || el.metaTitle.value.trim() === DEFAULT_TITLE)) { el.metaTitle.value = payload.t; state.titleFixed = true; state.descAuto = state.descAuto; }
     renderAll();
@@ -12332,7 +12452,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var p = lsGetPl()[name]; if (!p) { toast('That playlist is gone.', 'warn'); return; }
     track('load-playlist');
     resetPlaylistIdentity();               // clean slate first so nothing leaks from the previous list
-    state.basket = (p.entries || []).slice();
+    state.basket = fixEntries((p.entries || []).slice());
     if (p.meta) { el.metaTitle.value = p.meta.title || DEFAULT_TITLE; state.titleFixed = !!(p.meta.titleFixed || (p.meta.title && p.meta.title !== DEFAULT_TITLE)); if (p.meta.author) el.metaAuthor.value = p.meta.author; el.metaDescription.value = p.meta.description || ''; state.descAuto = (p.meta.descAuto !== undefined) ? !!p.meta.descAuto : isAutoDesc(p.meta.description || ''); }
     state._coverSig = null;
     var cv = p.cover;
@@ -12381,9 +12501,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var name = sng.songName || sng.name || 'Unknown', mapper = sng.levelAuthorName || sng.mapper || '';
         var diffs = (Array.isArray(sng.difficulties) && sng.difficulties.length) ? sng.difficulties : [null];
         diffs.forEach(function (d) {
-          var entry = { leaderboardId: '', hash: hash, songName: name, subName: '', mapper: mapper, author: mapper,
+          var entry = { leaderboardId: '', hash: hash, songName: name, subName: '', mapper: mapper, author: '',
             bpm: 0, duration: 0, cover: '', stars: 0,
-            difficultyName: d ? BplistExporter.mapDifficultyName(d.name) : '', modeName: d ? (d.characteristic || 'Standard') : 'Standard',
+            difficultyName: d ? BplistExporter.mapDifficultyName(d.name) : '', modeName: d ? canonMode(d.characteristic) : 'Standard',
             nps: 0, notes: 0, techRating: 0, accRating: 0, passRating: 0 };
           if (addEntryStrict(entry)) added++;
         });
@@ -12480,9 +12600,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var name = sng.songName || sng.name || 'Unknown', mapper = sng.levelAuthorName || sng.mapper || '';
       var diffs = (Array.isArray(sng.difficulties) && sng.difficulties.length) ? sng.difficulties : [null];
       diffs.forEach(function (d) {
-        out.push({ leaderboardId: '', hash: hash, songName: name, subName: '', mapper: mapper, author: mapper,
+        out.push({ leaderboardId: '', hash: hash, songName: name, subName: '', mapper: mapper, author: '',
           bpm: 0, duration: 0, cover: '', stars: 0,
-          difficultyName: d ? BplistExporter.mapDifficultyName(d.name) : '', modeName: d ? (d.characteristic || 'Standard') : 'Standard',
+          difficultyName: d ? BplistExporter.mapDifficultyName(d.name) : '', modeName: d ? canonMode(d.characteristic) : 'Standard',
           nps: 0, notes: 0, techRating: 0, accRating: 0, passRating: 0 });
       });
     });
@@ -12649,6 +12769,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     state.basket.forEach(function (e) {
       if (e.hash.toLowerCase() !== lh) return;
       e._enriched = true;
+      var mk = bsrFromSong(map.id); if (mk) e.key = mk;
+      if (map.author) e.author = map.author;
       if (map.duration) e.duration = map.duration;
       if (map.bpm) e.bpm = map.bpm;
       if (map.coverImage) e.cover = map.coverImage;
@@ -12658,7 +12780,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (e.difficultyName) {
         var d = diffs.filter(function (x) { return x.difficultyName === e.difficultyName && x.modeName === e.modeName; })[0];
         if (d) { var rk = d.status === 3;   // unranked difficulties come with predicted ratings too; those pay no pp
-          e.stars = rk ? d.stars || 0 : 0; e.nps = d.nps || 0; e.notes = d.notes || 0; e.leaderboardId = d.id || ''; e.techRating = rk ? d.techRating || 0 : 0; e.accRating = rk ? d.accRating || 0 : 0; e.passRating = rk ? d.passRating || 0 : 0; e.mods = rk ? modsFrom(d.modifiersRating) : {}; e._rk = rk; }
+          e.stars = rk ? d.stars || 0 : 0; e.nps = d.nps || 0; e.njs = d.njs || 0; e.notes = d.notes || 0; e.leaderboardId = blLbId(d, map); if (d.type != null) e.mapType = +d.type || 0; e.techRating = rk ? d.techRating || 0 : 0; e.accRating = rk ? d.accRating || 0 : 0; e.passRating = rk ? d.passRating || 0 : 0; e.mods = rk ? modsFrom(d.modifiersRating) : {}; e._rk = rk; }
       }
     });
   }
@@ -12690,7 +12812,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     function finish() {
       clearTimeout(redraw); redraw = null;
-      state.enriching = false; renderAll();
+      state.enriching = false; if (state.viewMode === 'playlist') applyClientFilters(); renderAll();
       setStatus((opts.doneVerb || 'Enriched') + ' ' + ok + '/' + total + ' songs', 'on');
       toast(opts.doneMsg ? opts.doneMsg(ok, total) : ('Enriched ' + ok + ' of ' + total + ' song' + (total === 1 ? '' : 's') + (ok < total ? ' - the rest may be unranked or missing from BeatLeader.' : '.')), ok ? 'ok' : 'warn');
       return ok;
@@ -12747,7 +12869,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ((d.bl && d.bl.difficulties) || []).forEach(function (x) {
       var k = x.difficultyName + '|' + (x.modeName || 'Standard'), o = by[k];
       if (!o) { o = by[k] = { dn: x.difficultyName, mode: x.modeName || 'Standard', njs: x.njs || 0, nps: x.nps || 0, notes: x.notes || 0, stars: 0 }; out.push(o); }
-      o.lb = x.id || '';
+      o.lb = blLbId(x, d.bl);
       // BeatLeader also sends predicted stars and ratings for unranked difficulties; only status 3 is ranked and pays pp.
       if (x.status === 3) { if (x.stars > 0) o.stars = x.stars; o.pass = x.passRating || 0; o.acc = x.accRating || 0; o.tech = x.techRating || 0; o.mods = modsFrom(x.modifiersRating); }
       if (!o.nps && x.nps) o.nps = x.nps; if (!o.notes && x.notes) o.notes = x.notes;
@@ -13006,9 +13128,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     else if (a === 'bsr') {
       var id = si.d && si.d.bs && si.d.bs.id; if (!id) return;
-      var txt = '!bsr ' + id, ok = function () { toast('Copied ' + txt + '.', 'ok'); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { prompt('Copy this:', txt); }); else prompt('Copy this:', txt);
-      track('song-info-bsr');
+      copyBsr(id); track('song-info-bsr');
     }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && si) { e.stopPropagation(); siClose(); } }, true);
@@ -16775,6 +16895,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!btn && e.target.closest('a, button, input, select, label, .egg-bomb')) return;
       if (!btn && window.getSelection && String(window.getSelection() || '').trim()) return;
       var act = btn ? btn.dataset.act : row.classList.contains('in-pl') ? 'unadd' : 'add';
+      if (act === 'bsr') { var bre = findFiltered(row.dataset.key); if (bre) { copyBsr(bsrOf(bre)); track('row-bsr'); } return; }
       if (act === 'fav') { var fe = findFiltered(row.dataset.key), fdv = lqFavDev(); if (fe && fdv) lqFavToggle(fdv, fe.hash, !lqIsFav(fdv, fe.hash)); return; }
       var tgo = state.lq && state.lq.addTo;
       if (tgo && (act === 'add' || act === 'unadd')) { var te = findFiltered(row.dataset.key); if (te) { if (act === 'add') lqAddTo(tgo.dev, tgo.k, te, 'button'); else lqTakeOut(tgo.dev, tgo.k, te); } return; }
@@ -16782,12 +16903,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       else if (act === 'unadd') { if (basketIndex(row.dataset.key) >= 0) { removeBasket(row.dataset.key); track('row-unadd'); } }
       else if (act === 'preview') { var pe = findFiltered(row.dataset.key); if (pe) openPreview(pe); }
     });
+    document.getElementById('plToResBtn').addEventListener('click', plToResults);
+    document.getElementById('plSrcX').addEventListener('click', plViewClose);
+    document.getElementById('plSrcAll').addEventListener('click', plViewAll);
     var plImp = document.getElementById('plImportBtn'); if (plImp) plImp.addEventListener('click', function () { el.importBplist.click(); });
     el.basketList.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-act]'); if (!btn) return;
       var row = e.target.closest('.song-row'); if (!row) return;
       var key = row.dataset.key, act = btn.dataset.act;
-      if (act === 'remove') removeBasket(key);
+      if (act === 'bsr') { var bb = basketIndex(key); if (bb >= 0) { copyBsr(bsrOf(state.basket[bb])); track('row-bsr'); } }
+      else if (act === 'remove') removeBasket(key);
       else if (act === 'up') moveBasket(key, -1);
       else if (act === 'down') moveBasket(key, 1);
       else if (act === 'preview') { var bi = basketIndex(key); if (bi >= 0) openPreview(state.basket[bi]); }
