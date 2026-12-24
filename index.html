@@ -2469,6 +2469,32 @@ button.ym-ib.on{border-color:var(--blue);background:rgba(47,140,255,.16);color:#
 .ym-x .ym-xp{font-size:13px;color:#7ff0c6;}
 .ym-ck{display:inline-flex;align-items:center;gap:4px;margin-left:4px;font:600 12px var(--mono);color:#7ff0c6;white-space:nowrap;vertical-align:-1px;}
 .ym-ck svg{width:14px;height:14px;flex:none;}
+/* Dec 24 2026 (Matt): Milestones tab on the You side, option B (closest to done first, then every set, folded) */
+.ms-top{display:flex;align-items:center;gap:14px;border:1px solid var(--border-2);border-radius:12px;background:var(--panel-2);padding:14px;}
+.ms-top .n{font:800 24px/1 var(--mono);color:#fff;white-space:nowrap;}
+.ms-top .n em{font:600 14px var(--mono);color:#9aa3b2;margin-left:6px;}
+.ms-top .bar{flex:1;min-width:40px;height:7px;border-radius:99px;background:#16191e;overflow:hidden;}
+.ms-top .bar i{display:block;height:100%;background:linear-gradient(90deg,#1fd48f,#7ff0c6);border-radius:99px;}
+.ms-gh{color:#9aa3b2 !important;}
+.ms-tier{font:600 12px var(--mono);text-transform:capitalize;color:var(--c);white-space:nowrap;}
+.ms-list>*+*{border-top:1px solid var(--border);}
+button.ms-set{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:7px 12px;align-items:center;width:100%;min-height:0;margin:0;padding:12px 14px;border:0;border-radius:0;background:none;box-shadow:none;text-align:left;color:#fff;}
+.ms-list>button.ms-set+button.ms-set,.ms-list>.ms-in+button.ms-set{border-top:1px solid var(--border);}
+button.ms-set:hover{background:rgba(255,255,255,.03);box-shadow:none;}
+button.ms-set:active{transform:none;}
+button.ms-set:focus-visible{outline:2px solid #5aa0ff;outline-offset:-2px;}
+button.ms-set[aria-expanded="true"]{background:rgba(47,140,255,.07);}
+.ms-set .nm{font:700 15px/1.3 var(--sans);}
+.ms-set .nm span{font:600 13px var(--mono);color:#9aa3b2;margin-left:8px;white-space:nowrap;}
+.ms-set .bx{font:700 13px var(--mono);color:#ffd56b;white-space:nowrap;}
+.ms-set>svg{width:16px;height:16px;color:#8a93a3;}
+.ms-set[aria-expanded="true"]>svg{transform:rotate(180deg);color:#fff;}
+.ms-set .bar{grid-column:1/-1;height:4px;border-radius:99px;background:#16191e;overflow:hidden;}
+.ms-set .bar i{display:block;height:100%;background:var(--blue);border-radius:99px;}
+.ms-set.dn .bx{color:#7ff0c6;} .ms-set.dn .bar i{background:#22e0a1;}
+.ms-in .ym-row{background:#050607;}
+.ym-row small .ms-pg{font:600 12.5px var(--mono);color:#e9edf5;}
+@media(max-width:760px){.ms-of{display:none;}}
 .as-mods{display:flex;gap:7px;align-items:flex-start;margin:0 2px;font-size:13px;line-height:1.5;color:#8a93a3;}
 .as-mods svg{width:14px;height:14px;flex:none;margin-top:3px;opacity:.75;}
 @media(max-width:720px){
@@ -3880,7 +3906,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-24T18:55Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-24T21:09Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -14541,7 +14567,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var ASC_UNIT = { scores: 'scores', cat: 'scores', card: 'members', plays: 'plays', xp: 'XP', grind: 'missions' };
   var asc = { busy: false, token: 0, link: null, side: 'you', lvl: null, info: null, missions: [], season: null, me: null, scores: null, nScores: 0, model: null,
     sel: 0, picks: [], progress: '', err: '', t: 0, howOpen: false, selTouched: false, tab: 'missions', members: [],
-    stand: null, nClans: 0, myIdx: -1, wars: null, war: null, skill: null, blWar: null, contrib: {}, whoAll: false, whoHide: false };
+    stand: null, nClans: 0, myIdx: -1, wars: null, war: null, skill: null, blWar: null, contrib: {}, whoAll: false, whoHide: false, ytab: 'missions', ms: null, msOpen: {} };
 
   // ---- AccSaber sign in (Dec 2026) ----
   // Optional sign in with AccSaber (OAuth authorization code + PKCE, a public app with no secret) so the clan
@@ -14956,7 +14982,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   // The You side: your missions grouped by when they reset (Today, This week, Event) with the XP still open in each,
   // open ones first and finished ones dimmed at the bottom of their group.
-  function asaYouSide() {
+  function asaYouMissions() {
     var s = asaState(); if (s !== 'ok') return asaStatus(s);
     var all = asaMineList(), now = Date.now(), color = esc(asc.link && asc.link.clan ? ascColor((asc.info && asc.info.clan && asc.info.clan.tag) ? asc.info.clan : asc.link.clan) : '#00a1d8');
     function pool(x) { return String(x.pool || '').toLowerCase(); }
@@ -14975,6 +15001,88 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     grp('Event', vl ? 'ends ' + esc(vl) : '', ev, 'Event ends in ' + esc(vl));
     if (!h) return '<div class="cb-note ok">' + CLAN_SVG.check + '<span>No missions right now. New dailies come at 04:00 UTC.</span></div>';
     if (asaOwnSel()) h += '<div class="as-mods">' + CLAN_SVG.warn + '<span>Play these without Slower Song, No Obstacles, No Bombs or Small Notes. AccSaber doesn\'t count those runs, and No Fail halves the score.</span></div>';
+    return h;
+  }
+  // The You side has two tabs: Missions (needs the AccSaber sign in) and Milestones (public, so it works without one).
+  function asaYouSide() {
+    var mi = asc.ytab === 'miles', M = asc.ms, d = M && M.list ? M.list.filter(function (x) { return x.completed; }).length : 0;
+    var nOpen = asaState() === 'ok' ? asaMineList().filter(function (x) { return !ascDone(x); }).length : 0;
+    function tab(k, name, n) { return '<button type="button" class="cb-tab" role="tab" data-asa-ytab="' + k + '" aria-selected="' + ((k === 'miles') === mi) + '">' + name + (n ? '<span class="cb-n">' + n + '</span>' : '') + '</button>'; }
+    return '<div class="cb-tabs ch-tabs" role="tablist" aria-label="Missions or milestones">' + tab('missions', 'Missions', nOpen ? nOpen + ' open' : '') +
+      tab('miles', 'Milestones', M && M.list ? d + '<span class="ms-of"> of ' + M.list.length + '</span>' : '') + '</div>' + (mi ? msHtml() : asaYouMissions());
+  }
+  // ---- AccSaber milestones: every milestone with your progress, from AccSaber's public API ----
+  var MS_TIER = { bronze: '#d6935a', silver: '#c3ccd8', gold: '#ffd056', platinum: '#6fe0d2', diamond: '#6fb0ff', apex: '#ff5f9a' };
+  // Loads the milestones and sets for the player in the view. A failed refresh keeps what was already showing.
+  function msLoad(force) {
+    var aid = asc.link && asc.link.aid, M = asc.ms; if (!aid) return;
+    if (M && (M.busy || (M.list && !force))) return;
+    M = asc.ms = M || {}; M.busy = true; M.err = false;
+    function paint() { if (asc.ms === M && state.viewMode === 'clan' && clan.kind === 'as' && asc.side === 'you') renderClanBar(); }
+    Promise.all([asGet('/users/' + encodeURIComponent(aid) + '/milestones?size=500'), M.sets || asGet('/milestones/sets?size=100'), M.groups || asGet('/milestones/set-groups')]).then(function (r) {
+      var l = ((r[0] && r[0].content) || []).filter(function (x) { return x && x.title; });
+      if (!l.length) throw new Error('empty');
+      M.list = l; M.sets = r[1]; M.groups = r[2]; M.busy = false; paint();
+    }).catch(function () { M.busy = false; M.err = true; paint(); });
+  }
+  function msNear(x) { return Math.max(0, Math.min(1, +x.normalizedProgress || 0)); }
+  function msNum(n) { return Math.floor(+n || 0).toLocaleString('en-US'); }
+  function msPct(v) { return (Math.floor(v * 1e4 + 1e-6) / 100).toFixed(2).replace(/\.?0+$/, '') + '%'; }
+  // Where you stand. For goals on every ranked map, AccSaber's progress is the share of maps that already meet it,
+  // so with the map counts loaded it reads as maps left.
+  function msProg(x) {
+    var v = x.progress, g = +x.targetValue, f = x.querySpec && x.querySpec.select && x.querySpec.select.function, ds = String(x.description || ''), ic = x.iconGroup;
+    if (/\bevery (single )?((True|Standard|Tech) Acc )?ranked map/i.test(ds)) {
+      var k = (/(True|Standard|Tech) Acc/i.exec(ds) || [])[1], c = state.asCounts || {}, n = k ? c[k.toLowerCase()] : (c['true'] || 0) + (c.standard || 0) + (c.tech || 0);
+      var left = n ? Math.max(1, Math.round((1 - msNear(x)) * n)) : 0;
+      return (n ? left.toLocaleString('en-US') + (left === 1 ? ' map left' : ' maps left') : msPct(msNear(x)) + ' of maps') + (f === 'MIN' && ic === 'ACCURACY' && v != null ? ', lowest ' + msPct(+v) : '');
+    }
+    if (v == null) return '';
+    if (ic === 'RANK' && +v > g) return g < 1 ? 'Top ' + msPct(+v) + ', need ' + msPct(g) : '#' + msNum(v) + ', need #' + msNum(g);
+    if (ic === 'ACCURACY' && g <= 1) return msPct(+v) + ', need ' + msPct(g);
+    if (g <= 1 && +v % 1) return msPct(+v) + (g < 1 ? ', need ' + msPct(g) : '');
+    if (g === 1) return '';   // a yes or no goal: the description says it all
+    return msNum(v) + ' of ' + msNum(g);
+  }
+  function msGlyph(i) {
+    return ASA_MI[/XP|ESSENCE|MARKET|TRADE|CRATE|LOOT/.test(i) ? 'bolt' : /^(RANK|AP)$/.test(i) ? 'up' : /STREAK/.test(i) ? 'flame' : /MAP|SCORE|CURATED|LOVED/.test(i) ? 'note' : /MISSION|MILESTONE|CAMPAIGN|NODE|EVENT/.test(i) ? 'flag' : /ATTEMPT|PARTIAL|SESSION|TIME/.test(i) ? 'play' : 'target'];
+  }
+  function msRow(x, set) {
+    var c = 125.66, done = x.completed, p = done ? 1 : msNear(x), col = MS_TIER[x.tier] || '#8a93a3', xp = +x.xp || 0;
+    var ic = '<span class="ym-ic" style="--c:' + col + '" aria-hidden="true"><svg class="rg" viewBox="0 0 44 44"><circle class="tk" cx="22" cy="22" r="20"/>' + (p > 0 ? '<circle class="ac" cx="22" cy="22" r="20" stroke-dasharray="' + (c * p).toFixed(1) + ' ' + c + '"/>' : '') + '</svg>' +
+      '<svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + msGlyph(String(x.iconGroup || '')) + '</svg></span>';
+    var t = '<span class="t"><span class="nm">' + esc(x.title) + '</span><small>' + esc(x.description || '');
+    if (done) {
+      var d = new Date(x.completedAt || 0), o = { month: 'short', day: 'numeric' }; if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
+      return '<div class="ym-row ym-x">' + ic + t + ' <span class="ym-ck">' + asaSvg('check') + (d.getTime() > 0 ? d.toLocaleDateString('en-US', o) : 'Done') + '</span></small></span><span class="ym-rt"><span class="ym-xp">+' + xp.toLocaleString('en-US') + '</span></span></div>';
+    }
+    var g = msProg(x);
+    return '<div class="ym-row">' + ic + t + '</small>' + (g || set ? '<small>' + (g ? '<span class="ms-pg">' + esc(g) + '</span>' : '') + (g && set ? ' · ' : '') + (set ? esc(set) : '') + '</small>' : '') + '</span>' +
+      '<span class="ym-rt"><span class="ym-xp">+' + xp.toLocaleString('en-US') + '</span><span class="ms-tier" style="--c:' + col + '">' + esc(x.tier || '') + '</span></span></div>';
+  }
+  function msHtml() {
+    var M = asc.ms || {}, l = M.list;
+    if (!l) return M.err ? '<div class="cb-note asa err">' + CLAN_SVG.info + '<span class="as-t">AccSaber didn\'t answer for your milestones. Try again in a moment.</span><span class="as-b"><button type="button" class="ghost sm" data-ms-retry>&#10227; Try again</button></span></div>'
+      : '<div class="cb-note asa mute"><span class="as-wait" aria-hidden="true"></span><span class="as-t">Loading your milestones from AccSaber…</span></div>';
+    var sets = {}, used = {}, done = l.filter(function (x) { return x.completed; }).length;
+    ((M.sets && M.sets.content) || []).forEach(function (s) { if (s && s.id) sets[s.id] = s; });
+    function near(a, b) { return (a.completed ? 1 : 0) - (b.completed ? 1 : 0) || (a.completed ? String(b.completedAt || '').localeCompare(String(a.completedAt || '')) : msNear(b) - msNear(a)); }
+    var open = l.filter(function (x) { return !x.completed; }).sort(near), xp = open.reduce(function (a, x) { return a + (+x.xp || 0); }, 0);
+    var h = '<div class="ms-top"><span class="n">' + done + '<em>of ' + l.length + '</em></span><span class="bar"><i style="width:' + (done / l.length * 100).toFixed(1) + '%"></i></span>' + (xp ? '<span class="ym-xp">+' + xp.toLocaleString('en-US') + '<small>XP open</small></span>' : '') + '</div>';
+    var top = open.filter(function (x) { return msNear(x) > 0; }).slice(0, 5);
+    if (top.length) h += '<div class="ym-gh">Closest to done</div><div class="ym-list">' + top.map(function (x) { return msRow(x, sets[x.setId] && sets[x.setId].title); }).join('') + '</div>';
+    function setHtml(id) {
+      var s = sets[id], a = l.filter(function (x) { return x.setId === id; }); used[id] = 1; if (!s || !a.length) return '';
+      var d = a.filter(function (x) { return x.completed; }).length, on = !!asc.msOpen[id], bx = +s.setBonusXp || 0;
+      return '<button type="button" class="ms-set' + (d === a.length ? ' dn' : '') + '" data-ms-set="' + esc(id) + '" aria-expanded="' + on + '"' + (s.description ? ' title="' + esc(s.description) + '"' : '') + '><span class="nm">' + esc(s.title) + '<span>' + d + ' of ' + a.length + '</span></span><span class="bx">' + (bx ? '+' + bx.toLocaleString('en-US') : '') + '</span>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="bar"><i style="width:' + (d / a.length * 100).toFixed(1) + '%"></i></span></button>' +
+        (on ? '<div class="ms-in ms-list">' + a.sort(near).map(function (x) { return msRow(x); }).join('') + '</div>' : '');
+    }
+    function grp(name, ids) { var b = ids.map(setHtml).join(''); if (b) h += '<div class="ym-gh">' + esc(name) + '<span class="r ms-gh" title="Extra XP for finishing the whole set">set bonus XP</span></div><div class="ym-list ms-list">' + b + '</div>'; }
+    (Array.isArray(M.groups) ? M.groups : []).forEach(function (g) {
+      grp(g.name || 'Sets', (g.links || []).slice().sort(function (a, b) { return a.sortOrder - b.sortOrder; }).map(function (k) { return k.setId; }));
+    });
+    grp('More', Object.keys(sets).filter(function (id) { return !used[id]; }));
     return h;
   }
   // Top of the AccSaber view: who you are on AccSaber, then the You / Clan switch.
@@ -15203,9 +15311,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     state.raw = asc.picks.slice(); state.fetched = true;
     applyClientFilters();
   }
-  // The Clan side has three tabs. Missions lists picks for the picked mission, and Wars lists the war maps while
+  // The You side's Milestones tab has no map list. The Clan side has three tabs. Missions lists picks for the picked mission, and Wars lists the war maps while
   // the clan's war has them. Roster, and Wars without war maps, have no map list, so the list hides there.
-  function ascNoList() { return asc.side !== 'you' && !!(asc.link && asc.link.clan) && (asc.tab === 'roster' || (asc.tab === 'wars' && !aswHasMaps())); }
+  function ascNoList() { return asc.side === 'you' ? asc.ytab === 'miles' : !!(asc.link && asc.link.clan) && (asc.tab === 'roster' || (asc.tab === 'wars' && !aswHasMaps())); }
   function ascNoListCls() {
     var bar = document.getElementById('clanBar');
     if (bar) bar.parentNode.classList.toggle('as-nolist', state.viewMode === 'clan' && clan.open && clan.kind === 'as' && ascNoList());
@@ -15219,7 +15327,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!you) ascSyncSel();
     if (you && !asaOwnSel()) asaOwnDefault();
     var m = you ? null : asc.missions[asc.sel], own = you ? asaOwnSel() : null, ready = asc.model && state.asCache;
-    asc.picks = you ? (own && ready && asaOwnKind(own) && asaOwnKind(own) !== 'map' ? ascPicks(own) : []) : ascNoList() ? [] : asc.sel === -1 ? aswPicks() : m && ready && ascPickable(ascKind(m)) ? ascPicks(m) : [];
+    asc.picks = ascNoList() ? [] : you ? (own && ready && asaOwnKind(own) && asaOwnKind(own) !== 'map' ? ascPicks(own) : []) : asc.sel === -1 ? aswPicks() : m && ready && ascPickable(ascKind(m)) ? ascPicks(m) : [];
     ascApply(); renderClanBar(); asaAutoN();
     if (state.lq) lqAddToRender();
   }
@@ -15474,8 +15582,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!state.player || !link) { if (++tries < 40) setTimeout(go, 250); return; }
       if (isMobileView()) setMobileView('results');
       var side = you ? 'you' : 'clan', open = clan.open && clan.kind === 'as' && asc.link && String(asc.link.aid) === String(link.aid) && (link.clan ? !!(asc.link.clan && asc.link.clan.id === link.clan.id) : true);
-      if (!open) openAsClanView(link, pcc.bl, side);
-      else { if (!you) waClearBadge(); if (asc.side !== side) { asc.side = side; ascRebuild(); } if (you && asa.tok) asaMine(); }
+      if (!open) { openAsClanView(link, pcc.bl, side); if (you && asc.ytab !== 'missions') { asc.ytab = 'missions'; ascRebuild(); } }
+      else { if (!you) waClearBadge(); if (asc.side !== side || (you && asc.ytab !== 'missions')) { asc.side = side; if (you) { asc.ytab = 'missions'; msLoad(); } ascRebuild(); } if (you && asa.tok) asaMine(); }
       var bar = document.getElementById('clanBar');
       setTimeout(function () {
         var t = v === 'maps' ? document.getElementById('resultList') : bar;
@@ -15510,7 +15618,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (bl.length) clan.clans = bl;
     clan.asLink = cid ? link : null; clan.kind = 'as'; clan.open = true; clan.token++; clan.busy = false;
     var same = !!asc.link && String(asc.link.aid) === String(link.aid) && (asc.link.clan ? asc.link.clan.id : null) === cid;
-    if (!same) { asc.info = null; asc.missions = []; asc.sel = 0; asc.war = null; asc.wars = null; asc.stand = null; asc.myIdx = -1; asc.blWar = null; asc.members = []; asc.contrib = {}; asc.lvl = null; asa.sub = ''; }
+    if (!same) { asc.info = null; asc.missions = []; asc.sel = 0; asc.war = null; asc.wars = null; asc.stand = null; asc.myIdx = -1; asc.blWar = null; asc.members = []; asc.contrib = {}; asc.lvl = null; asa.sub = ''; asc.ytab = 'missions'; asc.ms = null; asc.msOpen = {}; }
     asc.selTouched = false;
     asc.tab = cid && pcc.war && pcc.as && pcc.as.id === cid ? 'wars' : 'missions';   // a live war opens on its tab
     asc.link = link;
@@ -15555,6 +15663,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ascApply(); renderClanBar(); setStatus(c ? 'Loading clan missions…' : 'Loading your AccSaber missions…', 'busy');
       track('asclan-scan');
     }
+    if (asc.side === 'you') msLoad(true);
     // Your level for the top of the view, and for the AccSaber chip in Your Profile.
     soft(asGet('/users/' + encodeURIComponent(aid))).then(function (u) {
       if (!u || !live()) return;
@@ -16244,7 +16353,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return '<details class="cb-how" id="ascHow"' + (asc.howOpen ? ' open' : '') + '><summary>How this works</summary><div class="cb-how-body">' + (you
       ? '<p>Dailies reset every day at 04:00 UTC and weeklies on Monday at 04:00 UTC. A mission on one exact map gets + Add map. The others get a Maps button, which takes you to maps for that mission in the list below.</p>' +
         '<p>To beat cards show the accuracy and score to beat. Next to that is your best on the map, or for a first clear your usual accuracy at that complexity. Likely means you\'re at or over it, and Stretch means you\'re within 0.5%.</p>' +
-        '<p>Your missions and clan card are private on AccSaber, so they only show here after you sign in. Studio can only see who you are and your missions, and you can remove its access on AccSaber any time.</p>'
+        '<p>Your missions and clan card are private on AccSaber, so they only show here after you sign in. Studio can only see who you are and your missions, and you can remove its access on AccSaber any time.</p>' +
+        '<p>Milestones are public, so they show without signing in. Closest to done uses AccSaber\'s own progress. For goals on every ranked map, that\'s the share of maps that already meet the goal, and maps you haven\'t played count as left.</p>'
       : '<p>AccSaber clans don\'t own maps. They earn standing from weekly clan missions and, during a season, from wars. Every Monday at 04:00 UTC the clan gets 3 missions. A finished one gives the clan 70 clan XP, plus 100 standing during a season, and 150 XP to everyone who helped.</p>' +
         '<p>In a war, breaking an enemy (taking their guard to 0) moves standing from their side\'s stake to yours. The Wars tab ranks the war\'s maps by the best hit you could land at your usual accuracy, and the board shows both stakes, your guard and the enemies closest to breaking. Damage numbers are estimates from the war\'s own rules.</p>') +
       '<p>Your usual level comes from your own AccSaber scores in each category. The big number is the middle of your complexity range. Under it is how far up you\'ve cleared, with your median accuracy at your usual complexity. Picks stay at or below the top of that range.</p>' +
@@ -16265,7 +16375,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var ad = e.target.closest('[data-asa-add]'); if (ad) { asaAddMap(ad.getAttribute('data-asa-add')); return; }
     var ai = e.target.closest('[data-asa-info]'); if (ai) { asaInfo(ai.getAttribute('data-asa-info')); return; }
     var sb = e.target.closest('[data-asa-sub]'); if (sb) { var sid = sb.getAttribute('data-asa-sub'); if (asa.sub !== sid) { asa.sub = sid; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-own-picks'); ascRebuild(); } asaToMaps(); return; }
-    var sw = e.target.closest('[data-asa-side]'); if (sw) { var sd = sw.getAttribute('data-asa-side') === 'clan' ? 'clan' : 'you'; if (sd !== asc.side) { asc.side = sd; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-side-' + sd); ascRebuild(); } return; }
+    var sw = e.target.closest('[data-asa-side]'); if (sw) { var sd = sw.getAttribute('data-asa-side') === 'clan' ? 'clan' : 'you'; if (sd !== asc.side) { asc.side = sd; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-side-' + sd); if (sd === 'you') msLoad(); ascRebuild(); } return; }
+    var yt = e.target.closest('[data-asa-ytab]');
+    if (yt) {
+      var yn = yt.getAttribute('data-asa-ytab');
+      if (yn !== asc.ytab) { asc.ytab = yn; track('as-you-' + yn); if (yn === 'miles') msLoad(); ascRebuild(); var y2 = document.querySelector('#clanBar [data-asa-ytab=' + yn + ']'); if (y2) y2.focus({ preventScroll: true }); }
+      return;
+    }
+    var mb = e.target.closest('[data-ms-set]');
+    if (mb) {
+      var mid = mb.getAttribute('data-ms-set'); asc.msOpen[mid] = !asc.msOpen[mid]; renderClanBar();
+      var m2 = document.querySelector('#clanBar [data-ms-set="' + mid + '"]'); if (m2) m2.focus({ preventScroll: true });
+      return;
+    }
+    if (e.target.closest('[data-ms-retry]')) { msLoad(true); renderClanBar(); return; }
     var tb = e.target.closest('[data-asc-tab]'); if (tb) { var tn = tb.getAttribute('data-asc-tab'); if (tn !== asc.tab) { asc.tab = tn; asc.selTouched = true; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('asclan-tab-' + tn); var y0 = tb.getBoundingClientRect().top; ascRebuild(); var t2 = document.querySelector('#clanBar [data-asc-tab=' + tn + ']'); if (t2) { t2.focus({ preventScroll: true }); window.scrollBy(0, t2.getBoundingClientRect().top - y0); } } return; }
     if (e.target.closest('[data-asm-hide]')) { asc.whoHide = !asc.whoHide; renderClanBar(); return; }
     if (e.target.closest('[data-asm-all]')) { asc.whoAll = !asc.whoAll; renderClanBar(); return; }
