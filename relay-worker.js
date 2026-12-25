@@ -1431,7 +1431,7 @@ async function pushEncrypt(s, text) {
 }
 // Sends one alert. Returns the push service's status: 201 delivered, 404/410 the device unsubscribed.
 // High urgency wakes a sleeping phone right away (Android holds normal ones while it dozes): war hits, and mission
-// alerts that happen while you play (done, near miss, clan card, level up). The 7 AM lineup and last call stay normal.
+// alerts that happen while you play (done, near miss, clan card, milestones, level up). The 7 AM lineup and last call stay normal.
 function pushUrgent(msg) { return msg.k === "hit" || msg.k === "key" || (msg.k === "you" && !/^ps-you-(lineup|last)$/.test(msg.tag || "")); }
 async function pushSend(v, s, msg, ttl, jwts) {
   const aud = new URL(s.ep).origin;
@@ -2020,15 +2020,19 @@ async function warAlerts(env, opt = {}) {
 // the clan clearing their card's mission opens their missions: a mission finished since the last look, a score
 // within 0.5% of a snipe or accuracy mission's target on that map, their clan card, and at the hours they pick,
 // last call and the morning lineup. Level up reads the public level. Per-player state lives in push:you.
+// Milestones are public. The finished ones are read after a new score (and for 15 minutes after it) and otherwise
+// every 30 minutes, since missions, rank, trades and campaigns finish them too. P.mk holds a short key for each one
+// already alerted. The first look only fills it, so nobody gets a backlog.
 const AS_CLIENT = "444f5497-c82e-41d9-8110-d7e077c63ab6";
 const AS_REDIRECT = "https://spanky3651.github.io/Playlist-Studio/as-auth.html";
-const YOU_DEF = { near: true, done: true, card: true, last: false, lineup: false, level: false };
+const YOU_DEF = { near: true, done: true, card: true, ms: true, last: false, lineup: false, level: false };
 const YOU_MAX = 120;   // players checked per run (the rest wait for the next run)
 function youPrefs(p, old) {
   const o = Object.assign({}, YOU_DEF, (old && old.p) || {});
   if (p && typeof p === "object") Object.keys(YOU_DEF).forEach((k) => { if (typeof p[k] === "boolean") o[k] = p[k]; });
   return o;
 }
+function msKey(id) { let h = 2166136261; for (const c of String(id)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0).toString(36); }
 function youHour(h, d) { const n = Math.round(Number(h)); return h !== null && h !== "" && n >= 0 && n <= 23 ? n : d; }
 function youOut(y) { return y ? { on: !!y.on, lost: !!y.lost, p: youPrefs(null, y), lastAt: youHour(y.lastAt, 18), lineupAt: youHour(y.lineupAt, 8) } : null; }
 
@@ -2141,6 +2145,31 @@ async function youAlerts(env, opt = {}) {
     if (C.t && now - C.t < (opt.aid ? 45000 : 30 * 60000)) continue;
     try { C.done = list(await pubJ("/clans/" + encodeURIComponent(cid) + "/missions?size=20")).filter((m) => m && done(m)).map((m) => String(m.id)); C.t = now; } catch (e) {}
   }
+  // Milestones finished since the last look, as one alert, naming any set that's now complete. Like finished missions,
+  // they only count as alerted once a push service takes the alert (see took below), for up to 12 hours.
+  async function miles(aid, ids, P) {
+    const u = "/users/" + encodeURIComponent(aid) + "/milestones";
+    const got = list(await pubJ(u + "/completed")).filter((x) => x && x.milestoneId);
+    if (!P.mk) { P.mk = got.map((x) => msKey(x.milestoneId)); P.mt = now; return; }
+    const nw = got.filter((x) => P.mk.indexOf(msKey(x.milestoneId)) < 0);
+    if (!nw.length) { P.mt = now; delete P.mf; return; }
+    const keys = nw.map((x) => msKey(x.milestoneId));
+    if (P.mf && now - P.mf > 43200000) { P.mk = P.mk.concat(keys); P.mt = now; delete P.mf; return; }
+    const [aj, sj] = await Promise.all([pubJ(u + "?size=500"), pubJ("/milestones/sets?size=100")]);
+    const all = list(aj), total = all.length, fin = all.filter((x) => x.completed).length;
+    const sets = list(sj).filter((s) => { const l = all.filter((x) => x.setId === s.id); return nw.some((x) => x.setId === s.id) && l.length && l.every((x) => x.completed); });
+    const bon = sets.reduce((a, s) => a + (+s.setBonusXp || 0), 0), xp = nw.reduce((a, x) => a + (+x.xp || 0), 0);
+    const mx = (x) => (x.title || "A milestone") + (+x.xp > 0 ? " (+" + num(x.xp) + ")" : ""), tally = total ? " " + fin + " of " + total + " milestones done." : "";
+    let m;
+    if (nw.length === 1 && sets.length) m = { t: sets[0].title + " complete" + (bon ? " · +" + num(bon) + " bonus XP" : ""), b: "Every milestone in the set is done. Last one: " + mx(nw[0]) + "." + tally };
+    else if (nw.length === 1) m = { t: "Milestone: " + (nw[0].title || "done") + (xp ? " · +" + num(xp) + " XP" : ""), b: String(nw[0].description || "") + tally };
+    else {
+      const l = nw.slice(0, 5).map(mx); if (nw.length > 5) l.push(nw.length - 5 + " more");
+      m = { t: nw.length + " milestones done" + (xp ? " · +" + num(xp) + " XP" : ""), b: names(l) + "." + (sets.length ? " " + (sets.length === 1 ? "Set" : "Sets") + " complete: " + names(sets.map((s) => s.title)) + (bon ? " (+" + num(bon) + " bonus XP)" : "") + "." : "") + tally };
+    }
+    P.mf = P.mf || now; P.mt = now;
+    ids.filter((id) => subs[id].you.p.ms).forEach((id) => add(id, Object.assign({ i: "medal", v: "miles", tag: "ps-you-ms", ttl: 43200, _aid: aid, _ms: keys }, m)));
+  }
   async function one(aid) {
     const ids = byAid[aid], P = st.p[aid] = st.p[aid] || {}, wants = (k) => ids.some((id) => subs[id].you.p[k]);
     let fresh = [];
@@ -2167,6 +2196,13 @@ async function youAlerts(env, opt = {}) {
           P.lvl = +lv.level;
         }
       } catch (e) {}
+    }
+    if (!wants("ms")) { delete P.mk; delete P.mt; delete P.mr; delete P.mf; }
+    else {
+      if (fresh.length) P.mr = now + 900000;
+      if (fresh.length || opt.force || !P.mk || P.mf || now < (P.mr || 0) || now - (P.mt || 0) >= 1800000) {
+        try { await miles(aid, ids, P); } catch (e) {}
+      }
     }
     if (!fresh.length && !due.length && !cleared && !(P.pend && P.pend.length) && P.since && !opt.force) return;
     let ms;
@@ -2252,18 +2288,23 @@ async function youAlerts(env, opt = {}) {
   }
   // Every send is logged to push:sendlog (newest first, last 50): where it ran, the alert's tag, the push
   // service's status and any error. Read it with: npx wrangler kv key get push:sendlog --binding PLAYLISTS --remote
-  const gone = [], log = [], took = {}, v = Object.keys(out).length ? await pushVapid(env) : null, jwts = {};
+  const gone = [], log = [], took = {}, tookMs = {}, v = Object.keys(out).length ? await pushVapid(env) : null, jwts = {};
   for (const id of Object.keys(out)) {
     const s = (now2 && now2[id]) || subs[id]; if (!s) continue;
     for (const m of out[id]) {
-      const ttl = m.ttl, fa = m._aid, ff = m._fin; delete m.ttl; delete m._aid; delete m._fin;
+      const ttl = m.ttl, fa = m._aid, ff = m._fin, fm = m._ms; delete m.ttl; delete m._aid; delete m._fin; delete m._ms;
       let code = 0, err = "";
       try { code = await pushSend(v, s, m, ttl, jwts); } catch (e) { err = String((e && e.message) || e).slice(0, 160); }
       log.push({ at: new Date().toISOString(), via: opt.aid ? "rush" : "cron", dev: id.slice(0, 8), tag: m.tag || "", code, err });
       if (ff && code >= 200 && code < 300) ff.forEach((f) => { (took[fa] = took[fa] || {})[f] = 1; });
+      if (fm && code >= 200 && code < 300) tookMs[fa] = fm;
       if (code === 404 || code === 410) { gone.push(id); break; }
     }
   }
+  Object.keys(tookMs).forEach((a) => {
+    const P = st.p[a]; if (!P || !P.mk) return;
+    P.mk = P.mk.concat(tookMs[a].filter((k) => P.mk.indexOf(k) < 0)); delete P.mf;
+  });
   Object.keys(took).forEach((a) => {
     const P = st.p[a]; if (!P) return;
     const ok = Object.keys(took[a]);

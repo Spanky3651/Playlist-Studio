@@ -118,7 +118,7 @@ When your clan is in a war, the chip turns red and a banner appears under your n
 During the prep countdown the war maps are already listed, so you can practice them before hits count.
 
 ### AccSaber milestones
-The **You** side of the AccSaber view has a **Milestones** tab next to your missions. It shows how many you've finished, the five closest to done, and every milestone by set with your progress and XP. It's public data, so it works without signing in to AccSaber.
+The **You** side of the AccSaber view has a **Milestones** tab next to your missions. It shows how many you've finished, the five closest to done, and every milestone by set with your progress and XP. It's public data, so it works without signing in to AccSaber. With mission alerts on (the bell), **Milestone done** tells you when you finish one or complete a whole set.
 
 ### Preview before you commit
 - ▶ on any row opens an in-app preview - the map rendered in [ArcViewer](https://allpoland.github.io/ArcViewer/) (notes + audio) plus a BeatSaver audio clip, with links out to BeatSaver and the full viewer.

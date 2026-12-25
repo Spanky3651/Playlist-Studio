@@ -3906,7 +3906,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-24T21:09Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-25T11:46Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -15337,7 +15337,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // The Worker checks every 5 minutes. War alerts: hits and breaks on you, your guard coming back, and the war
   // starting, having 24 hours left and ending, plus new clan missions. Mission alerts (the You side) need one more
   // AccSaber approval that the Worker trades for its own read-only sign in (waYouStart): near miss, mission done,
-  // your clan card, and if picked, last call, the morning lineup and level up. Each device keeps its own alerts here.
+  // your clan card, milestones, and if picked, last call, the morning lineup and level up. Each device keeps its own alerts here.
   var WA_KEY = 'playlistStudio.warAlerts.v1', wa = { open: false, busy: false, err: '', synced: '', ywait: false };
   var WA_BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
   var WA_OPTS = [['hit', 'I get hit or broken', 'Who did it, on which map and your guard left. Hits that come in together arrive as one alert.'],
@@ -15347,10 +15347,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var WA_YOU = [['near', 'Near miss', 'A score within 0.5% of a snipe or accuracy mission\'s target, on that map.'],
     ['done', 'Mission done', 'Dailies, weeklies and event missions, with the XP they paid.'],
     ['card', 'Your clan card', 'When it\'s done, and when the clan clears the mission while yours still pays.'],
+    ['ms', 'Milestone done', 'Each milestone you finish and its XP, and when that completes a whole set.'],
     ['last', 'Last call', ''],
     ['lineup', 'Morning lineup', 'Today\'s open missions and their XP.'],
     ['level', 'Level up', 'When your AccSaber level goes up.']];
-  var WA_YOU_DEF = { near: true, done: true, card: true, last: false, lineup: false, level: false };
+  var WA_YOU_DEF = { near: true, done: true, card: true, ms: true, last: false, lineup: false, level: false };
   function waGet() { try { var o = JSON.parse(localStorage.getItem(WA_KEY) || 'null'); return o && o.id ? o : null; } catch (e) { return null; } }
   function waSet(o) { try { if (o) localStorage.setItem(WA_KEY, JSON.stringify(o)); else localStorage.removeItem(WA_KEY); } catch (e) {} }
   function waSupported() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
@@ -15383,7 +15384,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     var h = '';
     WA_YOU.forEach(function (o) {
-      var on = !!(y.p ? y.p[o[0]] : WA_YOU_DEF[o[0]]), k = o[0], timed = k === 'last' || k === 'lineup';
+      var on = !!Object.assign({}, WA_YOU_DEF, y.p)[o[0]], k = o[0], timed = k === 'last' || k === 'lineup';
       var d = k === 'last' ? 'Dailies still open before the reset (' + esc(waReset()) + ' your time). Weeklies too on their last day.' : o[2];
       var time = '';
       if (timed && on) {
@@ -15406,7 +15407,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       mismatch: 'AccSaber approved a different account than the player Studio has loaded, so mission alerts stayed off.', setup: 'Mission alerts aren\'t set up on Studio\'s server yet.' };
     var err = wa.err ? '<p class="r">' + esc(errs[wa.err] || wa.err) + '</p>' : '';
     if (!st) {
-      return h + '<p class="wa-intro">Studio can tell you when something happens, even with Studio closed:</p><ul class="wa-ex"><li>A score that\'s just short of a mission\'s target</li><li>A mission or your clan card is done</li>' +
+      return h + '<p class="wa-intro">Studio can tell you when something happens, even with Studio closed:</p><ul class="wa-ex"><li>A score that\'s just short of a mission\'s target</li><li>A mission, milestone or your clan card is done</li>' +
         (c ? '<li>Your clan finishes a clan mission</li><li>Someone hits or breaks you in a war, and your guard is back</li>' : '') + '</ul>' + err +
         '<div class="wa-foot"><button type="button" class="primary sm" data-wa="on"' + (wa.busy ? ' disabled' : '') + '>' + (wa.busy ? 'Turning on…' : 'Turn on') + '</button><span class="n">Your browser asks once. Nothing is sent but your AccSaber player' + (c ? ' and clan' : '') + '. ' + (waIos() ? 'On iPhone, add Studio to your home screen first.' : 'You can turn any of these off later.') + '</span></div></div>';
     }
@@ -15538,7 +15539,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function waYouPref(k) {
     var st = waGet(); if (!st || !st.you || !st.you.on || wa.busy) return;
-    st.you.p = st.you.p || Object.assign({}, WA_YOU_DEF); st.you.p[k] = !st.you.p[k]; waSet(st); waPaint(); track('missionalert-pref');
+    st.you.p = Object.assign({}, WA_YOU_DEF, st.you.p); st.you.p[k] = !st.you.p[k]; waSet(st); waPaint(); track('missionalert-pref');
     waYou('prefs');
   }
   function waYouTime(k, v) {
@@ -15564,26 +15565,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try { if (navigator.clearAppBadge && waGet()) navigator.clearAppBadge().catch(function () {}); } catch (e) {}
     try { if (window.caches && waGet()) caches.open('ps-alerts').then(function (c) { return c.delete('badge'); }).catch(function () {}); } catch (e) {}
   }
-  // Opened from an alert: ?war=1 (the war screen), ?war=maps (straight to the war maps) or ?you=1 (a mission alert,
+  // Opened from an alert: ?war=1 (the war screen), ?war=maps (straight to the war maps) or ?you=1 (a mission alert, or ?you=miles for a milestone,
   // the You side). Only that part leaves the address bar, so the push utm tags still reach GoatCounter.
   function warFromUrl() {
     var qs; try { qs = new URLSearchParams(location.search); } catch (e) { return; }
     var v = qs.get('war'), you = qs.get('you'); if (!v && !you) return;
     qs.delete('war'); qs.delete('you');
     try { var rest = qs.toString(); history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) {}
-    waOpenWar(you ? 'you' : v === 'maps' ? 'maps' : '1');
+    waOpenWar(you === 'miles' ? 'miles' : you ? 'you' : v === 'maps' ? 'maps' : '1');
   }
   function waOpenWar(v) {
-    var tries = 0, you = v === 'you';
-    track(you ? 'missionalert-click' : 'waralert-click');
+    var tries = 0, you = v === 'you' || v === 'miles', yt = v === 'miles' ? 'miles' : 'missions';
+    track(v === 'miles' ? 'milestonealert-click' : you ? 'missionalert-click' : 'waralert-click');
     (function go() {
       var st = waGet(), link = you ? pcAsMe() || (st && st.aid ? { clan: st.clan || null, aid: st.aid } : null)
         : pcAsLink() || (st && st.clan && st.clan.id ? { clan: st.clan, aid: st.aid } : null);
       if (!state.player || !link) { if (++tries < 40) setTimeout(go, 250); return; }
       if (isMobileView()) setMobileView('results');
       var side = you ? 'you' : 'clan', open = clan.open && clan.kind === 'as' && asc.link && String(asc.link.aid) === String(link.aid) && (link.clan ? !!(asc.link.clan && asc.link.clan.id === link.clan.id) : true);
-      if (!open) { openAsClanView(link, pcc.bl, side); if (you && asc.ytab !== 'missions') { asc.ytab = 'missions'; ascRebuild(); } }
-      else { if (!you) waClearBadge(); if (asc.side !== side || (you && asc.ytab !== 'missions')) { asc.side = side; if (you) { asc.ytab = 'missions'; msLoad(); } ascRebuild(); } if (you && asa.tok) asaMine(); }
+      if (!open) { openAsClanView(link, pcc.bl, side); if (you && asc.ytab !== yt) { asc.ytab = yt; ascRebuild(); } }
+      else { if (!you) waClearBadge(); if (asc.side !== side || (you && asc.ytab !== yt)) { asc.side = side; if (you) { asc.ytab = yt; msLoad(v === 'miles'); } ascRebuild(); } if (you && asa.tok) asaMine(); }
       var bar = document.getElementById('clanBar');
       setTimeout(function () {
         var t = v === 'maps' ? document.getElementById('resultList') : bar;
@@ -15607,7 +15608,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   document.addEventListener('change', function (e) {
     var t = e.target && e.target.closest ? e.target.closest('[data-wa-time]') : null; if (t) waYouTime(t.getAttribute('data-wa-time'), t.value);
   });
-  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) { var d = e.data || {}; if (d.t === 'ps-war') waOpenWar(d.v === 'maps' ? 'maps' : d.v === 'you' ? 'you' : '1'); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) { var d = e.data || {}; if (d.t === 'ps-war') waOpenWar(d.v === 'maps' ? 'maps' : d.v === 'you' || d.v === 'miles' ? d.v : '1'); });
   // The AccSaber view: You (your own missions) or Clan (your clan's standing, wars and missions). A player in no
   // AccSaber clan gets the You side, and a Clan side that says how to join one.
   function openAsClanView(link, blClans, side) {
