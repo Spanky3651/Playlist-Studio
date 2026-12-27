@@ -3906,7 +3906,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-25T11:46Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-27T19:21Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -5880,7 +5880,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if (!was) { sc.classList.add('open'); track('stats-score-open'); }
         return;
       }
-      var url = 'https://replay.beatleader.com/?scoreId=' + encodeURIComponent(b.dataset.rp);
+      var url = 'https://replayer.beatleader.com/?scoreId=' + encodeURIComponent(b.dataset.rp);
       track('full-stats-replay');
       if (window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse)').matches) { window.open(url, '_blank', 'noopener'); return; }
       var panel = svEl('svrp-' + b.dataset.rp), wasOpen = panel && !panel.hidden;
@@ -7194,7 +7194,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (mdl.length) sub.push('<span class="rc-md">' + esc(mdl.join(' ')) + '</span>');
       if (!sc.fc && m) sub.push(m + (m === 1 ? ' miss' : ' misses'));
       if (sc.t) sub.push('<span title="Last played ' + fmtDate(sc.t) + '">' + agoStr(sc.t) + '</span>');
-      var rpl = !ss && sc.rp ? 'https://replay.beatleader.com/?link=' + encodeURIComponent(sc.rp) : '';
+      var rpl = !ss && sc.rp ? 'https://replayer.beatleader.com/?link=' + encodeURIComponent(sc.rp) : '';
       L = card('you' + (sc.fc ? ' fc' : '') + (rpl ? ' rp' : ''), ss ? 'ScoreSaber best' : 'Your best', sc.a > 0 ? (sc.a * 100).toFixed(2) + '%' : 'Played', sub.join(' · '),
         (rpl ? 'Watch this replay' : '') + (sc.rk ? (rpl ? ' · ' : '') + 'Rank #' + sc.rk : '') + (isNF(sc) ? (rpl || sc.rk ? ' · ' : '') + 'No Fail run: you failed and No Fail carried you to the end' : ''), rpl);
     } else {
@@ -13256,7 +13256,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         el.previewScore.innerHTML = 'Your best: <b>' + (ps.a * 100).toFixed(2) + '%</b>' +
           (ps.fc ? ' · <span class="fc">FC</span>' : ' · ' + ps.m + ' miss' + (ps.fa ? ' (FC would be ' + (ps.fa * 100).toFixed(2) + '%)' : '')) +
           (ps.rk ? ' · rank #' + ps.rk : '') + (ps.t ? ' · ' + fmtDate(ps.t) : '') +
-          (ps.rp ? ' · <a href="https://replay.beatleader.com/?link=' + encodeURIComponent(ps.rp) + '" target="_blank" rel="noopener">watch replay ↗</a>' : '');
+          (ps.rp ? ' · <a href="https://replayer.beatleader.com/?link=' + encodeURIComponent(ps.rp) + '" target="_blank" rel="noopener">watch replay ↗</a>' : '');
       } else {
         el.previewScore.className = 'preview-score unplayed';
         el.previewScore.textContent = "You haven't played this map yet.";
