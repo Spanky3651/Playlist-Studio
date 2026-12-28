@@ -117,6 +117,9 @@ When your clan is in a war, the chip turns red and a banner appears under your n
 
 During the prep countdown the war maps are already listed, so you can practice them before hits count.
 
+### AccSaber Map of the Day
+The **You** side of the AccSaber view starts with AccSaber's Map of the Day: the map, how many players have passed it, the XP it pays so far and the time left. Tap the cover for Song info or **+** to add it to your playlist. It works without signing in to AccSaber.
+
 ### AccSaber milestones
 The **You** side of the AccSaber view has a **Milestones** tab next to your missions. It shows how many you've finished, the five closest to done, and every milestone by set with your progress and XP. It's public data, so it works without signing in to AccSaber. With mission alerts on (the bell), **Milestone done** tells you when you finish one or complete a whole set.
 
