@@ -2412,20 +2412,6 @@ button.asa-tl.asa-tx{width:auto;display:inline-flex;align-items:center;gap:7px;p
 .ym-lv .bar{flex:1;min-width:60px;height:6px;border-radius:99px;background:#15181c;overflow:hidden;}
 .ym-lv .bar i{display:block;height:100%;background:linear-gradient(90deg,#1fd48f,#7ff0c6);border-radius:99px;}
 .ym-lv span{font:600 12px var(--mono);color:#afb6c1;white-space:nowrap;}
-.md-box{position:relative;isolation:isolate;}
-.md-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(26px) saturate(1.2);opacity:.28;transform:scale(1.2);z-index:-1;pointer-events:none;}
-.md-box .ym-row{grid-template-columns:64px minmax(0,1fr) auto;padding-bottom:8px;}
-.md-box .ym-cv{width:64px;height:64px;}
-.md-box .nm{font-size:16.5px;}
-.md-box .ym-ck{margin:7px 0 0;font-size:12.5px;}
-.md-box.dn .ym-xp{color:#7ff0c6;}.md-box.dn .ym-xp small{color:#5fae92;}
-.md-m{padding:4px 14px 13px;}
-.md-m .bar{display:block;height:6px;border-radius:99px;background:#16191e;overflow:hidden;}
-.md-m .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6b5416,#ffd56b);}
-.md-m .lb{display:flex;justify-content:space-between;align-items:center;gap:4px 10px;flex-wrap:wrap;margin-top:7px;font:600 12.5px var(--mono);color:#afb6c1;}
-.md-m .lb em{font-style:normal;color:#fff;}
-.md-m .pp{display:inline-flex;align-items:center;gap:6px;}
-.md-m .pp svg{width:15px;height:15px;flex:none;color:#ffd56b;}
 .ym-gh{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:6px 2px 0;font:700 12.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:#afb6c1;}
 .ym-gh .xp{letter-spacing:0;text-transform:none;font:700 12.5px var(--mono);color:#ffd56b;}
 .ym-gh .r{margin-left:auto;display:inline-flex;align-items:center;gap:5px;text-transform:none;letter-spacing:0;font:600 12.5px var(--mono);color:#cccdd0;white-space:nowrap;}
@@ -3920,7 +3906,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-28T17:03Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-28T17:13Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -15003,20 +14989,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // The You side: your missions grouped by when they reset (Today, This week, Event) with the XP still open in each,
   // open ones first and finished ones dimmed at the bottom of their group.
   function asaYouMissions() {
-    var s = asaState(); if (s !== 'ok') return asaStatus(s);
-    var all = asaMineList(), now = Date.now(), color = esc(asc.link && asc.link.clan ? ascColor((asc.info && asc.info.clan && asc.info.clan.tag) ? asc.info.clan : asc.link.clan) : '#00a1d8');
+    var s = asaState(), md = motdNow(), all = s === 'ok' ? asaMineList() : [], now = Date.now(), color = esc(asc.link && asc.link.clan ? ascColor((asc.info && asc.info.clan && asc.info.clan.tag) ? asc.info.clan : asc.link.clan) : '#00a1d8');
     function pool(x) { return String(x.pool || '').toLowerCase(); }
     function left(l) { var t = 0; l.forEach(function (x) { var e = new Date(x.expiresAt || 0).getTime(); if (e > now && (!t || e < t)) t = e; }); return t ? ascLeft(new Date(t).toISOString()) : ''; }
     function order(a, b) { return (ascDone(a) ? 2 : 0) + (pool(a) === 'clan' ? 0 : 1) - ((ascDone(b) ? 2 : 0) + (pool(b) === 'clan' ? 0 : 1)); }
     var day = all.filter(function (x) { return pool(x) === 'daily'; }).sort(order), week = all.filter(function (x) { return pool(x) === 'weekly' || pool(x) === 'clan'; }).sort(order),
       ev = all.filter(function (x) { return pool(x) === 'event'; }).sort(order), h = '';
-    function grp(title, note, l, tip) {
-      if (!l.length) return;
-      var xp = l.filter(function (x) { return !ascDone(x); }).reduce(function (a, x) { return a + (+x.xpReward || 0); }, 0);
-      h += '<div class="ym-gh">' + title + (xp ? '<span class="xp">+' + xp.toLocaleString('en-US') + ' XP open</span>' : '') + (note ? '<span class="r" title="' + tip + '">' + asaSvg('clock') + note + '</span>' : '') + '</div><div class="ym-list" style="--asc:' + color + '">' + l.map(asaRow).join('') + '</div>';
+    function grp(title, note, l, tip, m) {
+      if (!l.length && !m) return;
+      var md1 = !!m && !motdDone(m), xp = l.filter(function (x) { return !ascDone(x); }).reduce(function (a, x) { return a + (+x.xpReward || 0); }, md1 ? motdXp(m) : 0);
+      h += '<div class="ym-gh">' + title + (xp ? '<span class="xp">+' + xp.toLocaleString('en-US') + ' XP open</span>' : '') + (note ? '<span class="r" title="' + tip + '">' + asaSvg('clock') + note + '</span>' : '') + '</div><div class="ym-list" style="--asc:' + color + '">' + (md1 ? motdRow(m) : '') + l.map(asaRow).join('') + (m && !md1 ? motdRow(m) : '') + '</div>';
     }
-    var dl = left(day), wl = left(week), vl = left(ev);
-    grp('Today', dl ? esc(dl) : '', day, 'Dailies reset in ' + esc(dl));
+    var dl = left(day) || (md ? ascLeft(md.endsAt) : ''), wl = left(week), vl = left(ev);
+    grp('Today', dl ? esc(dl) : '', day, 'Dailies reset in ' + esc(dl), md);
+    if (s !== 'ok') return h + asaStatus(s);   // the Map of the Day is public, so it shows above the sign in row
     grp('This week', wl ? 'Mon · ' + esc(wl) : '', week, 'Weeklies reset Monday, in ' + esc(wl));
     grp('Event', vl ? 'ends ' + esc(vl) : '', ev, 'Event ends in ' + esc(vl));
     if (!h) return '<div class="cb-note ok">' + CLAN_SVG.check + '<span>No missions right now. New dailies come at 04:00 UTC.</span></div>';
@@ -15052,21 +15038,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return t >= end - 86400000 && t < end;
   }
   function motdOpen() { var d = motdNow(); return d && !motdDone(d) ? 1 : 0; }
-  function motdHtml() {
-    var d = motdNow(); if (!d) return '';
-    var t = d.map, e = motdEntry(d), done = motdDone(d), sc = motdScore(d), n = +d.players || 0, per = +d.xpPerPlayer || 0, max = +d.maxXp || 0, xp = (+d.baseXp || 0) + per * (done ? n : n + 1);
-    if (max) xp = Math.min(max, xp);
+  function motdXp(d) { var x = (+d.baseXp || 0) + (+d.xpPerPlayer || 0) * ((+d.players || 0) + (motdDone(d) ? 0 : 1)), m = +d.maxXp || 0; return m ? Math.min(m, x) : x; }
+  // Its row in Today, like a map mission. Once you've passed it, it's a dimmed row with your score.
+  function motdRow(d) {
+    var t = d.map, e = motdEntry(d), done = motdDone(d), sc = motdScore(d), n = (+d.players || 0).toLocaleString('en-US'), per = +d.xpPerPlayer || 0, xp = motdXp(d), max = +d.maxXp || 0;
     var cov = t.cdnCoverUrl || t.coverUrl || '', dn = AS_DIFF[t.difficulty], cat = (e && e.asCat) || AS_CAT[t.categoryId] || '', cx = (e && +e.complexity) || 0, nm = esc(t.songName || 'Unknown'), to = esc(lqAddToLabel());
-    var fmt = function (v) { return v.toLocaleString('en-US'); }, by = [t.songAuthor ? esc(t.songAuthor) : '', t.mapAuthor ? 'mapped by ' + esc(t.mapAuthor) : ''].filter(Boolean).join(' · ');
-    return '<div class="ym-gh">Map of the Day<span class="r" title="A new map comes at 04:00 UTC">' + asaSvg('clock') + esc(ascLeft(d.endsAt)) + '</span></div>' +
-      '<div class="ym-list md-box' + (done ? ' dn' : '') + '">' + (cov ? '<img class="md-bg" src="' + esc(cov) + '" alt="" aria-hidden="true" onerror="this.remove()">' : '') +
-      '<div class="ym-row"><button type="button" class="ym-cv" data-motd="info" title="Song info" aria-label="Song info for ' + nm + '">' + asaSvg('note') + (cov ? '<img src="' + esc(cov) + '" alt="" onerror="this.remove()">' : '') + '</button>' +
-      '<span class="t"><span class="nm">' + nm + '</span>' + (by ? '<small>' + by + '</small>' : '') + '<span class="ym-mp">' + (dn ? '<span class="rb rb-diff dc dc-' + (DIFF_CLS[dn] || 'ep') + '">' + esc(ASA_DIFF[dn] || dn) + '</span>' : '') +
-      (AS_LABEL[cat] ? '<span class="rb rb-as">AS ' + esc(AS_LABEL[cat]) + (cx ? ' ' + cx.toFixed(1) : '') + '</span>' : '') + '</span>' +
-      (done ? '<span class="ym-ck">' + asaSvg('check') + 'Passed' + (sc ? ' · ' + (+sc.accuracy * 100).toFixed(2) + '%' : '') + '</span>' : '') + '</span>' +
-      '<span class="ym-rt"><span class="ym-xp" title="' + (done ? 'You get the final amount when the day ends' : 'What you\'d get if you pass it now. It grows until the day ends') + '">' + fmt(xp) + (max && xp >= max ? '' : '+') + '<small>XP</small></span>' +
-      '<button type="button" class="ghost ym-ib" data-motd="add" title="Add to ' + to + '" aria-label="Add ' + nm + ' to ' + to + '">' + asaSvg('plus') + '</button></span></div>' +
-      '<div class="md-m"><span class="bar"><i style="width:' + (max ? Math.min(100, xp / max * 100) : 0).toFixed(1) + '%"></i></span><span class="lb"><span class="pp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span><em>' + fmt(n) + '</em> passed, +' + per + ' XP each</span></span>' + (max ? '<span>max <em>' + fmt(max) + '</em></span>' : '') + '</span></div></div>';
+    var amt = xp.toLocaleString('en-US') + (max && xp >= max ? '' : '+');
+    var lead = '<button type="button" class="ym-cv" data-motd="info" title="Song info" aria-label="Song info for ' + nm + '">' + asaSvg('note') + (cov ? '<img src="' + esc(cov) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</button>';
+    if (done) return '<div class="ym-row ym-x">' + lead + '<span class="t"><span class="nm">Map of the Day</span><small>' + nm + (dn ? ' (' + esc(ASA_DIFF[dn] || dn) + ')' : '') + (sc ? ' · your <b>' + (+sc.accuracy * 100).toFixed(2) + '%</b>' : '') + ' <span class="ym-ck">' + asaSvg('check') + 'Passed</span></small>' +
+      '<small>' + n + ' passed so far. XP lands at reset.</small></span><span class="ym-rt"><span class="ym-xp" title="You get the final amount when the day ends">' + amt + '</span></span></div>';
+    return '<div class="ym-row">' + lead + '<span class="t"><span class="nm">Map of the Day</span><span class="ym-song">' + nm + '</span><span class="ym-mp">' + (dn ? '<span class="rb rb-diff dc dc-' + (DIFF_CLS[dn] || 'ep') + '">' + esc(ASA_DIFF[dn] || dn) + '</span>' : '') +
+      (AS_LABEL[cat] ? '<span class="rb rb-as">AS ' + esc(AS_LABEL[cat]) + (cx ? ' ' + cx.toFixed(1) : '') + '</span>' : '') + '</span><small><b>' + n + '</b> passed so far, <b>+' + per + ' XP</b> for each. Paid at reset.</small></span>' +
+      '<span class="ym-rt"><span class="ym-xp" title="What you\'d get if you pass it now. It grows until the day ends">' + amt + '<small>XP</small></span>' +
+      '<button type="button" class="ghost ym-ib" data-motd="add" title="Add to ' + to + '" aria-label="Add ' + nm + ' to ' + to + '">' + asaSvg('plus') + '</button></span></div>';
   }
   function motdAct(a) { var d = motdNow(); if (!d) return; if (a === 'add') asaAddEntry(motdEntry(d), 'as-motd'); else asaInfoEntry(motdEntry(d), 'as-motd'); }
   // The You side has two tabs: Missions (needs the AccSaber sign in) and Milestones (public, so it works without one).
@@ -15075,7 +15059,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var nOpen = asaState() === 'ok' ? asaMineList().filter(function (x) { return !ascDone(x); }).length + motdOpen() : 0;
     function tab(k, name, n) { return '<button type="button" class="cb-tab" role="tab" data-asa-ytab="' + k + '" aria-selected="' + ((k === 'miles') === mi) + '">' + name + (n ? '<span class="cb-n">' + n + '</span>' : '') + '</button>'; }
     return '<div class="cb-tabs ch-tabs" role="tablist" aria-label="Missions or milestones">' + tab('missions', 'Missions', nOpen ? nOpen + ' open' : '') +
-      tab('miles', 'Milestones', M && M.list ? d + '<span class="ms-of"> of ' + M.list.length + '</span>' : '') + '</div>' + (mi ? msHtml() : motdHtml() + asaYouMissions());
+      tab('miles', 'Milestones', M && M.list ? d + '<span class="ms-of"> of ' + M.list.length + '</span>' : '') + '</div>' + (mi ? msHtml() : asaYouMissions());
   }
   // ---- AccSaber milestones: every milestone with your progress, from AccSaber's public API ----
   var MS_TIER = { bronze: '#d6935a', silver: '#c3ccd8', gold: '#ffd056', platinum: '#6fe0d2', diamond: '#6fb0ff', apex: '#ff5f9a' };
