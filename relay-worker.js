@@ -1381,11 +1381,12 @@ async function admin(request, env, url) {
 
 // ---------------------------------------------------------------- War alerts (web push)
 // The bell on Studio's AccSaber clan screen turns on alerts for one player on one device: hits and breaks on
-// them, their guard coming back, and the war starting, having 24 hours left, ending, plus new clan missions and
-// each clan mission the clan finishes.
+// them, their guard coming back, and the war being declared, starting, having 24 hours left, ending, plus new clan
+// missions (with how last week went), each clan mission the clan finishes, a nudge when a clan mission is close and
+// they haven't helped, and if picked, an enemy one hit from breaking.
 // The browser hands Studio a push address; the Worker checks AccSaber every 5 minutes (the cron in
 // worker/wrangler.toml) and sends what changed. Kept per device: the push address and its two keys, the AccSaber
-// player and clan, the four switches and the time zone. No account, no email. A device can have mission alerts
+// player and clan, the switches and the time zone. No account, no email. A device can have mission alerts
 // only (no clan): the war check skips it. Mission alerts are their own section below.
 // Each alert names its picture (i): icons/alerts/<i>.png, a white symbol on black; the small icon stays Studio's.
 // The key pair that signs the pushes (VAPID) is made on first use and kept in KV as push:vapid.
@@ -1432,7 +1433,7 @@ async function pushEncrypt(s, text) {
 // Sends one alert. Returns the push service's status: 201 delivered, 404/410 the device unsubscribed.
 // High urgency wakes a sleeping phone right away (Android holds normal ones while it dozes): war hits, and mission
 // alerts that happen while you play (done, near miss, clan card, milestones, level up). The 7 AM lineup and last call stay normal.
-function pushUrgent(msg) { return msg.k === "hit" || msg.k === "key" || (msg.k === "you" && !/^ps-you-(lineup|last)$/.test(msg.tag || "")); }
+function pushUrgent(msg) { return msg.k === "hit" || msg.k === "key" || (msg.k === "you" && !/^ps-you-(lineup|last|maps)$/.test(msg.tag || "")) || msg.tag === "ps-low"; }
 async function pushSend(v, s, msg, ttl, jwts) {
   const aud = new URL(s.ep).origin;
   jwts = jwts || {};
@@ -1453,7 +1454,7 @@ async function pushRoute(request, env, url) {
   if (!b || typeof b !== "object") return json({ error: "Bad request" }, 400, cors);
   const subs = (await env.PLAYLISTS.get("push:subs", "json")) || {};
   const str = (x, n) => String(x == null ? "" : x).slice(0, n);
-  const prefs = (p) => ({ hit: !p || p.hit !== false, guard: !p || p.guard !== false, war: !p || p.war !== false, cm: !p || p.cm !== false });
+  const prefs = (p) => ({ hit: !p || p.hit !== false, guard: !p || p.guard !== false, war: !p || p.war !== false, cm: !p || p.cm !== false, help: !p || p.help !== false, low: !!p && p.low === true });
   const tz = (z) => { z = str(z, 60); try { new Intl.DateTimeFormat("en-US", { timeZone: z || "UTC" }); return z || "UTC"; } catch (e) { return "UTC"; } };
   const aidOk = (x) => /^\d{5,25}$/.test(String(x || "")), cidOk = (x) => /^[0-9a-f-]{36}$/i.test(String(x || ""));
   const save = () => env.PLAYLISTS.put("push:subs", JSON.stringify(subs));
@@ -1832,6 +1833,54 @@ async function adminCron(env) {
   for (const [kind, m] of out) await adminPush(env, kind, m);
 }
 
+const AS_DN = { EASY: "Easy", NORMAL: "Normal", HARD: "Hard", EXPERT: "Expert", EXPERT_PLUS: "Expert+" };
+const asSong = (m) => (m.songName || "a map") + (AS_DN[m.difficulty] ? " (" + AS_DN[m.difficulty] + ")" : "");
+const asQuant = (l, q) => l.length ? l[Math.min(l.length - 1, Math.max(0, Math.round(q * (l.length - 1))))] : null;
+async function asPub(p) { const r = await fetch(PUSH_AS + p, { headers: { Accept: "application/json" } }); if (!r.ok) throw new Error("accsaber " + r.status); return r.json(); }
+// Each ranked map's complexity (scores don't carry it), kept in push:cx and rebuilt when new maps are ranked or
+// after 30 days. The pages are big, so they're read one at a time.
+async function asComplexity(env, fresh) {
+  const old = await env.PLAYLISTS.get("push:cx", "json");
+  if (old && !fresh && Date.now() - (old.t || 0) < 30 * 86400000) return old.m;
+  const m = {};
+  for (let i = 0; i < 30; i++) {
+    const j = await asPub("/maps/difficulties?page=" + i + "&size=100&sort=rankedAt,desc"), c = (j && j.content) || [];
+    c.forEach((x) => { if (x && x.id && +x.complexity > 0) m[x.id] = +x.complexity; });
+    if (!c.length || j.last !== false) break;
+  }
+  await env.PLAYLISTS.put("push:cx", JSON.stringify({ t: Date.now(), m }));
+  return m;
+}
+// A player's usual level per category from their 100 newest scores, like Studio's own picks: the span of
+// complexity they play (lo to hi) and their median accuracy near a complexity. Needs 6 scores in a category.
+async function asLevel(env, aid, cx) {
+  const by = {}, played = {};
+  (((await asPub("/users/" + encodeURIComponent(aid) + "/scores?page=0&size=100&sort=timeSet,desc")) || {}).content || []).forEach((s) => {
+    if (!s) return; played[s.mapDifficultyId] = +s.accuracy || 0;
+    const c = cx[s.mapDifficultyId]; if (c > 0 && +s.accuracy > 0) (by[s.categoryId] = by[s.categoryId] || []).push({ c, a: +s.accuracy });
+  });
+  const cat = {};
+  Object.keys(by).forEach((k) => {
+    const pts = by[k]; if (pts.length < 6) return;
+    const cs = pts.map((x) => x.c).sort((a, b) => a - b);
+    cat[k] = { lo: asQuant(cs, 0.15), hi: asQuant(cs, 0.85), acc: (c) => {
+      for (let w = 0.75; w <= 3.25; w += 0.5) { const o = pts.filter((x) => Math.abs(x.c - c) <= w); if (o.length >= 5) return asQuant(o.map((x) => x.a).sort((a, b) => a - b), 0.5); }
+      return null;
+    } };
+  });
+  return { cat, played };
+}
+// What a clan mission counts as helping (AccSaber's rules), and how to say it. Types not listed count any part.
+function cmHelp(m) {
+  const t = String((m && m.type) || "").toUpperCase();
+  if (t === "SCORES_N") return m.perMember ? { n: 1, say: "Finish your own card to help" } : m.categoryCode || m.categoryId ? { n: 1, say: "1 new score from you counts as helping", u: "new score" } : { n: 2, say: "2 new scores from you count as helping", u: "new scores" };
+  if (t === "PLAY_N_MAPS") return { n: 4, say: "4 plays from you count as helping", u: "plays" };
+  if (t === "XP_IN_WINDOW") return { n: 1500, say: "1,500 XP from you counts as helping", u: "XP" };
+  if (t === "MISSIONS_COMPLETE_N") return { n: 2, say: "2 of your own missions count as helping", u: "missions" };
+  if (t === "MEMBERS_PLAY_MAP_N") return { n: 1, say: "Pass the Map of the Day to help" };
+  return { n: 0, say: "You haven't helped on this one yet" };
+}
+
 // Every 5 minutes: what changed in each subscribed clan's war since the last run. opt.cid runs just that clan
 // (the instant check after a song) and leaves the other clans' state alone.
 async function warAlerts(env, opt = {}) {
@@ -1863,26 +1912,86 @@ async function warAlerts(env, opt = {}) {
     return best ? best.w : null;
   };
   const out = {}, add = (id, m) => { (out[id] = out[id] || []).push(m); };
+  // An enemy this player could break with one hit, on a war map they'd likely beat them on (or where the enemy has no
+  // score). Same rough rules as Studio's war maps card. The map scores are only read when someone is that low, and
+  // each enemy is alerted once per guard cycle; one with no fitting map is looked at again after 6 hours.
+  async function lowGuard(w, wants, parts, oppIds, them) {
+    let D = null; const sc = {};
+    for (const id of wants) {
+      const aid = subs[id].aid, me = parts.find((x) => x.player && String(x.player.id) === aid); if (!me || !(+me.guard > 0)) continue;
+      const ss = cur.subs[id] = cur.subs[id] || {}, seen = ss.lo = ss.lo || {}, sk = +me.skill || 0, key = (x) => x.player.id + "|" + (x.guardCycle || 0);
+      Object.keys(seen).forEach((k) => { if (!parts.some((x) => x.player && key(x) === k)) delete seen[k]; });
+      let c = parts.filter((x) => x.player && oppIds[x.clanId] && +x.guard > 0 && !(sk > 0 && +x.skill < sk * 0.8) && !(seen[key(x)] === 1 || now - (seen[key(x)] || 0) < 6 * 3600000));
+      if (!c.length) continue;
+      D = D || await asJ("/clans/wars/" + encodeURIComponent(w.id));
+      const R = D.strikeRules || {}, base = +R.baseDamage || 10, dx = R.disparityExponent != null ? +R.disparityExponent : 1;
+      c = c.filter((x) => +x.guard <= base * (sk > 0 && +x.skill > 0 ? Math.pow(x.skill / sk, dx) : 1)).sort((a, b) => (+b.breakStanding || 0) - (+a.breakStanding || 0)).slice(0, 3);
+      if (!c.length) continue;
+      const pool = (D.pool || []).map((x) => x && x.difficulty).filter((x) => x && x.id);
+      for (const d of pool) if (!sc[d.id]) { const o = {}; (await asPages("/maps/difficulties/" + encodeURIComponent(d.id) + "/scores?sort=ap,desc&warId=" + encodeURIComponent(w.id), 2)).forEach((x) => { if (x && x.userId != null) o[x.userId] = Math.max(o[x.userId] || 0, +x.accuracy || 0); }); sc[d.id] = o; }
+      const lv = await asLevel(env, aid, await asComplexity(env)), done = {};
+      (await asPages("/clans/wars/" + encodeURIComponent(w.id) + "/hits?userId=" + encodeURIComponent(aid), 3)).forEach((h) => { if (h && h.attacker && String(h.attacker.id) === aid && h.victim && h.map) done[h.victim.id + "|" + (h.victimCycle || 0) + "|" + h.map.id] = 1; });
+      const lg = (a) => Math.log10(1 - Math.min(Math.max(a, 0), 0.99999));
+      for (const x of c) {
+        let best = null;
+        pool.forEach((d) => {
+          const L = lv.cat[d.categoryId], cx = +d.complexity || 0; if (!L || cx > L.hi + 1 || done[key(x) + "|" + d.id]) return;
+          const theirs = sc[d.id][x.player.id] || 0, usual = Math.max(L.acc(cx) || 0, sc[d.id][aid] || 0); if (!(usual > theirs)) return;
+          const edge = theirs ? lg(theirs) - lg(usual) : 9 - cx / 100; if (!best || edge > best.edge) best = { d, theirs, usual, edge };
+        });
+        seen[key(x)] = best ? 1 : now; if (!best) continue;
+        const pc = (a) => (a * 100).toFixed(2) + "%";
+        add(id, { k: "war", i: "skull", v: "maps", tag: "ps-low", t: x.player.name + " is one hit from breaking · " + them,
+          b: "Guard " + Math.max(1, Math.round(+x.guard)) + " / 100. " + (best.theirs ? "Beat their " + pc(best.theirs) + " on " + asSong(best.d) + ". You usually get about " + pc(best.usual) + "." : "They have no score on " + asSong(best.d) + ", so any pass hits.") + (/^duel/i.test(String(w.ruleset || "")) ? " Set them as your target first." : "") });
+        break;
+      }
+    }
+  }
   const byClan = {}; ids.forEach((id) => { if (subs[id].cid) (byClan[subs[id].cid] = byClan[subs[id].cid] || []).push(id); });
   const keepWars = {};
   for (const cid of Object.keys(byClan).filter((c) => !opt.cid || c === opt.cid)) {
     const sids = byClan[cid], cs = cur.clans[cid] = cur.clans[cid] || {}, w = myWar(cid);
     const wantWar = sids.filter((id) => subs[id].prefs.war);
     const tag0 = subs[sids[0]].tag || "your clan";
-    // New clan missions land on Mondays at 04:00 UTC; check then (and once to learn the current set). Devices with
-    // Clan mission done on read them every run to catch each mission the clan finishes. The first read only learns
-    // which are done already; cs.md keeps the finished ids of the current set so each one is alerted once.
-    const dt = new Date(now), wantCm = sids.filter((id) => subs[id].prefs.cm !== false);
-    const monday = dt.getUTCDay() === 1 && dt.getUTCHours() >= 4 && dt.getUTCHours() < 10 && now - (cs.mAt || 0) > 25 * 60000;
-    const learn = wantWar.length && (!cs.mh || monday);
-    if (wantCm.length || learn) {
+    // Wars this clan just declared, was attacked in or joined as an ally. Each one is said once;
+    // one that's more than an hour old (a new device, or the first look) is only noted.
+    const dc = cs.dc || [];
+    cs.dc = [];
+    list.forEach((x) => {
+      const t = teamOf(x, cid), ph = phase(x); if (!t || (ph !== "picking" && ph !== "preparing" && ph !== "active")) return;
+      cs.dc.push(x.id); if (dc.indexOf(x.id) >= 0) return;
+      const all = sides(x, t), mine = all.find((y) => y.clan && y.clan.id === cid) || {}, me = (mine.clan && mine.clan.tag) || tag0;
+      const o = t === "attack" ? "defend" : "attack", foe = tags(x, o), joined = Date.parse(mine.joinedAt || x.declaredAt) || 0, lead = joined - (Date.parse(x.declaredAt) || 0) < 60000;
+      if (now - joined > 3600000 || (ph === "active" && lead)) return;   // a declared war that already started has its own alert
+      const due = Date.parse(x.picksDueAt) || 0, st = Date.parse(x.startsAt) || 0, picks = (x.arenaSpec && +x.arenaSpec.defenderPicks) || 0;
+      const when = ph === "picking" && due > now ? (t === "defend" && lead ? "Officers have " + dur(due - now) + " to pick" + (picks ? " " + picks : "") + " maps" : "The defenders have " + dur(due - now) + " to pick maps") + ", then there's up to 48 hours of prep."
+        : ph === "preparing" && st > now ? "It starts in " + dur(st - now) + "." : ph === "active" ? "It's already on, and the war maps are ready in Studio." : "It starts after the prep time.";
+      wantWar.forEach((id) => add(id, { k: "war", i: "start", v: "1", tag: "ps-war-declared", b: when,
+        t: !lead ? me + " joined the war against " + foe : t === "defend" ? foe + " declared war on " + me : me + " declared war on " + foe }));
+    });
+    // The clan's missions, read every run: the new set on Mondays at 04:00 UTC with how last week went, each one the
+    // clan finishes, and one that's close. The first read only learns which are done already; cs.md keeps the
+    // finished ids of the current set so each one is alerted once, and cs.mm what each one counts as helping.
+    const wantCm = sids.filter((id) => subs[id].prefs.cm !== false), wantHelp = sids.filter((id) => subs[id].prefs.help !== false);
+    if (wantCm.length || wantWar.length || wantHelp.length) {
       try {
         const ms = ((await asJ("/clans/" + encodeURIComponent(cid) + "/missions?size=20")).content || []).filter((m) => m && m.name);
         const mh = ms.map((m) => m.id).sort().join(",");
-        if (wantWar.length && mh && cs.mh && mh !== cs.mh) {
+        const helpers = async (mid) => { const o = {}; ((await asJ("/clans/" + encodeURIComponent(cid) + "/missions/" + encodeURIComponent(mid) + "/contributors?size=100")).content || []).forEach((x) => { if (x && x.player && x.player.id != null) o[String(x.player.id)] = +x.contribution || 0; }); return o; };
+        const rankNow = async () => { try { const r = await asJ("/clans/" + encodeURIComponent(cid) + "/standing"); return +r.rank > 0 ? { r: +r.rank } : {}; } catch (e) { return {}; } };
+        const rolled = !!(mh && cs.mh && mh !== cs.mh);
+        if (rolled && wantWar.length) {
+          const old = String(cs.mh).split(","), cleared = (cs.md || []).filter((x) => old.indexOf(x) >= 0).length, was = cs.wk || {}, rk = await rankNow(), part = {};
+          let known = 0;
+          for (const o of old) { try { const h = await helpers(o), need = Math.max(1, (cs.mm || {})[o] || 0); known++; Object.keys(h).forEach((a) => { if (h[a] >= need) part[a] = (part[a] || 0) + 1; }); } catch (e) {} }
+          const ord = (n) => { const v = n % 100; return n + (["th", "st", "nd", "rd"][(v - 20) % 10] || ["th", "st", "nd", "rd"][v] || "th"); };
+          const rank = rk.r ? " Season rank " + ord(rk.r) + (was.r && was.r !== rk.r ? ", " + (rk.r < was.r ? "up " : "down ") + Math.abs(was.r - rk.r) : was.r ? ", no change" : "") + "." : "";
           const names = ms.map((m) => m.name);
-          wantWar.forEach((id) => add(id, { k: "war", i: "missions", t: "New " + (subs[id].tag || tag0) + " missions", b: names.slice(0, 4).join(", ") + (names.length > 4 ? " and " + (names.length - 4) + " more" : "") + ".", tag: "ps-missions", v: "1" }));
-        }
+          wantWar.forEach((id) => add(id, { k: "war", i: "missions", t: "New " + (subs[id].tag || tag0) + " missions", tag: "ps-missions", v: "1",
+            b: names.slice(0, 4).join(", ") + (names.length > 4 ? " and " + (names.length - 4) + " more" : "") + "." +
+              (Array.isArray(cs.md) && new Date(now).getUTCDay() === 1 ? " Last week: " + cleared + " of " + old.length + " cleared" + (known === old.length ? ", you helped on " + (part[subs[id].aid] || "none") : "") + "." : "") + rank }));
+          cs.wk = rk;
+        } else if (wantWar.length && (!cs.wk || rolled)) cs.wk = await rankNow();
         const doneNow = ms.filter((m) => String(m.status || "").toLowerCase() === "completed" || !!m.completedAt);
         const fresh = !Array.isArray(cs.md) ? [] : doneNow.filter((m) => cs.md.indexOf(String(m.id)) < 0 && (!m.completedAt || now - Date.parse(m.completedAt) < 6 * 3600000));
         if (fresh.length && wantCm.length) {
@@ -1890,20 +1999,35 @@ async function warAlerts(env, opt = {}) {
           let live = false; const helped = {};
           try { live = ((await asJ("/clans/seasons")).content || []).some((x) => Date.parse(x.startsAt) <= now && now < Date.parse(x.endsAt)); } catch (e) {}
           for (const m of fresh) {
-            try { helped[m.id] = ((await asJ("/clans/" + encodeURIComponent(cid) + "/missions/" + encodeURIComponent(m.id) + "/contributors?size=50")).content || []).filter((x) => x && x.player && x.player.id != null).map((x) => String(x.player.id)); } catch (e) {}
+            try { helped[m.id] = await helpers(m.id); } catch (e) {}
           }
           fresh.forEach((m) => wantCm.forEach((id) => {
-            const h = helped[m.id], me = h ? h.indexOf(subs[id].aid) >= 0 : null;
+            const h = helped[m.id], c = h ? h[subs[id].aid] || 0 : 0, me = h ? c >= Math.max(1, cmHelp(m).n) : null;
             add(id, { k: "cm", i: "trophy", t: (subs[id].tag || tag0) + " cleared " + m.name, v: "1",
               b: "+" + num(+m.clanXpReward || 70) + " clan XP" + (live ? ", +100 standing" : "") + " and " + num(+m.xpReward || 150) + " XP to everyone who helped" +
-                (me === true ? ", you included" : me === false ? ". You didn't add to this one" : "") + ". " + doneNow.length + " of " + ms.length + " clan missions done this week.",
+                (me === true ? ", you included" : me === false ? (c ? ". You added some, but not enough to count" : ". You didn't add to this one") : "") + ". " + doneNow.length + " of " + ms.length + " clan missions done this week.",
               // A per-member card mission shares its tag with the You side's card alert, so that one replaces this one.
               tag: m.perMember ? "ps-you-card" : "ps-cm-" + m.id });
           }));
         }
         cs.md = doneNow.map((m) => String(m.id));
-        // mAt only paces the Monday check, so the every-run read leaves push:cur unwritten when nothing changed.
-        if (mh) cs.mh = mh; if (learn) cs.mAt = now;
+        if (mh) { cs.mh = mh; cs.mm = {}; ms.forEach((m) => { cs.mm[m.id] = cmHelp(m).n; }); }
+        delete cs.mAt;
+        // Close to done (80%) and this player hasn't helped yet: one nudge per mission while it still pays.
+        for (const m of ms) {
+          const goal = +(m.targetXp || m.targetValue || m.targetCount) || 0, at = +(m.progressValue != null ? m.progressValue : m.progressCount) || 0, end = Date.parse(m.expiresAt) || 0;
+          if (doneNow.indexOf(m) >= 0 || !(goal > 0) || at < goal * 0.8 || at >= goal || (end && end <= now)) continue;
+          const ask = wantHelp.filter((id) => ((cur.subs[id] || {}).nd || []).indexOf(String(m.id)) < 0); if (!ask.length) continue;
+          let h; try { h = await helpers(m.id); } catch (e) { continue; }
+          const need = cmHelp(m), xp = num(+m.xpReward || 150);
+          ask.forEach((id) => {
+            const ss = cur.subs[id] = cur.subs[id] || {}, c = h[subs[id].aid] || 0;
+            ss.nd = (ss.nd || []).filter((x) => ms.some((y) => String(y.id) === x)).concat(String(m.id));
+            if (c >= Math.max(1, need.n)) return;
+            add(id, { k: "cm", i: "missions", v: "1", tag: "ps-cm-" + m.id, t: (subs[id].tag || tag0) + " is close on " + m.name,
+              b: num(at) + " of " + num(goal) + (need.u === "XP" ? " XP" : "") + (end ? ", " + dur(end - now) + " left" : "") + ". " + (c > 0 && need.u ? "You're at " + num(c) + " of the " + num(need.n) + " " + need.u + " that count as helping" : need.say) + ", worth " + xp + " XP when it's done." });
+          });
+        }
       } catch (e) {}
     }
     if (!w) { if (cs.war && cs.phase !== "ended") cs.phase = "gone"; continue; }
@@ -1925,7 +2049,7 @@ async function warAlerts(env, opt = {}) {
     }
     // Hits, breaks and guard for this war.
     const ws = cur.wars[w.id] = cur.wars[w.id] || {};
-    const wantHits = sids.filter((id) => subs[id].prefs.hit || subs[id].prefs.guard);
+    const wantHits = sids.filter((id) => subs[id].prefs.hit || subs[id].prefs.guard || subs[id].prefs.low);
     let fresh = [];
     if (p === "active" && wantHits.length) {
       try {
@@ -1940,7 +2064,9 @@ async function warAlerts(env, opt = {}) {
     const ended = p === "ended" && known && cs.phase !== "ended";
     // The roster is only read when it can change an alert: a new device (to learn whether it's broken), a break
     // just now (when they're back), a broken player whose back time has come, and the end of the war.
-    const needParts = ended || sids.some((id) => { const ss = cur.subs[id]; return !ss || ss.broken === undefined || onMe(id).some((h) => h.broke) || (subs[id].prefs.guard && ss.broken && (!ss.rv || now >= ss.rv - 60000)); });
+    // Guard only drops on a hit, so the enemy one hit from breaking is looked for after new hits (and once at first).
+    const wantLow = p === "active" ? sids.filter((id) => subs[id].prefs.low) : [], lowDue = wantLow.length > 0 && (fresh.length > 0 || !ws.low);
+    const needParts = ended || lowDue || sids.some((id) => { const ss = cur.subs[id]; return !ss || ss.broken === undefined || onMe(id).some((h) => h.broke) || (subs[id].prefs.guard && ss.broken && (!ss.rv || now >= ss.rv - 60000)); });
     let parts = null;
     if (needParts && (p === "active" || ended)) { try { parts = await asPages("/clans/wars/" + encodeURIComponent(w.id) + "/participants", 4); } catch (e) {} }
     const partOf = (id) => (parts || []).find((x) => x.player && String(x.player.id) === subs[id].aid) || null;
@@ -1976,6 +2102,7 @@ async function warAlerts(env, opt = {}) {
         if (broken && me.reviveAt) ss.rv = Date.parse(me.reviveAt) || 0; else delete ss.rv;
       }
     }
+    if (lowDue && parts && parts.length) { try { await lowGuard(w, wantLow, parts, oppIds, them); ws.low = 1; } catch (e) {} }
     cs.war = w.id; cs.phase = p;
   }
   if (!opt.cid) {
@@ -1996,7 +2123,7 @@ async function warAlerts(env, opt = {}) {
       }
     }
     for (const m of msgs) {
-      let st = 0; try { st = await pushSend(v, s, m, m.k === "hit" ? 6 * 3600 : 86400, jwts); } catch (e) {}
+      let st = 0; try { st = await pushSend(v, s, m, m.tag === "ps-low" ? 2 * 3600 : m.k === "hit" ? 6 * 3600 : 86400, jwts); } catch (e) {}
       if (st === 404 || st === 410) { gone.push(id); break; }
     }
   }
@@ -2019,13 +2146,13 @@ async function warAlerts(env, opt = {}) {
 // The cron reads each player's newest public scores every 5 minutes. Only a new score, a reminder coming due or
 // the clan clearing their card's mission opens their missions: a mission finished since the last look, a score
 // within 0.5% of a snipe or accuracy mission's target on that map, their clan card, and at the hours they pick,
-// last call and the morning lineup. Level up reads the public level. Per-player state lives in push:you.
+// last call and the morning lineup, both with the Map of the Day while it's not passed. Level up reads the public level. Per-player state lives in push:you.
 // Milestones are public. The finished ones are read after a new score (and for 15 minutes after it) and otherwise
 // every 30 minutes, since missions, rank, trades and campaigns finish them too. P.mk holds a short key for each one
 // already alerted. The first look only fills it, so nobody gets a backlog.
 const AS_CLIENT = "444f5497-c82e-41d9-8110-d7e077c63ab6";
 const AS_REDIRECT = "https://spanky3651.github.io/Playlist-Studio/as-auth.html";
-const YOU_DEF = { near: true, done: true, card: true, ms: true, last: false, lineup: false, level: false };
+const YOU_DEF = { near: true, done: true, card: true, ms: true, last: false, lineup: false, level: false, maps: false };
 const YOU_MAX = 120;   // players checked per run (the rest wait for the next run)
 function youPrefs(p, old) {
   const o = Object.assign({}, YOU_DEF, (old && old.p) || {});
@@ -2170,6 +2297,46 @@ async function youAlerts(env, opt = {}) {
     P.mf = P.mf || now; P.mt = now;
     ids.filter((id) => subs[id].you.p.ms).forEach((id) => add(id, Object.assign({ i: "medal", v: "miles", tag: "ps-you-ms", ttl: 43200, _aid: aid, _ms: keys }, m)));
   }
+  // Today's Map of the Day while this player still has to pass it, or null (also when AccSaber can't say).
+  async function motd(aid) {
+    const at = await asxAt(env, aid); if (!at) return null;
+    const d = await asxJ(at, "/missions/map-of-the-day"), end = Date.parse(d && d.endsAt) || 0;
+    if (!d || !d.map || end <= now || d.finished === true) return null;
+    if (d.finished !== false) {
+      const s = list(await pubJ("/users/" + encodeURIComponent(aid) + "/scores?page=0&size=50&sort=timeSet,desc"));
+      if (s.some((x) => x && x.mapDifficultyId === d.map.id && Math.max(Date.parse(x.timeSet) || 0, Date.parse(x.lastPlayedAt) || 0) >= end - 86400000)) return null;
+    }
+    const x = (+d.baseXp || 0) + (+d.xpPerPlayer || 0) * ((+d.players || 0) + 1);
+    return { song: asSong(d.map), name: d.map.songName || "a map", xp: +d.maxXp > 0 ? Math.min(+d.maxXp, x) : x, end };
+  }
+  // New ranked maps: AccSaber's newest ranked map is looked at once an hour. A new batch goes to a few players per run,
+  // each hearing only about the maps inside the complexity they play and haven't passed.
+  async function newMaps() {
+    const wants = Object.keys(byAid).filter((a) => byAid[a].some((id) => subs[id].you.p.maps));
+    if (!wants.length) { delete st.nm; return; }
+    const N = st.nm = st.nm || {};
+    if (!N.t || now - N.t >= 3600000) {
+      N.t = now;
+      const top = list(await pubJ("/maps/difficulties?page=0&size=1&sort=rankedAt,desc"))[0], at = (top && top.rankedAt) || "";
+      if (at && !N.at) N.at = at;
+      else if (at && Date.parse(at) > Date.parse(N.at)) {
+        const l = list(await pubJ("/maps/difficulties?page=0&size=60&sort=rankedAt,desc")).filter((x) => x && Date.parse(x.rankedAt) > Date.parse(N.at));
+        await asComplexity(env, true);
+        N.maps = l.map((x) => ({ id: x.id, s: asSong(x), c: +x.complexity || 0, k: x.categoryId })); N.todo = wants; N.at = at;
+      }
+    }
+    if (!N.todo || !N.todo.length) { delete N.todo; delete N.maps; return; }
+    const go = N.todo.splice(0, 5), cx = await asComplexity(env);
+    for (const a of go) {
+      if (!byAid[a]) continue;
+      try {
+        const L = await asLevel(env, a, cx), near = N.maps.filter((m) => { const k = L.cat[m.k]; return k && m.c >= k.lo - 0.3 && m.c <= k.hi + 0.5 && L.played[m.id] === undefined; });
+        if (!near.length) continue;
+        const l = near.slice(0, 4).map((m) => m.s); if (near.length > 4) l.push(near.length - 4 + " more");
+        byAid[a].filter((id) => subs[id].you.p.maps).forEach((id) => add(id, { i: "star", t: near.length + " new AccSaber map" + (near.length === 1 ? "" : "s") + " near your level", b: names(l) + "." + (N.maps.length > near.length ? " " + N.maps.length + " were ranked in all." : ""), tag: "ps-you-maps", ttl: 172800 }));
+      } catch (e) {}
+    }
+  }
   async function one(aid) {
     const ids = byAid[aid], P = st.p[aid] = st.p[aid] || {}, wants = (k) => ids.some((id) => subs[id].you.p[k]);
     let fresh = [];
@@ -2256,19 +2423,21 @@ async function youAlerts(env, opt = {}) {
     }
     if (cleared) P.cardNote = P.card.par;
     // Reminders at the hours each device picked.
+    let md = null; if (due.length) { try { md = await motd(aid); } catch (e) {} }
+    const mdx = md ? num(md.xp) + "+" : "", plus = (n) => (md ? num(n + md.xp) + "+" : "+" + num(n)) + " XP";
     due.forEach((r) => {
       st.d[r.id][r.kind] = r.day;
       const day = open.filter((x) => pool(x) === "daily"), week = open.filter((x) => pool(x) === "weekly" || pool(x) === "event" || isCard(x));
       if (r.kind === "last") {
-        const soon = week.filter((x) => x.expiresAt && Date.parse(x.expiresAt) - now < 86400000), l = day.concat(soon); if (!l.length) return;
-        const ends = l.map((x) => Date.parse(x.expiresAt) || 0).filter((t) => t > now).sort((a, b) => a - b)[0];
-        const what = [day.length ? day.length + (day.length === 1 ? " daily" : " dailies") : "", soon.length ? soon.length + (soon.length === 1 ? " weekly" : " weeklies") : ""].filter(Boolean).join(" and ");
-        add(r.id, { i: "h24", t: what + " left" + (xpOf(l) ? " · +" + num(xpOf(l)) + " XP" : ""), b: names(l.map((x) => (isCard(x) ? "Your clan card" : x.name || "Mission") + xpTxt(x))) + "." + (ends ? " Reset in " + dur(ends - now) + "." : ""), tag: "ps-you-last", ttl: 10800 });
+        const soon = week.filter((x) => x.expiresAt && Date.parse(x.expiresAt) - now < 86400000), l = day.concat(soon); if (!l.length && !md) return;
+        const ends = l.map((x) => Date.parse(x.expiresAt) || 0).concat(md ? md.end : 0).filter((t) => t > now).sort((a, b) => a - b)[0];
+        const what = [day.length ? day.length + (day.length === 1 ? " daily" : " dailies") : "", soon.length ? soon.length + (soon.length === 1 ? " weekly" : " weeklies") : "", md ? (l.length ? "the " : "") + "Map of the Day" : ""].filter(Boolean);
+        add(r.id, { i: "h24", t: names(what) + " left" + (xpOf(l) || md ? " · " + plus(xpOf(l)) : ""), b: names(l.map((x) => (isCard(x) ? "Your clan card" : x.name || "Mission") + xpTxt(x)).concat(md ? "Map of the Day, " + md.name + " (" + mdx + ")" : [])) + "." + (ends ? " Reset in " + dur(ends - now) + "." : ""), tag: "ps-you-last", ttl: 10800 });
       } else {
-        if (!open.length) return;
+        if (!open.length && !md) return;
         const dxp = xpOf(day), wxp = xpOf(week);
-        add(r.id, { i: "week", t: "Today's missions" + (dxp ? " · +" + num(dxp) + " XP" : ""),
-          b: (day.length ? names(day.map((x) => (x.name || "Mission") + xpTxt(x))) + "." : "Your dailies are done.") + (week.length ? " " + week.length + " weekly mission" + (week.length === 1 ? "" : "s") + " open" + (wxp ? ", +" + num(wxp) + " XP" : "") + "." : ""), tag: "ps-you-lineup", ttl: 21600 });
+        add(r.id, { i: "week", t: "Today's missions" + (dxp || md ? " · " + plus(dxp) : ""),
+          b: (day.length ? names(day.map((x) => (x.name || "Mission") + xpTxt(x))) + "." : "Your dailies are done.") + (md ? " Map of the Day: " + md.song + ", " + mdx + " XP." : "") + (week.length ? " " + week.length + " weekly mission" + (week.length === 1 ? "" : "s") + " open" + (wxp ? ", +" + num(wxp) + " XP" : "") + "." : ""), tag: "ps-you-lineup", ttl: 21600 });
       }
     });
     P.card = cardNow;
@@ -2276,6 +2445,7 @@ async function youAlerts(env, opt = {}) {
     P.since = now;
   }
   for (let i = 0; i < aids.length; i += 6) await Promise.all(aids.slice(i, i + 6).map((a) => one(a).catch(() => {})));
+  if (!opt.aid) { try { await newMaps(); } catch (e) {} }
   // Players whose sign in AccSaber no longer accepts: forget it, switch their mission alerts off and say so once.
   const now2 = dead.length ? ((await env.PLAYLISTS.get("push:subs", "json")) || {}) : null;
   for (const aid of dead) {

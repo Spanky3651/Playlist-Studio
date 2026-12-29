@@ -3906,7 +3906,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-28T17:13Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-29T12:32Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -15385,23 +15385,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // The bell at the top of the AccSaber view. Turning it on registers sw.js (alerts only, it caches nothing), asks the
   // browser once and gives Studio's Worker this browser's push address with the AccSaber player (and clan, if any).
   // The Worker checks every 5 minutes. War alerts: hits and breaks on you, your guard coming back, and the war
-  // starting, having 24 hours left and ending, plus new clan missions. Mission alerts (the You side) need one more
+  // being declared, starting, having 24 hours left and ending, plus clan missions and, if picked, a breakable enemy. Mission alerts (the You side) need one more
   // AccSaber approval that the Worker trades for its own read-only sign in (waYouStart): near miss, mission done,
-  // your clan card, milestones, and if picked, last call, the morning lineup and level up. Each device keeps its own alerts here.
+  // your clan card, milestones, and if picked, last call, the morning lineup, level up and new maps. Each device keeps its own alerts here.
   var WA_KEY = 'playlistStudio.warAlerts.v1', wa = { open: false, busy: false, err: '', synced: '', ywait: false };
   var WA_BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
   var WA_OPTS = [['hit', 'I get hit or broken', 'Who did it, on which map and your guard left. Hits that come in together arrive as one alert.'],
     ['guard', 'My guard is back', 'When you can play for the clan again after a break, with the enemy closest to breaking.'],
-    ['war', 'War start, last 24 hours, end and missions', 'The stake score at each point, and the new clan missions each Monday.'],
-    ['cm', 'Clan mission done', 'Each clan mission the clan finishes, with what it paid and whether you helped.']];
+    ['war', 'War news and weekly missions', 'When a war is declared, starts, has 24 hours left and ends. Mondays, the new clan missions and how last week went.'],
+    ['cm', 'Clan mission done', 'Each clan mission the clan finishes, with what it paid and whether you helped.'],
+    ['help', 'Clan mission needs you', 'When one is 80% done and you haven\'t helped yet, once per mission.'],
+    ['low', 'Enemy one hit from breaking', 'Someone you could break in the war, and a map you\'d likely beat them on.']];
+  function waPrefOn(p, k) { return k === 'low' ? p.low === true : p[k] !== false; }
   var WA_YOU = [['near', 'Near miss', 'A score within 0.5% of a snipe or accuracy mission\'s target, on that map.'],
     ['done', 'Mission done', 'Dailies, weeklies and event missions, with the XP they paid.'],
     ['card', 'Your clan card', 'When it\'s done, and when the clan clears the mission while yours still pays.'],
     ['ms', 'Milestone done', 'Each milestone you finish and its XP, and when that completes a whole set.'],
     ['last', 'Last call', ''],
-    ['lineup', 'Morning lineup', 'Today\'s open missions and their XP.'],
-    ['level', 'Level up', 'When your AccSaber level goes up.']];
-  var WA_YOU_DEF = { near: true, done: true, card: true, ms: true, last: false, lineup: false, level: false };
+    ['lineup', 'Morning lineup', 'Today\'s open missions and the Map of the Day, with their XP.'],
+    ['level', 'Level up', 'When your AccSaber level goes up.'],
+    ['maps', 'New AccSaber maps', 'When new maps are ranked near the complexity you usually play.']];
+  var WA_YOU_DEF = { near: true, done: true, card: true, ms: true, last: false, lineup: false, level: false, maps: false };
   function waGet() { try { var o = JSON.parse(localStorage.getItem(WA_KEY) || 'null'); return o && o.id ? o : null; } catch (e) { return null; } }
   function waSet(o) { try { if (o) localStorage.setItem(WA_KEY, JSON.stringify(o)); else localStorage.removeItem(WA_KEY); } catch (e) {} }
   function waSupported() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
@@ -15435,7 +15439,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var h = '';
     WA_YOU.forEach(function (o) {
       var on = !!Object.assign({}, WA_YOU_DEF, y.p)[o[0]], k = o[0], timed = k === 'last' || k === 'lineup';
-      var d = k === 'last' ? 'Dailies still open before the reset (' + esc(waReset()) + ' your time). Weeklies too on their last day.' : o[2];
+      var d = k === 'last' ? 'Dailies and the Map of the Day still open before the reset (' + esc(waReset()) + ' your time). Weeklies too on their last day.' : o[2];
       var time = '';
       if (timed && on) {
         var cur = k === 'last' ? (y.lastAt != null ? y.lastAt : 18) : (y.lineupAt != null ? y.lineupAt : 8), opts = '';
@@ -15467,7 +15471,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (c) {
       h += '<div class="wa-sh">Clan · ' + esc(c.tag || 'your clan') + '</div>';
       WA_OPTS.forEach(function (o) {
-        var on = st.prefs[o[0]] !== false;
+        var on = waPrefOn(st.prefs, o[0]);
         h += '<div class="wa-opt"><div><b>' + o[1] + '</b><small>' + o[2] + '</small></div><button type="button" class="wa-sw" role="switch" aria-checked="' + on + '" aria-label="' + esc(o[1]) + '" data-wa="pref" data-k="' + o[0] + '"></button></div>';
       });
     }
@@ -15494,7 +15498,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return old;
       }).then(function (old) { return old || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: waU8(key) }); });
     }).then(function (sub) {
-      var prefs = { hit: true, guard: true, war: true, cm: true }, c = link.clan || null;
+      var prefs = { hit: true, guard: true, war: true, cm: true, help: true, low: false }, c = link.clan || null;
       return waPost('/push/sub', { sub: sub.toJSON(), aid: String(link.aid), cid: c ? c.id : '', tag: c ? c.tag || '' : '', prefs: prefs, tz: waTz() }).then(function (res) {
         if (!res.ok || !res.j.id) throw new Error(res.j.error || 'fail');
         waSet({ id: res.j.id, prefs: prefs, aid: String(link.aid), cid: c ? c.id : '', clan: c, you: res.j.you || null });
@@ -15513,7 +15517,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function waPref(k) {
     var st = waGet(); if (!st) return;
-    st.prefs[k] = st.prefs[k] === false; waSet(st); waPaint(); track('waralert-pref');
+    st.prefs[k] = !waPrefOn(st.prefs, k); waSet(st); waPaint(); track('waralert-pref');
     waPost('/push/prefs', { id: st.id, prefs: st.prefs, tz: waTz() }).then(function (res) { if (res.status === 404) { waSet(null); wa.err = 'gone'; waPaint(); } }, function () {});
   }
   function waTest() {
