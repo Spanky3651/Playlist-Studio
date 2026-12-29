@@ -84,7 +84,7 @@ Paste your BeatLeader profile URL or ID and Playlist Studio syncs your play hist
 - **Score badges on every map** - your accuracy with a green **FC** / blue **passed** / dashed **NEW** marker and your rank
 - **"Your plays" filter right above the results** - an **All / Unplayed / Played** switch, with **FC'd / Not FC / Near-FC / No Fail** under Played, so "hide everything I've already played" is a single click where you're actually looking. Near-FC means at most 2 misses and bad cuts combined. (Not connected yet? The bar shows a one-tap link to connect.)
 - **Modifier** and **More** chips - keep only maps whose best score used a modifier (or none), or filter by when you last played and by "my accuracy below X%"
-- **Practice context on every row** - on maps you've played, the row shows your best score and how long ago (tap it to watch the replay), and for ranked maps about how much raw pp you'd gain by reaching your target accuracy (e.g. **+44pp at 95%**)
+- **Practice context on every row** - on maps you've played, the row shows your best score and how long ago (tap it to watch the replay), and for ranked maps how much raw pp you'd gain by reaching your target accuracy (e.g. **+44pp at 95%**)
 - **Merge your ScoreSaber plays** - **+ ScoreSaber plays** (at the bottom of the profile card, until you have used it once) pulls your ScoreSaber history into the same played / FC index. After that first pull, score syncs refresh ScoreSaber too, so the filters and Build from my plays cover both leaderboards. Charts that are on BeatLeader keep BeatLeader's data; ScoreSaber-only plays carry an **SS** tag
 - **Last played** (under **More**) - narrow to maps you've played within the last week, month, 3 months, 6 months or year, or ones you *haven't* touched in over 3 months, 6 months, 1 year or 2 years (great for rebuilding a set worth revisiting)
 - **Sort by you** - my accuracy, my rank, date I played, or improvement potential
@@ -150,9 +150,7 @@ During the prep countdown the war maps are already listed, so you can practice t
 Open a ranked map's preview and hit **Similar** to pull up ranked maps that play like it. Candidates are scored on mapper, star rating, NPS profile and the tech-vs-speed mix, then listed best match first with a match percentage, ready to add. A fast way to turn one map you love into a whole set.
 
 ### PP calculator (ranked maps)
-Work out roughly what a score is worth before you grind it.
-
-> **PP numbers are estimates right now.** BeatLeader changed its PP formula in late 2026 (PPv4), and Studio still uses the one before it. Studio reads low on easier maps and high on hard maps at high accuracy, so use it to compare maps, not to predict an exact score.
+Work out exactly what a score is worth before you grind it, using BeatLeader's current PP formula (PPv4).
 
 ![PP calculator](pp-calc.png)
 
@@ -173,11 +171,11 @@ The **PP Range** panel turns all of that into a real filter - "only show me maps
 - A map that isn't rated for the chosen speed is skipped by the range filter (it has no PP at that speed to compare).
 - The PP range, accuracy, and speed all save into **filter presets**, so "6★+ tech that pays ≥300pp at 96% FS" is one click away next time.
 
-Studio's formula (PPv3): `passPP = 15.2·e^(passRating^(1/2.62)) − 30`, `accPP = curve(acc)·accRating·34`, `techPP = e^(1.9·acc)·1.08·techRating`, summed and inflated (`650·x^1.3 / 650^1.3`). It reports **raw (unweighted) PP** - the value of the play itself, before your profile's weighting.
+The math is a port of [BeatLeader's own PPv4 code](https://github.com/BeatLeader/beatleader-website), checked against real scores. Every map has its own accuracy curve, based on its predicted accuracy, how many sliders it has and how short it is, so 98% is worth more on some maps than others. It reports **raw (unweighted) PP** - the value of the play itself, before your profile's weighting. The pass, acc and tech numbers add up to the total, like on BeatLeader.
 
 ### Rank-Up Planner (ranked grinders)
 
-Tell it a goal - a flat PP gain, or a target total PP - and Playlist Studio works out the fewest ranked maps that get you there. It learns your accuracy curve the same way **Top pp gains** does, projects the weighted PP each map would add, and greedily picks the most efficient set until the goal is met. You get a projected new total PP and an estimated new global rank, the exact maps with their individual PP gains, and a one-tap **Add all** into Your Playlist. Needs your BeatLeader profile connected. The PP and rank figures are both estimates (see the note under [PP calculator](#pp-calculator-ranked-maps)).
+Tell it a goal - a flat PP gain, or a target total PP - and Playlist Studio works out the fewest ranked maps that get you there. It learns your accuracy curve the same way **Top pp gains** does, projects the weighted PP each map would add, and greedily picks the most efficient set until the goal is met. You get a projected new total PP and an estimated new global rank, the exact maps with their individual PP gains, and a one-tap **Add all** into Your Playlist. Needs your BeatLeader profile connected. The PP math matches BeatLeader's; how accurate you'll be on a map you haven't played, and the new rank, are estimates.
 
 ### AccSaber pools
 The **AccSaber Pools** panel (next to For You) loads every ranked AccSaber chart straight from AccSaber, with its category (True Acc, Standard, Tech) and complexity, easiest first. Pick a category, then use the **Your plays** chips to find the charts you haven't played or FC'd and add them.

@@ -1109,7 +1109,7 @@ a.ss-btn svg{width:16px;height:16px;flex:none;}
 .pp-chips button:hover{border-color:var(--blue);color:#fff;}
 .pp-chips button.active{background:rgba(47,140,255,.16);border-color:var(--blue);color:#fff;}
 .pp-mods{display:flex;gap:7px;}
-.pp-mod{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--muted);background:#0f1114;border:1px solid var(--border-2);border-radius:8px;padding:8px 0;cursor:pointer;flex:1;transition:.13s;}
+.pp-mod{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--muted);background:#0f1114;border:1px solid var(--border-2);border-radius:8px;padding:8px 0;cursor:pointer;flex:1;justify-content:center;transition:.13s;}
 .pp-mod:hover:not(:disabled){border-color:var(--blue);color:#fff;}
 .pp-mod.active{background:rgba(47,140,255,.18);border-color:var(--blue);color:#fff;box-shadow:0 0 10px rgba(47,140,255,.25);}
 .pp-mod:disabled{opacity:.32;cursor:not-allowed;}
@@ -3906,7 +3906,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-29T12:32Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-29T19:35Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -4067,7 +4067,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     <div class="wn-head"><span class="ph-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 6.3L21 9l-5 4.2L17.8 20 12 16.5 6.2 20 8 13.2 3 9l6.6-.7z"/></svg></span><h3 id="wnTitle">Welcome to Playlist Studio</h3><span class="wn-chip" id="wnChip">Quick tour</span></div>
     <div class="wn-body">
       <div class="wn-group" data-wn="tour">
-      <div class="wn-item"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg></span><div><p class="wn-t">Start at your level</p><p class="wn-d">Pick a level in Star Rating, or connect your profile and Studio picks it for you.</p></div></div>
+      <div class="wn-item"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg></span><div><p class="wn-t">Start at your level</p><p class="wn-d">Pick a level in Star Rating. Connect your profile and My level sets it from your top plays.</p></div></div>
       <div class="wn-item"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><div><p class="wn-t">Connect your BeatLeader profile</p><p class="wn-d">See your score on every map, filter by what you've played or FC'd, and get For You picks plus a Stats card.</p></div></div>
       <div class="wn-item"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><div><p class="wn-t">Cherry-pick, then export</p><p class="wn-d">Add maps from any search, drag to reorder, then download the .bplist<span data-needs-usb> or send it straight to your Quest</span>. In game, PlaylistManager downloads any songs you don't have yet.</p></div></div>
       <div class="wn-item"><span class="wn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></span><div><p class="wn-t">Share it</p><p class="wn-d">Pack a playlist into a link for friends or tournament pools. No account needed.</p></div></div>
@@ -4728,49 +4728,175 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
 
 </script>
 <script>
-/* BeatLeader PP calculator.
-   Mirrors beatleader-server (Utils/ReplayUtils.cs) exactly:
-     passPP = 15.2 * exp(passRating^(1/2.62)) - 30
-     accPP  = Curve2(acc) * accRating * 34
-     techPP = exp(1.9 * acc) * 1.08 * techRating
-     rawPP  = Inflate(passPP + accPP + techPP),  Inflate(x) = 650 * x^1.3 / 650^1.3
-   Speed modifiers (SS slower / FS faster / SF super-fast) re-rate the map: the
-   map carries fs/sf/ss pass/acc/tech ratings, and PP uses those in place of the
-   base ratings. FS/SF raise the rating (more PP for the same acc); SS lowers it. */
+/* BeatLeader PP calculator (PPv4, live since late 2026).
+   Ported from BeatLeader's own website code (beatleader-website, src/utils/beatleader/rebalanced-pp.js), which they
+   keep identical to their server. pp = 1.0128 * (pass + acc + tech) * a small bonus for low-star maps, where:
+     pass = 12.3 * exp(0.85966 * passRating^(1/2.62)) - 30, scaled by accuracy against the map's predicted accuracy
+     acc  = curve(accuracy) * 34.519 * accRating, and the curve is different for every map (it depends on the map's
+            predicted accuracy, how many sliders it has, and how short it is)
+     tech = 5.7887 * techRating
+   Speed modifiers (SS slower / FS faster / SF super-fast) re-rate the map: it carries ss/fs/sf ratings and curve
+   inputs, and PP uses those in place of the base ones.
+   A map entry holds the curve inputs as pa (predicted accuracy), sl (slider share) and sp (seconds from first to last
+   note), next to notes. Entries saved before Dec 29 2026 don't have them: pa is estimated until fixOldRatings fills it in. */
 window.PP = (function () {
   'use strict';
 
-  // (accuracy, multiplier) - verbatim from BeatLeader's pointList2, top → bottom.
-  var CURVE = [
-    [1.0, 7.424], [0.999, 6.241], [0.9975, 5.158], [0.995, 4.010], [0.9925, 3.241],
-    [0.99, 2.700], [0.9875, 2.303], [0.985, 2.007], [0.9825, 1.786], [0.98, 1.618],
-    [0.9775, 1.490], [0.975, 1.392], [0.9725, 1.315], [0.97, 1.256], [0.965, 1.167],
-    [0.96, 1.094], [0.955, 1.039], [0.95, 1.000], [0.94, 0.931], [0.93, 0.867],
-    [0.92, 0.813], [0.91, 0.768], [0.9, 0.729], [0.875, 0.650], [0.85, 0.581],
-    [0.825, 0.522], [0.8, 0.473], [0.75, 0.404], [0.7, 0.345], [0.65, 0.296],
-    [0.6, 0.256], [0.0, 0.000]
+  // (accuracy, multiplier), highest accuracy first.
+  var BASE = [
+    [1.0, 7.2], [0.999, 6.241], [0.9975, 5.158], [0.995, 4.010], [0.9925, 3.241], [0.99, 2.700], [0.9875, 2.303],
+    [0.985, 2.007], [0.9825, 1.786], [0.98, 1.618], [0.9775, 1.490], [0.975, 1.392], [0.9725, 1.315], [0.97, 1.256],
+    [0.965, 1.167], [0.96, 1.094], [0.955, 1.039], [0.95, 1.000], [0.94, 0.926], [0.93, 0.861], [0.92, 0.804],
+    [0.91, 0.76], [0.9, 0.727], [0.875, 0.675], [0.85, 0.627], [0.825, 0.584], [0.8, 0.549], [0.75, 0.469],
+    [0.7, 0.4], [0.65, 0.343], [0.6, 0.297], [0.0, 0.000]
   ];
+  // Curve shape by predicted accuracy: predictedAcc, A, C, K, W, K2, P2.
+  var SHAPE = [
+    [0.955, 1.0, -5.30, 4.86, 0.60, 2.88, 2.46], [0.960, 0.99, -3.00, 4.30, 0.66, 4.80, 1.85],
+    [0.965, 0.988, -2.40, 4.50, 0.64, 4.50, 1.95], [0.970, 0.986, -2.20, 4.70, 0.62, 4.20, 2.05],
+    [0.975, 0.983, 0.0, 4.86, 0.60, 3.80, 2.15], [0.980, 0.983, 0.0, 4.86, 0.60, 3.35, 2.30],
+    [0.985, 0.985, -0.6, 4.86, 0.60, 2.88, 2.46], [0.990, 0.99, 0.0, 4.86, 0.60, 2.88, 2.46],
+    [0.995, 0.99, 0.0, 4.86, 0.60, 2.88, 2.46]
+  ];
+  var Y0 = 0.256;
+  function clip(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+  function ease(t) { t = clip(t, 0, 1); return t * t * (3 - 2 * t); }
+  function r6(x) { return Math.round(x * 1e6) / 1e6; }
 
-  function curve2(acc) {
-    var i = 0;
-    for (; i < CURVE.length; i++) { if (CURVE[i][0] <= acc) break; }
-    if (i === 0) i = 1;
-    if (i >= CURVE.length) i = CURVE.length - 1;
-    var lo = CURVE[i - 1], hi = CURVE[i];
-    var m = (acc - lo[0]) / (hi[0] - lo[0]);
-    return lo[1] + m * (hi[1] - lo[1]);
+  // Straight line between the two curve points around x. pts run from high to low accuracy.
+  function along(pts, x) {
+    var i = 0; while (i < pts.length && pts[i][0] > x) i++;
+    i = clip(i, 1, pts.length - 1);
+    var a = pts[i - 1], b = pts[i];
+    return a[1] + (x - a[0]) / (b[0] - a[0]) * (b[1] - a[1]);
   }
 
-  function inflate(x) { return (650 * Math.pow(x, 1.3)) / Math.pow(650, 1.3); }
+  // The same points as a smooth curve (monotone cubic).
+  var SX = [], SY = [], SM = [];
+  (function () {
+    var p = BASE.slice().reverse(), n = p.length, h = [], d = [], i;
+    p.forEach(function (q) { SX.push(q[0]); SY.push(q[1]); });
+    for (i = 0; i < n - 1; i++) { h.push(SX[i + 1] - SX[i]); d.push((SY[i + 1] - SY[i]) / h[i]); }
+    SM[0] = d[0]; SM[n - 1] = d[n - 2];
+    for (i = 1; i < n - 1; i++) {
+      var w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1];
+      SM[i] = d[i - 1] * d[i] <= 0 ? 0 : (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+    }
+  })();
+  function smooth(x) {
+    var n = SX.length; if (x <= SX[0]) return SY[0]; if (x >= SX[n - 1]) return SY[n - 1];
+    var i = 0; while (SX[i + 1] < x) i++;
+    var h = SX[i + 1] - SX[i], t = (x - SX[i]) / h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * SY[i] + (t3 - 2 * t2 + t) * h * SM[i] + (-2 * t3 + 3 * t2) * SY[i + 1] + (t3 - t2) * h * SM[i + 1];
+  }
 
-  // acc01 in 0..1. Returns { total, pass, acc, tech } raw (unweighted) PP.
-  function ppRaw(acc01, passRating, accRating, techRating) {
-    var passPP = 15.2 * Math.exp(Math.pow(passRating, 1 / 2.62)) - 30;
-    if (!isFinite(passPP) || isNaN(passPP) || passPP < 0) passPP = 0;
-    var accPP = curve2(acc01) * accRating * 34;
-    var techPP = Math.exp(1.9 * acc01) * 1.08 * techRating;
-    var total = inflate(passPP + accPP + techPP);
-    return { total: total, pass: passPP, acc: accPP, tech: techPP };
+  // A shaped curve: s = { A, C, K, W, K2, P2 }.
+  function shapeM(s) { var ek = Math.exp(s.K); return (1 - Y0) / 0.35 * ((1 - s.W) + s.W * (s.K * ek) / (ek - 1)); }
+  function shapeTop(s, x) {
+    var m = shapeM(s);
+    return 1 + m * (x - 0.95) + (6.424 - 0.05 * m) * (Math.exp(s.K2 * Math.pow((x - 0.95) / 0.05, s.P2)) - 1) / (Math.exp(s.K2) - 1);
+  }
+  function shapeAt(s, x) {
+    if (x <= 0.6) return Y0 / 0.6 * x;
+    if (x <= 0.95) { var u = (x - 0.6) / 0.35; return Y0 + (1 - Y0) * ((1 - s.W) * u + s.W * (Math.exp(s.K * u) - 1) / (Math.exp(s.K) - 1)); }
+    if (x <= s.A) return shapeTop(s, x);
+    var m = shapeM(s), ua = (s.A - 0.95) / 0.05, p = ua > 0 ? Math.pow(ua, s.P2) : 0, p1 = ua > 0 ? Math.pow(ua, s.P2 - 1) : 0;
+    var sl = m + (6.424 - 0.05 * m) * (Math.exp(s.K2 * p) / (Math.exp(s.K2) - 1)) * (s.K2 * s.P2 / 0.05) * p1, s1 = sl * (1 - s.C);
+    var v = shapeTop(s, s.A) + s1 * (x - s.A);
+    return Math.abs(s.A - 1) < 1e-9 ? v : v + (sl - s1) * (1 - s.A) * (1 - Math.exp(-(x - s.A) / (1 - s.A)));
+  }
+  var STD = { A: 1, C: 1, K: 4.86, W: 0.6, K2: 2.88, P2: 2.46 };
+  function stdFactor(x) { var v = shapeAt(STD, x); return v > 0 ? smooth(x) / v : 0; }
+  // The shape for a map's predicted accuracy; null = the plain curve.
+  function shapeFor(pa) {
+    if (!(pa > 0.6) || pa >= 0.9995) return null;
+    var n = SHAPE.length, r = SHAPE[0], i, j, t;
+    if (pa >= SHAPE[n - 1][0]) r = SHAPE[n - 1];
+    else if (pa > SHAPE[0][0]) for (i = 1; i < n; i++) if (pa <= SHAPE[i][0]) {
+      t = (pa - SHAPE[i - 1][0]) / (SHAPE[i][0] - SHAPE[i - 1][0]); r = [pa];
+      for (j = 1; j < 7; j++) r.push(SHAPE[i - 1][j] + t * (SHAPE[i][j] - SHAPE[i - 1][j]));
+      break;
+    }
+    var s = { A: r[1], C: Math.min(r[2], 1), K: r[3], W: r[4], K2: r[5], P2: r[6] };
+    if (s.A >= 0.9995 && s.K === 4.86 && s.W === 0.6 && s.K2 === 2.88 && s.P2 === 2.46) return null;
+    s.A = clip(s.A, 0.951, 1);
+    return s;
+  }
+  // BeatLeader reads its curve off a fixed grid of accuracies, so the points between are straight lines.
+  var GRID = (function () {
+    var g = BASE.map(function (p) { return p[0]; }), i, seen = {};
+    for (i = 0; i <= 70; i++) g.push(0.6 + i * 0.005);
+    for (i = 0; i <= 100; i++) g.push(0.95 + i * 0.0005);
+    return g.map(r6).filter(function (x) { if (x < 0 || x > 1 || seen[x]) return false; seen[x] = 1; return true; }).sort(function (a, b) { return a - b; });
+  })();
+  function shortNerf(notes, span) {
+    var f = 1, g = 1;
+    if (notes > 0 && notes < 115) f = clip(1 - (1 - 0.8031) * Math.log(115 / notes) / Math.log(115 / 20), 0.8031, 1);
+    if (span > 0 && span < 75) g = clip(1 - 0.1 * Math.log(75 / span) / Math.log(75 / 12), 0.9, 1);
+    return f * g;
+  }
+  function curvePoint(c, x) {
+    var v;
+    if (!c.s) v = along(BASE, x);
+    else {
+      var f, A = c.s.A, base = smooth(x);
+      if (A < 0.9995 && x > A) f = c.fA + c.fS * (x - A); else f = stdFactor(x);
+      v = Math.min(base, f > 0 ? shapeAt(c.s, x) * f : base);
+    }
+    if (c.tilt) v *= Math.exp(c.tilt * clip(x - c.pa, -0.015, 0.015) * 100);
+    return v * c.nerf;
+  }
+  function curveAt(c, x) {
+    if (!c.s && !c.tilt) return along(BASE, x) * c.nerf;
+    var lo = 0, hi = GRID.length - 1, m;
+    while (hi - lo > 1) { m = (lo + hi) >> 1; if (GRID[m] <= x) lo = m; else hi = m; }
+    var a = GRID[lo], b = GRID[hi], k = c.s ? r6(c.s.A) : 1;
+    if (k > a && k < b) { if (x >= k) a = k; else b = k; }
+    var ya = curvePoint(c, a), yb = curvePoint(c, b);
+    return ya + (x - a) / (b - a) * (yb - ya);
+  }
+
+  function passPart(p) {
+    if (p > 13) p = 13 + (p - 13) * 0.5;
+    return p > 0 ? Math.max(0, 12.3 * Math.exp(0.85966 * Math.pow(p, 1 / 2.62)) - 30) : 0;
+  }
+  function techPart(t) { if (t > 6.2754) t = 6.2754 + (t - 6.2754) * 0.7; return t > 0 ? 5.7887 * t : 0; }
+  function passMult(acc, pa) { return pa > 0 ? clip(Math.exp(6 * (acc - (pa - (1 - pa)))), 0.8, 3) : 1; }
+  function lowStarMult(st) { return st >= 8.8584 ? 1 : 1 + 0.007593 * Math.pow(8.8584 - Math.max(st, 0), 1.98); }
+  // How much the curve is bent, by stars.
+  function curvePower(st) {
+    if (st < 5.3718) return st <= 3.478 ? 1.08 : 1.08 - 0.08 * (st - 3.478) / (5.3718 - 3.478);
+    if (st < 9.6894) return st <= 7.1529 ? 1 : 1 - 0.1 * (st - 7.1529) / (9.6894 - 7.1529);
+    return 0.9;
+  }
+  function parts(c, acc, power) {
+    var cv = curveAt(c, acc);
+    if (power !== 1 && cv > 0 && c.cv96 > 0) cv = c.cv96 * Math.pow(cv / c.cv96, power);
+    return { pass: c.pass * passMult(acc, c.pa), acc: c.ar > 0 ? cv * 34.519 * c.ar : 0, tech: c.tech };
+  }
+  // Up to 5% more acc pp near a map's predicted accuracy, for maps around 4 to 10 stars.
+  function midBonus(c, acc) {
+    var st = c.stars, b, from = c.pa - 0.03;
+    if (!(c.pa > 0) || !(acc > from) || !(st > 4.2508 && st < 10.5)) return 1;
+    b = st < 6.3762 ? ease((st - 4.2508) / (6.3762 - 4.2508)) : st > 8 ? ease((10.5 - st) / 2.5) : 1;
+    return 1 + 0.05 * b * ease((acc - from) / 0.03);
+  }
+  function chartOf(r) {
+    var c = { ar: r.acc, pa: r.pa, pass: passPart(r.pass), tech: techPart(r.tech), s: shapeFor(r.pa),
+      tilt: r.pa > 0.6 && r.pa < 0.9995 ? 0.2 * r.sl : 0, nerf: shortNerf(r.notes, r.sp) };
+    if (c.s) { c.fA = stdFactor(c.s.A); c.fS = (c.fA - stdFactor(c.s.A - 1e-5)) / 1e-5; }
+    c.cv96 = curveAt(c, 0.96);
+    // Stars are the pp at 96%, so the low-star bonus feeds back into itself: solve for it.
+    var q = parts(c, 0.96, 0.9), t = q.pass + q.acc + q.tech, lo = t / 52, hi = 8.8584, m;
+    if (t > 0 && lo < hi) { while (hi - lo > 1e-6) { m = (lo + hi) / 2; if (m < t * lowStarMult(m) / 52) lo = m; else hi = m; } lo = (lo + hi) / 2; }
+    c.stars = lo; c.power = curvePower(lo); c.k = 1.0128 * lowStarMult(lo);
+    return c;
+  }
+  // acc01 in 0..1. Returns { total, pass, acc, tech } raw (unweighted) PP; the three parts add up to the total.
+  function ppRaw(acc01, chart) {
+    if (!(acc01 > 0) || acc01 > 1) return { total: 0, pass: 0, acc: 0, tech: 0 };
+    var p = parts(chart, acc01, chart.power), k = chart.k, a = p.acc * midBonus(chart, acc01);
+    return { total: k * (p.pass + a + p.tech), pass: k * p.pass, acc: k * a, tech: k * p.tech };
   }
 
   // Speed modifiers, in display order. key '' = no modifier (base ratings).
@@ -4780,53 +4906,60 @@ window.PP = (function () {
     { key: 'fs', code: 'FS', label: 'Faster Song (1.2×)' },
     { key: 'sf', code: 'SF', label: 'Super Fast Song (1.5×)' }
   ];
+  var SPEED = { ss: 0.85, fs: 1.2, sf: 1.5 };
 
-  // Pull the pass/acc/tech ratings for a modifier off a map entry.
-  // Base ratings live on the entry; modifier ratings live on entry.mods[key].
+  // Predicted accuracy from the ratings alone (within about 1% pp), for entries that don't carry it.
+  function guessPa(r) { var l = Math.log(Math.max(r.acc, 0.01)); return 0.982981 + 0.019812 * l - 0.009442 * l * l - 0.000262 * r.pass + 0.000025 * r.tech; }
+
+  // Pull the pass/acc/tech ratings and curve inputs for a modifier off a map entry.
+  // Base ones live on the entry; modifier ones live on entry.mods[key].
   // Returns null when the map isn't ranked or that modifier has no rating.
   function ratingsFor(entry, modKey) {
     if (!entry) return null;
-    if (!modKey) {
-      if (!(entry.passRating > 0 || entry.accRating > 0 || entry.techRating > 0)) return null;
-      return { pass: entry.passRating || 0, acc: entry.accRating || 0, tech: entry.techRating || 0 };
-    }
-    var m = entry.mods && entry.mods[modKey];
-    if (!m) return null;
-    if (!(m.pass > 0 || m.acc > 0 || m.tech > 0)) return null;
-    return { pass: m.pass, acc: m.acc, tech: m.tech };
+    var m = modKey ? entry.mods && entry.mods[modKey] : null, r;
+    if (modKey && !m) return null;
+    r = m ? { pass: m.pass || 0, acc: m.acc || 0, tech: m.tech || 0 } : { pass: entry.passRating || 0, acc: entry.accRating || 0, tech: entry.techRating || 0 };
+    if (!(r.pass > 0 || r.acc > 0 || r.tech > 0)) return null;
+    r.pa = (m ? m.pa : entry.pa) || guessPa(r);
+    r.sl = (m && m.sl != null ? m.sl : entry.sl) || 0;
+    r.notes = entry.notes || 0; r.sp = (entry.sp || 0) / (m ? SPEED[modKey] || 1 : 1);
+    return r;
+  }
+
+  // One prepared chart per entry and modifier, rebuilt when its ratings change (sorting asks for the same one often).
+  var memo = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function chartFor(entry, modKey) {
+    var r = ratingsFor(entry, modKey); if (!r) return null;
+    var box = memo && memo.get(entry), was = box && box[modKey], o = was && was.r;
+    if (o && o.pass === r.pass && o.acc === r.acc && o.tech === r.tech && o.pa === r.pa && o.sl === r.sl && o.notes === r.notes && o.sp === r.sp) return was.c;
+    var c = chartOf(r);
+    if (memo) { if (!box) memo.set(entry, box = {}); box[modKey] = { r: r, c: c }; }
+    return c;
   }
 
   function isRanked(entry) { return !!ratingsFor(entry, ''); }
   function hasModifier(entry, modKey) { return !!ratingsFor(entry, modKey); }
 
-  // Effective stars for a modifier: BeatLeader's star = pass+acc+tech component sum
-  // is not a plain sum, so we approximate the shown star shift from the ratings ratio.
-  // For display we prefer the real base stars and scale by rating magnitude.
+  // Stars at a speed, worked out from the ratings the way BeatLeader does it.
   function starsFor(entry, modKey) {
-    var base = ratingsFor(entry, ''), mod = ratingsFor(entry, modKey);
-    if (!base) return null;
-    if (!modKey || !mod || !entry.stars) return entry.stars || null;
-    var baseSum = base.pass + base.acc + base.tech;
-    if (baseSum <= 0) return entry.stars || null;
-    var modSum = mod.pass + mod.acc + mod.tech;
-    return entry.stars * (modSum / baseSum);
+    if (!isRanked(entry)) return null;
+    if (!modKey) return entry.stars || null;
+    var c = chartFor(entry, modKey);
+    return c ? c.stars : entry.stars || null;
   }
 
   // Main entry: PP for a target accuracy (percent, e.g. 95) with an optional modifier.
   // Returns a number (raw PP) or null when not applicable (unranked / missing modifier).
   function ppFor(entry, accPercent, modKey) {
-    var r = ratingsFor(entry, modKey || '');
-    if (!r) return null;
-    var acc01 = Math.max(0, Math.min(1, (accPercent || 0) / 100));
-    return ppRaw(acc01, r.pass, r.acc, r.tech).total;
+    var c = chartFor(entry, modKey || '');
+    return c ? ppRaw(Math.max(0, Math.min(1, (accPercent || 0) / 100)), c).total : null;
   }
 
   function breakdown(entry, accPercent, modKey) {
-    var r = ratingsFor(entry, modKey || '');
-    if (!r) return null;
-    var acc01 = Math.max(0, Math.min(1, (accPercent || 0) / 100));
-    var b = ppRaw(acc01, r.pass, r.acc, r.tech);
-    return { total: b.total, pass: b.pass, acc: b.acc, tech: b.tech, ratings: r, stars: starsFor(entry, modKey || '') };
+    var c = chartFor(entry, modKey || '');
+    if (!c) return null;
+    var b = ppRaw(Math.max(0, Math.min(1, (accPercent || 0) / 100)), c);
+    return { total: b.total, pass: b.pass, acc: b.acc, tech: b.tech, ratings: ratingsFor(entry, modKey || ''), stars: starsFor(entry, modKey || '') };
   }
 
   function fmt(pp) {
@@ -4839,7 +4972,7 @@ window.PP = (function () {
   }
 
   return {
-    MODIFIERS: MODIFIERS, curve2: curve2, ppRaw: ppRaw, ppFor: ppFor,
+    MODIFIERS: MODIFIERS, ppFor: ppFor,
     breakdown: breakdown, ratingsFor: ratingsFor, starsFor: starsFor,
     isRanked: isRanked, hasModifier: hasModifier, fmt: fmt, fmtShort: fmtShort
   };
@@ -5896,12 +6029,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   // ---- normalize + fetch ----------------------------------------------------
-  // Pull fs/sf/ss re-rated pass/acc/tech ratings out of a difficulty's modifiersRating.
+  // What the pp curve needs besides the ratings (see PP): predicted accuracy, slider share and, for the map itself,
+  // seconds from first to last note. Rounded so saved playlists and plays stay small.
+  function ppIn(x, k) { return x > 0 ? Math.round(x * k) / k : 0; }
+  function curveIn(d) { return { pa: ppIn(d.predictedAcc, 1e7), sl: ppIn(d.sliderPercentage, 1e6), sp: ppIn(d.noteSpan, 1e3) }; }
+  // Pull fs/sf/ss re-rated pass/acc/tech ratings (and curve inputs) out of a difficulty's modifiersRating.
   function modsFrom(mr) {
     if (!mr) return null;
     function grab(p) {
       var pass = mr[p + 'PassRating'] || 0, acc = mr[p + 'AccRating'] || 0, tech = mr[p + 'TechRating'] || 0;
-      return (pass || acc || tech) ? { pass: pass, acc: acc, tech: tech } : null;
+      return (pass || acc || tech) ? { pass: pass, acc: acc, tech: tech, pa: ppIn(mr[p + 'PredictedAcc'], 1e7), sl: mr[p + 'SliderPercentage'] == null ? null : ppIn(mr[p + 'SliderPercentage'], 1e6) } : null;
     }
     var out = {}, any = false;
     ['fs', 'sf', 'ss'].forEach(function (p) { var g = grab(p); if (g) { out[p] = g; any = true; } });
@@ -5911,7 +6048,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var song = item.song || {}, diff = item.difficulty || {};
     var st = diff.status, rk = st == null || st === 3, qual = st === 1 || st === 2;
     if (!rk) diff = Object.assign({}, diff, { techRating: 0, accRating: 0, passRating: 0, modifiersRating: null, stars: qual ? diff.stars : 0 });
-    return {
+    return Object.assign({
       leaderboardId: item.id || '', key: bsrFromSong(song.id), hash: (song.hash || '').toString(),
       songName: song.name || 'Unknown', subName: song.subName || '',
       mapper: song.mapper || song.author || 'Unknown', author: song.author || '',
@@ -5919,7 +6056,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       stars: diff.stars || 0, difficultyName: diff.difficultyName || 'ExpertPlus', modeName: diff.modeName || 'Standard',
       nps: diff.nps || 0, njs: diff.njs || 0, notes: diff.notes || 0, techRating: diff.techRating || 0, accRating: diff.accRating || 0, passRating: diff.passRating || 0,
       mods: modsFrom(diff.modifiersRating), mapType: diff.type != null ? +diff.type || 0 : null, qual: qual, _rk: rk
-    };
+    }, rk ? curveIn(diff) : null);
   }
   function fetchLoaderHTML() {
     return '<div class="fetch-loader">' +
@@ -11339,7 +11476,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function ssHide() {
     lsFlagSet(LQ_HIDE, true); lsFlagSet(LQ_WANT, false); lsFlagSet(LQ_BETA, false);
     lqRender();
-    toast('Studio Sync hidden. "Studio Sync" in the footer brings it back.', 'ok');
+    toast('Studio Sync hidden. The Studio Sync mod link in How it works brings it back.', 'ok');
     track('lq-hide');
   }
   // The download follows the latest GitHub release, so a new mod version needs no Studio change.
@@ -12807,7 +12944,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (e.difficultyName) {
         var d = diffs.filter(function (x) { return x.difficultyName === e.difficultyName && x.modeName === e.modeName; })[0];
         if (d) { var rk = d.status === 3;   // unranked difficulties come with predicted ratings too; those pay no pp
-          e.stars = rk ? d.stars || 0 : 0; e.nps = d.nps || 0; e.njs = d.njs || 0; e.notes = d.notes || 0; e.leaderboardId = blLbId(d, map); if (d.type != null) e.mapType = +d.type || 0; e.techRating = rk ? d.techRating || 0 : 0; e.accRating = rk ? d.accRating || 0 : 0; e.passRating = rk ? d.passRating || 0 : 0; e.mods = rk ? modsFrom(d.modifiersRating) : {}; e._rk = rk; }
+          e.stars = rk ? d.stars || 0 : 0; e.nps = d.nps || 0; e.njs = d.njs || 0; e.notes = d.notes || 0; e.leaderboardId = blLbId(d, map); if (d.type != null) e.mapType = +d.type || 0; e.techRating = rk ? d.techRating || 0 : 0; e.accRating = rk ? d.accRating || 0 : 0; e.passRating = rk ? d.passRating || 0 : 0; e.mods = rk ? modsFrom(d.modifiersRating) : {}; e._rk = rk; Object.assign(e, rk ? curveIn(d) : { pa: null, sl: 0, sp: 0 }); }
       }
     });
   }
@@ -12898,7 +13035,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!o) { o = by[k] = { dn: x.difficultyName, mode: x.modeName || 'Standard', njs: x.njs || 0, nps: x.nps || 0, notes: x.notes || 0, stars: 0 }; out.push(o); }
       o.lb = blLbId(x, d.bl);
       // BeatLeader also sends predicted stars and ratings for unranked difficulties; only status 3 is ranked and pays pp.
-      if (x.status === 3) { if (x.stars > 0) o.stars = x.stars; o.pass = x.passRating || 0; o.acc = x.accRating || 0; o.tech = x.techRating || 0; o.mods = modsFrom(x.modifiersRating); }
+      if (x.status === 3) { if (x.stars > 0) o.stars = x.stars; o.pass = x.passRating || 0; o.acc = x.accRating || 0; o.tech = x.techRating || 0; o.mods = modsFrom(x.modifiersRating); if (x.notes) o.notes = x.notes; Object.assign(o, curveIn(x)); }
       if (!o.nps && x.nps) o.nps = x.nps; if (!o.notes && x.notes) o.notes = x.notes;
     });
     out.sort(function (a, b) { return (a.mode === 'Standard' ? 0 : 1) - (b.mode === 'Standard' ? 0 : 1) || a.mode.localeCompare(b.mode) || (SI_ORDER[a.dn] || 9) - (SI_ORDER[b.dn] || 9); });
@@ -12917,14 +13054,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function siEntry(o) {
     var en = si.entry;
     if (en && en.difficultyName === o.dn && (en.modeName || 'Standard') === o.mode) {
-      if (!(en.passRating > 0) && o.pass > 0) Object.assign(en, { stars: o.stars || en.stars || 0, passRating: o.pass, accRating: o.acc, techRating: o.tech, mods: o.mods || {}, leaderboardId: en.leaderboardId || o.lb || '', _rk: true });
+      if ((!(en.passRating > 0) || en.pa == null) && o.pass > 0) Object.assign(en, { pa: o.pa, sl: o.sl, sp: o.sp, notes: o.notes || en.notes || 0, stars: o.stars || en.stars || 0, passRating: o.pass, accRating: o.acc, techRating: o.tech, mods: o.mods || {}, leaderboardId: en.leaderboardId || o.lb || '', _rk: true });
       if (!en.nps && o.nps) en.nps = o.nps; if (!en.njs && o.njs) en.njs = o.njs;
       return en;
     }
     var d = si.d || {}, bsm = d.bs, meta = (bsm && bsm.metadata) || {}, blm = d.bl || {};
     var base = bsm ? bsMapToEntry(bsm) : { leaderboardId: '', hash: si.h, songName: si.name, subName: '', mapper: si.mapper, author: si.mapper, bpm: blm.bpm || 0, duration: blm.duration || 0, cover: si.cover, key: '' };
     return Object.assign(base, { hash: si.h, songName: base.songName || si.name, difficultyName: o.dn, modeName: o.mode, stars: o.stars || 0, nps: o.nps || 0, njs: o.njs || 0, notes: o.notes || 0,
-      leaderboardId: o.lb || '', passRating: o.pass || 0, accRating: o.acc || 0, techRating: o.tech || 0, mods: o.mods || {}, _rk: o.pass > 0, author: meta.songAuthorName || base.author || '', mapper: meta.levelAuthorName || base.mapper || si.mapper || '' });
+      leaderboardId: o.lb || '', passRating: o.pass || 0, accRating: o.acc || 0, techRating: o.tech || 0, mods: o.mods || {}, pa: o.pa, sl: o.sl, sp: o.sp, _rk: o.pass > 0, author: meta.songAuthorName || base.author || '', mapper: meta.levelAuthorName || base.mapper || si.mapper || '' });
   }
   function siFmtTime(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
   // "+ Existing playlist": the headsets' playlists, each with a + that adds this map at the picked difficulty.
@@ -13312,12 +13449,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // can't blow the quota for the core scores save.
     try { localStorage.setItem(PLAYS_KEY, JSON.stringify(state.playIndex || {})); } catch (e) {}
   }
-  function oldRated(e) { return !!e && !e._rk && (e.passRating > 0 || e.accRating > 0 || e.techRating > 0); }
+  function hasRating(e) { return e.passRating > 0 || e.accRating > 0 || e.techRating > 0; }
+  function oldRated(e) { return !!e && !e._rk && hasRating(e); }
+  // Ranked, but saved before Dec 29 2026: without the pp curve inputs, and maybe with ratings from before PPv4.
+  function noCurve(e) { return !!e && !!e._rk && e.pa == null && hasRating(e); }
+  function rateKey(e) { return String(e.hash || '').toLowerCase() + '|' + e.difficultyName + '|' + (e.modeName || 'Standard'); }
+  function rateOf(d) { return Object.assign({ stars: d.stars || 0, notes: d.notes || 0, passRating: d.passRating || 0, accRating: d.accRating || 0, techRating: d.techRating || 0, mods: modsFrom(d.modifiersRating) || {}, _rk: true }, curveIn(d)); }
   var rankedSetP = null;
   function rankedKeySet() {
     if (rankedSetP) return rankedSetP;
     var set = {}, n = 0, ok = function (j) { return j && Array.isArray(j.data) && j.metadata; };
-    var take = function (d) { d.data.forEach(function (x) { var sg = x.song || {}, df = x.difficulty || {}; if (sg.hash && df.status === 3) { set[sg.hash.toLowerCase() + '|' + df.difficultyName + '|' + (df.modeName || 'Standard')] = 1; n++; } }); };
+    var take = function (d) { d.data.forEach(function (x) { var sg = x.song || {}, df = x.difficulty || {}; if (sg.hash && df.status === 3) { set[sg.hash.toLowerCase() + '|' + df.difficultyName + '|' + (df.modeName || 'Standard')] = rateOf(df); n++; } }); };
     var get = function (pg) { return relayFetch(API_BASE + '/leaderboards?page=' + pg + '&count=100&type=ranked', ok).catch(function () { return delay(1500).then(function () { return relayFetch(API_BASE + '/leaderboards?page=' + pg + '&count=100&type=ranked', ok); }); }); };
     rankedSetP = get(1).then(function (d0) {
       take(d0);
@@ -13327,21 +13469,49 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).catch(function (e) { rankedSetP = null; throw e; });
     return rankedSetP;
   }
+  // Ratings for these entries, keyed like rateKey (null = not ranked, missing = couldn't be read). A few songs are
+  // looked up one by one; more than that reads the ranked list, about 40 requests however many there are.
+  function ratesFor(list) {
+    var hs = {}; list.forEach(function (e) { hs[String(e.hash || '').toLowerCase()] = 1; });
+    var hashes = Object.keys(hs).filter(Boolean), out = {}, i = 0;
+    if (hashes.length > 30) return rankedKeySet().then(function (set) { list.forEach(function (e) { out[rateKey(e)] = set[rateKey(e)] || null; }); return out; });
+    function run() {
+      if (i >= hashes.length) return Promise.resolve();
+      var h = hashes[i++];
+      return relayFetch(API_BASE + '/map/hash/' + encodeURIComponent(h), MAP_VALID).then(function (m) {
+        list.forEach(function (e) { if (String(e.hash || '').toLowerCase() === h) out[rateKey(e)] = null; });
+        (m.difficulties || []).forEach(function (d) { if (d.status === 3) out[h + '|' + d.difficultyName + '|' + (d.modeName || 'Standard')] = rateOf(d); });
+      }, function () {}).then(run);
+    }
+    return Promise.all([run(), run()]).then(function () { return out; });
+  }
   function fixOldRatings() {
-    var lib = lsGetPl(), inLib = [], inBk = state.basket.filter(oldRated), inPlays = [], k;
-    Object.keys(lib).forEach(function (nm) { ((lib[nm] && lib[nm].entries) || []).forEach(function (e) { if (oldRated(e)) inLib.push(e); }); });
-    for (k in state.playIndex) if (state.playIndex.hasOwnProperty(k) && oldRated(state.playIndex[k])) inPlays.push(state.playIndex[k]);
-    if (!inLib.length && !inBk.length && !inPlays.length) return;
-    rankedKeySet().then(function (set) {
-      var fixed = 0, fix = function (e) {
-        if (set[String(e.hash || '').toLowerCase() + '|' + e.difficultyName + '|' + (e.modeName || 'Standard')]) { e._rk = true; return; }
-        e.stars = 0; e.passRating = 0; e.accRating = 0; e.techRating = 0; e.mods = {}; e._rk = false; fixed++;
+    var need = function (e) { return oldRated(e) || noCurve(e); };
+    var libOld = function (lib) { var a = []; Object.keys(lib).forEach(function (nm) { ((lib[nm] && lib[nm].entries) || []).forEach(function (e) { if (need(e)) a.push(e); }); }); return a; };
+    // Your plays get the new numbers from the score sync, so only the ones saved before the ranked check are done here.
+    var playsOld = function () { var a = [], k; for (k in state.playIndex) if (state.playIndex.hasOwnProperty(k) && oldRated(state.playIndex[k])) a.push(state.playIndex[k]); return a; };
+    var all = libOld(lsGetPl()).concat(state.basket.filter(need), playsOld());
+    if (!all.length) return;
+    ratesFor(all).then(function (rates) {
+      // A headset playlist open for editing keeps its star numbers: they're in its description, and changing them would
+      // send the playlist to the headset again.
+      var changed = 0, fix = function (keepStars) {
+        return function (e) {
+          var r = rates[rateKey(e)], st = e.stars;
+          if (r === undefined) { if (noCurve(e) && (e._pt = (e._pt || 0) + 1) > 2) e.pa = 0; return; }   // couldn't be read: try again next time, twice
+          if (r) { Object.assign(e, r); if (keepStars && st) e.stars = st; }
+          else if (e._rk) { e.pa = 0; return; }   // not on the ranked list anymore: leave it, pp comes from the ratings it has
+          else { e.stars = 0; e.passRating = 0; e.accRating = 0; e.techRating = 0; e.mods = {}; e._rk = false; }
+          changed++;
+        };
       };
-      inLib.forEach(fix); inBk.forEach(fix); inPlays.forEach(fix);
+      // Read everything again: a playlist may have been saved or changed while the numbers were loading.
+      var lib = lsGetPl(), inLib = libOld(lib), inBk = state.basket.filter(need), inPlays = playsOld();
+      inLib.forEach(fix()); inBk.forEach(fix(!!(state.lq && state.lq.editing))); inPlays.forEach(fix());
       if (inLib.length) lsSetPl(lib);
       if (inPlays.length) { try { localStorage.setItem(PLAYS_KEY, JSON.stringify(state.playIndex || {})); } catch (e) {} }
       if (inBk.length) saveSession();
-      if (fixed) { applyClientFilters(); renderAll(); }
+      if (changed) { applyClientFilters(); renderAll(); }
     }, function () {});
   }
   // BeatLeader moved off beatleader.xyz (Nov 2026): picture links saved before that point at the new host.
@@ -13530,10 +13700,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     document.addEventListener('click', function () { if (!m.hidden) pcMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) { pcMenu(false); who.focus(); } });
   }
+  var PP_VER = 4;   // the BeatLeader pp formula the saved scores' pp comes from
   function syncScores(incremental, auto) {
     if (!state.player || state.syncing) return Promise.resolve();
     state.syncing = true; state.autoSyncing = !!auto; el.syncBtn.disabled = true;
-    state.playIndex = incremental ? (state.playIndex || {}) : keepSSPlays(state.playIndex);   // full sync rebuilds the play list (ScoreSaber-only plays stay)
+    // A full sync rebuilds the play list (ScoreSaber-only plays stay). The quiet one for new pp (see autoSync) keeps it, so
+    // a dropped connection can't shorten it.
+    state.playIndex = incremental || auto ? (state.playIndex || {}) : keepSSPlays(state.playIndex);
     if (!auto) { el.syncProgress.hidden = false; el.syncBar.style.width = '4%'; el.syncText.textContent = 'Starting…'; }
     pcSyncRender();
     var fresh = [];
@@ -13569,7 +13742,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         });
     }
     return step().then(function () {
-      state.player.syncedMaxTime = newMax; state.player.syncedAt = Date.now(); el.syncBar.style.width = '100%';
+      state.player.syncedMaxTime = newMax; state.player.syncedAt = Date.now(); if (!incremental) state.player.ppv = PP_VER; el.syncBar.style.width = '100%';
       if (auto) autoSync.back = 0;
       state._scoreHashIdx = null; savePlayerCache(); renderProfile(); applyClientFilters(); applyAutoBandQuiet();
       var tot = Object.keys(state.scores).length;
@@ -13616,10 +13789,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var p = state.player, now = Date.now();
     if (!p || !p.syncedMaxTime || document.hidden || state.syncing || state.fetching || state.enriching) return;
     if (navigator.onLine === false) return;
-    if (now - (p.syncedAt || 0) < (minAge || 10 * 60000)) return;
+    // BeatLeader's new pp formula (PPv4) changed the pp of every score, and a quick pull only reads new ones: scores
+    // saved before it get one quiet full sync.
+    var oldPp = p.ppv !== PP_VER;
+    if (!oldPp && now - (p.syncedAt || 0) < (minAge || 10 * 60000)) return;
     if (autoSync.back && now - autoSync.at < autoSync.back) return;
     autoSync.at = now;
-    syncScores(true, true);
+    syncScores(!oldPp, true);
   }
   autoSync.at = 0; autoSync.back = 0;
   function agoShort(ms) {
@@ -17510,7 +17686,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var e = state.basket[i], k2 = e.hash.toLowerCase() + '|' + name + '|' + mode;
     if (basketIndex(k2) >= 0) { toast('That difficulty is already in your playlist.', 'warn'); return; }
     var ne = {}; Object.keys(e).forEach(function (x) { ne[x] = e[x]; });
-    ne.difficultyName = name; ne.modeName = mode; ne.stars = 0; ne.nps = 0; ne.notes = 0; ne.leaderboardId = ''; ne.techRating = 0; ne.accRating = 0; ne.passRating = 0; ne.mods = null;
+    ne.difficultyName = name; ne.modeName = mode; ne.stars = 0; ne.nps = 0; ne.notes = 0; ne.leaderboardId = ''; ne.techRating = 0; ne.accRating = 0; ne.passRating = 0; ne.mods = null; ne.pa = null; ne.sl = 0; ne.sp = 0;
     state.basket[i] = ne;
     var info = diffCache[e.hash.toLowerCase()]; if (info && info.bl) applyMap(e.hash, info.bl);
     else { var d = info && info.diffs.filter(function (x) { return x.name === name && x.mode === mode; })[0]; if (d) ne.nps = d.nps; }
