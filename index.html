@@ -3790,7 +3790,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
                   <li id="ssStep1"><b>Install the mod<span id="ssStep1St"></span></b>
                     <p id="ssStep1Done" hidden>Installed it with ModsBeforeFriday or QuestPatcher? Go on to step 2. <button type="button" class="lq-a" id="ssStep1Show">Show the install steps again</button></p>
                     <div id="ssStep1Body">
-                    <div class="ss-dl"><a class="ss-btn" id="ssDlBtn" data-gc="studiosync-download" href="https://github.com/Spanky3651/Studio-Sync/releases/download/0.9.2/StudioSync-1.40.8.qmod" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download Studio Sync</a><a class="ss-ver" id="ssVer" data-gc="studiosync-releases" href="https://github.com/Spanky3651/Studio-Sync/releases" target="_blank" rel="noopener" title="Release notes on GitHub">0.9.2 &middot; Beat Saber 1.40.8</a></div>
+                    <div class="ss-dl"><a class="ss-btn" id="ssDlBtn" data-gc="studiosync-download" href="https://github.com/Spanky3651/Studio-Sync/releases/download/0.9.4/StudioSync-1.40.8.qmod" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download Studio Sync</a><a class="ss-ver" id="ssVer" data-gc="studiosync-releases" href="https://github.com/Spanky3651/Studio-Sync/releases" target="_blank" rel="noopener" title="Release notes on GitHub">0.9.4 &middot; Beat Saber 1.40.8</a></div>
                     <p>On a PC or Android phone, open <a href="https://lauriethefish.github.io/ModsBeforeFriday/" target="_blank" rel="noopener" data-gc="mbf-link">ModsBeforeFriday</a> in Chrome or Edge and plug in your Quest. Choose <b>Upload Files</b> and pick the <code>.qmod</code>. It adds PlaylistCore, BSML and SongCore for you. QuestPatcher works too.</p>
                     <p class="ss-hmd" id="ssHmd" hidden>You're in the headset browser, so do this step from a PC or phone.</p>
                     </div>
@@ -3906,7 +3906,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-29T19:35Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-29T21:24Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -11481,7 +11481,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   // The download follows the latest GitHub release, so a new mod version needs no Studio change.
   var SS_REPO = 'https://github.com/Spanky3651/Studio-Sync', SS_REL_KEY = 'playlistStudio.ss.release';
-  var ssRel = { tag: '0.9.2', game: '1.40.8', url: SS_REPO + '/releases/download/0.9.2/StudioSync-1.40.8.qmod', page: SS_REPO + '/releases', size: 0 }, ssRelTried = false;
+  var ssRel = { tag: '0.9.4', game: '1.40.8', url: SS_REPO + '/releases/download/0.9.4/StudioSync-1.40.8.qmod', page: SS_REPO + '/releases', size: 0 }, ssRelTried = false;
   function ssApplyRel() {
     var a = document.getElementById('ssDlBtn'), v = document.getElementById('ssVer'); if (!a || !v) return;
     a.href = ssRel.url; v.href = ssRel.page;
@@ -12645,7 +12645,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function deletePlaylist() {
     var name = el.savedPlaylists.value; if (!name) { toast('Pick a playlist to delete.', 'warn'); return; }
-    var o = lsGetPl(); delete o[name]; lsSetPl(o); populatePlaylists(); toast('Deleted "' + name + '".', 'ok');
+    var o = lsGetPl(); delete o[name]; lsSetPl(o); lsFlagSet(FULL_KEY, false); populatePlaylists(); toast('Deleted "' + name + '".', 'ok');
   }
   function importBplistFile(file, opts) {
     opts = opts || {};
@@ -13443,12 +13443,94 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return input.replace(/^.*\//, '').replace(/[?#].*$/, '');
   }
   function setProfileState(t) { el.profileState.textContent = t || ''; }
+  // Scores and play details are saved as short rows instead of objects (Dec 29 2026). A browser gives a site about 5 MB,
+  // and a few thousand scores with every field name and full picture and replay link filled it up. Values keep full precision.
+  // Row = [fields that aren't in the list or 0, then the listed fields in order]. null = not there, [] = null. Never reorder
+  // or remove a field below, only add to the end: saved rows are read by position.
+  var SCORE_F = ['a', 'fc', 'm', 'b', 's', 'pp', 'rk', 't', 'fa', 'lb', 'rp', 'md', 'src', 'ssp'];
+  var PLAY_F = ['leaderboardId', 'key', 'hash', 'songName', 'subName', 'mapper', 'author', 'bpm', 'duration', 'cover', 'stars', 'difficultyName', 'modeName',
+    'nps', 'njs', 'notes', 'techRating', 'accRating', 'passRating', 'mods', 'mapType', 'qual', '_rk', 'pa', 'sl', 'sp', 'src', 'ssStars'];
+  var ROW_URLS = ['https://eu.cdn.beatsaver.com/', 'https://cdn.beatsaver.com/', 'https://na.cdn.beatsaver.com/', 'https://cdn.scoresaber.com/covers/',
+    'https://cdn.replays.beatleader.com/', 'https://cdn.replays.beatleader.xyz/', 'https://api.beatleader.xyz/replays-storage/', 'https://api.beatleader.com/replays-storage/'];
+  // What a row can leave out because its own key (hash|difficulty|mode) or the player already says it.
+  function rowTail(k, pid) { return '-' + pid + '-' + k[1] + '-' + k[2] + '-' + k[0].toUpperCase() + '.bsor'; }
+  function urlIn(u, k, pid) {
+    for (var i = 0; i < ROW_URLS.length; i++) if (u.indexOf(ROW_URLS[i]) === 0) {
+      var t = u.slice(ROW_URLS[i].length), tail = rowTail(k, pid), cut = t.length - tail.length;
+      if (t === k[0] + '.jpg') return '~' + i;
+      if (cut > 0 && t.slice(cut) === tail) return '~' + i + '-' + t.slice(0, cut);
+      return '~' + i + '/' + t;
+    }
+    return u.charAt(0) === '~' ? '~x' + u : u;
+  }
+  function urlOut(u, k, pid) {
+    if (u.charAt(0) !== '~') return u;
+    if (u.charAt(1) === 'x') return u.slice(2);
+    var b = ROW_URLS[+u.charAt(1)] || '', c = u.charAt(2);
+    return b + (!c ? k[0] + '.jpg' : c === '-' ? u.slice(3) + rowTail(k, pid) : u.slice(3));
+  }
+  function modsIn(m) {
+    var ks = Object.keys(m), ok = ks.every(function (p) { return /^(fs|sf|ss)$/.test(p) && m[p]; });
+    return !ok ? m : ['fs', 'sf', 'ss'].map(function (p) { var g = m[p]; return !g ? 0 : g.pa === undefined && g.sl === undefined ? [g.pass, g.acc, g.tech] : [g.pass, g.acc, g.tech, g.pa, g.sl]; });
+  }
+  function modsOut(r) {
+    if (!Array.isArray(r)) return r;
+    var o = {}; ['fs', 'sf', 'ss'].forEach(function (p, i) { var g = r[i]; if (g) { o[p] = { pass: g[0], acc: g[1], tech: g[2] }; if (g.length > 3) { o[p].pa = g[3]; o[p].sl = g[4]; } } });
+    return o;
+  }
+  function rowIn(F, o, key, pid) {
+    var k = key.split('|'), row = [0], extra = null, f, i;
+    F.forEach(function (f, i) {
+      var v = o[f];
+      if (v === undefined) v = null;
+      else if (v === null) v = [];
+      else if (v === true || v === false) v = v ? [1] : [0];
+      else if (f === 'mods') v = modsIn(v);
+      else if ((f === 'cover' || f === 'rp') && typeof v === 'string') v = urlIn(v, k, pid);
+      else if (f === 'hash') v = v === k[0] ? 0 : v === k[0].toUpperCase() ? 1 : v;
+      else if ((f === 'difficultyName' && v === k[1]) || (f === 'modeName' && v === k[2])) v = 0;
+      row[i + 1] = v;
+    });
+    for (f in o) if (o.hasOwnProperty(f) && o[f] !== undefined && F.indexOf(f) < 0) (extra = extra || {})[f] = o[f];
+    if (extra) row[0] = extra;
+    for (i = row.length; i > 1 && row[i - 1] === null; i--) row.pop();
+    return row;
+  }
+  function rowOut(F, row, key, pid) {
+    var k = key.split('|'), o = {};
+    F.forEach(function (f, i) {
+      var v = row[i + 1];
+      if (v == null) return;
+      if (Array.isArray(v) && !v.length) v = null;
+      else if (Array.isArray(v) && v.length === 1) v = !!v[0];
+      else if (f === 'mods') v = modsOut(v);
+      else if ((f === 'cover' || f === 'rp') && typeof v === 'string') v = urlOut(v, k, pid);
+      else if (f === 'hash') v = v === 0 ? k[0] : v === 1 ? k[0].toUpperCase() : v;
+      else if (v === 0 && f === 'difficultyName') v = k[1];
+      else if (v === 0 && f === 'modeName') v = k[2];
+      o[f] = v;
+    });
+    return row[0] ? Object.assign(o, row[0]) : o;
+  }
+  function rowsIn(F, all, pid) { var out = {}; Object.keys(all || {}).forEach(function (k) { out[k] = rowIn(F, all[k], k, pid); }); return out; }
+  // Reads both ways of saving: rows (v 2) and the plain objects from before.
+  function rowsOut(F, all, pid) { var out = {}; Object.keys(all || {}).forEach(function (k) { out[k] = Array.isArray(all[k]) ? rowOut(F, all[k], k, pid) : all[k]; }); return out; }
+  function lsPut(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); return true; } catch (e) { return false; } }
+  function savePlays() { return lsPut(PLAYS_KEY, { v: 2, rows: rowsIn(PLAY_F, state.playIndex, (state.player || {}).id) }); }
   function savePlayerCache() {
-    try { localStorage.setItem(PLAYER_KEY, JSON.stringify({ player: state.player, scores: state.scores })); } catch (e) {}
+    var a = lsPut(PLAYER_KEY, { v: 2, player: state.player, scores: rowsIn(SCORE_F, state.scores, (state.player || {}).id) });
     // Play details (song names/covers for "Build from my plays") in a SEPARATE key so a large index
     // can't blow the quota for the core scores save.
-    try { localStorage.setItem(PLAYS_KEY, JSON.stringify(state.playIndex || {})); } catch (e) {}
+    return savePlays() && a;
   }
+  // Storage is full: what didn't fit is read again, but once a week at most instead of on every visit, and you hear about it once.
+  var FULL_KEY = 'playlistStudio.full.v1', fullTold = false;
+  function storageFull() {
+    try { localStorage.setItem(FULL_KEY, String(Date.now())); } catch (e) {}
+    if (fullTold) return; fullTold = true;
+    toast('Your browser\'s storage for Studio is full, so some map details won\'t be here next time. Deleting saved playlists you don\'t need frees up space.', 'warn'); track('storage-full');
+  }
+  function fullLately() { try { return Date.now() - (+localStorage.getItem(FULL_KEY) || 0) < 7 * 86400000; } catch (e) { return false; } }
   function hasRating(e) { return e.passRating > 0 || e.accRating > 0 || e.techRating > 0; }
   function oldRated(e) { return !!e && !e._rk && hasRating(e); }
   // Ranked, but saved before Dec 29 2026: without the pp curve inputs, and maybe with ratings from before PPv4.
@@ -13490,7 +13572,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var libOld = function (lib) { var a = []; Object.keys(lib).forEach(function (nm) { ((lib[nm] && lib[nm].entries) || []).forEach(function (e) { if (need(e)) a.push(e); }); }); return a; };
     // Your plays get the new numbers from the score sync, so only the ones saved before the ranked check are done here.
     var playsOld = function () { var a = [], k; for (k in state.playIndex) if (state.playIndex.hasOwnProperty(k) && oldRated(state.playIndex[k])) a.push(state.playIndex[k]); return a; };
-    var all = libOld(lsGetPl()).concat(state.basket.filter(need), playsOld());
+    var all = (fullLately() ? [] : libOld(lsGetPl())).concat(state.basket.filter(need), playsOld());
     if (!all.length) return;
     ratesFor(all).then(function (rates) {
       // A headset playlist open for editing keeps its star numbers: they're in its description, and changing them would
@@ -13508,8 +13590,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       // Read everything again: a playlist may have been saved or changed while the numbers were loading.
       var lib = lsGetPl(), inLib = libOld(lib), inBk = state.basket.filter(need), inPlays = playsOld();
       inLib.forEach(fix()); inBk.forEach(fix(!!(state.lq && state.lq.editing))); inPlays.forEach(fix());
-      if (inLib.length) lsSetPl(lib);
-      if (inPlays.length) { try { localStorage.setItem(PLAYS_KEY, JSON.stringify(state.playIndex || {})); } catch (e) {} }
+      if (inPlays.length && !savePlays()) storageFull();
+      if (inLib.length && !lsSetPl(lib)) storageFull();
       if (inBk.length) saveSession();
       if (changed) { applyClientFilters(); renderAll(); }
     }, function () {});
@@ -13517,8 +13599,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // BeatLeader moved off beatleader.xyz (Nov 2026): picture links saved before that point at the new host.
   function blPic(u) { return String(u || '').replace(/^https:\/\/(cdn\.assets|api)\.beatleader\.xyz\//, 'https://$1.beatleader.com/'); }
   function loadPlayerCache() {
-    try { var s = JSON.parse(localStorage.getItem(PLAYER_KEY) || 'null'); if (s && s.player) { if (s.player.avatar) s.player.avatar = blPic(s.player.avatar); state.player = s.player; state.scores = s.scores || {}; state._scoreHashIdx = null; homeSeen(state.player); } } catch (e) {}
-    try { state.playIndex = JSON.parse(localStorage.getItem(PLAYS_KEY) || '{}') || {}; } catch (e) { state.playIndex = {}; }
+    var old = false;
+    try { var s = JSON.parse(localStorage.getItem(PLAYER_KEY) || 'null'); if (s && s.player) { if (s.player.avatar) s.player.avatar = blPic(s.player.avatar); state.player = s.player; old = s.v !== 2; state.scores = rowsOut(SCORE_F, s.scores, s.player.id); state._scoreHashIdx = null; homeSeen(state.player); } } catch (e) {}
+    try { var pi = JSON.parse(localStorage.getItem(PLAYS_KEY) || '{}') || {}; old = old || pi.v !== 2; state.playIndex = rowsOut(PLAY_F, pi.v === 2 ? pi.rows : pi, (state.player || {}).id); } catch (e) { state.playIndex = {}; }
+    if (state.player && old) savePlayerCache();   // saved the old, bigger way: save it again so there's room for the rest
   }
   function renderProfile() {
     if (el.profilePanel) el.profilePanel.classList.toggle('connected', !!state.player);
@@ -13744,7 +13828,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return step().then(function () {
       state.player.syncedMaxTime = newMax; state.player.syncedAt = Date.now(); if (!incremental) state.player.ppv = PP_VER; el.syncBar.style.width = '100%';
       if (auto) autoSync.back = 0;
-      state._scoreHashIdx = null; savePlayerCache(); renderProfile(); applyClientFilters(); applyAutoBandQuiet();
+      state._scoreHashIdx = null;
+      if (!savePlayerCache()) {   // not everything fit: the next full sync has to bring it back
+        delete state.player.ppv; lsPut(PLAYER_KEY, { v: 2, player: state.player, scores: rowsIn(SCORE_F, state.scores, state.player.id) });
+        storageFull();
+      }
+      renderProfile(); applyClientFilters(); applyAutoBandQuiet();
       var tot = Object.keys(state.scores).length;
       if (incremental && fresh.length) newScoresToast(fresh);
       else if (!auto) toast(incremental ? 'Already up to date.' : 'Synced ' + tot + ' score' + (tot === 1 ? '' : 's') + '.', 'ok');
@@ -13791,7 +13880,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (navigator.onLine === false) return;
     // BeatLeader's new pp formula (PPv4) changed the pp of every score, and a quick pull only reads new ones: scores
     // saved before it get one quiet full sync.
-    var oldPp = p.ppv !== PP_VER;
+    var oldPp = p.ppv !== PP_VER && !fullLately();
     if (!oldPp && now - (p.syncedAt || 0) < (minAge || 10 * 60000)) return;
     if (autoSync.back && now - autoSync.at < autoSync.back) return;
     autoSync.at = now;
