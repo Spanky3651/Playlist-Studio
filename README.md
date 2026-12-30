@@ -67,7 +67,7 @@ Already know the maps you want? Skip searching. Paste one or more **BSR codes**,
 - **Reorder** by dragging or with ▲▼, remove, and **Warm-up** in Tools to order it easy → hard
 - **Sort** menu - shuffle, spread hard maps so none are back to back, or sort by stars, NPS, NJS, BPM, length, name, artist or mapper. With a profile connected you can also put your lowest accuracy, unplayed or oldest played maps first
 - **Filter in results** - show the playlist in Search Results, so every filter works on it
-- **Undo and redo** any change to Your Playlist (adds, removes, reorders, shuffles, sorts, imports) with the **Undo** / **Redo** buttons or **Ctrl+Z** / **Ctrl+Y**. The **Added** message has its own **Undo**, and undo never goes back past the moment you opened the playlist
+- **Undo and redo** any change to Your Playlist (adds, removes, reorders, shuffles, sorts, imports) with the **Undo** / **Redo** buttons or **Ctrl+Z** / **Ctrl+Y**. The **Added** message has its own **Undo**, and undo never goes back past the moment you opened the playlist (**Undo clear** brings back what was open before it)
 - **Clear playlist** empties the list and resets its name, cover and sync to a fresh start - with a one-tap **Undo clear** if you didn't mean it (Ctrl+Z brings the name and cover back too). While you're editing a headset playlist, **Done editing** closes it instead
 - **Clear results** - a separate button that empties the results and resets your filters to defaults (your playlist is kept)
 - **One row per song** - collapse duplicate difficulties to keep one entry per song
