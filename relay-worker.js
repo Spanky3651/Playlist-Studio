@@ -2302,10 +2302,9 @@ async function youAlerts(env, opt = {}) {
     const at = await asxAt(env, aid); if (!at) return null;
     const d = await asxJ(at, "/missions/map-of-the-day"), end = Date.parse(d && d.endsAt) || 0;
     if (!d || !d.map || end <= now || d.finished === true) return null;
-    if (d.finished !== false) {
-      const s = list(await pubJ("/users/" + encodeURIComponent(aid) + "/scores?page=0&size=50&sort=timeSet,desc"));
-      if (s.some((x) => x && x.mapDifficultyId === d.map.id && Math.max(Date.parse(x.timeSet) || 0, Date.parse(x.lastPlayedAt) || 0) >= end - 86400000)) return null;
-    }
+    // A replay that doesn't beat your best counts too, so unless AccSaber says it's passed, the last played maps decide.
+    const s = list(await pubJ("/users/" + encodeURIComponent(aid) + "/scores?page=0&size=50&sort=lastPlayedAt,desc"));
+    if (s.some((x) => x && x.mapDifficultyId === d.map.id && Math.max(Date.parse(x.timeSet) || 0, Date.parse(x.lastPlayedAt) || 0) >= end - 86400000)) return null;
     const x = (+d.baseXp || 0) + (+d.xpPerPlayer || 0) * ((+d.players || 0) + 1);
     return { song: asSong(d.map), name: d.map.songName || "a map", xp: +d.maxXp > 0 ? Math.min(+d.maxXp, x) : x, end };
   }
