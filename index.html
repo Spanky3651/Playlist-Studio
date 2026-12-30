@@ -3907,7 +3907,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-30T16:45Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-30T19:51Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -7145,6 +7145,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     renderAll();
     var now = state.lq && state.lq.editing;
     if (ed || now) undoStart();   // a headset playlist was opened or closed by this
+    if (now && !lqAuto.key) lqLook();
     toast(ed && ed !== now ? 'Your earlier playlist is back. Closed \u201c' + title + '\u201d.' : now ? 'Playlist restored. Changes still go to ' + lqEdWhere(now) + '.' : 'Playlist restored.', 'ok');
   }
   function shuffleBasket() {
@@ -7314,7 +7315,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if (s.meta) { if (s.meta.title) el.metaTitle.value = s.meta.title; state.titleFixed = !!s.meta.titleFixed; if (s.meta.author) el.metaAuthor.value = s.meta.author; if (s.meta.description) el.metaDescription.value = s.meta.description; state.descAuto = (s.meta.descAuto !== undefined) ? !!s.meta.descAuto : isAutoDesc(s.meta.description || ''); }
         var rl = s.lq && s.lq.ed && s.lq.ed.dev && s.lq.ed.k && state.lq ? s.lq : null;
         if (rl) {
-          state.lq.editing = { dev: rl.ed.dev, k: rl.ed.k, file: rl.ed.file, title: rl.ed.title || rl.ed.file, at: rl.ed.at || 0, sent: rl.ed.sent || '', v: rl.ed.v || '', also: Array.isArray(rl.ed.also) ? rl.ed.also.filter(function (t) { return t && t.dev && t.k; }) : [] };
+          state.lq.editing = { dev: rl.ed.dev, k: rl.ed.k, file: rl.ed.file, title: rl.ed.title || rl.ed.file, at: rl.ed.at || 0, sent: rl.ed.sent || '', v: rl.ed.v || '', tried: Array.isArray(rl.ed.tried) ? rl.ed.tried : [], also: Array.isArray(rl.ed.also) ? rl.ed.also.filter(function (t) { return t && t.dev && t.k; }) : [] };
           state.lq.openName = rl.name || null; lqAuto.resume = rl.sent || '';
           setTimeout(lqCoverFromHeadset, 0);
         }
@@ -8181,12 +8182,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var m = raw.match(/[#?&]p=([^&\s]+)/); if (m) raw = m[1];
     var payload; try { payload = JSON.parse(b64dec(raw)); } catch (e) { toast("That doesn't look like a Playlist Studio share link.", 'err'); return 0; }
     if (!payload || !Array.isArray(payload.s)) { toast('That share link is empty or invalid.', 'err'); return 0; }
+    // A shared playlist opens on its own. An open headset playlist closes first, so the shared maps never land in it.
+    if (state.lq && state.lq.editing) { lqLeave(function () { importShared(payload); }, 'Open the share link again in a moment.'); return 0; }
+    return importShared(payload);
+  }
+  function importShared(payload) {
+    var ed = state.lq && state.lq.editing, was = ed ? lqCurrentTitle() : '', snap = ed && state.basket.length ? snapshotPlaylist() : null;
+    if (ed) {
+      state.basket = []; resetPlaylistIdentity();
+      if (el.playlistName) el.playlistName.value = '';
+      if (el.savedPlaylists) el.savedPlaylists.value = '';
+    }
     var before = state.basket.length;
     payload.s.forEach(function (row) { var h = row && row[0]; if (!h) return; addEntryStrict({ leaderboardId: '', hash: h, songName: 'Loading\u2026', subName: '', mapper: '', author: '', bpm: 0, duration: 0, cover: '', stars: 0, difficultyName: row[1] || '', modeName: canonMode(row[2]), nps: 0, notes: 0, techRating: 0, accRating: 0, passRating: 0 }); });
     var added = state.basket.length - before;
     if (payload.t && (!el.metaTitle.value.trim() || el.metaTitle.value.trim() === DEFAULT_TITLE)) { el.metaTitle.value = payload.t; state.titleFixed = true; state.descAuto = state.descAuto; }
-    renderAll();
-    if (added) { toast('Imported ' + added + ' map' + (added === 1 ? '' : 's') + ' from a share link. Filling in details\u2026', 'ok'); if (typeof enrichImported === 'function') enrichImported(); }
+    if (snap) state.clearUndo = snap;
+    renderAll(); if (ed) undoStart();
+    if (added) { toast('Imported ' + added + ' map' + (added === 1 ? '' : 's') + ' from a share link.' + (ed ? ' Closed \u201c' + was + '\u201d' + (snap ? ', Undo clear reopens it.' : '.') : ' Filling in details\u2026'), 'ok'); if (typeof enrichImported === 'function') enrichImported(); }
     else toast('Those maps are already in your playlist.', 'warn');
     return added;
   }
@@ -9296,22 +9309,42 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function lqSetTarget(ed, i, t) {
     if (i === 0) { ed.dev = t.dev; ed.k = t.k; ed.file = t.file; } else if (ed.also && ed.also[i - 1]) ed.also[i - 1] = { dev: t.dev, k: t.k, file: t.file };
   }
-  function lqQuestEntry() {
-    var ed = state.lq && state.lq.editing; if (!ed) return null;
-    return { dev: ed.dev, k: ed.k, file: ed.file, title: ed.title, at: ed.at || 0, sent: ed.sent || '', v: ed.v || '', also: (ed.also || []).map(function (t) { return { dev: t.dev, k: t.k, file: t.file }; }) };
+  function lqQuestEntry(of) {
+    var ed = of || (state.lq && state.lq.editing); if (!ed) return null;
+    return { dev: ed.dev, k: ed.k, file: ed.file, title: ed.title, at: ed.at || 0, sent: ed.sent || '', v: ed.v || '', tried: ed.tried || [], also: (ed.also || []).map(function (t) { return { dev: t.dev, k: t.k, file: t.file }; }) };
   }
   function lqSameLink(a, b) { return !!(a && b && a.dev === b.dev && a.k === b.k); }
   // Is there a change to the open headset playlist that hasn't gone out? Before the autosave's first look, its maps decide.
   function lqUnsent() {
     var ed = state.lq && state.lq.editing; if (!ed) return false;
-    if (lqAuto.key === lqAutoKey()) return lqSig() !== lqAuto.base;
+    if (lqLooked()) return lqSig() !== lqAuto.base;
     return lqAuto.resume ? lqHash(lqSig()) !== lqAuto.resume : !!ed.sent && lqMapsHash() !== ed.sent;
   }
   // Send that change now. Resolves true once nothing is left to send.
   function lqFlush() {
     if (!lqUnsent()) return Promise.resolve(true);
-    var ed = state.lq.editing, key = lqAutoKey(), sig = lqSig();
-    return lqSendBack(true).then(function (ok) { if (ok && state.lq.editing === ed && lqAuto.key === key) lqAuto.base = sig; return ok; });
+    var ed = state.lq.editing, sig = lqSig(), name = state.lq.openName, o;
+    if (name && state.basket.length) { o = lsGetPl(); o[name] = libraryEntry(); lsSetPl(o); }   // its library copy too, like autosave
+    return lqSendBack(true).then(function (ok) {
+      if (ok && state.lq.editing === ed) { lqAuto.key = lqAutoKey(); lqAuto.ed = ed; lqAuto.base = lqAuto.last = sig; lqAuto.resume = null; lqAuto.fails = 0; }   // autosave carries on from what was sent
+      if (ok && name) { o = lsGetPl(); if (o[name]) { o[name].quest = lqQuestEntry(ed); lsSetPl(o); } }
+      return ok;
+    });
+  }
+  // Run fn once the open headset playlist can close: its last change goes out first, and it stays open if that fails.
+  function lqLeave(fn, again, n) {
+    var ed = state.lq && state.lq.editing; if (!ed || state.pubAvailable === false) { fn(); return; }   // service down: Undo clear keeps the change
+    if (state.lq.conflict) { toast('First pick which version to keep: Use the Quest version, or Keep mine. ' + again, 'warn'); return; }
+    if (state.lq.busy) {
+      if ((n || 0) < 25) setTimeout(function () { lqLeave(fn, again, (n || 0) + 1); }, 400);
+      else toast('Still sending your last changes. ' + again, 'warn');
+      return;
+    }
+    if (!lqUnsent()) { fn(); return; }
+    lqFlush().then(function (ok) {
+      if (ok) lqLeave(fn, again, (n || 0) + 1);
+      else toastRich('Couldn\u2019t send your last changes, so \u201c' + lqCurrentTitle() + '\u201d stays open. ' + again, '', 'Close anyway', fn, 12000);
+    });
   }
   // Undo clear brings a list back with the headset link it had, or none, so it never lands in the playlist that was open.
   function lqRelink(s) {
@@ -9360,7 +9393,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     state.lq.dup = null;
     lqBusy(true);
-    var gen = plGen, done = [], failed = 0, lastErr = '', chain = Promise.resolve();
+    var gen = plGen, sig = lqSig(), done = [], failed = 0, lastErr = '', chain = Promise.resolve();
     devs.forEach(function (dev) {
       chain = chain.then(function () {
         var hit = mode === 'replace' ? lqSameTitle(dev, x.meta.title) : null;
@@ -9384,6 +9417,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       state.lq.lastDev = done[0].dev;
       lqKeepInLibrary();
       lqMarkSaved();
+      lqAuto.key = lqAutoKey(); lqAuto.ed = state.lq.editing; lqAuto.base = lqAuto.last = sig; lqAuto.resume = null; lqAuto.fails = 0;   // a change made while it was going out still goes
       var names = function (list) { return list.map(function (t) { return lqDevName(t.dev); }).join(', '); };
       var rep = done.filter(function (t) { return t.replaced; }), add = done.filter(function (t) { return !t.replaced; });
       var msg = rep.length
@@ -9435,7 +9469,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).then(function () { lqBusy(false); });
   }
   // ---- autosave while linked: whatever is on the Quest keeps itself up to date ----
-  var lqAuto = { key: null, base: null, last: null, resume: null };
+  var lqAuto = { key: null, ed: null, base: null, last: null, resume: null, fails: 0, retryAt: 0 };
   function lqAutoKey() {
     var lq = state.lq, parts = [];
     if (lq.editing) parts.push('edit:' + lqTargets(lq.editing).map(function (t) { return t.dev + ':' + t.k; }).join(','));
@@ -9458,29 +9492,47 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function lqHash(x) { x = String(x || ''); var h = 5381; for (var i = 0; i < x.length; i++) h = ((h << 5) + h + x.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + ':' + x.length; }
   function lqSessionLink() {
     if (!state.lq || !state.lq.editing) return null;
-    return { ed: lqQuestEntry(), name: state.lq.openName || null, sent: lqAuto.key === lqAutoKey() && lqAuto.base != null ? lqHash(lqAuto.base) : (lqAuto.resume || '') };
+    return { ed: lqQuestEntry(), name: state.lq.openName || null, sent: lqLooked() && lqAuto.base != null ? lqHash(lqAuto.base) : (lqAuto.resume || '') };
   }
+  // Has autosave looked at the open playlist yet? Saving it to the library or a renamed file on the headset doesn't make it another one.
+  function lqLooked() { return !!lqAuto.key && lqAuto.ed === state.lq.editing; }
+  // The first look at a playlist that was just opened or linked: from here on any difference is a change to send.
+  function lqLook() {
+    var sig = lqSig();
+    lqAuto.key = lqAutoKey(); lqAuto.ed = state.lq.editing; lqAuto.base = lqAuto.last = sig; lqAuto.fails = 0; lqAuto.retryAt = 0; state.lq.savedAt = 0; state.lq.dirty = false;
+    // Back after a reload or Undo clear: send what was changed but not sent before it closed.
+    if (lqAuto.resume != null) { if (lqAuto.resume && lqHash(sig) !== lqAuto.resume) { lqAuto.base = ''; state.lq.dirty = true; } lqAuto.resume = null; }
+    // Maps that differ from what the headset was last sent still go out.
+    else if (state.lq.editing && state.lq.editing.sent && lqMapsHash() !== state.lq.editing.sent) { lqAuto.base = ''; state.lq.dirty = true; }
+    lqRender();
+  }
+  window.addEventListener('online', function () { lqAuto.retryAt = 0; });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) lqAuto.retryAt = 0; });
   function lqTick() {
     if (!lqActive() || !libGet() || !state.lq.devices.length) return;
     var key = lqAutoKey();
     if (!key) { lqAuto.key = null; return; }
-    if (state.pubBusy || state.lq.busy || state.lq.loading) return;   // a headset playlist still opening
+    if (state.pubBusy || state.lq.busy) return;
     var sig = lqSig();
-    if (key !== lqAuto.key) {
-      lqAuto.key = key; lqAuto.base = lqAuto.last = sig; state.lq.savedAt = 0; state.lq.dirty = false;
-      // Back after a reload: send what was changed but not sent before the page went away.
-      if (lqAuto.resume != null) { if (lqAuto.resume && lqHash(sig) !== lqAuto.resume) { lqAuto.base = ''; state.lq.dirty = true; } lqAuto.resume = null; }
-      // Maps changed in the moments between opening it and this first check: they still go out.
-      else if (state.lq.editing && state.lq.editing.sent && lqMapsHash() !== state.lq.editing.sent) { lqAuto.base = ''; state.lq.dirty = true; }
-      lqRender(); return;
-    }
-    if (sig !== lqAuto.last) { lqAuto.last = sig; if (!state.lq.dirty) { state.lq.dirty = true; lqRender(); } return; }
+    if (!lqLooked()) { lqLook(); return; }
+    lqAuto.key = key;
+    if (sig !== lqAuto.last) { lqAuto.last = sig; lqAuto.retryAt = 0; if (!state.lq.dirty) { state.lq.dirty = true; lqRender(); } return; }
     if (sig === lqAuto.base) return;
     if (state.lq.conflict) { if (!state.lq.dirty) { state.lq.dirty = true; lqRender(); } return; }   // nothing goes out until you pick a version
     // Two quiet seconds after the last change: save everywhere this playlist lives.
+    if (lqAuto.fails && Date.now() < lqAuto.retryAt) return;
     lqAuto.base = sig;
     if (state.lq.openName) { var o = lsGetPl(); o[state.lq.openName] = libraryEntry(); lsSetPl(o); populatePlaylists(); if (el.savedPlaylists) el.savedPlaylists.value = state.lq.openName; }
-    if (state.lq.editing) lqSendBack(true).then(saveSession);
+    if (state.lq.editing) {
+      var ed = state.lq.editing;
+      lqSendBack(lqAuto.fails ? 'retry' : true).then(function (ok) {
+        if (ok) lqAuto.fails = 0;
+        else if (state.lq.editing === ed && lqAuto.base === sig) {   // it didn't go out: still unsent, and tried again in 15 s, then less often (up to 5 min)
+          lqAuto.base = ''; state.lq.dirty = true; lqAuto.retryAt = Date.now() + Math.min(300000, 15000 * Math.pow(2, lqAuto.fails++)); lqRender();
+        }
+        saveSession();
+      });
+    }
     track('lq-autosave');
   }
   setInterval(lqTick, 2000);
@@ -9501,19 +9553,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     items.sort(function (a, b) { return (a.title || a.file).localeCompare(b.title || b.file); });
     return items;
   }
-  function lqEdit(devId, k, sent) {
+  function lqEdit(devId, k) {
     var it = lqQuestItems(devId).find(function (x) { return x.k === k; });
     if (!it || state.lq.busy) return;
-    if (!sent && !state.lq.conflict && lqUnsent()) {   // the playlist open now sends its last change before it closes
-      lqFlush().then(function (ok) { if (ok) lqEdit(devId, k, true); else toast('Couldn’t send your last changes, so “' + lqCurrentTitle() + '” stays open.', 'warn'); });
-      return;
-    }
-    if (!it.ready) { toast('The headset hasn’t shared that one yet. Press Sync now in game and try again.', 'warn'); return; }
+    // The playlist open now sends its last change before it closes.
+    if (!state.lq.conflict && lqUnsent()) { lqLeave(function () { if (lqUnsent()) lqEditOpen(it, devId, k, true); else lqEdit(devId, k); }, 'Press Edit again in a moment.'); return; }
+    lqEditOpen(it, devId, k);
+  }
+  function lqEditOpen(it, devId, k, anyway) {
+    var again = false;
     lqBusy(true);
     var pw = lqPendingFor(devId, k), fromWait = !!(pw && pw.v);
     libFetch('GET', libPath('/devices/' + encodeURIComponent(devId) + '/playlists/' + k + (fromWait ? '?latest=1' : '')), null, null, true).then(function (res) {
       var pl = null; try { pl = JSON.parse(res.text); } catch (e) {}
       if (!res.ok || !pl || !Array.isArray(pl.songs)) { toast('Couldn’t load that playlist from the headset.', 'warn'); return; }
+      if (!anyway && !state.lq.conflict && lqUnsent()) { again = true; return; }   // changed while this was loading: that goes out first
       var noCover = fromWait && !plImage(pl);
       var snap = state.basket.length ? snapshotPlaylist() : null;
       state.basket = [];
@@ -9525,12 +9579,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       state.lq.conflict = null;
       state.lq.dup = null;
       state.lq.lastDev = devId;
-      state.lq.loading = true; setTimeout(function () { state.lq.loading = false; }, 8000);   // never stuck if the import throws
       lqAuto.key = null;   // a fresh look once it's open, even when the same playlist was just closed
-      importBplistFile(new File([res.text], it.file, { type: 'application/json' }), { restoreUndo: snap || null, done: function () { state.lq.loading = false; undoStart(); if (noCover) lqCoverFromHeadset(); } });
+      importBplistText(res.text, it.file, { restoreUndo: snap || null, done: function () { undoStart(); lqLook(); if (noCover) lqCoverFromHeadset(); } });
       track('lq-edit');
       var yp = document.querySelector('.playlist-panel'); if (yp && yp.scrollIntoView) yp.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, function () { toast('Couldn’t reach the sync service.', 'warn'); }).then(function () { lqBusy(false); });
+    }, function () { toast('Couldn’t reach the sync service.', 'warn'); }).then(function () { lqBusy(false); if (again) lqEdit(devId, k); });
   }
   // The headset's own cover for the playlist being edited, after a reload brought the edit back without it.
   function lqCoverFromHeadset() {
@@ -9548,9 +9601,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var ed = state.lq.editing; if (!ed || state.lq.busy) return Promise.resolve(false);
     var x = exportParts();
     if (state.coverSrc !== 'user') x.meta.image = '';   // no cover in the edit: the headset keeps the one it has
-    var body = JSON.stringify(BplistExporter.build(x.meta, x.songs));
-    if (body.length > 1950000) { toast('This playlist is too big to send. A smaller cover image usually fixes it.', 'warn'); return Promise.resolve(false); }
+    var built = BplistExporter.build(x.meta, x.songs), body = JSON.stringify(built);
+    if (body.length > 1950000) { if (quiet !== 'retry') toast('This playlist is too big to send. A smaller cover image usually fixes it.', 'warn'); return Promise.resolve(false); }
     lqBusy(true);
+    var tried = lqExact(built);
+    ed.tried = (ed.tried || []).filter(function (h) { return h !== tried; }).concat(tried).slice(-4);   // on its way, not confirmed yet
     var sent = 0, same = 0, err = '', moved = false, clash = false, chain = Promise.resolve();
     lqTargets(ed).forEach(function (t, i) {
       chain = chain.then(function () {
@@ -9569,12 +9624,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     return chain.then(function () {
       if (sent) lqTargets(ed).forEach(function (t) { lqSent[t.dev + '|' + t.k] = { maps: x.songs.length, songs: uniqueHashes(x.songs) }; });
-      if (sent && !err) ed.sent = lqHash(lqSigOf(lqKeysOf(x.songs)));
-      if (moved && state.lq.editing === ed) lqSaveOpenQuest();
+      if (sent && !err) { ed.sent = lqHash(lqSigOf(lqKeysOf(x.songs))); ed.tried = []; }
+      if (sent && state.lq.editing === ed) lqSaveOpenQuest();   // the library copy knows which version the headset has
       // Every headset already has it as it is now (a change and its reverse): nothing goes.
       if (sent && same === sent) { lqMarkSaved(); if (!quiet) toast('Nothing to send: “' + ed.title + '” is already like this on ' + lqEdWhere(ed) + '.', 'ok'); }
       else if (sent) { lqMarkSaved(); if (!quiet) { toast('Sent. ' + lqEdWhere(ed) + ' replaces “' + ed.title + '” on its next sync and keeps a backup.', 'ok'); track('lq-sendback'); } }
-      if (err) toast(err, 'warn');
+      if (err && quiet !== 'retry') toast(err, 'warn');
     }).then(function () { lqBusy(false); if (clash) { state.lq.dirty = true; lqRaiseConflict(ed); } return !!sent && !err && !clash; });
   }
   // Done editing: send whatever hasn't gone yet, keep the library copy (still linked to the headset),
@@ -9585,11 +9640,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (state.lq.busy) { if ((tries || 0) < 25) setTimeout(function () { lqStopEditing((tries || 0) + 1); }, 400); return; }
     var chg = lqEditDiff(ed);
     var n = state.basket.length, title = n ? lqCurrentTitle() : ed.title, where = lqEdWhere(ed);
-    var unsent = lqUnsent();   // emptied on purpose goes out too
-    (unsent ? lqSendBack(true) : Promise.resolve(true)).then(function (ok) {
+    lqFlush().then(function (ok) {   // emptied on purpose goes out too
       if (!ok) { toast('Couldn’t send your last changes, so “' + title + '” stays open. Press Done editing again in a moment.', 'warn'); return; }
       if (state.lq.editing !== ed) return;   // something else took over meanwhile
-      if (unsent) lqAuto.base = lqSig();
+      if (lqUnsent()) { lqStopEditing(); return; }   // changed while that was going out
       if (state.lq.openName && n) { var o = lsGetPl(); o[state.lq.openName] = libraryEntry(); lsSetPl(o); populatePlaylists(); }
       var waiting = lqEdPending(ed);
       state.lq.savedAt = 0; state.lq.dirty = false; state.lq.keepEdit = null; lqAuto.key = null;
@@ -10664,13 +10718,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var pl = null; try { pl = JSON.parse(res.text); } catch (e) {}
       if (!res.ok || !pl || !Array.isArray(pl.songs) || state.lq.editing !== ed || state.lq.conflict) return;
       var b = lqBodyPut(ed.dev, ed.k, at, pl);
-      if (lqHash(b.sig) === ed.sent) { ed.at = at; if (res.v) ed.v = res.v; lqSaveOpenQuest(); saveSession(); return; }
+      if (lqHash(b.sig) === ed.sent || lqOwnSend(ed, pl)) { ed.at = at; if (res.v) ed.v = res.v; lqSaveOpenQuest(); saveSession(); return; }
       state.lq.conflict = { dev: ed.dev, k: ed.k, at: at, text: res.text, sig: b.sig, v: res.v || '' };
       lqRender();
       toast('“' + (ed.title || ed.file) + '” changed on ' + lqDevName(ed.dev) + ' since you opened it. Saving is paused until you pick which version to keep.', 'warn');
       track('lq-conflict');
     }, function () {});
   }
+  // A send can arrive without this page hearing back (a refresh or a dropped connection in the middle). Then the newer version is its own.
+  // Only an exact match counts (name, author, description, songs in order), so a change made anywhere else still asks.
+  function lqExact(pl) {
+    return lqHash(JSON.stringify([pl.playlistTitle || '', pl.playlistAuthor || '', pl.playlistDescription || '', (pl.songs || []).map(function (g) {
+      return [String((g && g.hash) || '').toLowerCase(), ((g && g.difficulties) || []).map(function (d) { return (d.characteristic || '') + '/' + (d.name || ''); })]; })]));
+  }
+  function lqOwnSend(ed, pl) { return (ed.tried || []).indexOf(lqExact(pl)) >= 0; }
   // The newest version (a change still on its way, or the headset's copy) differs from the one this edit started from.
   function lqRaiseConflict(ed) {
     if (state.lq.conflict || state.lq.raising) return;
@@ -10680,6 +10741,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!res.ok || !pl || !Array.isArray(pl.songs) || state.lq.editing !== ed || state.lq.conflict) return;
       var it = lqQuestItems(ed.dev).find(function (x) { return x.k === ed.k; }), at = (it && it.at) || ed.at;
       var b = lqBodyPut(ed.dev, ed.k, at, pl);
+      if (lqOwnSend(ed, pl) && res.v && res.v !== ed.v) { ed.v = res.v; ed.sent = lqHash(b.sig); ed.tried = []; lqAuto.retryAt = 0; lqSaveOpenQuest(); saveSession(); lqRender(); return; }
       state.lq.conflict = { dev: ed.dev, k: ed.k, at: at, text: res.text, sig: b.sig, v: res.v || '', wait: !!lqPendingFor(ed.dev, ed.k) };
       state.lq.dirty = true;
       lqRender();
@@ -10695,8 +10757,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     state.basket = [];
     resetPlaylistIdentity();
     state.lq.editing = state.lq.keepEdit = ed; state.lq.openName = name;
-    importBplistFile(new File([c.text], ed.file || 'playlist.bplist', { type: 'application/json' }), { restoreUndo: snap, done: undoStart });
-    setTimeout(function () { state.lq.openName = name; lqAuto.key = null; }, 300);   // start autosave fresh from the Quest version
+    importBplistText(c.text, ed.file || 'playlist.bplist', { restoreUndo: snap, done: function () { state.lq.openName = name; undoStart(); lqLook(); } });   // autosave starts fresh from the Quest version
     toast('Loaded the ' + lqDevName(ed.dev) + ' version. Undo clear in Your Playlist brings yours back.', 'ok');
     track('lq-conflict-quest');
   }
@@ -12701,6 +12762,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function loadPlaylist() {
     var name = el.savedPlaylists.value; if (!name) { toast('Pick a saved playlist first.', 'warn'); return; }
+    lqLeave(function () { loadSaved(name); }, 'Load it again in a moment.');
+  }
+  function loadSaved(name) {
     var p = lsGetPl()[name]; if (!p) { toast('That playlist is gone.', 'warn'); return; }
     track('load-playlist');
     if (state.basket.length) state.clearUndo = snapshotPlaylist();   // Undo clear brings back what was open
@@ -12728,59 +12792,65 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (p.sync && p.sync.enabled && p.sync.url) { el.syncEnable.checked = true; el.syncUrl.value = p.sync.url; }
     state.publish = p.pub || null; renderPubUI();
     updateSyncUI();
-    if (state.lq) { state.lq.openName = name; state.lq.savedAt = 0; state.lq.dirty = false; if (p.quest && p.quest.dev && p.quest.k) state.lq.editing = { dev: p.quest.dev, k: p.quest.k, file: p.quest.file, title: p.quest.title || p.quest.file, at: p.quest.at || 0, sent: p.quest.sent || '', v: p.quest.v || '',
+    if (state.lq) { state.lq.openName = name; state.lq.savedAt = 0; state.lq.dirty = false; if (p.quest && p.quest.dev && p.quest.k) state.lq.editing = { dev: p.quest.dev, k: p.quest.k, file: p.quest.file, title: p.quest.title || p.quest.file, at: p.quest.at || 0, sent: p.quest.sent || '', v: p.quest.v || '', tried: Array.isArray(p.quest.tried) ? p.quest.tried : [],
       also: Array.isArray(p.quest.also) ? p.quest.also.filter(function (t) { return t && t.dev && t.k; }) : [] }; state.lq.dup = null; }
-    renderAll(); undoStart(); toast('Loaded "' + name + '" (' + state.basket.length + ' maps).', 'ok');
+    renderAll(); undoStart(); if (state.lq && state.lq.editing) { lqAuto.resume = null; lqLook(); } toast('Loaded "' + name + '" (' + state.basket.length + ' maps).', 'ok');
   }
   function deletePlaylist() {
     var name = el.savedPlaylists.value; if (!name) { toast('Pick a playlist to delete.', 'warn'); return; }
     var o = lsGetPl(); delete o[name]; lsSetPl(o); lsFlagSet(FULL_KEY, false); populatePlaylists(); toast('Deleted "' + name + '".', 'ok');
   }
   function importBplistFile(file, opts) {
-    opts = opts || {};
     var reader = new FileReader();
     reader.onerror = function () { toast('Could not read that file.', 'err'); };
-    reader.onload = function () {
-      var pl; try { pl = JSON.parse(reader.result); } catch (e) { toast('That file is not valid JSON / .bplist.', 'err'); return; }
-      if (!pl || !Array.isArray(pl.songs)) { toast('No maps found in that .bplist.', 'err'); return; }
-      // A fresh import (empty playlist) should adopt the file's identity wholesale - reset first
-      // so any field the file omits falls back to default instead of inheriting the last list.
-      // Importing INTO an existing playlist is a merge, so we leave the current metadata alone.
-      var wasEmpty = !state.basket.length;
-      if (wasEmpty) resetPlaylistIdentity();
-      var added = 0;
-      pl.songs.forEach(function (sng) {
-        var hash = (sng.hash || sng.songHash || '').toString(); if (!hash) return;
-        var name = sng.songName || sng.name || 'Unknown', mapper = sng.levelAuthorName || sng.mapper || '';
-        var diffs = (Array.isArray(sng.difficulties) && sng.difficulties.length) ? sng.difficulties : [null];
-        diffs.forEach(function (d) {
-          var entry = { leaderboardId: '', hash: hash, songName: name, subName: '', mapper: mapper, author: '',
-            bpm: 0, duration: 0, cover: '', stars: 0,
-            difficultyName: d ? BplistExporter.mapDifficultyName(d.name) : '', modeName: d ? canonMode(d.characteristic) : 'Standard',
-            nps: 0, notes: 0, techRating: 0, accRating: 0, passRating: 0 };
-          if (addEntryStrict(entry)) added++;
-        });
-      });
-      // Only a FRESH import adopts the file's identity (title/author/description/cover/sync).
-      // Merging into an existing playlist appends songs but leaves the current identity intact.
-      if (wasEmpty) {
-        // An imported list always keeps its name; one without a title takes its file name.
-        el.metaTitle.value = pl.playlistTitle || String(file.name || '').replace(/\.(bplist|json)$/i, '') || DEFAULT_TITLE; state.titleFixed = true;
-        if (pl.playlistAuthor) el.metaAuthor.value = pl.playlistAuthor;
-        el.metaDescription.value = pl.playlistDescription || ''; state.descAuto = isAutoDesc(pl.playlistDescription || '');
-        var importedSync = pl.customData && typeof pl.customData.syncURL === 'string' ? pl.customData.syncURL.trim() : '';
-        if (importedSync) { el.syncEnable.checked = true; el.syncUrl.value = importedSync; updateSyncUI(); }
-        var fcov = fileCoverUrl(plImage(pl));   // raw base64 covers are common in community .bplists and on the headset
-        if (fcov) { setCoverFromDataUrl(fcov); state.coverSrc = 'file'; }
-      }
-      renderAll();
-      toast(added ? 'Imported ' + added + ' map' + (added === 1 ? '' : 's') + ' from "' + (pl.playlistTitle || 'playlist') + '".' : 'Those maps are already in your playlist.', added ? 'ok' : 'warn');
-      if (needsEnrich().length) enrichImported();
-      if (opts.restoreUndo) { state.clearUndo = opts.restoreUndo; renderControls(); }
-      if (opts.done) opts.done();
-    };
-    if (opts.done) reader.onerror = function () { toast('Could not read that file.', 'err'); opts.done(); };
+    reader.onload = function () { importBplistText(reader.result, file.name, opts); };
     reader.readAsText(file);
+  }
+  // The import itself, in one go: a headset playlist being opened is never on screen half loaded, where an autosave,
+  // Done editing or another click could take the missing maps for a change.
+  function importBplistText(text, fileName, opts) {
+    opts = opts || {};
+    var pl; try { pl = JSON.parse(text); } catch (e) { toast('That file is not valid JSON / .bplist.', 'err'); return; }
+    if (!pl || !Array.isArray(pl.songs)) { toast('No maps found in that .bplist.', 'err'); return; }
+    // A fresh import (empty playlist) should adopt the file's identity wholesale - reset first
+    // so any field the file omits falls back to default instead of inheriting the last list.
+    // Importing INTO an existing playlist is a merge, so we leave the current metadata alone.
+    // An open headset playlist that was emptied is still that playlist: the maps go into it and it keeps its name, cover
+    // and link. (keepEdit: the headset's own copy being opened, which is a fresh import.)
+    var into = state.lq && state.lq.editing && !state.lq.keepEdit;
+    var wasEmpty = !state.basket.length && !into;
+    if (wasEmpty) resetPlaylistIdentity();
+    var added = 0;
+    pl.songs.forEach(function (sng) {
+      var hash = ((sng && (sng.hash || sng.songHash)) || '').toString(); if (!hash) return;
+      var name = sng.songName || sng.name || 'Unknown', mapper = sng.levelAuthorName || sng.mapper || '';
+      var diffs = (Array.isArray(sng.difficulties) && sng.difficulties.length) ? sng.difficulties : [null];
+      diffs.forEach(function (d) {
+        var entry = { leaderboardId: '', hash: hash, songName: name, subName: '', mapper: mapper, author: '',
+          bpm: 0, duration: 0, cover: '', stars: 0,
+          difficultyName: d ? BplistExporter.mapDifficultyName(d.name) : '', modeName: d ? canonMode(d.characteristic) : 'Standard',
+          nps: 0, notes: 0, techRating: 0, accRating: 0, passRating: 0 };
+        if (addEntryStrict(entry)) added++;
+      });
+    });
+    // Only a FRESH import adopts the file's identity (title/author/description/cover/sync).
+    // Merging into an existing playlist appends songs but leaves the current identity intact.
+    if (wasEmpty) {
+      // An imported list always keeps its name; one without a title takes its file name.
+      el.metaTitle.value = pl.playlistTitle || String(fileName || '').replace(/\.(bplist|json)$/i, '') || DEFAULT_TITLE; state.titleFixed = true;
+      if (pl.playlistAuthor) el.metaAuthor.value = pl.playlistAuthor;
+      el.metaDescription.value = pl.playlistDescription || ''; state.descAuto = isAutoDesc(pl.playlistDescription || '');
+      var importedSync = pl.customData && typeof pl.customData.syncURL === 'string' ? pl.customData.syncURL.trim() : '';
+      if (importedSync) { el.syncEnable.checked = true; el.syncUrl.value = importedSync; updateSyncUI(); }
+      var fcov = fileCoverUrl(plImage(pl));   // raw base64 covers are common in community .bplists and on the headset
+      if (fcov) { setCoverFromDataUrl(fcov); state.coverSrc = 'file'; }
+    }
+    renderAll();
+    if (added && into) addedToast('Added ' + mapsLabel(added) + ' from "' + (pl.playlistTitle || 'playlist') + '" to ' + addsInto() + '.');
+    else toast(added ? 'Imported ' + added + ' map' + (added === 1 ? '' : 's') + ' from "' + (pl.playlistTitle || 'playlist') + '".' : 'Those maps are already in your playlist.', added ? 'ok' : 'warn');
+    if (needsEnrich().length) enrichImported();
+    if (opts.restoreUndo) { state.clearUndo = opts.restoreUndo; renderControls(); }
+    if (opts.done) opts.done();
   }
 
   // ---- drag a .bplist onto the page (routes into importBplistFile) ---------
@@ -12808,12 +12878,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function dropReplace() {
     var f = pendingDropFile; closeDropChoice(); if (!f) return;
     track(dropTag + '-import-replace'); dropTag = 'drop';
-    var snap = snapshotPlaylist();
-    state.basket = [];
-    resetPlaylistIdentity();
-    if (el.playlistName) el.playlistName.value = '';
-    if (el.savedPlaylists) el.savedPlaylists.value = '';
-    importBplistFile(f, { restoreUndo: snap, done: snap.quest ? undoStart : null });
+    lqLeave(function () {
+      var snap = snapshotPlaylist();
+      state.basket = [];
+      resetPlaylistIdentity();
+      if (el.playlistName) el.playlistName.value = '';
+      if (el.savedPlaylists) el.savedPlaylists.value = '';
+      importBplistFile(f, { restoreUndo: snap, done: snap.quest ? undoStart : null });
+    }, 'Open the file again in a moment.');
   }
   function setupDropImport() {
     if (!el.dropZone) return;
@@ -12951,7 +13023,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function closeCombine() { var m = cmbEl('combineModal'); if (m) { m.classList.remove('show'); m.setAttribute('aria-hidden', 'true'); } CMB.src = []; }
   function cmbRun() {
     if (!CMB.src.length) return;
-    var add = !!state.basket.length && cmbTo() === 'add', n = CMB.src.length;
+    if (state.basket.length && cmbTo() === 'add') cmbBuild(true); else lqLeave(function () { cmbBuild(false); }, 'Combine again in a moment.');
+  }
+  function cmbBuild(add) {
+    var n = CMB.src.length; if (!n) return;
     var srcTotal = CMB.src.reduce(function (a, x) { return a + x.entries.length; }, 0);
     var r = cmbMerge((add ? [state.basket] : []).concat(CMB.src.map(function (x) { return x.entries; })), cmbEl('cmbAnyDiff').checked);
     var before = add ? state.basket.length : 0, msg;
@@ -17032,6 +17107,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   // SECRET master reset (Ctrl+Shift+X): acts like clicking every Clear/Reset button at once.
   function masterClear() {
+    if (state.lq && state.lq.editing && !state.lq.conflict && !state.lq.busy) lqFlush();   // a headset playlist's last change still goes out
     // Playlist - snapshot first so the toolbar "Undo clear" can bring it back.
     if (state.basket.length) state.clearUndo = snapshotPlaylist();
     var hadUndo = !!state.clearUndo;

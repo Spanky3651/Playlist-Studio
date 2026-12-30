@@ -226,7 +226,7 @@ Covers come from the playlists the headset shares: Studio reads each one once, k
 - **Gallery** - **Browse the gallery** loads ready-made playlists in one click: three starter lists for new players (BeatSaver's best-rated maps, each set to an easy, medium or harder difficulty) and the official AccSaber pools, all pulled live so they're never stale. New players also get a link to it from the empty results
 - **Library backup** - **Back up library** downloads every saved playlist, preset and saved icon as one file; **Restore backup** merges it back on any computer without overwriting anything
 - **Session autosave** - an accidental refresh won't lose your work in progress
-- **Import `.bplist`** - open an existing playlist to edit it, from the Library tab, the **Import** button on an empty Your Playlist, or by dropping the file on the page; covers stored as either a data URI *or* raw base64 both load, for broad compatibility with community playlists
+- **Import `.bplist`** - open an existing playlist to edit it, from the Library tab, the **Import** button on an empty Your Playlist, or by dropping the file on the page; covers stored as either a data URI *or* raw base64 both load, for broad compatibility with community playlists. While you're editing a headset playlist, the maps go into that playlist, even if you emptied it first
 - **Combine playlists** - merge several `.bplist` files and/or saved playlists into one. A song that shows up more than once is kept once, where it first appears (same song and difficulty, or any difficulty if you tick that option), and a live summary shows how many duplicates go. Start a new playlist or add to the one you have, then name it, pick a cover and export like any playlist. Pick several files in **Import .bplist** or drop several on the page to open it with them
 - **BeatLeader enrichment** - `↻ Fill data` fills in stars / NPS / duration / cover for imported songs by hash; `★ Refresh ratings` re-checks every song in the playlist to catch rating recalcs
 
@@ -266,7 +266,7 @@ No website? Open the **Share** tab and hit **Host this playlist** under Hosted l
 
 ### Share by link
 
-Pack your whole playlist into a single link with **Share Playlist**. The maps, title and author are encoded straight into the URL, so there is no hosting and no account - anyone who opens the link imports the set instantly. Great for tournament pools and sending a playlist to a friend. Paste a shared link into the import box to load it, and opening a share link loads the maps and then tidies the URL.
+Pack your whole playlist into a single link with **Share Playlist**. The maps, title and author are encoded straight into the URL, so there is no hosting and no account - anyone who opens the link imports the set instantly. Great for tournament pools and sending a playlist to a friend. Paste a shared link into the import box to load it, and opening a share link loads the maps and then tidies the URL. If a headset playlist is open, it's saved and closed first, and **Undo clear** reopens it.
 
 ### Made for mobile too
 - A fixed bottom **tab bar** - **Filters / Results / Playlist** with live count badges - switches between the three views so you're not scrolling one endless column. A search jumps you straight to **Results**, the **Search** button floats within easy reach while you filter, touch targets are enlarged, and map previews go full-screen.
