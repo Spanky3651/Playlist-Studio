@@ -2445,6 +2445,8 @@ button.asa-tl.asa-tx{width:auto;display:inline-flex;align-items:center;gap:7px;p
 .ym-rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
 .ym-xp{font:800 16px/1 var(--mono);color:#ffd56b;text-align:right;white-space:nowrap;}
 .ym-xp small{display:block;margin-top:3px;font:600 10.5px var(--mono);letter-spacing:1px;color:#9c8a55;}
+.ym-lvl{font:700 12.5px/1.2 var(--mono);color:var(--c);white-space:nowrap;}   /* AccSaber's difficulty for the mission, under its XP */
+.ym-x .ym-lvl{opacity:.75;}
 .ym-xp.cl{color:#7fd6f0;} .ym-xp.cl small{color:#5f9fb3;}
 button.ym-ib{width:34px;height:34px;min-height:0;padding:0;justify-content:center;border-radius:9px;border-color:var(--border-2);color:#cccdd0;}
 button.ym-ib svg{width:17px;height:17px;flex:none;}
@@ -3907,7 +3909,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-30T21:34Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-30T22:14Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -15350,6 +15352,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function asaPg(v, of, unit) {
     return '<div class="ym-pg"><span class="bar"><i style="width:' + (of > 0 ? Math.min(100, v / of * 100) : 0).toFixed(1) + '%"></i></span><span>' + v.toLocaleString('en-US') + ' / ' + of.toLocaleString('en-US') + unit + '</span></div>';
   }
+  // How hard AccSaber rates a mission, under its XP like on their site (away from the map's own difficulty chip).
+  // Clan cards are always Medium there, so they go without.
+  var ASA_BAND = { easy: ['Easy', '#3ddc84'], medium: ['Medium', '#6fb1ff'], hard: ['Hard', '#ff9f2e'], extreme: ['Extreme', '#ff5c7a'] };
+  function asaLevel(x) {
+    var b = String(x.pool || '').toLowerCase() === 'clan' ? null : ASA_BAND[String(x.band || '').toLowerCase()];
+    return b ? '<span class="ym-lvl" style="--c:' + b[1] + '" title="AccSaber rates this mission ' + b[0] + '">' + b[0] + '</span>' : '';
+  }
   // One of your missions on the You side: a map mission gets its cover (it opens Song info, like song rows) with the
   // song, difficulty and AccSaber chips; the rest get an icon tile and a progress bar. Finished ones are dimmed rows.
   function asaRow(x) {
@@ -15376,7 +15385,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var b = kk === 'map' ? '<button type="button" class="ghost ym-ib" data-asa-add="' + esc(id) + '" title="Add to ' + esc(lqAddToLabel()) + '" aria-label="Add ' + esc((t && t.songName) || 'this map') + ' to ' + esc(lqAddToLabel()) + '">' + asaSvg('plus') + '</button>'
       : kk ? '<button type="button" class="ghost ym-ib ym-maps' + (sel ? ' on' : '') + '" data-asa-sub="' + esc(id) + '" aria-pressed="' + sel + '" title="' + (sel ? 'Go to the maps for this mission' : 'Show maps for this mission') + '" aria-label="Maps for ' + esc(name) + '">Maps</button>' : '';
     var xv = xp ? '<span class="ym-xp">+' + xp.toLocaleString('en-US') + '<small>XP</small></span>' : card ? '<span class="ym-xp cl">Clan<small>CARD</small></span>' : '';
-    return '<div class="ym-row' + (sel ? ' sel' : '') + '">' + lead + '<span class="t"><span class="nm">' + esc(name) + '</span>' + body + tc + '</span><span class="ym-rt">' + xv + b + '</span></div>';
+    return '<div class="ym-row' + (sel ? ' sel' : '') + '">' + lead + '<span class="t"><span class="nm">' + esc(name) + '</span>' + body + tc + '</span><span class="ym-rt">' + xv + asaLevel(x) + b + '</span></div>';
   }
   // A finished mission, dimmed: what it was (the map and your score there, or what it asked for) and when it was done.
   function asaDoneRow(x, name, par, tg, v, xpc) {
@@ -15397,7 +15406,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     var xp = +x.xpReward || 0;
     return '<div class="ym-row ym-x">' + lead + '<span class="t"><span class="nm">' + esc(name) + '</span><small>' + d + ' <span class="ym-ck">' + asaSvg('check') + (when ? esc(when) : 'Done') + '</span></small></span>' +
-      '<span class="ym-rt"><span class="ym-xp">' + (xp ? '+' + xp.toLocaleString('en-US') : 'Done') + '</span></span></div>';
+      '<span class="ym-rt"><span class="ym-xp">' + (xp ? '+' + xp.toLocaleString('en-US') : 'Done') + '</span>' + asaLevel(x) + '</span></div>';
   }
   // Scrolls down to the map list under your missions, stopping below the sticky top bar.
   function asaToMaps() {
