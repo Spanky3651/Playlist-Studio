@@ -719,6 +719,7 @@ html:not(.no-quest-usb) [data-no-usb]{display:none!important;}
 .add-to select:focus{outline:none;box-shadow:none;}
 .add-to:focus-within{border-color:#2f8cff;}
 .add-to.on{border-color:#2f8cff;background:rgba(47,140,255,.2);}
+.add-to.on select{max-width:270px;}
 .panel-head .rc-pill.on + .add-to{margin-left:8px;}
 /* phones: the picker takes its own line under the header (with results, or on the AccSaber You side) */
 @media(max-width:720px){
@@ -3906,7 +3907,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-29T21:24Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-30T16:29Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -5970,7 +5971,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var row = (sv.rows || [])[+ad.getAttribute('data-add')];
         if (row && row.lb) {
           var en = normalize(row.lb);
-          if (addEntry(en)) { renderAll(); toast('Added "' + en.songName + '" to Your Playlist.', 'ok'); track('stats-add'); }
+          if (addEntry(en)) { renderAll(); addedToast('Added "' + en.songName + '" to ' + addsInto() + '.'); track('stats-add'); }
           else toast('That map is already in Your Playlist.', 'warn');
           ad.disabled = true; ad.innerHTML = '&#10003; In playlist';
         }
@@ -6848,12 +6849,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function addAll() {
     var before = state.basket.length; displayResults().forEach(addEntry);
-    var n = state.basket.length - before; toast(n ? 'Added ' + n + ' to your playlist.' : 'Those are already in your playlist.', n ? 'ok' : 'warn'); renderAll();
+    var n = state.basket.length - before; renderAll();
+    if (n) addedToast('Added ' + mapsLabel(n) + ' to ' + addsInto() + '.'); else toast('Those are already in your playlist.', 'warn');
   }
   function addTop() {
     var n = clamp(num(el.addTopN, 20), 1, 500), before = state.basket.length;
     displayResults().slice(0, n).forEach(addEntry);
-    var added = state.basket.length - before; toast(added ? 'Added top ' + added + '.' : 'Those are already in your playlist.', added ? 'ok' : 'warn'); renderAll();
+    var added = state.basket.length - before; renderAll();
+    if (added) addedToast('Added top ' + added + ' to ' + addsInto() + '.'); else toast('Those are already in your playlist.', 'warn');
   }
   function addRandom() {
     var pool = displayResults().slice(); if (!pool.length) return;
@@ -6861,7 +6864,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var n = clamp(num(el.addTopN, 20), 1, 500), before = state.basket.length;
     pool.slice(0, n).forEach(addEntry);
     var added = state.basket.length - before;
-    toast(added ? 'Added ' + added + ' random map' + (added === 1 ? '' : 's') + '.' : 'Those are already in your playlist.', added ? 'ok' : 'warn'); renderAll();
+    renderAll();
+    if (added) addedToast('Added ' + added + ' random map' + (added === 1 ? '' : 's') + ' to ' + addsInto() + '.'); else toast('Those are already in your playlist.', 'warn');
   }
   // Top up Your Playlist with maps from the results (in their current order) until the total runtime
   // reaches ~the target minutes. Respects Hide added / Hide from file (uses displayResults()).
@@ -6872,7 +6876,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var list = displayResults(), added = 0;
     for (var i = 0; i < list.length && cur < target; i++) { if (addEntry(list[i])) { added++; cur += (list[i].duration || 0); } }
     renderAll();
-    toast(added ? ('Added ' + added + ' map' + (added === 1 ? '' : 's') + ' - playlist is now ~' + fmtDur(basketRuntime()) + '.') : 'Nothing left in the results to add.', added ? 'ok' : 'warn');
+    if (added) addedToast('Added ' + mapsLabel(added) + ' to ' + addsInto() + ', now ~' + fmtDur(basketRuntime()) + '.'); else toast('Nothing left in the results to add.', 'warn');
   }
 
   // ---- quick add: BSR code / BeatSaver link / hash --------------------------
@@ -6949,7 +6953,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (added) parts.push('added ' + added);
       if (dupes) parts.push(dupes + ' already in playlist');
       if (failed) parts.push(failed + ' not found');
-      toast('Quick Add - ' + (parts.join(' · ') || 'nothing to add') + '.', added ? 'ok' : (failed ? 'err' : 'warn'));
+      if (added) addedToast('Quick Add - ' + parts.join(' · ') + (state.lq && state.lq.editing ? ' to ' + addsInto() : '') + '.');
+      else toast('Quick Add - ' + (parts.join(' · ') || 'nothing to add') + '.', failed ? 'err' : 'warn');
     }).catch(function () {
       toast('BeatSaver lookup failed - check the codes and try again.', 'err');
     }).then(function () { el.quickAddBtn.disabled = false; el.quickAddBtn.textContent = lbl; });
@@ -6979,6 +6984,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     state.publish = null; if (state.lq) { state.lq.editing = state.lq.keepEdit || null; state.lq.keepEdit = null; state.lq.openName = null; state.lq.conflict = null; } if (typeof renderPubUI === 'function') renderPubUI();
     // The Refine undo snapshot belonged to the OLD list - drop it
     state.refineUndo = null; if (el.refineUndoWrap) el.refineUndoWrap.hidden = true;
+    rampPrevOrder = null; if (el.rampUndoBtn) el.rampUndoBtn.hidden = true;   // and so did the Warm-up one
   }
 
   // Capture the full playlist state (maps + all identity fields) so Clear is undoable.
@@ -6986,19 +6992,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     flushCover();
     return {
       basket: state.basket.slice(),
-      title: el.metaTitle.value, titleFixed: !!state.titleFixed, author: el.metaAuthor.value, description: el.metaDescription.value,
+      title: el.metaTitle.value, titleFixed: !!state.titleFixed, author: el.metaAuthor.value, description: el.metaDescription.value, descAuto: state.descAuto,
       coverText: el.coverText.value, coverSubtitle: el.coverSubtitle.value,
       coverStyle: state.coverStyle, coverAccent: state.coverAccent, coverSeed: state.coverSeed,
       coverTextPos: state.coverTextPos, coverTextColor: state.coverTextColor,
       usingCustom: state.usingCustom, customImgEl: state.customImgEl, customBaseUrl: state.customBaseUrl, coverDataUrl: state.coverDataUrl, coverSrc: state.coverSrc,
       useCustom: el.useCustomImage.checked, customFieldHidden: el.customFileField.hidden,
       syncEnabled: el.syncEnable.checked, syncUrl: el.syncUrl.value,
-      playlistName: el.playlistName.value, savedSel: el.savedPlaylists.value, publish: state.publish || null
+      playlistName: el.playlistName.value, savedSel: el.savedPlaylists.value, publish: state.publish || null,
+      quest: lqQuestEntry(), openName: (state.lq && state.lq.openName) || null   // the headset playlist it's linked to
     };
   }
   function restorePlaylist(s) {
+    lqRelink(s);
     state.basket = s.basket.slice();
-    el.metaTitle.value = s.title; state.titleFixed = !!s.titleFixed; el.metaAuthor.value = s.author; el.metaDescription.value = s.description;
+    el.metaTitle.value = s.title; state.titleFixed = !!s.titleFixed; el.metaAuthor.value = s.author; el.metaDescription.value = s.description; if (s.descAuto !== undefined) state.descAuto = s.descAuto;
     el.coverText.value = s.coverText; el.coverSubtitle.value = s.coverSubtitle;
     state.coverStyle = s.coverStyle; state.coverAccent = s.coverAccent; state.coverSeed = s.coverSeed;
     state.coverTextPos = s.coverTextPos; el.coverTextPos.value = s.coverTextPos;
@@ -7050,6 +7058,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     UNDO.sig = sig; UNDO.snap = state.basket.slice(); renderUndoUI();
   }
+  // Opening or closing a playlist starts the history over, so Undo can never reach back into the list that was
+  // there before (while a headset playlist is open, that would send the old list to the headset).
+  function undoStart() {
+    UNDO.past = []; UNDO.future = []; UNDO.sig = basketSig(state.basket); UNDO.snap = state.basket.slice();
+    state.basket.forEach(function (e) { UNDO.cache[keyOf(e)] = e; });
+    renderUndoUI();
+  }
+  // Where + puts a map right now: Your Playlist, or by name while a headset playlist is open in it.
+  function addsInto() { var ed = state.lq && state.lq.editing; return ed ? '\u201c' + lqCurrentTitle() + '\u201d on ' + lqEdWhere(ed) : 'Your Playlist'; }
+  // "Added ..." with an Undo button, so a wrong add can be taken back without going to Your Playlist (its own tab on
+  // phones). Call it after the list has re-rendered. The button only ever takes back this add.
+  function addedToast(msg) {
+    var step = UNDO.past[UNDO.past.length - 1]; if (!step) { toast(msg, 'ok'); return; }
+    toastRich(msg, '', 'Undo', function () {
+      if (UNDO.past[UNDO.past.length - 1] === step) { undoBasket(); track('undo-toast'); }
+      else toast('The playlist changed since then. Use Undo in Your Playlist.', 'warn');
+    });
+  }
   function restoreList(list) { return list.map(function (e) { return UNDO.cache[keyOf(e)] || e; }); }
   function undoBasket() {
     if (!UNDO.past.length) { toast('Nothing to undo.', 'warn'); return; }
@@ -7090,9 +7116,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function undoClear() {
     if (!state.clearUndo) return;
+    var was = state.lq && state.lq.editing, title = was ? lqCurrentTitle() : '';
     restorePlaylist(state.clearUndo); state.clearUndo = null;
     renderAll();
-    toast('Playlist restored.', 'ok');
+    var now = state.lq && state.lq.editing;
+    if (was || now) undoStart();   // a headset playlist was opened or closed by this
+    toast(was && was !== now ? 'Your earlier playlist is back. Closed \u201c' + title + '\u201d.' : now ? 'Playlist restored. Changes still go to ' + lqEdWhere(now) + '.' : 'Playlist restored.', 'ok');
   }
   function shuffleBasket() {
     for (var i = state.basket.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = state.basket[i]; state.basket[i] = state.basket[j]; state.basket[j] = t; }
@@ -7265,6 +7294,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           state.lq.openName = rl.name || null; lqAuto.resume = rl.sent || '';
           setTimeout(lqCoverFromHeadset, 0);
         }
+        undoStart();
         toast('Restored your last playlist (' + state.basket.length + ' maps).' + (rl ? ' Still editing it on your Quest.' : ' Clear to start fresh.'), 'ok');
       }
     } catch (e) {}
@@ -7975,6 +8005,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     el.counterMeta.textContent = !state.raw.length && !entries ? 'Set filters and search to begin.' : entries ? line + '.' : (resText || matched + ' maps matched. Add the ones you want to build your playlist.');
     renderPlMeta(line);
   }
+  // While a headset playlist is open, Done editing is the way to close it. Clear would only look like it empties the headset's copy.
+  function clearBtnSync() { el.clearBasketBtn.hidden = !state.basket.length || !!(state.lq && state.lq.editing && lqActive()); }
   function renderControls() {
     var hasResults = state.filtered.length > 0, hasBasket = state.basket.length > 0;
     el.addAllBtn.disabled = !hasResults; el.addTopBtn.disabled = !hasResults; el.addRandomBtn.disabled = !hasResults; el.fillRuntimeBtn.disabled = !hasResults;
@@ -7989,7 +8021,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (el.undoClearBtn) el.undoClearBtn.hidden = !state.clearUndo;
     // Empty playlist: Import takes Clear playlist's spot (Clear has nothing to do then). While Undo clear shows it
     // stays, icon-only on phones so the row still fits.
-    el.clearBasketBtn.hidden = !hasBasket;
+    clearBtnSync();
     var plImpB = document.getElementById('plImportBtn'); if (plImpB) { plImpB.hidden = hasBasket; plImpB.classList.toggle('compact', !!state.clearUndo); }
     [el.downloadBtn, el.downloadBtn2].forEach(function (b) { b.disabled = !hasBasket; });
   }
@@ -9245,6 +9277,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var ed = state.lq && state.lq.editing; if (!ed) return null;
     return { dev: ed.dev, k: ed.k, file: ed.file, title: ed.title, at: ed.at || 0, sent: ed.sent || '', v: ed.v || '', also: (ed.also || []).map(function (t) { return { dev: t.dev, k: t.k, file: t.file }; }) };
   }
+  // Undo clear brings a list back with the headset link it had, or none. A different headset playlist that is open
+  // at that moment sends its last change first, then closes, so the restored list never lands in it.
+  function lqRelink(s) {
+    if (!state.lq) return;
+    var ed = state.lq.editing, q = s.quest || null;
+    if (!(ed && q && ed.dev === q.dev && ed.k === q.k)) {
+      if (ed && !state.lq.conflict && lqAuto.key === lqAutoKey() && lqSig() !== lqAuto.base) lqSendBack(true);
+      state.lq.editing = q; state.lq.conflict = null; state.lq.savedAt = 0; state.lq.dirty = false;
+    }
+    state.lq.keepEdit = null; state.lq.openName = s.openName || null; lqAuto.key = null;   // autosave takes a fresh look
+  }
   // Keep the open library entry pointing at the right headset files.
   function lqSaveOpenQuest() {
     var name = state.lq.openName; if (!name) return;
@@ -9442,7 +9485,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       state.lq.lastDev = devId;
       state.lq.loading = true; setTimeout(function () { state.lq.loading = false; }, 8000);   // never stuck if the import throws
       lqAuto.key = null;   // a fresh look once it's open, even when the same playlist was just closed
-      importBplistFile(new File([res.text], it.file, { type: 'application/json' }), { restoreUndo: snap || null, done: function () { state.lq.loading = false; if (noCover) lqCoverFromHeadset(); } });
+      importBplistFile(new File([res.text], it.file, { type: 'application/json' }), { restoreUndo: snap || null, done: function () { state.lq.loading = false; undoStart(); if (noCover) lqCoverFromHeadset(); } });
       track('lq-edit');
       var yp = document.querySelector('.playlist-panel'); if (yp && yp.scrollIntoView) yp.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, function () { toast('Couldn’t reach the sync service.', 'warn'); }).then(function () { lqBusy(false); });
@@ -9513,7 +9556,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       state.lq.editing = null;
       if (el.playlistName) el.playlistName.value = '';
       if (el.savedPlaylists) el.savedPlaylists.value = '';
-      renderAll();
+      renderAll(); undoStart();
       toast('Closed “' + title + '”. ' + (waiting ? 'Your changes' + (chg && (chg.add || chg.rem) ? ' (' + lqDiffText(chg) + ')' : '') + ' arrive on ' + where + ' on its next sync.' : 'Nothing changed, so nothing was sent.') + ' Press Edit on it in Studio Sync to change it again.', 'ok');
       track('lq-done');
     });
@@ -10609,7 +10652,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     state.basket = [];
     resetPlaylistIdentity();
     state.lq.editing = state.lq.keepEdit = ed; state.lq.openName = name;
-    importBplistFile(new File([c.text], ed.file || 'playlist.bplist', { type: 'application/json' }), snap ? { restoreUndo: snap } : {});
+    importBplistFile(new File([c.text], ed.file || 'playlist.bplist', { type: 'application/json' }), { restoreUndo: snap, done: undoStart });
     setTimeout(function () { state.lq.openName = name; lqAuto.key = null; }, 300);   // start autosave fresh from the Quest version
     toast('Loaded the ' + lqDevName(ed.dev) + ' version. Undo clear in Your Playlist brings yours back.', 'ok');
     track('lq-conflict-quest');
@@ -10770,7 +10813,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function lqAddTo(dev, k, e, how) {
     if (!e || !e.hash) return Promise.resolve();
     var t = lqTitleOf(dev, k);
-    if (lqIsEditing(dev, k)) { if (addEntry(e)) renderAll(); else toast('That map is already in ' + t + '.', 'warn'); return Promise.resolve(); }   // it's open: it saves from Your Playlist
+    if (lqIsEditing(dev, k)) { if (addEntry(e)) { renderAll(); addedToast('Added "' + e.songName + '" to ' + addsInto() + '.'); } else toast('That map is already in ' + t + '.', 'warn'); return Promise.resolve(); }   // it's open: it saves from Your Playlist
     return lqChange(dev, k, function (pl) {
       var hit = lqEntryIn(pl, e);
       if (hit && hit.has) return false;
@@ -10817,20 +10860,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var bar = document.getElementById('addToBar'), sel = document.getElementById('addToSel'), line = document.getElementById('addToLine'), sel2 = document.getElementById('addToSel2'); if (!bar || !sel) return;
     var ok = lqActive() && !!libGet() && state.lq.devices.some(function (d) { return lqQuestItems(d.id).length; });
     if (!ok) { bar.hidden = true; line.hidden = true; if (state.lq.addTo) { state.lq.addTo = null; lqTarget.keys = null; renderResults(); } return; }
-    var opts = [['', 'Your Playlist']], groups = [];
+    var groups = [], mine = lqMineLabel();
     state.lq.devices.forEach(function (d) {
       var list = lqSortList(lqQuestItems(d.id), '', d.id).filter(function (x) { return !x.waiting; });
       if (list.length) groups.push({ label: 'On ' + lqDevName(d.id), items: list.map(function (x) { return [d.id + '|' + x.k, x.title || x.file]; }) });
     });
-    var sig = JSON.stringify(groups);
+    var sig = JSON.stringify([mine, groups]);
     if (sel.getAttribute('data-sig') !== sig) {
-      sel.innerHTML = '<option value="">Your Playlist</option>' + groups.map(function (g) { return '<optgroup label="' + esc(g.label) + '">' + g.items.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('') + '</optgroup>'; }).join('');
+      sel.innerHTML = '<option value="">' + esc(mine) + '</option>' + groups.map(function (g) { return '<optgroup label="' + esc(g.label) + '">' + g.items.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('') + '</optgroup>'; }).join('');
       sel.setAttribute('data-sig', sig); sel2.innerHTML = sel.innerHTML;
     }
     var tg = state.lq.addTo, want = tg ? tg.dev + '|' + tg.k : '';
     if (want && !sel.querySelector('option[value="' + want + '"]')) { state.lq.addTo = null; lqTarget.keys = null; want = ''; renderResults(); }
     sel.value = want;
-    bar.hidden = !state.resRows && !asYouView(); bar.classList.toggle('on', !!want);
+    bar.hidden = !state.resRows && !asYouView(); bar.classList.toggle('on', !!want || !!state.lq.editing);
     sel2.value = want; document.getElementById('addToName').textContent = lqAddToLabel();
     line.hidden = !state.resRows || !(state.viewMode === 'clan' && clan.open && clan.kind === 'as');
   }
@@ -10838,8 +10881,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function asYouView() { return state.viewMode === 'clan' && clan.open && clan.kind === 'as' && asc.side === 'you'; }
   function lqAddToLabel() {
     var tg = state.lq && state.lq.addTo;
-    return tg ? lqTitleOf(tg.dev, tg.k) : 'Your Playlist';
+    return tg ? lqTitleOf(tg.dev, tg.k) : lqMineLabel();
   }
+  // Your Playlist goes by the headset playlist's name while one is open in it, so it's clear where + sends a map.
+  function lqMineLabel() { return state.lq && state.lq.editing ? lqCurrentTitle() + ' (on Quest)' : 'Your Playlist'; }
   function lqAddToPick(v) {
     if (!v) { state.lq.addTo = null; lqTarget.keys = null; lqAddToRender(); renderResults(); if (asYouView()) renderClanBar(); track('lq-add-to-mine'); return; }
     var pr = v.split('|'); state.lq.addTo = { dev: pr[0], k: pr[1] }; lqTarget.keys = null;
@@ -11197,7 +11242,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
     }
     ssRenderTips(linked);
-    var bar = document.getElementById('lqEditBar');
+    var bar = document.getElementById('lqEditBar'); clearBtnSync();
     // Editing bar inside Your Playlist, only while editing a headset playlist.
     if (bar) {
       bar.hidden = !(lqActive() && ed);
@@ -12641,7 +12686,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     updateSyncUI();
     if (state.lq) { state.lq.openName = name; state.lq.savedAt = 0; state.lq.dirty = false; if (p.quest && p.quest.dev && p.quest.k) state.lq.editing = { dev: p.quest.dev, k: p.quest.k, file: p.quest.file, title: p.quest.title || p.quest.file, at: p.quest.at || 0, sent: p.quest.sent || '', v: p.quest.v || '',
       also: Array.isArray(p.quest.also) ? p.quest.also.filter(function (t) { return t && t.dev && t.k; }) : [] }; state.lq.dup = null; }
-    renderAll(); toast('Loaded "' + name + '" (' + state.basket.length + ' maps).', 'ok');
+    renderAll(); undoStart(); toast('Loaded "' + name + '" (' + state.basket.length + ' maps).', 'ok');
   }
   function deletePlaylist() {
     var name = el.savedPlaylists.value; if (!name) { toast('Pick a playlist to delete.', 'warn'); return; }
@@ -13276,7 +13321,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     else if (a === 'seek') { if (siAudio && siAudio.duration) { var r = b.getBoundingClientRect(); siAudio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * siAudio.duration; siTick(); } }
     else if (a === 'add') {
       var en = siEntry(si.list[si.sel]);
-      if (addEntry(en)) { renderAll(); toast('Added ' + (en.songName || 'it') + ' to Your Playlist.', 'ok'); track('song-info-add'); siRender(); }
+      if (addEntry(en)) { renderAll(); addedToast('Added ' + (en.songName || 'it') + ' to ' + addsInto() + '.'); track('song-info-add'); siRender(); }
     }
     else if (a === 'pick') {
       si.pick = !si.pick; if (si.pick) { lqIdxNeed(); siReadWaiting(); track('song-info-existing'); }
@@ -15138,7 +15183,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!e) { toast('Couldn\'t find that map. Open it on AccSaber instead.', 'warn'); return; }
     var tg = state.lq && state.lq.addTo;
     if (tg) { Promise.resolve(lqAddTo(tg.dev, tg.k, e, src)).catch(function () {}); return; }   // "+ adds to" points at a headset playlist
-    if (addEntry(e)) { renderAll(); toast('Added "' + e.songName + '" to Your Playlist.', 'ok'); track(src + '-add'); }
+    if (addEntry(e)) { renderAll(); addedToast('Added "' + e.songName + '" to ' + addsInto() + '.'); track(src + '-add'); }
     else toast('That map is already in Your Playlist.', 'warn');
   }
   // The sign in / status row at the top of the You side.
@@ -17316,7 +17361,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (el.plannerBody) el.plannerBody.addEventListener('click', function (e) {
       var addOne = e.target.closest('[data-pladd]');
       if (addOne) { var i = +addOne.getAttribute('data-pladd'); var ent = plannerPicked[i]; if (ent && addEntryStrict(ent)) renderBasketArea(); renderPlannerList(); return; }
-      if (e.target.closest('#plannerAddAllBtn')) { var before = state.basket.length; plannerPicked.forEach(function (en) { addEntryStrict(en); }); var added = state.basket.length - before; if (added) renderBasketArea(); renderPlannerList(); toast(added ? 'Added ' + added + ' map' + (added === 1 ? '' : 's') + ' from your plan.' : 'Those maps are already in your playlist.', added ? 'ok' : 'warn'); return; }
+      if (e.target.closest('#plannerAddAllBtn')) { var before = state.basket.length; plannerPicked.forEach(function (en) { addEntryStrict(en); }); var added = state.basket.length - before; if (added) renderBasketArea(); renderPlannerList(); if (added) addedToast('Added ' + mapsLabel(added) + ' from your plan to ' + addsInto() + '.'); else toast('Those maps are already in your playlist.', 'warn'); return; }
       var prev = e.target.closest('[data-pli]');
       if (prev) { var j = +prev.getAttribute('data-pli'); var en2 = plannerPicked[j]; if (en2) openPreview(en2); }
     });
@@ -17346,7 +17391,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (act === 'fav') { var fe = findFiltered(row.dataset.key), fdv = lqFavDev(); if (fe && fdv) lqFavToggle(fdv, fe.hash, !lqIsFav(fdv, fe.hash)); return; }
       var tgo = state.lq && state.lq.addTo;
       if (tgo && (act === 'add' || act === 'unadd')) { var te = findFiltered(row.dataset.key); if (te) { if (act === 'add') lqAddTo(tgo.dev, tgo.k, te, 'button'); else lqTakeOut(tgo.dev, tgo.k, te); } return; }
-      if (act === 'add') { var ent = findFiltered(row.dataset.key); if (ent && addEntry(ent)) { if (state.viewMode === 'clan') track(clan.kind === 'as' ? 'asclan-add' : 'clan-add'); if (!btn) track('row-add'); renderAll(); } }
+      if (act === 'add') { var ent = findFiltered(row.dataset.key); if (ent && addEntry(ent)) { if (state.viewMode === 'clan') track(clan.kind === 'as' ? 'asclan-add' : 'clan-add'); if (!btn) track('row-add'); renderAll(); if (state.lq && state.lq.editing) addedToast('Added "' + ent.songName + '" to ' + addsInto() + '.'); } }
       else if (act === 'unadd') { if (basketIndex(row.dataset.key) >= 0) { removeBasket(row.dataset.key); track('row-unadd'); } }
       else if (act === 'preview') { var pe = findFiltered(row.dataset.key); if (pe) openPreview(pe); }
     });
