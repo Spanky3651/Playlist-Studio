@@ -2194,9 +2194,12 @@ async function warAlerts(env, opt = {}) {
 // Milestones are public. The finished ones are read after a new score (and for 15 minutes after it) and otherwise
 // every 30 minutes, since missions, rank, trades and campaigns finish them too. P.mk holds a short key for each one
 // already alerted. The first look only fills it, so nobody gets a backlog.
+// Community event missions and who helped are public too. st.cm.open holds the open ones. When one leaves AccSaber's
+// open list because it was reached, everyone who added to it gets one alert (AccSaber pays every helper). st.cm.q holds
+// the devices still owed that alert, for up to 12 hours. Cron only, and the first look only fills the open list.
 const AS_CLIENT = "444f5497-c82e-41d9-8110-d7e077c63ab6";
 const AS_REDIRECT = "https://spanky3651.github.io/Playlist-Studio/as-auth.html";
-const YOU_DEF = { near: true, done: true, card: true, ms: true, last: false, lineup: false, level: false, maps: false };
+const YOU_DEF = { near: true, done: true, com: true, card: true, ms: true, last: false, lineup: false, level: false, maps: false };
 const YOU_MAX = 120;   // players checked per run (the rest wait for the next run)
 function youPrefs(p, old) {
   const o = Object.assign({}, YOU_DEF, (old && old.p) || {});
@@ -2380,6 +2383,49 @@ async function youAlerts(env, opt = {}) {
       } catch (e) {}
     }
   }
+  // Community event missions reached since the last look (com is on unless it was switched off).
+  async function community() {
+    const on = (id) => !!(subs[id] && subs[id].you && subs[id].you.on && subs[id].you.p.com !== false);
+    const devs = Object.keys(byAid).filter((a) => byAid[a].some(on));
+    if (!devs.length) { delete st.cm; return; }
+    const act = list(await pubJ("/missions/community?active=true")).filter((x) => x && x.id != null && !done(x)).map((x) => String(x.id));
+    const C = st.cm = st.cm || { open: act }, left = C.open.filter((i) => act.indexOf(i) < 0);
+    let keep = [];
+    if (left.length) {
+      keep = left;   // anything AccSaber can't answer for now is looked at again next run
+      try {
+        const all = list(await pubJ("/missions/community?active=false"));
+        for (const i of left) {
+          const x = all.find((y) => y && String(y.id) === i);
+          if (x && done(x)) {
+            const rows = [];
+            for (let p = 0; p < 10; p++) {
+              const j = await pubJ("/missions/community/" + encodeURIComponent(i) + "/contributors?page=" + p + "&size=200");
+              list(j).forEach((r) => { if (r && r.player && +r.contribution > 0) rows.push({ a: String(r.player.id), n: +r.contribution }); });
+              if (!j || j.last !== false) break;
+            }
+            rows.sort((a, b) => b.n - a.n);
+            const to = {}, it = x.itemReward && x.itemReward.name;
+            rows.forEach((r, k) => { if (byAid[r.a]) byAid[r.a].filter(on).forEach((id) => { to[id] = "You added " + num(r.n) + ", #" + (k + 1) + " of " + num(rows.length) + "."; }); });
+            if (Object.keys(to).length) (C.q = C.q || {})[i] = { at: now, t: (x.name || "Community mission") + " done" + (+x.xpReward > 0 ? " · +" + num(x.xpReward) + " XP" : ""), b: (x.description ? " " + String(x.description) : "") + (it ? " Also pays: " + it + "." : ""), to };
+          }
+          keep = keep.filter((k) => k !== i);
+        }
+      } catch (e) {}
+    }
+    C.open = act.concat(keep);
+  }
+  // Sends (again) what's still owed.
+  function communitySend() {
+    const q = st.cm && st.cm.q; if (!q) return;
+    Object.keys(q).forEach((i) => {
+      const to = q[i].to;
+      Object.keys(to).forEach((id) => { if (!subs[id] || !subs[id].you || !subs[id].you.on || subs[id].you.p.com === false) delete to[id]; });
+      if (now - q[i].at > 43200000 || !Object.keys(to).length) { delete q[i]; return; }
+      Object.keys(to).forEach((id) => add(id, { i: "trophy", t: q[i].t, b: to[id] + q[i].b, tag: "ps-you-com-" + i, ttl: 43200, _com: i }));
+    });
+    if (!Object.keys(q).length) delete st.cm.q;
+  }
   async function one(aid) {
     const ids = byAid[aid], P = st.p[aid] = st.p[aid] || {}, wants = (k) => ids.some((id) => subs[id].you.p[k]);
     let fresh = [];
@@ -2488,7 +2534,7 @@ async function youAlerts(env, opt = {}) {
     P.since = now;
   }
   for (let i = 0; i < aids.length; i += 6) await Promise.all(aids.slice(i, i + 6).map((a) => one(a).catch(() => {})));
-  if (!opt.aid) { try { await newMaps(); } catch (e) {} }
+  if (!opt.aid) { try { await newMaps(); } catch (e) {} try { await community(); } catch (e) {} communitySend(); }
   // Players whose sign in AccSaber no longer accepts: forget it, switch their mission alerts off and say so once.
   const now2 = dead.length ? ((await env.PLAYLISTS.get("push:subs", "json")) || {}) : null;
   for (const aid of dead) {
@@ -2505,12 +2551,13 @@ async function youAlerts(env, opt = {}) {
   for (const id of Object.keys(out)) {
     const s = (now2 && now2[id]) || subs[id]; if (!s) continue;
     for (const m of out[id]) {
-      const ttl = m.ttl, fa = m._aid, ff = m._fin, fm = m._ms; delete m.ttl; delete m._aid; delete m._fin; delete m._ms;
+      const ttl = m.ttl, fa = m._aid, ff = m._fin, fm = m._ms, fc = m._com; delete m._com; delete m.ttl; delete m._aid; delete m._fin; delete m._ms;
       let code = 0, err = "";
       try { code = await pushSend(v, s, m, ttl, jwts); } catch (e) { err = String((e && e.message) || e).slice(0, 160); }
       log.push({ at: new Date().toISOString(), via: opt.aid ? "rush" : "cron", dev: id.slice(0, 8), tag: m.tag || "", code, err });
       if (ff && code >= 200 && code < 300) ff.forEach((f) => { (took[fa] = took[fa] || {})[f] = 1; });
       if (fm && code >= 200 && code < 300) tookMs[fa] = fm;
+      if (fc && code >= 200 && code < 300 && st.cm && st.cm.q && st.cm.q[fc]) { delete st.cm.q[fc].to[id]; if (!Object.keys(st.cm.q[fc].to).length) delete st.cm.q[fc]; if (!Object.keys(st.cm.q).length) delete st.cm.q; }
       if (code === 404 || code === 410) { gone.push(id); break; }
     }
   }

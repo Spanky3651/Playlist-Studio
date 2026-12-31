@@ -125,7 +125,7 @@ Milestones and the Map of the Day are public data, so they work without signing 
 ### AccSaber alerts
 Tap the bell in the AccSaber view to get notifications on that phone or computer, even with Studio closed. Studio's server checks AccSaber every 5 minutes. On iPhone, add Studio to your Home Screen first. Pick the ones you want:
 
-- **Missions**: near miss, mission done, your clan card, milestone done, last call, morning lineup, level up and new AccSaber maps. Turning these on asks for one more read-only AccSaber approval, for the server.
+- **Missions**: near miss, mission done, community mission done (if you helped), your clan card, milestone done, last call, morning lineup, level up and new AccSaber maps. Turning these on asks for one more read-only AccSaber approval, for the server.
 - **Clan**: getting hit or broken, your guard coming back, war news and the Monday recap, clan mission done, clan mission needs you, and an enemy one hit from breaking.
 
 ### AccSaber clan: season race, wars and missions

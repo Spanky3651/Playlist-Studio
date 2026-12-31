@@ -4010,7 +4010,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-31T20:09Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-31T20:43Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -16404,13 +16404,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function waPrefOn(p, k) { return k === 'low' ? p.low === true : p[k] !== false; }
   var WA_YOU = [['near', 'Near miss', 'A score within 0.5% of a snipe or accuracy mission\'s target, on that map.'],
     ['done', 'Mission done', 'Dailies, weeklies and event missions, with the XP they paid.'],
+    ['com', 'Community mission done', 'Event missions everyone adds to, if you helped, with the XP they paid.'],
     ['card', 'Your clan card', 'When it\'s done, and when the clan clears the mission while yours still pays.'],
     ['ms', 'Milestone done', 'Each milestone you finish and its XP, and when that completes a whole set.'],
     ['last', 'Last call', ''],
     ['lineup', 'Morning lineup', 'Today\'s open missions and the Map of the Day, with their XP.'],
     ['level', 'Level up', 'When your AccSaber level goes up.'],
     ['maps', 'New AccSaber maps', 'When new maps are ranked near the complexity you usually play.']];
-  var WA_YOU_DEF = { near: true, done: true, card: true, ms: true, last: false, lineup: false, level: false, maps: false };
+  var WA_YOU_DEF = { near: true, done: true, com: true, card: true, ms: true, last: false, lineup: false, level: false, maps: false };
   function waGet() { try { var o = JSON.parse(localStorage.getItem(WA_KEY) || 'null'); return o && o.id ? o : null; } catch (e) { return null; } }
   function waSet(o) { try { if (o) localStorage.setItem(WA_KEY, JSON.stringify(o)); else localStorage.removeItem(WA_KEY); } catch (e) {} }
   function waSupported() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
