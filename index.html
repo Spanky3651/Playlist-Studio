@@ -2275,8 +2275,11 @@ a.kofi-support:hover{transform:translateY(-2px);border-color:#ff2740;box-shadow:
 .asm-name{min-width:0;font-size:16px;line-height:1.25;font-weight:800;color:#fff;overflow-wrap:anywhere;}
 .asm-state{font:700 12px var(--mono);letter-spacing:.4px;color:#ffd56b;white-space:nowrap;}
 .asm-card.done .asm-state{color:#7ff0c6;}
-.asm-bar{display:block;height:7px;border-radius:4px;background:#0f1114;border:1px solid var(--border);overflow:hidden;}
-.asm-bar span{display:block;height:100%;background:var(--asc,#e8335a);}
+.asp{display:flex;align-items:center;gap:12px;min-width:0;}   /* a progress bar with its percent beside it (AccSaber missions, milestones, clan missions) */
+.asp b,.ym-pg>b,.ms-top>b{font:800 15px/1 var(--mono);color:#fff;white-space:nowrap;}
+.asp b{min-width:44px;text-align:right;}
+.asm-bar{display:block;flex:1;min-width:0;height:10px;border-radius:99px;background:#2a3039;overflow:hidden;}
+.asm-bar span{display:block;height:100%;border-radius:99px;background:var(--asc,#e8335a);}
 .asm-card.done .asm-bar span{background:var(--green);}
 .asm-num{font:600 13px var(--mono);color:#e9edf5;}
 .asm-you{font-size:13px;color:#afb6c1;line-height:1.45;} .asm-you b{color:#fff;} .asm-you .ok{color:#4fd18b;font-weight:700;}
@@ -2295,11 +2298,11 @@ a.kofi-support:hover{transform:translateY(-2px);border-color:#ff2740;box-shadow:
 .asm-who-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px;}
 .asm-who-h b{font-size:16px;color:#fff;}.asm-who-h span{font:600 12px var(--mono);color:#afb6c1;}
 .asm-who-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 28px;}
-.asm-who-r{display:grid;grid-template-columns:30px minmax(0,1fr) 72px 26px;align-items:center;gap:10px;font-size:14px;color:#e9edf5;padding:3px 8px;margin:0 -8px;border-radius:9px;}
+.asm-who-r{display:grid;grid-template-columns:30px minmax(0,1fr) 72px var(--nw,26px);align-items:center;gap:10px;font-size:14px;color:#e9edf5;padding:3px 8px;margin:0 -8px;border-radius:9px;}
 .asm-who-r.me{background:rgba(30,107,255,.10);}
 .asm-who-r .cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .asm-who-r .cn em{font:700 11px var(--mono);font-style:normal;color:#4d8dff;margin-left:7px;letter-spacing:.5px;text-transform:uppercase;}
-.asm-who-r .bar{height:6px;border-radius:3px;background:#0f1114;border:1px solid var(--border);overflow:hidden;}
+.asm-who-r .bar{height:8px;border-radius:99px;background:#2a3039;overflow:hidden;}
 .asm-who-r .bar span{display:block;height:100%;background:var(--asc,#e8335a);}
 .asm-who-r b{font:700 15px var(--mono);color:#fff;text-align:right;}
 .asm-who-r .ok{grid-column:3/5;justify-self:end;font:700 12px var(--mono);color:#7ff0c6;}
@@ -2317,7 +2320,7 @@ a.kofi-support:hover{transform:translateY(-2px);border-color:#ff2740;box-shadow:
 .asr-r .nm>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .asr-r .nm em{font:700 11px var(--mono);font-style:normal;color:#4d8dff;margin-left:7px;letter-spacing:.5px;text-transform:uppercase;}
 .asr-r .nm small{display:block;font:500 12.5px var(--mono);color:#afb6c1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.asr-r .bar{height:7px;border-radius:4px;background:#0f1114;border:1px solid var(--border);overflow:hidden;}
+.asr-r .bar{height:8px;border-radius:99px;background:#2a3039;overflow:hidden;}
 .asr-r .bar span{display:block;height:100%;background:var(--asc,#e8335a);}
 .asr-r b{font:700 18px var(--mono);color:#fff;text-align:right;white-space:nowrap;}
 .asr-dt{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;background:#4a515c;}
@@ -2447,7 +2450,7 @@ button.cp-more{width:100%;justify-content:center;min-height:44px;border:0;border
 .as-sw .play-chip .pc-n{font-size:12px;}
 /* The You side of the AccSaber view: missions as rows with a map cover or an icon tile, grouped by reset */
 .ym-lv{display:flex;align-items:center;gap:10px;margin-top:6px;max-width:360px;}
-.ym-lv .bar{flex:1;min-width:60px;height:6px;border-radius:99px;background:#15181c;overflow:hidden;}
+.ym-lv .bar{flex:1;min-width:60px;height:10px;border-radius:99px;background:#2a3039;overflow:hidden;}
 .ym-lv .bar i{display:block;height:100%;background:linear-gradient(90deg,#1fd48f,#7ff0c6);border-radius:99px;}
 .ym-lv span{font:600 12px var(--mono);color:#afb6c1;white-space:nowrap;}
 .ym-gh{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:6px 2px 0;font:700 12.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:#afb6c1;}
@@ -2466,10 +2469,10 @@ button.cp-more{width:100%;justify-content:center;min-height:44px;border:0;border
 .ym-song{display:block;font-size:13.5px;font-weight:600;color:#e9edf5;margin-top:2px;line-height:1.35;overflow-wrap:anywhere;}
 .ym-mp{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px;}
 .ym-mp + small{margin-top:6px;}
-.ym-pg{display:flex;align-items:center;gap:8px;margin-top:7px;}
-.ym-pg .bar{flex:1;max-width:260px;height:5px;border-radius:99px;background:#16191e;overflow:hidden;}
+.ym-pg{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;margin-top:8px;max-width:430px;}
+.ym-pg .bar{height:10px;border-radius:99px;background:#2a3039;overflow:hidden;}
 .ym-pg .bar i{display:block;height:100%;background:var(--blue);border-radius:99px;}
-.ym-pg span{font:600 12px var(--mono);color:#afb6c1;white-space:nowrap;}
+.ym-pg>span:last-child{grid-column:1/-1;font:600 13px var(--mono);color:#e9edf5;white-space:nowrap;}
 .ym-mt{display:block;margin-top:8px;max-width:340px;}
 .ym-mt .vd{display:block;font:600 12px var(--mono);color:#afb6c1;margin-bottom:6px;}
 .ym-mt .vd b{color:#fff;} .ym-mt.st .vd b{color:#ffd56b;} .ym-mt.ok .vd b{color:var(--green);}
@@ -2513,8 +2516,9 @@ button.ym-ib.on{border-color:var(--blue);background:rgba(47,140,255,.16);color:#
 .ms-top{display:flex;align-items:center;gap:14px;border:1px solid var(--border-2);border-radius:12px;background:var(--panel-2);padding:14px;}
 .ms-top .n{font:800 24px/1 var(--mono);color:#fff;white-space:nowrap;}
 .ms-top .n em{font:600 14px var(--mono);color:#9aa3b2;margin-left:6px;}
-.ms-top .bar{flex:1;min-width:40px;height:7px;border-radius:99px;background:#16191e;overflow:hidden;}
-.ms-top .bar i{display:block;height:100%;background:linear-gradient(90deg,#1fd48f,#7ff0c6);border-radius:99px;}
+.ms-top .bar{flex:1;min-width:40px;height:10px;border-radius:99px;background:#2a3039;overflow:hidden;}
+.ms-top .bar i{display:block;height:100%;background:#22e0a1;border-radius:99px;}
+@media(max-width:720px){.ms-top{gap:10px;}}
 .ms-gh{color:#9aa3b2 !important;}
 .ms-tier{font:600 12px var(--mono);text-transform:capitalize;color:var(--c);white-space:nowrap;}
 .ms-list>*+*{border-top:1px solid var(--border);}
@@ -2529,7 +2533,8 @@ button.ms-set[aria-expanded="true"]{background:rgba(47,140,255,.07);}
 .ms-set .bx{font:700 13px var(--mono);color:#ffd56b;white-space:nowrap;}
 .ms-set>svg{width:16px;height:16px;color:#8a93a3;}
 .ms-set[aria-expanded="true"]>svg{transform:rotate(180deg);color:#fff;}
-.ms-set .bar{grid-column:1/-1;height:4px;border-radius:99px;background:#16191e;overflow:hidden;}
+.ms-set .asp{grid-column:1/-1;}
+.ms-set .bar{flex:1;min-width:0;height:10px;border-radius:99px;background:#2a3039;overflow:hidden;}
 .ms-set .bar i{display:block;height:100%;background:var(--blue);border-radius:99px;}
 .ms-set.dn .bx{color:#7ff0c6;} .ms-set.dn .bar i{background:#22e0a1;}
 .ms-in .ym-row{background:#050607;}
@@ -2587,7 +2592,6 @@ button.ev-wb[aria-expanded="true"] svg{transform:rotate(180deg);color:#fff;}
 .ms-list>.ym-row+button.ms-set,.ms-list>.ev-wi+button.ms-set,.ms-list>.ev-sub+button.ms-set{border-top:1px solid var(--border);}
 @media(max-width:720px){
   .ev-sub .d{margin-left:0;width:100%;}
-  .ev-c .ev-pg{flex-wrap:wrap;gap:5px;} .ev-c .ev-pg .bar{flex:1 0 100%;max-width:none;}
   .ev-wk .ev-op+.r{margin-left:0;width:100%;}
   .ev-wi{padding:0;} .ev-wi .asm-who{border-width:1px 0 0;border-radius:0;padding:14px;}
   .ev-wi .asm-who-l{grid-template-columns:minmax(0,1fr);}
@@ -4006,7 +4010,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-31T19:00Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-31T20:09Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -15649,8 +15653,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ASA_MI[k] + '</svg></span>';
   }
   function asaUnit(x) { var t = String(x.type || '').toUpperCase(); return /XP/.test(t) ? ' XP' : /PB/.test(t) ? ' PBs' : /STREAK/.test(t) ? ' streaks' : /PLAY/.test(t) ? ' plays' : /SCORE/.test(t) ? ' scores' : ''; }
+  // Percent beside a progress bar: rounded down so it only says 100% when it's really done
+  function asaPc(v, of) { var p = of > 0 ? v / of * 100 : 0; return '<b>' + (p >= 100 ? 100 : p > 0 && p < 1 ? '&lt;1' : Math.floor(Math.max(0, p) + 1e-9)) + '%</b>'; }
   function asaPg(v, of, unit) {
-    return '<div class="ym-pg"><span class="bar"><i style="width:' + (of > 0 ? Math.min(100, v / of * 100) : 0).toFixed(1) + '%"></i></span><span>' + v.toLocaleString('en-US') + ' / ' + of.toLocaleString('en-US') + unit + '</span></div>';
+    return '<div class="ym-pg"><span class="bar"><i style="width:' + (of > 0 ? Math.min(100, v / of * 100) : 0).toFixed(1) + '%"></i></span>' + asaPc(v, of) + '<span>' + v.toLocaleString('en-US') + ' / ' + of.toLocaleString('en-US') + unit + '</span></div>';
   }
   // How hard AccSaber rates a mission, under its XP like on their site (away from the map's own difficulty chip).
   // Clan cards are always Medium there, so they go without.
@@ -15825,7 +15831,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var share = me ? 'Your share <b>' + evNum(me) + '</b> · #' + at : rows && rows.length >= n ? (st ? 'You didn\'t help here' : 'You haven\'t helped yet') : con ? '' : 'Your share …';
     var h = '<div class="ym-row ev-c' + (st ? ' ym-x ' + st : '') + '">' + asaIcon(x, st === 'dn') + '<span class="t"><span class="nm">' + esc(x.name || 'Community mission') + '</span><small>' + esc(x.description || '') +
       (st ? ' · <b>' + evNum(Math.min(v, tg)) + ' of ' + evNum(tg) + '</b>' + evUnit(x) + (st === 'dn' ? ' <span class="ym-ck">' + asaSvg('check') + (x.completedAt ? esc(asaWhen(x.completedAt)) : 'Done') + '</span>' : ' <span class="ev-no">Ended short ' + esc(ascDay(x.expiresAt)) + '</span>') : '') + '</small>';
-    if (!st) h += '<div class="ym-pg ev-pg"><span class="bar"><i style="width:' + Math.min(100, v / tg * 100).toFixed(1) + '%"></i>' + (me ? '<i class="mi" title="Your share" style="width:' + Math.min(100, me / tg * 100).toFixed(1) + '%"></i>' : '') + '</span><span>' + evNum(v) + ' / ' + evNum(tg) + evUnit(x) + '</span></div>';
+    if (!st) h += '<div class="ym-pg ev-pg"><span class="bar"><i style="width:' + Math.min(100, v / tg * 100).toFixed(1) + '%"></i>' + (me ? '<i class="mi" title="Your share" style="width:' + Math.min(100, me / tg * 100).toFixed(1) + '%"></i>' : '') + '</span>' + asaPc(v, tg) + '<span>' + evNum(v) + ' / ' + evNum(tg) + evUnit(x) + '</span></div>';
     h += '<span class="ev-ft">' + (n ? '<button type="button" class="ghost ev-wb' + (st || !rows ? ' noav' : '') + '" data-ev="who" data-id="' + esc(id) + '" aria-expanded="' + on + '" aria-label="' + n + ' helped with ' + esc(x.name || 'this mission') + ', see who">' +
       (!st && rows ? ascStack(rows.slice(0, 3).map(function (r) { return r.player; }), 3, 'xs') : '') + '<span><b>' + evNum(n) + '</b> helped</span>' + EV_CH + '</button>' : '<span class="ev-you">Nobody has helped yet</span>') + (n && share ? '<span class="ev-you">' + share + '</span>' : '') + '</span></span>';
     h += '<span class="ym-rt">' + (xp ? '<span class="ym-xp">' + (st === 'ex' ? '<s>+' + evNum(xp) + '</s>' : '+' + evNum(xp)) + (st ? '' : '<small>XP</small>') + '</span>' : '') +
@@ -15872,7 +15878,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     else if (E.err && !com.length) h += '<div class="ev-sub">Community ' + opt + '<span class="d">Didn\'t load. Re-check to try again.</span></div>';
     if (dn.length || over.length) {
       h += '<button type="button" class="ms-set ev-fold' + (all ? ' dn' : '') + '" data-ev="fold" aria-expanded="' + !!E.fold + '"><span class="nm">' + (all && !going.length ? 'All finished' : 'Finished') + '<span>' + dn.length + (of ? ' of ' + of : '') + (over.length ? ' + ' + over.length + ' community' : '') + '</span></span>' +
-        '<span class="bx" title="From your own event missions">' + (xpD ? '+' + evNum(xpD) + ' XP' : '') + '</span>' + EV_CH + (of ? '<span class="bar"><i style="width:' + (dn.length / of * 100).toFixed(1) + '%"></i></span>' : '') + '</button>';
+        '<span class="bx" title="From your own event missions">' + (xpD ? '+' + evNum(xpD) + ' XP' : '') + '</span>' + EV_CH + (of ? '<span class="asp"><span class="bar"><i style="width:' + (dn.length / of * 100).toFixed(1) + '%"></i></span>' + asaPc(dn.length, of) + '</span>' : '') + '</button>';
       if (E.fold) {
         var last = null, hit = over.filter(function (x) { return evState(x) === 'dn'; }).length;
         h += '<div class="ms-in ms-list">' + dn.map(function (x) {
@@ -16115,14 +16121,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ((M.sets && M.sets.content) || []).forEach(function (s) { if (s && s.id) sets[s.id] = s; });
     function near(a, b) { return (a.completed ? 1 : 0) - (b.completed ? 1 : 0) || (a.completed ? String(b.completedAt || '').localeCompare(String(a.completedAt || '')) : msNear(b) - msNear(a)); }
     var open = l.filter(function (x) { return !x.completed; }).sort(near), xp = open.reduce(function (a, x) { return a + (+x.xp || 0); }, 0);
-    var h = '<div class="ms-top"><span class="n">' + done + '<em>of ' + l.length + '</em></span><span class="bar"><i style="width:' + (done / l.length * 100).toFixed(1) + '%"></i></span>' + (xp ? '<span class="ym-xp">+' + xp.toLocaleString('en-US') + '<small>XP open</small></span>' : '') + '</div>';
+    var h = '<div class="ms-top"><span class="n">' + done + '<em>of ' + l.length + '</em></span><span class="bar"><i style="width:' + (done / l.length * 100).toFixed(1) + '%"></i></span>' + asaPc(done, l.length) + (xp ? '<span class="ym-xp">+' + xp.toLocaleString('en-US') + '<small>XP open</small></span>' : '') + '</div>';
     var top = open.filter(function (x) { return msNear(x) > 0; }).slice(0, 5);
     if (top.length) h += '<div class="ym-gh">Closest to done</div><div class="ym-list">' + top.map(function (x) { return msRow(x, sets[x.setId] && sets[x.setId].title); }).join('') + '</div>';
     function setHtml(id) {
       var s = sets[id], a = l.filter(function (x) { return x.setId === id; }); used[id] = 1; if (!s || !a.length) return '';
       var d = a.filter(function (x) { return x.completed; }).length, on = !!asc.msOpen[id], bx = +s.setBonusXp || 0;
       return '<button type="button" class="ms-set' + (d === a.length ? ' dn' : '') + '" data-ms-set="' + esc(id) + '" aria-expanded="' + on + '"' + (s.description ? ' title="' + esc(s.description) + '"' : '') + '><span class="nm">' + esc(s.title) + '<span>' + d + ' of ' + a.length + '</span></span><span class="bx">' + (bx ? '+' + bx.toLocaleString('en-US') : '') + '</span>' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="bar"><i style="width:' + (d / a.length * 100).toFixed(1) + '%"></i></span></button>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="asp"><span class="bar"><i style="width:' + (d / a.length * 100).toFixed(1) + '%"></i></span>' + asaPc(d, a.length) + '</span></button>' +
         (on ? '<div class="ms-in ms-list">' + a.sort(near).map(function (x) { return msRow(x); }).join('') + '</div>' : '');
     }
     function grp(name, ids) { var b = ids.map(setHtml).join(''); if (b) h += '<div class="ym-gh">' + esc(name) + '<span class="r ms-gh" title="Extra XP for finishing the whole set">set bonus XP</span></div><div class="ym-list ms-list">' + b + '</div>'; }
@@ -17304,7 +17310,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     var shown = rows.slice(0, cut); if (mine >= cut) shown.push(rows[mine]);
     var h = '<div class="asm-who"><div class="asm-who-h"><b>' + (card ? 'Who cleared' : 'Who helped') + '</b><span>' + n + (n === 1 ? ' member' : ' members') +
-      (card ? '' : ' &middot; ' + tot.toLocaleString('en-US') + ' ' + esc(unit)) + '</span></div><div class="asm-who-l">' + shown.map(row).join('') + '</div>';
+      (card ? '' : ' &middot; ' + tot.toLocaleString('en-US') + ' ' + esc(unit)) + '</span></div><div class="asm-who-l" style="--nw:' + Math.max(26, Math.ceil(mx.toLocaleString('en-US').length * 9.2)) + 'px">' + shown.map(row).join('') + '</div>';
     if (!ascDone(m) || card) {
       var ids = {}; rows.forEach(function (r) { ids[String(r.player.id)] = 1; });
       var not = (asc.members || []).filter(function (x) { return x && x.id != null && !ids[String(x.id)]; });
@@ -17329,7 +17335,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var you = k === 'card' ? asaYou(m) : k === 'grind' && asaState() === 'ok' ? asaGrindYou() : ASC_HELP[k] ? ascMine(m, k) : esc(m.description || '');
     return '<button type="button" class="asm-card' + (done ? ' done' : '') + '" role="tab" data-asm="' + i + '" aria-selected="' + sel + '" title="' + esc(m.description || '') + '">' +
       '<span class="asm-top"><span class="asm-name">' + esc(m.name) + '</span><span class="asm-state">' + (done ? '&#10003; Done' : tgt ? left.toLocaleString('en-US') + ' to go' : '') + '</span></span>' +
-      '<span class="asm-bar" role="img" aria-label="' + val + ' of ' + tgt + ' ' + unit + '"><span style="width:' + pct.toFixed(1) + '%"></span></span>' +
+      '<span class="asp"><span class="asm-bar" role="img" aria-label="' + val + ' of ' + tgt + ' ' + unit + '"><span style="width:' + pct.toFixed(1) + '%"></span></span>' + asaPc(pct, 100) + '</span>' +
       '<span class="asm-num">' + val.toLocaleString('en-US') + ' / ' + tgt.toLocaleString('en-US') + ' ' + unit + '</span>' +
       '<span class="asm-you">' + you + '</span></button>';
   }
