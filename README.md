@@ -114,6 +114,7 @@ Your realistic run is your 75th percentile accuracy on no-mod ranked scores near
 The AccSaber view has two sides, **You** and **Clan**. Open it from the AccSaber chip in **Your Profile**. You don't need to be in a clan to use the You side.
 
 - **Sign in to AccSaber** (optional) to see your own dailies, weeklies, event missions and clan mission card, grouped by when they reset, with the XP each one pays and how hard AccSaber rates it (Easy to Extreme). It's a read-only sign in through accsaber.com. Sign out, or remove Studio's access, from the menu on your name.
+- Signed in, your **essence** shows at the top of both sides if AccSaber shares it with Studio. Tap it to open the AccSaber market.
 - Missions that name a map show your best next to the score to beat, with a **Likely / Stretch / Long shot** call, and **+** adds the map to your playlist. The others offer map picks that count toward them.
 - **Milestones** has its own tab: how many you've finished, the five closest to done, and every milestone by set with your progress and XP.
 - **Map of the Day** sits in the **Today** list with how many players have passed it and the XP it pays so far. Once you've passed it, it moves to the bottom with your score.

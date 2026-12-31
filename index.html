@@ -2344,6 +2344,12 @@ button.asa-back:focus-visible{outline:2px solid #5aa0ff;outline-offset:2px;borde
 .cb-head.has-wa.asa-hd > .cb-who{padding-right:0;}
 /* Dec 20 2026 (Matt): BeatLeader clan view header, option A (Your clan chip, stat chips, one since card, full-width Defend / Capture) */
 button.asa-tl.asa-tx{width:auto;display:inline-flex;align-items:center;gap:7px;padding:0 12px;font:600 13.5px var(--sans);color:#e9edf5;}
+/* Your essence, beside the buttons in the AccSaber view (Dec 2026) */
+a.asa-tl.asa-es{width:auto;display:inline-flex;align-items:center;gap:7px;padding:0 12px;font:700 15px var(--mono);color:#e6ebf5;white-space:nowrap;}
+a.asa-tl.asa-es svg{width:14px;height:14px;flex:none;color:#ffd700;}
+a.asa-tl.asa-es em{font:600 13.5px var(--sans);color:#afb6c1;}
+@media(max-width:560px){a.asa-tl.asa-es em,.asa-top.has-es .asa-bs{display:none;}}
+@media(max-width:380px){.has-es .asa-tools{gap:5px;} a.asa-tl.asa-es{padding:0 8px;gap:5px;}}
 .asa-tl.asa-tx svg{width:16px;height:16px;color:#ff8da1;}
 .asa-tl.asa-tx em{font-style:normal;font:600 12px var(--mono);color:#ffb3c0;}
 .ch-row{display:flex;flex-direction:column;gap:12px;}
@@ -3940,7 +3946,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-31T11:49Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-31T12:08Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -15229,7 +15235,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     signin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>',
     eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
   };
-  var asa = { tok: null, lost: '', mine: null, done: null, busy: false, err: false, wait: false, waitT: 0, pop: null, ref: null, tokn: 0, want: null, sub: '', autoN: null };
+  var asa = { tok: null, lost: '', mine: null, done: null, ess: null, busy: false, err: false, wait: false, waitT: 0, pop: null, ref: null, tokn: 0, want: null, sub: '', autoN: null };
   function asaOn() { return !!ASA_CLIENT && location.href.indexOf(ASA_HOME) === 0 && !!(window.crypto && crypto.subtle && window.TextEncoder); }
   function asaSave() {
     try {
@@ -15345,12 +15351,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   }
   function asaDrop(why) {
-    asa.tok = null; asa.mine = null; asa.done = null; asa.sub = ''; asa.lost = why || ''; asaSave(); asaMenu();
+    asa.tok = null; asa.mine = null; asa.done = null; asa.ess = null; asa.sub = ''; asa.lost = why || ''; asaSave(); asaMenu();
     if (state.viewMode === 'clan' && clan.kind === 'as') ascRebuild(); else asaResetN();
   }
   function asaSignOut(quiet) {
     var had = !!asa.tok;
-    asa.tok = null; asa.mine = null; asa.done = null; asa.lost = ''; asa.err = false; asa.sub = ''; asaSave(); asaMenu();
+    asa.tok = null; asa.mine = null; asa.done = null; asa.ess = null; asa.lost = ''; asa.err = false; asa.sub = ''; asaSave(); asaMenu();
     if (!quiet && had) { toast('Signed out of AccSaber.', 'ok'); track('as-signout'); }
     if (state.viewMode === 'clan' && clan.kind === 'as') ascRebuild(); else asaResetN();
   }
@@ -15376,11 +15382,33 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).then(function () {
       if (tk !== asa.tokn) return; asa.busy = false;
       if (asa.mine && !(asc.motd && asc.motd.mine)) motdLoad();   // just signed in: now AccSaber can say if you've passed it
+      if (asa.mine) asaEssLoad();
       if (state.viewMode === 'clan' && clan.kind === 'as') ascRebuild();
     }, function (e) {
       if (tk !== asa.tokn) return; asa.busy = false; if (q) return; asa.err = !(e && e.asa); if (asa.err) track('as-mine-fail');
       if (state.viewMode === 'clan' && clan.kind === 'as') ascRebuild();
     });
+  }
+  // Your essence (what the AccSaber market runs on). Only the signed-in player can read it, and AccSaber lists no app
+  // permission for it, so a refusal just leaves the count out: it never signs you out, and it isn't asked again for a
+  // day. A failed refresh keeps the last count.
+  function asaEssLoad() {
+    var t = asa.tok; if (!t || !t.uid || !asc.link || t.uid !== String(asc.link.aid) || Date.now() - (t.noEss || 0) < 86400000) return;
+    asaAt().then(function (at) { return fetch(AS_API + '/users/me/essence', { headers: { Authorization: 'Bearer ' + at } }); }).then(function (r) {
+      if (asa.tok !== t) return null;
+      if (r.status === 401 || r.status === 403) { t.noEss = Date.now(); asaSave(); track('as-essence-no'); if (asa.ess) { asa.ess = null; if (state.viewMode === 'clan' && clan.kind === 'as') renderClanBar(); } return null; }
+      if (!r.ok) return null;
+      return r.json().then(function (j) {
+        if (asa.tok !== t || !j || !(+j.balance >= 0)) return;
+        asa.ess = { uid: t.uid, n: Math.floor(+j.balance), held: Math.max(0, Math.floor(+j.reserved || 0)) };
+        if (state.viewMode === 'clan' && clan.kind === 'as') renderClanBar();
+      });
+    }).catch(function () {});
+  }
+  function asaEssBtn() {
+    var e = asa.ess; if (!e || !asa.tok || !asc.link || e.uid !== String(asc.link.aid)) return '';
+    var n = e.n.toLocaleString('en-US'), tip = n + ' essence' + (e.held ? ', ' + e.held.toLocaleString('en-US') + ' held for bids' : '') + '. Opens the AccSaber market';
+    return '<a class="asa-tl asa-es" id="asaEss" href="https://accsaber.com/market" target="_blank" rel="noopener" title="' + tip + '" aria-label="' + tip + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8L1.5 12l7.8-2.7z"/></svg>' + n + '<em>essence</em></a>';
   }
   // Where the signed-in player stands for the open clan view: off (sign in unavailable here), out, later
   // (signed out and chose Not now), wait, lost (sign in ran out or access removed), mismatch (signed in as
@@ -15798,7 +15826,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     var av = p.avatar ? '<img class="cb-ic" src="' + esc(p.avatar) + '" alt="" style="--cb:' + esc(c ? ascColor(c) : '#00a1d8') + '" onerror="this.remove()">' : '';
     var ic = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
-    return '<div class="asa-top"><button type="button" class="asa-back" id="cbExit">' + ic('<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>') + 'Back to search</button><span class="asa-tools">' +
+    var ess = asaEssBtn();
+    return '<div class="asa-top' + (ess ? ' has-es' : '') + '"><button type="button" class="asa-back" id="cbExit" aria-label="Back to search">' + ic('<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>') + '<span>Back<span class="asa-bs"> to search</span></span></button><span class="asa-tools">' + ess +
       '<button type="button" class="asa-tl' + (asc.busy ? ' busy' : '') + '" id="ascRecheck"' + (asc.busy ? ' disabled' : '') + ' title="Re-check: load the latest from AccSaber" aria-label="Re-check">' + ic('<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>') + '</button>' +
       '<a class="asa-tl" href="https://accsaber.com/players/' + encodeURIComponent(link.aid) + '" target="_blank" rel="noopener" title="' + esc(p.name || 'You') + ' on AccSaber" aria-label="' + esc(p.name || 'You') + ' on AccSaber">' + ic('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>') + '</a>' + waBtn() + '</span></div>' +
       '<div class="cb-head has-wa asa-hd">' + av + '<div class="cb-who"><div class="cb-kick">AccSaber</div><div class="cb-name" style="color:#fff">' + esc(p.name || 'You') +
@@ -17085,6 +17114,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var ad = e.target.closest('[data-asa-add]'); if (ad) { asaAddMap(ad.getAttribute('data-asa-add')); return; }
     var ai = e.target.closest('[data-asa-info]'); if (ai) { asaInfo(ai.getAttribute('data-asa-info')); return; }
     var sb = e.target.closest('[data-asa-sub]'); if (sb) { var sid = sb.getAttribute('data-asa-sub'); if (asa.sub !== sid) { asa.sub = sid; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-own-picks'); ascRebuild(); } asaToMaps(); return; }
+    if (e.target.closest('#asaEss')) { track('as-market'); return; }
     var sw = e.target.closest('[data-asa-side]'); if (sw) { var sd = sw.getAttribute('data-asa-side') === 'clan' ? 'clan' : 'you'; if (sd !== asc.side) { asc.side = sd; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-side-' + sd); if (sd === 'you') msLoad(); ascRebuild(); } return; }
     var yt = e.target.closest('[data-asa-ytab]');
     if (yt) {
@@ -18327,7 +18357,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      file-import-<fresh|merge|replace>, share-import-<merge|replace>, combine-open-file;
      Share links carry utm_source=share-link with utm_campaign=playlist-share or stats-share;
      AccSaber clan: stats-asclan, asclan-open, asclan-scan, asclan-fail, asclan-recheck, asclan-switch,
-     asclan-pick-<scores|cat|card|plays|xp|grind>, asclan-add;
+     asclan-pick-<scores|cat|card|plays|xp|grind>, asclan-add, as-market (tapped your essence), as-essence-no (AccSaber
+     wouldn't share it with Studio);
      Send to Quest: export-tab-quest, quest-connect, quest-auth-wait, quest-no-answer, quest-cancel,
      quest-send, quest-picker-cancel, quest-error-<not-approved|no-answer|busy|blocked|disconnected|
      no-folder|connect|send>)
