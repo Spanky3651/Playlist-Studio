@@ -2376,8 +2376,39 @@ button.asa-tl.asa-tx{width:auto;display:inline-flex;align-items:center;gap:7px;p
 .ch-tabs .cb-tab[aria-selected="true"]{background:rgba(47,140,255,.2);box-shadow:none;color:#fff;}
 .ch-tabs .cb-tab .cb-n{border:0;background:#121417;color:#8a93a3;font-size:12px;border-radius:5px;padding:1px 7px;white-space:nowrap;}
 .ch-tabs .cb-tab[aria-selected="true"] .cb-n{background:rgba(30,107,255,.45);color:#d6e5ff;}
-@media(max-width:420px){.ch-ir{display:none;} .ch-tabs .cb-tab{font-size:13.5px;gap:6px;} .asa-tl.asa-tx em{display:none;}}
+@media(max-width:700px){.ch-ir{display:none;}}
+@media(max-width:420px){.ch-tabs .cb-tab{font-size:13.5px;gap:6px;} .asa-tl.asa-tx em{display:none;}}
 .asc-acc{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
+/* Clan maps, Pile on tab: boxed rows with what your run adds and how many good scores the clan still needs (Dec 2026) */
+.cp-wrap{container-type:inline-size;display:flex;flex-direction:column;gap:10px;}
+.cp-gh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-height:34px;margin:4px 2px 0;font:700 12.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:#afb6c1;}
+.cp-gh .n{letter-spacing:0;text-transform:none;color:#ffd56b;}
+.cp-gh button{margin-left:auto;letter-spacing:0;text-transform:none;}
+.cp-list{border:1px solid var(--border-2);border-radius:12px;background:var(--panel-2);overflow:hidden;}
+.cp-row{display:grid;grid-template-columns:44px minmax(0,1fr) 74px;gap:4px 10px;align-items:start;padding:12px;}
+.cp-row+.cp-row{border-top:1px solid var(--border);}
+.cp-row .ym-cv{grid-column:1;grid-row:1;}
+.cp-t{grid-column:2;grid-row:1;min-width:0;}
+.cp-nm{display:block;font-size:15px;font-weight:700;color:#fff;line-height:1.3;overflow-wrap:anywhere;}
+.cp-ar{display:block;font-size:14px;font-weight:600;color:var(--blue-text);line-height:1.35;overflow-wrap:anywhere;}
+.cp-ch{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap;} .cp-ch .rb{padding:2px 5px;letter-spacing:0;}
+.rb.cp-new{color:#cfe0ff;border-color:rgba(47,140,255,.55);background:rgba(47,140,255,.16);} .rb.cp-st{color:var(--amber);}
+.cp-t small{display:block;margin-top:5px;font-size:13px;line-height:1.4;color:#9aa3b2;} .cp-t small b{color:#cccdd0;font-weight:600;} .cp-wk{display:none;}
+.cp-m{grid-column:1/3;grid-row:2;align-self:center;min-width:0;}
+.cp-m .tr{display:block;height:7px;border-radius:99px;background:#16191e;overflow:hidden;} .cp-m .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1b2f55,#4d8dff);}
+.cp-m .lb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;margin-top:5px;font:600 12.5px var(--mono);color:#afb6c1;white-space:nowrap;} .cp-m em{font-style:normal;color:#fff;}
+.cp-m.dn .tr i{background:linear-gradient(90deg,#0d3326,#22e0a1);} .cp-m.dn em{color:#7ff0c6;}
+.cp-m.why{grid-column:2/3;font-size:13.5px;color:#9aa3b2;}
+.cp-n{grid-column:3;grid-row:1;align-self:center;font:800 22px/1 var(--mono);color:#7fd6f0;text-align:center;white-space:nowrap;}
+.cp-n small{display:block;margin-top:5px;font:600 12px var(--mono);letter-spacing:-.2px;color:#8a93a3;} .cp-n svg{width:22px;height:22px;display:block;margin:0 auto;} .cp-n.dn,.cp-n.dn small{color:#7ff0c6;}
+.cp-row button.ym-ib{grid-column:3;grid-row:2;justify-self:center;align-self:center;} button.ym-ib.cp-in{border-color:var(--green);color:var(--green);background:rgba(34,224,161,.1);}
+button.cp-more{width:100%;justify-content:center;min-height:44px;border:0;border-top:1px solid var(--border);border-radius:0;box-shadow:none;}
+@container (min-width:700px){
+  .cp-row{grid-template-columns:52px minmax(0,1fr) minmax(190px,300px) 84px 34px;gap:16px;align-items:center;padding:12px 16px;}
+  .cp-row .ym-cv{width:52px;height:52px;} .cp-ar{display:inline;margin-left:8px;} .cp-ch{gap:5px;} .cp-ch .rb{padding:2px 7px;} .cp-wk{display:inline;}
+  .cp-m,.cp-m.why{grid-column:3;grid-row:1;} .cp-m.why{font-size:14px;} .cp-n{grid-column:4;} .cp-row button.ym-ib{grid-column:5;grid-row:1;}
+}
+@media(max-width:560px){#clanBar .ch-tabs .cb-tab{gap:5px;padding:0 4px;} #clanBar .ch-tabs .cb-tab svg{display:none;}}
 .cb-note.soon{background:rgba(47,140,255,.07);border:1px solid rgba(47,140,255,.4);color:#cfe0ff;}
 .cb-note.soon svg{color:#8fbaff;}
 /* AccSaber sign in (Dec 2026): your own card on its mission tile, the sign in / status row, and your open dailies and weeklies under Mission grind */
@@ -2589,7 +2620,7 @@ button.ms-set[aria-expanded="true"]{background:rgba(47,140,255,.07);}
 @media (max-width:620px){.asw-me{gap:12px;}.asw-stake{grid-template-columns:1fr;}}
 /* The Clan side of the AccSaber view: a strip of standings, then Missions, Roster and Wars tabs (Dec 2026) */
 .clan-bar.as-cl{background:#000;gap:14px;}
-.as-nolist > .list-actions,.as-nolist > .play-bar,.as-nolist > .sort-bar,.as-nolist > .newbie-hint,.as-nolist > .list-body,.as-nolist > .add-line,.as-nolist > .panel-head .ra-head-btn,.as-nolist > .panel-head .add-to{display:none !important;}
+.as-nolist > .list-actions,.as-nolist > .play-bar,.as-nolist > .sort-bar,.as-nolist > .newbie-hint,.as-nolist > .list-body,.as-nolist > .add-line,.as-nolist > .panel-head .ra-head-btn,.as-nolist:not(.cp-on) > .panel-head .add-to{display:none !important;}
 .ast-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));border:1px solid var(--border-2);border-radius:12px;background:#060708;}
 .ast-strip div{padding:11px 14px;min-width:0;} .ast-strip div+div{border-left:1px solid var(--border-2);}
 .ast-strip small{display:block;font:600 12px var(--mono);letter-spacing:.4px;color:var(--muted);text-transform:uppercase;white-space:nowrap;}
@@ -3909,7 +3940,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-30T22:14Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-31T11:49Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -8114,7 +8145,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     document.getElementById('plSrcTxt').innerHTML = 'Showing <b>' + esc(state.plViewName) + '</b>' + (hid > 0 ? ' · ' + mapsLabel(hid) + ' hidden by your filters' : '');
     document.getElementById('plSrcAll').hidden = hid <= 0;
   }
-  function renderAll() { if (document.body) document.body.classList.toggle('vm-rec', state.viewMode === 'recommend'); renderResults(); renderBasket(); renderSummary(); renderControls(); renderExport(); if (!state.usingCustom) updateCover(); updateRefineUI(); featRefresh(); saveSession(); if (typeof lqRender === 'function') lqRender(); }
+  function renderAll() { if (document.body) document.body.classList.toggle('vm-rec', state.viewMode === 'recommend'); renderResults(); renderBasket(); renderSummary(); renderControls(); renderExport(); if (!state.usingCustom) updateCover(); updateRefineUI(); featRefresh(); saveSession(); if (typeof lqRender === 'function') lqRender(); clanPileRefresh(); }
   // Lighter path for playlist-order changes (reorder / shuffle / sort): membership
   // is unchanged, so the (expensive) Search Results list doesn't need re-rendering.
   function renderBasketArea() { renderBasket(); renderControls(); renderSummary(); renderExport(); featRefresh(); saveSession(); }
@@ -10915,18 +10946,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var ds = Array.isArray(sg.difficulties) ? sg.difficulties : [];
     return { song: sg, has: !d || !ds.length || ds.some(function (x) { return lqDiffMatch(x, e.modeName, d); }), d: d };
   }
+  // Put one map at the top of a headset playlist's copy. False when it's already there.
+  function lqPut(pl, e) {
+    var hit = lqEntryIn(pl, e);
+    if (hit && hit.has) return false;
+    if (hit) { hit.song.difficulties = (hit.song.difficulties || []).concat([{ characteristic: e.modeName || 'Standard', name: hit.d }]); return true; }
+    var d = e.difficultyName ? BplistExporter.mapDifficultyName(e.difficultyName) : '';
+    pl.songs.unshift({ hash: e.hash, songName: e.songName || '', levelAuthorName: e.mapper || e.author || '', difficulties: d ? [{ characteristic: e.modeName || 'Standard', name: d }] : [] });
+    return true;
+  }
+  // Several maps into a headset playlist in one save, keeping their order at the top. Resolves to how many went in.
+  function lqAddList(dev, k, list, how) {
+    var t = lqTitleOf(dev, k), n = 0;
+    return lqChange(dev, k, function (pl) {
+      n = 0; list.slice().reverse().forEach(function (e) { if (e && e.hash && lqPut(pl, e)) n++; });
+      return n > 0;
+    }).then(function (r) {
+      lqTargetNote(dev, k, r.pl);
+      toast(r.same ? 'Those are already in ' + t + '.' : 'Added ' + mapsLabel(n) + ' to ' + t + ' on ' + lqDevName(dev) + '. ' + (n === 1 ? 'It arrives' : 'They arrive') + ' on the next sync.', r.same ? 'warn' : 'ok');
+      if (!r.same) track('lq-quick-add-' + (how || 'button'));
+      lqRender(); return r.same ? 0 : n;
+    }, function (err) { toast((err && err.message) || 'Couldn\u2019t add them.', 'warn'); return 0; });
+  }
   // + on a search result while "+ adds to" is a headset playlist (or a result dropped on its row)
   function lqAddTo(dev, k, e, how) {
     if (!e || !e.hash) return Promise.resolve();
     var t = lqTitleOf(dev, k);
     if (lqIsEditing(dev, k)) { if (addEntry(e)) { renderAll(); addedToast('Added "' + e.songName + '" to ' + addsInto() + '.'); } else toast('That map is already in ' + t + '.', 'warn'); return Promise.resolve(); }   // it's open: it saves from Your Playlist
     return lqChange(dev, k, function (pl) {
-      var hit = lqEntryIn(pl, e);
-      if (hit && hit.has) return false;
-      if (hit) { hit.song.difficulties = (hit.song.difficulties || []).concat([{ characteristic: e.modeName || 'Standard', name: hit.d }]); return true; }
-      var d = e.difficultyName ? BplistExporter.mapDifficultyName(e.difficultyName) : '';
-      pl.songs.unshift({ hash: e.hash, songName: e.songName || '', levelAuthorName: e.mapper || e.author || '', difficulties: d ? [{ characteristic: e.modeName || 'Standard', name: d }] : [] });
-      return true;
+      return lqPut(pl, e);
     }).then(function (r) {
       lqTargetNote(dev, k, r.pl);
       toast(r.same ? '\u201c' + e.songName + '\u201d is already in ' + t + '.' : 'Added \u201c' + e.songName + '\u201d to ' + t + ' on ' + lqDevName(dev) + '. It arrives on the next sync.', r.same ? 'warn' : 'ok');
@@ -10954,9 +11002,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var tg = state.lq.addTo; if (!tg || tg.dev !== dev || tg.k !== k) return;
     lqTarget.keys = lqKeysOf(pl.songs); lqTarget.hashes = {};
     Object.keys(lqTarget.keys).forEach(function (x) { lqTarget.hashes[x.split('|')[0]] = 1; });
-    renderResults();
+    renderResults(); clanPileRefresh();
   }
   function lqInTarget(e) {
+    var tg = state.lq.addTo; if (tg && lqIsEditing(tg.dev, tg.k)) return inBasket(e);   // it's open in Your Playlist: that list is ahead of the headset's copy
     if (!lqTarget.keys) return false;
     var h = String(e.hash || '').toLowerCase();
     if (!e.difficultyName) return !!lqTarget.hashes[h];
@@ -10983,8 +11032,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     sel2.value = want; document.getElementById('addToName').textContent = lqAddToLabel();
     line.hidden = !state.resRows || !(state.viewMode === 'clan' && clan.open && clan.kind === 'as');
   }
-  // The AccSaber view's You side: its + on a mission map goes where the picker points, so the picker shows there with no results too.
-  function asYouView() { return state.viewMode === 'clan' && clan.open && clan.kind === 'as' && asc.side === 'you'; }
+  // The AccSaber view's You side and the clan maps' Pile on tab: their + goes where the picker points, so the picker shows there with no results too.
+  function asYouView() { return state.viewMode === 'clan' && clan.open && (clan.kind === 'as' ? asc.side === 'you' : clan.tab === 'pile'); }
   function lqAddToLabel() {
     var tg = state.lq && state.lq.addTo;
     return tg ? lqTitleOf(tg.dev, tg.k) : lqMineLabel();
@@ -14518,23 +14567,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // gets their scores. The highest total owns the map (beatleader-server Utils/ClanUtils.cs).
   // Defend: maps the clan holds by a thin lead, ranked by how much of that lead the player's realistic
   // run adds. Capture: maps another clan owns, with the exact score and accuracy the player would need
-  // and the clanmate who is closest. Realistic run = the player's 75th percentile no-mod accuracy near
+  // and the clanmate who is closest. Pile on: maps a few good scores would flip, the same list for the whole
+  // clan, split by who can help. Realistic run = the player's 75th percentile no-mod accuracy near
   // that map's stars, only where they have at least 8 such plays.
   var CLAN_W = 0.8, CLAN_LEAD_MAX = 100, CLAN_DEF_CAP = 60, CLAN_CAP_CAP = 35, CLAN_CAP_ABOVE = 5;
   var CLAN_SNAP_KEY = 'playlistStudio.clanSnap.v1';
+  // Pile on: only maps where the clan is this close and has about this few scores, since that's where one run moves the total.
+  var PILE_GAP = 200, PILE_DEPTH = 22, PILE_CHECK = 60, PILE_MAX = 4, PILE_FIT = 5, PILE_NEW = 31 * 86400, PILE_WEEK = 7 * 86400, PILE_TAKEN = 20;
+  var PILE_KEY = 'playlistStudio.clanPile.v1';
   var CLAN_POW = (function () { var a = [1]; for (var i = 1; i <= 400; i++) a.push(a[i - 1] * CLAN_W); return a; })();
   var CLAN_SVG = {
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="#22e0a1" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
     warn: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffc23d" stroke-width="2" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4"/><path d="M12 17v.5"/></svg>',
     info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.5"/></svg>',
     shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
+    pile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>',
     flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>',
     mate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg>'
   };
   // kind: 'bl' (BeatLeader Global Map) or 'as' (AccSaber clan missions, see the asc module below).
   // asLink remembers the player's AccSaber clan so either view can switch to the other.
   var clan = { open: false, busy: false, token: 0, tab: 'def', mod: '', sel: null, clans: [], info: null, top: null, primaryCount: null,
-    hist: null, since: null, gm: null, model: null, modelSS: null, def: [], cap: [], checked: { def: 0, cap: 0 }, progress: null, err: '', t: 0, howOpen: false,
+    hist: null, since: null, gm: null, model: null, modelSS: null, def: [], cap: [], pile: [], pileAll: false, pileBusy: false, pileSeen: {}, pileFail: 0, fresh: {}, checked: { def: 0, cap: 0, pile: 0 }, progress: null, err: '', t: 0, howOpen: false,
     kind: 'bl', asLink: null };
 
   // Clan total for a list of pp values, and the smallest new score that lifts it past a target.
@@ -14603,7 +14657,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (asLink !== undefined) clan.asLink = asLink;
     clan.clans = list; clan.kind = 'bl'; asc.token++; asc.busy = false;
     if (!clan.sel || !list.some(function (c) { return c.id === clan.sel.id; })) clan.sel = list[0];
-    clan.open = true; clan.tab = 'def'; clan.mod = '';
+    clan.open = true; clan.tab = 'def'; clan.mod = ''; clan.pileAll = false;
     ensureBL();
     state.viewMode = 'clan'; state.raw = []; state.filtered = []; state.fetched = true; state.lastSig = 'clan';
     el.fSort.value = 'clanRank'; el.fOrder.value = 'asc';
@@ -14637,7 +14691,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var token = ++clan.token, me = String(state.player.id), cid = c.id;
     function live() { return token === clan.token && state.viewMode === 'clan' && clan.kind === 'bl'; }
     function soft(p) { return p.then(function (x) { return x; }, function () { return null; }); }
-    clan.busy = true; clan.err = ''; clan.def = []; clan.cap = []; clan.checked = { def: 0, cap: 0 };
+    clan.busy = true; clan.err = ''; clan.def = []; clan.cap = []; clan.pile = []; clan.pileSeen = {}; clan.pileFail = 0; clan.checked = { def: 0, cap: 0, pile: 0 };
     clan.progress = { done: 0, total: 0, label: 'Loading ' + c.tag + ' from BeatLeader…' };
     clanApply(); renderClanBar(); setStatus('Loading clan maps…', 'busy');
     var pre = Promise.resolve();
@@ -14653,7 +14707,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         soft(blGet('/clan/' + cid + '/history?count=8', function (j) { return Array.isArray(j); })),
         soft(blGet('/clans/globalmap', function (j) { return j && Array.isArray(j.points); })),
         clanPages('/clan/id/' + cid + '/maps?sortBy=tohold', function (last) { return !last || last.pp > CLAN_LEAD_MAX; }, 15, live),
-        clanPages('/clan/id/' + cid + '/maps?sortBy=toconquer', function (last) { return !last || -last.pp > gapStop; }, 12, live)
+        clanPages('/clan/id/' + cid + '/maps?sortBy=toconquer', function (last) { return !last || -last.pp > gapStop; }, 12, live),
+        soft(blGet('/leaderboards?type=ranked&sortBy=timestamp&order=desc&count=100&page=1', DATA_VALID))
       ]);
     }).then(function (r) {
       if (!r || !live()) return;
@@ -14663,16 +14718,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       clan.hist = Array.isArray(r[2]) ? r[2].slice().sort(function (a, b) { return a.timestamp - b.timestamp; }) : null;
       clan.gm = r[3] ? clanIndexMap(r[3]) : null;
       clan.since = clan.gm ? clanSince(cid) : null;
+      clan.fresh = {};
+      ((r[6] && r[6].data) || []).forEach(function (l) { var t = +(l.difficulty || {}).rankedTime || 0; if (t > Date.now() / 1000 - PILE_NEW) clan.fresh[l.id] = 1; });
       var cands = clanCandidates(r[4], r[5]);
+      cands.pile = clanPileCands(r[4], r[5], cid, me);
       return clanExact(cands, cid, me, live);
     }).then(function () {
       if (!live()) return;
+      clanPileSave(cid, me);
       return clanEnrich(live);
     }).then(function () {
       if (!live()) return;
       clan.busy = false; clan.progress = null; clan.t = Date.now();
       clanApply(); renderClanBar();
-      setStatus(c.tag + ': ' + clan.def.length + ' to defend, ' + clanInReach() + ' to capture', 'on');
+      setStatus(c.tag + ': ' + clan.def.length + ' to defend, ' + clanInReach() + ' to capture, ' + clanPileOpen().length + ' to pile on', 'on');
       track('clan-scan');
     }).catch(function (e) {
       if (token !== clan.token) return;
@@ -14755,11 +14814,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   // Second pass: each candidate's real clan list from BeatLeader, then the exact math.
   function clanExact(cands, cid, me, live) {
-    var q = cands.def.concat(cands.cap), idx = 0, done = 0, total = q.length, lastPaint = 0;
+    var got = {}, q = cands.def.concat(cands.cap, cands.pile), idx = 0, done = 0, total = q.length, lastPaint = 0;
     clan.progress = { done: 0, total: total, label: 'Checking ' + clan.sel.tag + '\'s scores on each map…' }; renderClanBar();
     function one(cd) {
-      return blGet('/leaderboard/clanRankings/' + encodeURIComponent(cd.e.leaderboardId) + '/clan/' + cid + '?count=100', function (j) { return j && Array.isArray(j.associatedScores); })
-        .then(function (j) { if (live()) clanRow(cd, j, me, cid); }, function () {})
+      var id = cd.id || cd.e.leaderboardId;   // a map can be on two lists: one request covers both
+      return (got[id] = got[id] || blGet('/leaderboard/clanRankings/' + encodeURIComponent(id) + '/clan/' + cid + '?count=100', function (j) { return j && Array.isArray(j.associatedScores); }))
+        .then(function (j) { if (live()) (cd.kind === 'pile' ? clanPileRow : clanRow)(cd, j, me, cid); }, function () { if (live() && cd.kind === 'pile' && !cd.taken) clan.pileFail++; })
         .then(function () {
           done++; if (!live()) return;
           clan.progress.done = done;
@@ -14805,9 +14865,153 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       a: cd.a, aSS: clan.modelSS ? clan.modelSS.acc(e.stars) : null, mate: mate };
     clan.cap.push(e);
   }
+  // ---- Pile on (Dec 2026) ----
+  // Maps the clan is close on and has few scores on, picked without looking at the player so everyone in the clan gets
+  // the same list. A good score is the bottom of the top quarter of the clan's own scores there (one a no-mod run can
+  // reach); n is how many more of those would pass the owner. BeatLeader doesn't say what a score replaced, so the
+  // player's pp on each listed map is kept in this browser: a later visit can then show what their run added.
+  function clanDepth(it) { var d = it.leaderboard && it.leaderboard.difficulty, mx = d && d.maxScore; return mx && it.averageAccuracy > 0 ? it.totalScore / (it.averageAccuracy * mx) : 99; }
+  function clanPileRecs() { try { return JSON.parse(localStorage.getItem(PILE_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function clanPileCands(hold, conq, cid, me) {
+    var out = [], seen = {}, rec = (clanPileRecs()[me + '|' + cid]) || {};
+    function add(it, taken) {
+      if (!it || !it.leaderboard || seen[it.leaderboardId]) return;
+      var e = normalize(it.leaderboard); e.leaderboardId = it.leaderboardId || e.leaderboardId;
+      if (!PP.isRanked(e)) return;
+      seen[it.leaderboardId] = 1; out.push({ kind: 'pile', e: e, gap: Math.max(0, taken ? it.pp : -it.pp), owner: it.clan || null, taken: taken, rec: rec[it.leaderboardId] || null });
+    }
+    (conq || []).filter(function (it) { return it && -it.pp <= PILE_GAP && clanDepth(it) <= PILE_DEPTH; }).sort(function (a, b) { return b.pp - a.pp; }).slice(0, PILE_CHECK).forEach(function (it) { add(it, false); });
+    clan.checked.pile = out.length;
+    // Maps that were on this list before and are the clan's now: did the player's run help take them? The clan's held
+    // list only loads thin leads, so a map taken by a wide one comes from the Global Map (its details come with its scores).
+    var held = {}, gm = clan.gm && clan.gm.pts, n = out.length;
+    (hold || []).forEach(function (it) { if (it && it.pp > 0) held[it.leaderboardId] = it; });
+    Object.keys(rec).sort(function (a, b) { return rec[b].t - rec[a].t; }).forEach(function (id) {
+      if (seen[id] || out.length - n >= PILE_TAKEN) return;
+      var g = gm && gm[id], c = g && g.clans;
+      if (held[id]) add(held[id], true);
+      else if (g && !g.tie && c[0] && c[0].id === cid) { seen[id] = 1; out.push({ kind: 'pile', id: id, e: null, gap: Math.max(0, c[0].pp - (c[1] ? c[1].pp : 0)), owner: null, taken: true, rec: rec[id] }); }
+    });
+    return out;
+  }
+  function clanPileRow(cd, j, me) {
+    var e = cd.e, now = Date.now() / 1000, mine = null, others = [], all = [], week = 0;
+    if (!e) { if (!j.leaderboard) return; e = normalize(j.leaderboard); e.leaderboardId = cd.id; if (!PP.isRanked(e)) return; }
+    (j.associatedScores || []).forEach(function (s) {
+      var pp = +s.pp || 0, t = +s.timepost || +s.timeset || 0; all.push(pp);
+      if (t > now - PILE_WEEK) week++;
+      if (String(s.playerId) === me) mine = { pp: pp, t: t }; else others.push(pp);
+    });
+    if (!all.length) return;
+    var Sv = clanSolver(others), C = clanSolver(all).base, was = cd.rec ? +cd.rec.p || 0 : null, added = 0;
+    if (mine && was != null && mine.pp > was + 0.01 && mine.t > now - PILE_WEEK) added = C - (was > 0 ? Sv.total(was) : Sv.base);
+    clan.pileSeen[e.leaderboardId] = { my: mine ? mine.pp : 0, added: added > 0.05 };
+    if (cd.taken) { if (added > 0.05) { e._pile = { taken: true, lead: cd.gap, added: added, my: mine.pp, t: mine.t, week: week, fit: true }; clan.pile.push(e); } return; }
+    var R = (+j.pp > 0 ? +j.pp : C) + cd.gap, S = all.slice().sort(function (a, b) { return b - a; }), good = 0, ga = null, i, n = 0, a = all.slice();
+    for (i = Math.ceil(0.25 * S.length) - 1; i < S.length && ga == null; i++) { good = S[i]; ga = good > 0 ? accForPp(e, good, '') : null; }
+    if (ga == null) return;
+    while (n < PILE_MAX) { a.push(good); n++; if (clanSolver(a).base > R) break; }
+    if (clanSolver(a).base <= R) return;
+    var M = clan.model, ac = M ? M.acc(e.stars) : null, est = ac != null ? PP.ppFor(e, ac * 100, '') : null;
+    var gain = est != null ? Math.max(0, Sv.total(Math.max(est, mine ? mine.pp : 0)) - C) : null;
+    e._pile = { gap: cd.gap, n: n, ga: ga, week: week, owner: cd.owner, isNew: !!clan.fresh[e.leaderboardId], my: mine ? mine.pp : 0, t: mine ? mine.t : 0, a: ac, gain: gain, near: !!mine && est != null && mine.pp >= est * 0.98,
+      over: ac == null && !!M && M.maxStar > 0 && e.stars > M.maxStar, added: added > 0.05 ? added : 0,
+      fit: added > 0.05 || (gain != null && (gain >= PILE_FIT || gain >= 0.25 * cd.gap)) };
+    clan.pile.push(e);
+  }
+  // Keep the player's pp on each listed map. A better score shows as "You added" for a week, then becomes the new start.
+  function clanPileSave(cid, me) {
+    var all = clanPileRecs(), k = me + '|' + cid, rec = all[k] || {}, now = Date.now() / 1000;
+    var listed = {}, old = {}, sec = Math.round(now), r2 = function (x) { return Math.round(x * 100) / 100; };
+    clan.pile.forEach(function (e) { if (!e._pile.taken) listed[e.leaderboardId] = 1; });
+    Object.keys(clan.pileSeen).forEach(function (id) {
+      var c = clan.pileSeen[id], o = rec[id];
+      if (!o) { if (listed[id]) rec[id] = { p: r2(c.my), t: sec }; return; }
+      if (!c.added) o.p = r2(c.my);
+      if (listed[id]) o.t = sec;
+    });
+    // Maps not checked this time (off the list for now): a score over a week old there is the new start too.
+    Object.keys(state.scores || {}).forEach(function (x) { var sc = state.scores[x]; if (sc && sc.lb && rec[sc.lb] && !clan.pileSeen[sc.lb] && sc.t && sc.t < now - PILE_WEEK) old[sc.lb] = Math.max(old[sc.lb] || 0, +sc.pp || 0); });
+    Object.keys(old).forEach(function (id) { if (old[id] > rec[id].p) rec[id].p = r2(old[id]); });
+    Object.keys(rec).forEach(function (id) { if (now - rec[id].t > 45 * 86400) delete rec[id]; });
+    delete all[k]; all[k] = rec;
+    var ks = Object.keys(all); while (ks.length > 4) delete all[ks.shift()];
+    try { localStorage.setItem(PILE_KEY, JSON.stringify(all)); } catch (e) {}
+  }
+  function clanPileOpen() { return clan.pile.filter(function (e) { return !e._pile.taken; }); }
+  function clanPileIn(e) { return state.lq && state.lq.addTo ? lqInTarget(e) : inBasket(e); }
+  function clanPileFit() {
+    return clan.pile.filter(function (e) { return e._pile.fit; }).sort(function (x, y) {
+      var a = x._pile, b = y._pile;
+      return (!!b.taken - !!a.taken) || (!!b.added - !!a.added) || (!!b.isNew - !!a.isNew) || (a.n - b.n) || (a.gap - b.gap);
+    });
+  }
+  function clanPileRest() {
+    return clan.pile.filter(function (e) { return !e._pile.fit; }).sort(function (x, y) { var a = x._pile, b = y._pile; return (b.isNew - a.isNew) || (a.n - b.n) || (a.gap - b.gap); });
+  }
+  function clanPileRowHtml(e) {
+    var c = e._pile, tag = esc(clan.sel.tag), k = esc(keyOf(e)), art = songArtist(e), inPl = clanPileIn(e), m, full, w;
+    if (c.taken) m = '<div class="cp-m dn"><span class="tr"><i style="width:100%"></i></span><span class="lb"><span>You added <em>+' + clanFmt(c.added, 1) + '</em></span><span>lead <em>' + clanFmt(c.lead, 1) + '</em></span></span></div>';
+    else if (c.added) m = '<div class="cp-m dn"><span class="tr"><i style="width:' + Math.max(3, c.added / (c.added + c.gap) * 100).toFixed(1) + '%"></i></span><span class="lb"><span>You added <em>+' + clanFmt(c.added, 1) + '</em></span><span><em>' + clanFmt(c.gap, 1) + '</em> left</span></span></div>';
+    else if (c.fit) {
+      full = c.gain > c.gap; w = c.gap > 0 ? Math.max(3, Math.min(100, c.gain / c.gap * 100)) : 100;
+      m = '<div class="cp-m" title="What ' + tag + '\'s total would gain from your realistic run (' + (c.a * 100).toFixed(1) + '%), against the gap to the owner"><span class="tr"><i style="width:' + w.toFixed(1) + '%"></i></span><span class="lb"><span>' + (full ? 'Your run flips it' : 'Your run <em>+' + clanFmt(c.gain, 1) + '</em>') + '</span><span>gap <em>' + clanFmt(c.gap, 1) + '</em></span></span></div>';
+    } else m = '<div class="cp-m why">' + (c.over ? 'Above your range' : c.gain == null ? 'Not enough of your plays near these stars to judge' : c.near ? 'You\'re near your best here' : 'Your run adds only +' + clanFmt(c.gain, 1)) + '</div>';
+    return '<div class="cp-row"><button type="button" class="ym-cv" data-cp-info="' + k + '" title="Song info" aria-label="Song info for ' + esc(e.songName) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ASA_IC.note + '</svg>' + (e.cover ? '<img src="' + esc(e.cover) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</button>' +
+      '<div class="cp-t"><span class="cp-nm">' + esc(e.songName) + (art ? '<span class="cp-ar">' + esc(art) + '</span>' : '') + '</span><span class="cp-ch">' + (c.isNew ? '<span class="rb cp-new" title="Ranked in the last month">New</span>' : '') +
+      '<span class="rb rb-diff dc dc-' + (DIFF_CLS[e.difficultyName] || 'ep') + '">' + esc(clanDiffLabel(e)) + '</span><span class="rb cp-st">★ ' + e.stars.toFixed(2) + '</span></span>' +
+      '<small>' + (c.taken ? tag + ' took this one' : '<span title="The top quarter of ' + tag + '\'s own scores here, as a no-mod accuracy">Good score: <b>' + (Math.ceil(c.ga * 10 - 1e-6) / 10).toFixed(1) + '%+</b></span>') + (c.week ? '<span class="cp-wk"> · ' + c.week + ' in ' + tag + ' scored this week</span>' : '') + '</small></div>' + m +
+      (c.taken ? '<div class="cp-n dn">' + asaSvg('check') + '<small>taken</small></div>' : '<div class="cp-n" title="' + c.n + ' more good score' + (c.n === 1 ? '' : 's') + ' would take this map for ' + tag + '">' + c.n + '<small>' + (c.n === 1 ? 'score' : 'scores') + ' left</small></div>') +
+      '<button type="button" class="ghost ym-ib' + (inPl ? ' cp-in' : '') + '" data-cp-add="' + k + '" aria-pressed="' + !!inPl + '" title="' + (inPl ? 'In ' + esc(lqAddToLabel()) + ' - click to take it out' : 'Add to ' + esc(lqAddToLabel())) + '" aria-label="' + (inPl ? 'Take ' : 'Add ') + esc(e.songName) + (inPl ? ' out of ' : ' to ') + esc(lqAddToLabel()) + '">' + asaSvg(inPl ? 'check' : 'plus') + '</button></div>';
+  }
+  function clanPileHtml() {
+    var fit = clanPileFit(), rest = clanPileRest(), tag = esc(clan.sel.tag), h = '', SHOW = 3;
+    var missed = !clan.busy && clan.pileFail ? '<div class="cb-note mute">' + CLAN_SVG.info + '<span>BeatLeader didn\'t answer for ' + mapsLabel(clan.pileFail) + ', so this list may be missing some. Re-check to try again.</span></div>' : '';
+    if (!fit.length && !rest.length) return clan.busy || clan.err ? '' : missed || '<div class="cb-note mute">' + CLAN_SVG.info + '<span>No map is within ' + PILE_MAX + ' good scores of flipping to ' + tag + ' right now.</span></div>';
+    var todo = fit.filter(function (e) { return !e._pile.taken && !clanPileIn(e); }), open = fit.filter(function (e) { return !e._pile.taken; }).length;
+    if (fit.length) h += '<div class="cp-gh">Good for you<span class="n">' + mapsLabel(fit.length) + '</span>' + (open ? '<button type="button" class="ghost sm" id="cpAll"' + (todo.length && !clan.pileBusy ? '' : ' disabled') + ' title="Add to ' + esc(lqAddToLabel()) + '">' + (clan.pileBusy ? 'Adding\u2026' : todo.length ? '+ Add all ' + todo.length : 'All added') + '</button>' : '') + '</div><div class="cp-list">' + fit.map(clanPileRowHtml).join('') + '</div>';
+    else if (!clan.busy) h += '<div class="cb-note mute">' + CLAN_SVG.info + '<span>' + (clan.model && !clan.model.maxStar ? 'Studio needs at least 8 no-mod ranked scores near a star level to tell which of these suit you.' : 'None of these move much with your usual run right now. Clanmates can still take them.') + '</span></div>';
+    if (rest.length) {
+      var cut = clan.pileAll || !fit.length || rest.length <= SHOW + 1 ? rest.length : SHOW;
+      h += '<div class="cp-gh">Better for clanmates<span class="n">' + mapsLabel(rest.length) + '</span></div><div class="cp-list">' + rest.slice(0, cut).map(clanPileRowHtml).join('') + (cut < rest.length ? '<button type="button" class="ghost cp-more" id="cpMore">Show ' + (rest.length - cut) + ' more</button>' : '') + '</div>';
+    }
+    return '<div class="cp-wrap">' + missed + h + '</div>';
+  }
+  // Redraw the rows after a playlist change, keeping the keyboard where it was.
+  function clanPileRefresh() {
+    if (state.viewMode !== 'clan' || !clan.open || clan.kind !== 'bl' || clan.tab !== 'pile') return;
+    var a = document.activeElement, k = a && a.getAttribute && a.getAttribute('data-cp-add');
+    renderClanBar();
+    if (k) Array.prototype.forEach.call(document.querySelectorAll('#clanBar [data-cp-add]'), function (b) { if (b.getAttribute('data-cp-add') === k) b.focus({ preventScroll: true }); });
+  }
+  function clanPileFind(k) { return clan.pile.filter(function (e) { return keyOf(e) === k; })[0] || null; }
+  function clanPileToggle(k) {
+    var e = clanPileFind(k), tg = state.lq && state.lq.addTo; if (!e || clan.pileBusy) return;
+    if (clanPileIn(e)) { if (tg) lqTakeOut(tg.dev, tg.k, e).then(clanPileRefresh); else removeBasket(basketIndex(k) >= 0 ? k : keyOf(state.basket.filter(function (b) { return b.hash && b.hash.toLowerCase() === e.hash.toLowerCase(); })[0] || e)); }
+    else if (tg) lqAddTo(tg.dev, tg.k, e, 'clan-pile').then(function () { if (clanPileIn(e)) track('clan-pile-add'); clanPileRefresh(); });
+    else if (addEntry(e)) { track('clan-pile-add'); renderAll(); addedToast('Added "' + e.songName + '" to ' + addsInto() + '.'); }
+    clanPileRefresh();
+  }
+  // A headset playlist takes the whole lot in one save: a save per map can trip the server's write limit.
+  function clanPileAddAll() {
+    var list = clanPileFit().filter(function (e) { return !e._pile.taken && !clanPileIn(e); }), tg = state.lq && state.lq.addTo; if (!list.length || clan.pileBusy) return;
+    if (tg && !lqIsEditing(tg.dev, tg.k)) {
+      clan.pileBusy = true; clanPileRefresh();
+      lqAddList(tg.dev, tg.k, list, 'clan-pile').then(function (n) { clan.pileBusy = false; if (n) track('clan-pile-all'); clanPileRefresh(); clanPileFocusAll(); });
+      return;
+    }
+    var n = 0; list.forEach(function (e) { if (addEntry(e)) n++; });
+    if (n) track('clan-pile-all');
+    renderAll(); if (n) addedToast('Added ' + mapsLabel(n) + ' to ' + addsInto() + '.'); clanPileRefresh(); clanPileFocusAll();
+  }
+  // Add all turns off once everything is in, so the keyboard moves on to the first row instead of getting lost.
+  function clanPileFocusAll() {
+    var a = document.activeElement; if (a && a !== document.body) return;
+    var b = document.querySelector('#clanBar #cpAll:not([disabled])') || document.querySelector('#clanBar [data-cp-add]'); if (b) b.focus({ preventScroll: true });
+  }
   // BeatLeader's clan lists leave out NPS, NJS and length: fill them from BeatSaver, 50 maps per call.
   function clanEnrich(live) {
-    var rows = clan.def.concat(clan.cap).filter(function (e) { return e.hash && !e._bsDone; });
+    var rows = clan.def.concat(clan.cap, clan.pile).filter(function (e) { return e.hash && !e._bsDone; });
     var hs = [], seen = {};
     rows.forEach(function (e) { var h = e.hash.toLowerCase(); if (!seen[h]) { seen[h] = 1; hs.push(h); } });
     if (!hs.length) return Promise.resolve();
@@ -14845,7 +15049,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (state.viewMode !== 'clan') return;
     if (clan.kind === 'as') { ascApply(); return; }
     clan.cap.forEach(function (e) { var v = clanCapView(e); e.clanRank = v.short != null ? v.short : (v.req != null ? 50 + v.req : 999); });
-    state.raw = (clan.tab === 'def' ? clan.def : clan.cap).slice();
+    state.raw = clan.tab === 'pile' ? [] : (clan.tab === 'def' ? clan.def : clan.cap).slice();   // Pile on draws its own list in the clan bar
     state.fetched = true;
     applyClientFilters();
   }
@@ -14935,10 +15139,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var inReach = clanInReach();
     h += '<div class="cb-tabs ch-tabs" role="tablist" aria-label="Clan map lists">' +
       '<button type="button" class="cb-tab" role="tab" data-ct="def" aria-selected="' + (clan.tab === 'def') + '">' + CLAN_SVG.shield + 'Defend <span class="cb-n">' + clan.def.length + '</span></button>' +
-      '<button type="button" class="cb-tab" role="tab" data-ct="cap" aria-selected="' + (clan.tab === 'cap') + '">' + CLAN_SVG.flag + 'Capture <span class="cb-n">' + inReach + '<span class="ch-ir"> in reach</span></span></button></div>';
+      '<button type="button" class="cb-tab" role="tab" data-ct="cap" aria-selected="' + (clan.tab === 'cap') + '">' + CLAN_SVG.flag + 'Capture <span class="cb-n">' + inReach + '<span class="ch-ir"> in reach</span></span></button>' +
+      '<button type="button" class="cb-tab" role="tab" data-ct="pile" aria-selected="' + (clan.tab === 'pile') + '">' + CLAN_SVG.pile + 'Pile on <span class="cb-n">' + clanPileOpen().length + '</span></button></div>';
     if (clan.tab === 'cap') h += '<div class="cb-tabs"><span class="cb-mods"><span class="lbl">Needed acc for</span><button type="button" class="ghost sm" data-cm="" aria-pressed="' + (clan.mod !== 'ss') + '">No mods</button><button type="button" class="ghost sm" data-cm="ss" aria-pressed="' + (clan.mod === 'ss') + '">Slower Song</button></span></div>';
     h += '<p class="cb-explain">' + (clan.tab === 'def'
       ? 'Thin ' + esc(c.tag) + ' leads, ranked by how much <b>your</b> realistic run would add.'
+      : clan.tab === 'pile' ? 'Maps ' + esc(c.tag) + ' can take if a few of you play them. <b>Everyone in ' + esc(c.tag) + ' sees the same maps.</b>'
       : 'Maps another clan owns, with the score <b>you</b> would need and the closest clanmate.') + '</p>';
     if (clan.busy && clan.progress) {
       var pr = clan.progress, pct = pr.total ? Math.round(pr.done / pr.total * 100) : 5;
@@ -14955,15 +15161,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (clan.def.length ? 'Your runs count most on the Defend list today.' : 'The closest clanmate on each map is listed below.') + '</p></div>' +
         (clan.def.length ? '<button type="button" class="ghost sm" id="cbGoDef">Open Defend</button>' : '') + '</div>';
     }
+    if (clan.tab === 'pile') h += clanPileHtml();
     var grid = '';
     if (M && M.maxStar) {
       for (var st = Math.max(1, Math.ceil(M.minStar)); st <= Math.floor(M.maxStar); st++) { var av = M.acc(st); if (av != null) grid += '<div><span>★ ' + st + '</span><b>' + (av * 100).toFixed(1) + '%</b></div>'; }
     }
     h += '<details class="cb-how" id="cbHow"' + (clan.howOpen ? ' open' : '') + '><summary>How this works</summary><div class="cb-how-body">' +
       '<p>On each ranked map, a clan\'s total is its members\' best scores sorted by pp, each worth 80% of the one above. The highest total owns the map, and only a player\'s first clan gets their scores. A new score always raises the total, but a deep list dilutes it, so shallow maps are where one run moves the most.</p>' +
+      (clan.tab === 'pile' ? '<p>Pile on looks at maps where ' + esc(c.tag) + ' is within ' + PILE_GAP + ' pp and has about ' + PILE_DEPTH + ' scores or fewer. A good score means the top quarter of ' + esc(c.tag) + '\'s own scores on that map, and "scores left" is how many more of those would pass the owner. It assumes they come from members without a strong score there yet.</p><p>Once a map has been on your list, Studio remembers your score there in this browser, so after you beat it you see what your run added for a week.</p>' : '') +
       '<p>Your realistic run is your 75th percentile accuracy on no-mod ranked scores near that map\'s stars' + (M && M.maxStar ? ', modeled up to ' + M.maxStar.toFixed(1) + '★ where you have enough plays.' : '.') + '</p>' +
       (grid ? '<div class="cb-acc">' + grid + '</div>' : '') +
-      '<p>Checked ' + clan.checked.def + ' thin-lead maps and ' + clan.checked.cap + ' capture targets in your range' + (clan.t ? ', ' + agoStr(clan.t / 1000) : '') + '. Your filters still apply to these lists.</p></div></details>';
+      '<p>Checked ' + clan.checked.def + ' thin-lead maps and ' + clan.checked.cap + ' capture targets in your range, and ' + clan.checked.pile + ' close maps for Pile on' + (clan.t ? ', ' + agoStr(clan.t / 1000) : '') + '. Your filters ' + (clan.tab === 'pile' ? 'don\'t apply to Pile on, so the whole clan sees the same maps' : 'still apply to this list') + '.</p></div></details>';
     bar.innerHTML = h;
   }
   function setupClan() {
@@ -14972,7 +15180,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (clan.kind === 'as') { ascClick(e); return; }
       if (e.target.closest('#cbToAs')) { if (clan.asLink) { track('asclan-switch'); openAsClanView(clan.asLink, clan.clans, 'clan'); } return; }
       var t = e.target.closest('[data-ct]');
-      if (t) { var tab = t.getAttribute('data-ct'); if (tab !== clan.tab) { clan.tab = tab; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track(tab === 'def' ? 'clan-defend' : 'clan-capture'); clanApply(); renderClanBar(); } return; }
+      if (t) { var tab = t.getAttribute('data-ct'); if (tab !== clan.tab) { clan.tab = tab; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track(tab === 'def' ? 'clan-defend' : tab === 'pile' ? 'clan-pile' : 'clan-capture'); clanApply(); renderClanBar(); if (state.lq) lqAddToRender(); var tb = bar.querySelector('[data-ct="' + tab + '"]'); if (tb) tb.focus({ preventScroll: true }); } return; }
+      var cpi = e.target.closest('[data-cp-info]'); if (cpi) { asaInfoEntry(clanPileFind(cpi.getAttribute('data-cp-info')), 'clan-pile'); return; }
+      var cpa = e.target.closest('[data-cp-add]'); if (cpa) { clanPileToggle(cpa.getAttribute('data-cp-add')); return; }
+      if (e.target.closest('#cpAll')) { clanPileAddAll(); return; }
+      if (e.target.closest('#cpMore')) { var nx = document.querySelectorAll('#clanBar [data-cp-info]').length; clan.pileAll = true; renderClanBar(); nx = document.querySelectorAll('#clanBar [data-cp-info]')[nx]; if (nx) nx.focus({ preventScroll: true }); return; }
       var m = e.target.closest('[data-cm]');
       if (m) { var md = m.getAttribute('data-cm'); if (md !== clan.mod) { clan.mod = md; if (md === 'ss') track('clan-ss'); clanApply(); renderClanBar(); } return; }
       if (e.target.closest('#cbRecheck')) { if (!clan.busy) { track('clan-recheck'); clanScan(); } return; }
@@ -14982,7 +15194,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     bar.addEventListener('change', function (e) {
       if (!e.target || e.target.id !== 'cbClanSel') return;
       var c = clan.clans[+e.target.value];
-      if (c && clan.sel && c.id !== clan.sel.id) { clan.sel = c; clan.tab = 'def'; track('clan-switch'); clanScan(); }
+      if (c && clan.sel && c.id !== clan.sel.id) { clan.sel = c; clan.tab = 'def'; clan.pileAll = false; track('clan-switch'); clanScan(); }
     });
     bar.addEventListener('toggle', function (e) { if (e.target && e.target.id === 'cbHow') clan.howOpen = e.target.open; if (e.target && e.target.id === 'ascHow') asc.howOpen = e.target.open; }, true);
   }
@@ -15805,7 +16017,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function ascNoList() { return asc.side === 'you' ? asc.ytab === 'miles' : !!(asc.link && asc.link.clan) && (asc.tab === 'roster' || (asc.tab === 'wars' && !aswHasMaps())); }
   function ascNoListCls() {
     var bar = document.getElementById('clanBar');
-    if (bar) bar.parentNode.classList.toggle('as-nolist', state.viewMode === 'clan' && clan.open && clan.kind === 'as' && ascNoList());
+    var on = state.viewMode === 'clan' && clan.open, pile = on && clan.kind === 'bl' && clan.tab === 'pile';
+    if (bar) { bar.parentNode.classList.toggle('as-nolist', pile || (on && clan.kind === 'as' && ascNoList())); bar.parentNode.classList.toggle('cp-on', pile); }
   }
   function ascSyncSel() {
     if (asc.tab === 'wars' && aswHasMaps()) asc.sel = -1;
@@ -18100,7 +18313,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      newcomers: newbie-easier, newbie-hint-dismiss, empty-gallery, gallery-<id>, bsmg-link,
      undo, redo, link-load, link-load-failed, link-import-<fresh|merge|replace>, stats-versus, versus-build, compare-open, compare-run, compare-build-<beat|new|snipe>, map-style-<acc|tech|midspeed|speed>, empty-clear-<filter>, empty-loosen, empty-auto, waralert-<open|on|off|pref|test|click>, empty-reset, aswroom-<feed|us|them>,
      playlistmanager-link;
-     Clan maps: stats-clan, clan-open, clan-scan, clan-fail, clan-defend, clan-capture, clan-ss, clan-recheck,
+     Clan maps: stats-clan, clan-open, clan-scan, clan-fail, clan-defend, clan-capture, clan-pile, clan-pile-add, clan-pile-all, clan-pile-info, clan-ss, clan-recheck,
      clan-switch, clan-add, clan-switch-bl;
      No Fail retries: foryou-nofail, nofail-chip, nofail-quick;
      Background: blocks-on, blocks-off (the footer Falling blocks switch), blocks-active (a visit that loads with it on);
