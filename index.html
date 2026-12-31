@@ -4006,7 +4006,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-31T18:57Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-31T19:00Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -15988,7 +15988,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function motdWho() {
     var M = asc.motd, hide = '<button type="button" class="asm-who-more" data-motd="hide">Hide</button>'; if (!M || !M.who) return '';
-    if (!M.rows) return '<div class="ev-wi"><div class="asm-who"><p class="ev-msg">' + (M.nErr ? 'AccSaber didn\'t answer for who passed.' : 'Loading who passed…') + '</p><div class="ast-btns">' + (M.nErr ? '<button type="button" class="asm-who-more" data-motd="retry">Try again</button>' : '') + hide + '</div></div></div>';
+    if (!M.rows) return '<div class="ev-wi"><div class="asm-who"><p class="ev-msg">' + (M.nErr && !M.nBusy ? 'AccSaber didn\'t answer for who passed.' : 'Loading who passed…') + '</p><div class="ast-btns">' + (M.nErr && !M.nBusy ? '<button type="button" class="asm-who-more" data-motd="retry">Try again</button>' : '') + hide + '</div></div></div>';
     var S = motdSplit(M), n = S.mine.length + S.rest.length, mem = (asc.info && +asc.info.memberCount) || (asc.members || []).length, rest = M.all ? S.rest : S.rest.slice(0, 8);
     function row(r) {
       var me = ascIsMe(r.player), c = motdToday(M, r);
@@ -16003,7 +16003,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // Today's map, or null when it isn't loaded or its day is over (a new one is then fetched, at most once a minute).
   function motdNow() {
     var M = asc.motd, d = M && M.d; if (!d) return null;
-    if (new Date(d.endsAt).getTime() > Date.now()) return d;
+    // Held back until the players list answers (or fails): it's the quick way to know you've passed, so the row never flips.
+    if (new Date(d.endsAt).getTime() > Date.now()) return M.rows || M.nErr ? d : null;
     if (!M.busy && Date.now() - (M.at || 0) > 60000) motdLoad();
     return null;
   }
@@ -16011,6 +16012,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function motdScore(d) { var e = motdEntry(d); return e && asc.scores ? asc.scores[keyOf(e)] || null : null; }
   function motdDone(d) {
     if (d.finished) return true;
+    // Today's players list knows right away. Your own scores take a few seconds to load, so they're the fallback.
+    var M = asc.motd, r = ((M && M.d === d && M.rows) || []).filter(function (x) { return ascIsMe(x.player); })[0], c = r && motdToday(M, r);
+    if (r) return !(c && c.p === false);
     // A replay that doesn't beat your best passes it too (AccSaber counts it), and only lastPlayedAt shows that.
     var s = motdScore(d), t = s ? Math.max(Date.parse(s.timeSet || '') || 0, Date.parse(s.lastPlayedAt || '') || 0) : 0, end = new Date(d.endsAt).getTime();
     return t >= end - 86400000 && t < end;
@@ -16035,7 +16039,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (a === 'who' || a === 'hide' || a === 'all' || a === 'retry') {
       var y = b.getBoundingClientRect().top;
       if (a === 'all') M.all = !M.all;
-      else if (a === 'retry') { M.nErr = false; motdNames(M); }
+      else if (a === 'retry') motdNames(M);
       else { M.who = a === 'who' && !M.who; M.all = false; if (M.who) { track('as-motd-who'); if (!M.rows) motdNames(M); } }
       if (M.who) motdScores(M);
       renderClanBar();
