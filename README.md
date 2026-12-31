@@ -118,7 +118,7 @@ The AccSaber view has two sides, **You** and **Clan**. Open it from the AccSaber
 - Missions that name a map show your best next to the score to beat, with a **Likely / Stretch / Long shot** call, and **+** adds the map to your playlist. The others offer map picks that count toward them.
 - **Milestones** has its own tab: how many you've finished, the five closest to done, and every milestone by set with your progress and XP.
 - During an AccSaber event, the **Event** list also shows the community missions (optional), with everyone's progress, your share and who helped with each. Finished missions fold into one **Finished** row that opens to the full list by week, and a repeating mission counts its runs in one entry.
-- **Map of the Day** sits in the **Today** list with how many players have passed it and the XP it pays so far. Once you've passed it, it moves to the bottom with your score.
+- **Map of the Day** sits in the **Today** list with how many players have passed it and the XP it pays so far. Once you've passed it, it moves to the bottom with your score. The **passed** button shows who played it, clanmates first, with today's score next to their best.
 
 Milestones and the Map of the Day are public data, so they work without signing in.
 

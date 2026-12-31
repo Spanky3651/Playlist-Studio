@@ -2565,6 +2565,17 @@ button.ev-wb[aria-expanded="true"] svg{transform:rotate(180deg);color:#fff;}
 .ev-c.ex .ym-xp,.ev-c.ex .ym-ic{color:#8a93a3;} .ev-c.ex .ym-ic .ac{stroke:#8a93a3;}
 .ev-wi{padding:0 12px 14px;}
 .ms-list>.ev-c+.ev-wi{border-top:0;}
+/* Map of the Day: who passed it today, clanmates first */
+.ym-row.md-r{align-items:start;}
+.ym-row.ym-x.md-r{opacity:1;}
+.ym-x.md-r>.ym-cv,.ym-x.md-r>.ym-rt,.ym-x.md-r .nm,.ym-x.md-r small{opacity:.6;}
+.ym-list>.ev-wi+.ym-row{border-top:1px solid var(--border);}
+.md-g{display:flex;align-items:center;gap:8px;font:700 12px var(--mono);letter-spacing:1px;text-transform:uppercase;color:#afb6c1;}
+.md-g span{letter-spacing:0;color:#e9edf5;}
+.asm-who-r.ev-wr.md-p{grid-template-columns:30px minmax(0,1fr) auto 76px;}
+.md-p .tm{font:500 12.5px var(--mono);color:#9aa3b2;white-space:nowrap;}
+.md-p b small{display:block;margin-top:1px;font:500 12px var(--mono);color:#9aa3b2;}
+.md-p b small.nb{color:#7ff0c6;}
 .ev-wi .asm-who-l{grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:4px 28px;}
 .asm-who-r.ev-wr{grid-template-columns:26px 30px minmax(0,1fr) 30% minmax(34px,auto);}
 .ev-wr .k{font:600 13px var(--mono);color:#808a9b;text-align:right;}
@@ -2581,6 +2592,7 @@ button.ev-wb[aria-expanded="true"] svg{transform:rotate(180deg);color:#fff;}
   .ev-wi{padding:0;} .ev-wi .asm-who{border-width:1px 0 0;border-radius:0;padding:14px;}
   .ev-wi .asm-who-l{grid-template-columns:minmax(0,1fr);}
   .asm-who-r.ev-wr{grid-template-columns:24px 30px minmax(0,1fr) 48px minmax(30px,auto);gap:8px;}
+  .asm-who-r.ev-wr.md-p{grid-template-columns:30px minmax(0,1fr) 76px;} .md-p .tm{display:none;}
   .ev-fold .nm span{display:block;margin:2px 0 0;white-space:normal;}
 }
 .as-mods{display:flex;gap:7px;align-items:flex-start;margin:0 2px;font-size:13px;line-height:1.5;color:#8a93a3;}
@@ -3994,7 +4006,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-31T18:22Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-31T18:57Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -15746,7 +15758,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function evLive(E) { return asc.ev === E && state.viewMode === 'clan' && clan.kind === 'as' && asc.side === 'you'; }
   // Redraws the view, keeping the keyboard on the same button.
   function evPaint(E) {
-    if (!evLive(E) || asc.ytab === 'miles') return;
+    if (evLive(E)) asaRepaint();
+  }
+  function asaRepaint() {
+    if (asc.ytab === 'miles') return;
     var f = document.activeElement, bar = document.getElementById('clanBar'), sig = f && f !== bar && bar.contains(f) ? evSig(f) : '';
     renderClanBar(); if (sig) { var b = Array.prototype.filter.call(bar.querySelectorAll(f.tagName), function (x) { return evSig(x) === sig; })[0]; if (b) b.focus({ preventScroll: true }); }
   }
@@ -15901,9 +15916,89 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     (mine ? asaAt().then(function (at) { return fetch(AS_API + path, { headers: { Authorization: 'Bearer ' + at } }); }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .then(function (d) { return { d: d, mine: true }; }, function () { return asGet(path).then(function (d) { return { d: d }; }); }) : asGet(path).then(function (d) { return { d: d }; })).then(function (r) {
       M.busy = false; if (r.d && r.d.map) { M.d = r.d; M.mine = !!r.mine; }
-    }, function () { M.busy = false; }).then(function () {
-      if (asc.motd === M && state.viewMode === 'clan' && clan.kind === 'as' && asc.side === 'you') renderClanBar();
+    }, function () { M.busy = false; }).then(function () { motdPaint(M); motdNames(M); });
+  }
+  function motdLive(M) { return asc.motd === M && state.viewMode === 'clan' && clan.kind === 'as' && asc.side === 'you'; }
+  function motdPaint(M) { if (motdLive(M)) asaRepaint(); }
+  // Who passed it today. The map's leaderboard sorted by last played has everyone who played since the day began, in one
+  // request. It only carries each player's best, so today's score comes from their history on the map, asked for once the
+  // list is open. That history also shows the runs that don't pass: No Fail, or left before the end.
+  var AS_NF = '846fabf6-b331-4c26-9964-e0aa648777bc';
+  function motdNames(M) {
+    var d = M.d; if (!d || !d.map || M.nBusy || asc.motd !== M) return;
+    var end = new Date(d.endsAt).getTime(), from = end - 86400000, key = d.map.id + '|' + d.endsAt, rows = [], seen = {};
+    if (!(end > Date.now())) return;
+    if (M.key !== key) { M.key = key; M.rows = null; M.sc = {}; M.nErr = false; M.who = false; M.all = false; }
+    M.nBusy = true;
+    function page(p) {
+      return asGet('/maps/difficulties/' + encodeURIComponent(d.map.id) + '/scores?page=' + p + '&size=100&sort=lastPlayedAt,desc').then(function (j) {
+        var more = !!j && j.last === false;
+        asaList(j).forEach(function (r) {
+          var t = Date.parse(r.lastPlayedAt || r.timeSet || '') || 0, c = r.clan; if (t < from) { more = false; return; }
+          if (t >= end || r.userId == null || seen[r.userId]) return;
+          seen[r.userId] = 1;
+          rows.push({ t: t, best: +r.accuracy || 0, set: Date.parse(r.timeSet || '') || 0, nf: (r.modifierIds || []).indexOf(AS_NF) >= 0, partial: !!r.partial, cid: c ? String(c.id) : '', tag: c && c.tag, color: c ? ascColor(c) : '', player: { id: r.userId, name: r.userName, avatarUrl: r.avatarUrl, cdnAvatarUrl: r.cdnAvatarUrl } });
+        });
+        return more && p < 9 ? page(p + 1) : null;
+      });
+    }
+    page(0).then(function () { if (M.key !== key) return; M.rows = rows; M.nErr = false; Object.keys(M.sc).forEach(function (k) { if (M.sc[k].p && !M.sc[k].a) delete M.sc[k]; }); }, function () { if (M.key === key) M.nErr = true; }).then(function () {
+      M.nBusy = false; motdPaint(M); if (M.who) motdScores(M);
     });
+  }
+  // Today's score for a row, or null while it isn't known: p = passed, a = best passing run today, nb = it's their best ever.
+  function motdToday(M, r) {
+    if (r.set >= new Date(M.d.endsAt).getTime() - 86400000 && !r.nf && !r.partial) return { p: true, a: r.best, nb: true };
+    var c = M.sc[r.player.id]; return c && c.t === r.t ? c : null;
+  }
+  // The rows to show, split into your clan and everyone else, newest first. Known non-passes drop out.
+  function motdSplit(M) {
+    var cl = asc.link && asc.link.clan, id = cl ? String(cl.id) : '', a = [], b = [];
+    (M.rows || []).forEach(function (r) { var c = motdToday(M, r); if (c && c.p === false) return; (id && r.cid === id ? a : b).push(r); });
+    return { mine: a, rest: b, tag: cl ? (asc.info && asc.info.clan && asc.info.clan.tag) || cl.tag || 'Your clan' : '' };
+  }
+  // Today's scores for the rows on screen, clanmates first, four at a time.
+  function motdScores(M) {
+    if (M.sBusy || !M.rows || !M.d) return;
+    var S = motdSplit(M), key = M.key, from = new Date(M.d.endsAt).getTime() - 86400000, l = S.mine.concat(M.all ? S.rest : S.rest.slice(0, 8)).filter(function (r) { return !motdToday(M, r); });
+    if (!l.length) return;
+    M.sBusy = true;
+    function one(r) {
+      return asGet('/users/' + encodeURIComponent(r.player.id) + '/scores/historic?mapDifficultyId=' + encodeURIComponent(M.d.map.id) + '&amount=1&unit=mo').then(function (j) {
+        var a = 0, ran = false;
+        asaList(j).forEach(function (x) {
+          var t = Date.parse((x && x.timeSet) || '') || 0; if (t < from || t >= from + 86400000) return;
+          ran = true; if (!x.partial && (x.modifierIds || []).indexOf(AS_NF) < 0) a = Math.max(a, +x.accuracy || 0);
+        });
+        return a ? { t: r.t, p: true, a: a } : ran ? { t: r.t, p: false } : { t: r.t, p: true, a: 0 };
+      }, function () { return { t: r.t, p: true, a: 0 }; }).then(function (c) { if (M.key === key) M.sc[r.player.id] = c; });
+    }
+    (function next() {
+      var b = l.splice(0, 4);
+      if (!b.length || !M.who || M.key !== key || !motdLive(M)) { M.sBusy = false; if (M.who && M.key === key && motdLive(M)) motdScores(M); return; }
+      Promise.all(b.map(one)).then(function () { motdPaint(M); next(); });
+    })();
+  }
+  // The button on the row: faces, how many passed, and how many of them are clanmates.
+  function motdBtn(d) {
+    var M = asc.motd, S = motdSplit(M), l = S.mine.concat(S.rest), n = Math.max(+d.players || 0, M.who ? l.length : 0);
+    if (!n) return '<span class="ev-ft"><span class="ev-you">Nobody has passed it yet</span></span>';
+    return '<span class="ev-ft"><button type="button" class="ghost ev-wb' + (l.length ? '' : ' noav') + '" data-motd="who" aria-expanded="' + !!M.who + '" aria-label="' + n + ' passed the Map of the Day, see who">' +
+      (l.length ? ascStack(l.slice(0, 3).map(function (r) { return r.player; }), 3, 'xs') : '') + '<span><b>' + evNum(n) + '</b> passed</span>' + EV_CH + '</button>' + (S.tag && M.rows ? '<span class="ev-you"><b>' + S.mine.length + '</b> from ' + esc(S.tag) + '</span>' : '') + '</span>';
+  }
+  function motdWho() {
+    var M = asc.motd, hide = '<button type="button" class="asm-who-more" data-motd="hide">Hide</button>'; if (!M || !M.who) return '';
+    if (!M.rows) return '<div class="ev-wi"><div class="asm-who"><p class="ev-msg">' + (M.nErr ? 'AccSaber didn\'t answer for who passed.' : 'Loading who passed…') + '</p><div class="ast-btns">' + (M.nErr ? '<button type="button" class="asm-who-more" data-motd="retry">Try again</button>' : '') + hide + '</div></div></div>';
+    var S = motdSplit(M), n = S.mine.length + S.rest.length, mem = (asc.info && +asc.info.memberCount) || (asc.members || []).length, rest = M.all ? S.rest : S.rest.slice(0, 8);
+    function row(r) {
+      var me = ascIsMe(r.player), c = motdToday(M, r);
+      return '<div class="asm-who-r ev-wr md-p' + (me ? ' me' : '') + '">' + ascAv(r.player) + '<span class="cn"><span class="n">' + esc(r.player.name || '') + '</span>' + (me ? '<em>you</em>' : '') + (r.tag ? '<i style="--c:' + esc(r.color) + '">' + esc(r.tag) + '</i>' : '') + '</span>' +
+        '<span class="tm">' + esc(asaWhen(r.t)) + '</span><b title="' + (c && c.a ? 'Today\'s best run' : '') + '">' + (c ? (c.a ? (c.a * 100).toFixed(2) + '%' : 'Played') : '…') + (c && c.nb ? '<small class="nb">new best</small>' : '<small>best ' + (r.best * 100).toFixed(2) + '</small>') + '</b></div>';
+    }
+    function list(l) { return l.length ? '<div class="asm-who-l">' + l.map(row).join('') + '</div>' : ''; }
+    return '<div class="ev-wi"><div class="asm-who"><div class="asm-who-h"><b>Who passed today</b><span>' + evNum(n) + (n === 1 ? ' player' : ' players') + ' &middot; XP lands at reset</span></div>' +
+      (S.tag ? '<div class="md-g">' + esc(S.tag) + '<span>' + S.mine.length + (mem ? ' of ' + mem : '') + '</span></div>' + (list(S.mine) || '<p class="ev-msg">No clanmates yet today.</p>') + (S.rest.length ? '<div class="md-g">Everyone else<span>' + evNum(S.rest.length) + '</span></div>' : '') : '') + list(rest) +
+      '<div class="ast-btns">' + (S.rest.length > 8 ? '<button type="button" class="asm-who-more" data-motd="all">' + (M.all ? 'Show fewer' : 'Show all ' + evNum(S.rest.length)) + '</button>' : '') + hide + '</div></div></div>';
   }
   // Today's map, or null when it isn't loaded or its day is over (a new one is then fetched, at most once a minute).
   function motdNow() {
@@ -15924,18 +16019,33 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function motdXp(d) { var x = (+d.baseXp || 0) + (+d.xpPerPlayer || 0) * ((+d.players || 0) + (motdDone(d) ? 0 : 1)), m = +d.maxXp || 0; return m ? Math.min(m, x) : x; }
   // Its row in Today, like a map mission. Once you've passed it, it's a dimmed row with your score.
   function motdRow(d) {
-    var t = d.map, e = motdEntry(d), done = motdDone(d), sc = motdScore(d), n = (+d.players || 0).toLocaleString('en-US'), per = +d.xpPerPlayer || 0, xp = motdXp(d), max = +d.maxXp || 0;
+    var t = d.map, e = motdEntry(d), done = motdDone(d), sc = motdScore(d), per = +d.xpPerPlayer || 0, xp = motdXp(d), max = +d.maxXp || 0;
     var cov = t.cdnCoverUrl || t.coverUrl || '', dn = AS_DIFF[t.difficulty], cat = (e && e.asCat) || AS_CAT[t.categoryId] || '', cx = (e && +e.complexity) || 0, nm = esc(t.songName || 'Unknown'), to = esc(lqAddToLabel());
     var amt = xp.toLocaleString('en-US') + (max && xp >= max ? '' : '+');
     var lead = '<button type="button" class="ym-cv" data-motd="info" title="Song info" aria-label="Song info for ' + nm + '">' + asaSvg('note') + (cov ? '<img src="' + esc(cov) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</button>';
-    if (done) return '<div class="ym-row ym-x">' + lead + '<span class="t"><span class="nm">Map of the Day</span><small>' + nm + (dn ? ' (' + esc(ASA_DIFF[dn] || dn) + ')' : '') + (sc ? ' · your <b>' + (+sc.accuracy * 100).toFixed(2) + '%</b>' : '') + ' <span class="ym-ck">' + asaSvg('check') + 'Passed</span></small>' +
-      '<small>' + n + ' passed so far. XP lands at reset.</small></span><span class="ym-rt"><span class="ym-xp" title="You get the final amount when the day ends">' + amt + '</span></span></div>';
-    return '<div class="ym-row">' + lead + '<span class="t"><span class="nm">Map of the Day</span><span class="ym-song">' + nm + '</span><span class="ym-mp">' + (dn ? '<span class="rb rb-diff dc dc-' + (DIFF_CLS[dn] || 'ep') + '">' + esc(ASA_DIFF[dn] || dn) + '</span>' : '') +
-      (AS_LABEL[cat] ? '<span class="rb rb-as">AS ' + esc(AS_LABEL[cat]) + (cx ? ' ' + cx.toFixed(1) : '') + '</span>' : '') + '</span><small><b>' + n + '</b> passed so far, <b>+' + per + ' XP</b> for each. Paid at reset.</small></span>' +
+    if (done) return '<div class="ym-row ym-x md-r">' + lead + '<span class="t"><span class="nm">Map of the Day</span><small>' + nm + (dn ? ' (' + esc(ASA_DIFF[dn] || dn) + ')' : '') + (sc ? ' · your <b>' + (+sc.accuracy * 100).toFixed(2) + '%</b>' : '') + ' <span class="ym-ck">' + asaSvg('check') + 'Passed</span></small>' +
+      motdBtn(d) + '</span><span class="ym-rt"><span class="ym-xp" title="You get the final amount when the day ends">' + amt + '</span></span></div>' + motdWho();
+    return '<div class="ym-row md-r">' + lead + '<span class="t"><span class="nm">Map of the Day</span><span class="ym-song">' + nm + '</span><span class="ym-mp">' + (dn ? '<span class="rb rb-diff dc dc-' + (DIFF_CLS[dn] || 'ep') + '">' + esc(ASA_DIFF[dn] || dn) + '</span>' : '') +
+      (AS_LABEL[cat] ? '<span class="rb rb-as">AS ' + esc(AS_LABEL[cat]) + (cx ? ' ' + cx.toFixed(1) : '') + '</span>' : '') + '</span><small><b>+' + per + ' XP</b> for every player who passes. Paid at reset.</small>' + motdBtn(d) + '</span>' +
       '<span class="ym-rt"><span class="ym-xp" title="What you\'d get if you pass it now. It grows until the day ends">' + amt + '<small>XP</small></span>' +
-      '<button type="button" class="ghost ym-ib" data-motd="add" title="Add to ' + to + '" aria-label="Add ' + nm + ' to ' + to + '">' + asaSvg('plus') + '</button></span></div>';
+      '<button type="button" class="ghost ym-ib" data-motd="add" title="Add to ' + to + '" aria-label="Add ' + nm + ' to ' + to + '">' + asaSvg('plus') + '</button></span></div>' + motdWho();
   }
-  function motdAct(a) { var d = motdNow(); if (!d) return; if (a === 'add') asaAddEntry(motdEntry(d), 'as-motd'); else asaInfoEntry(motdEntry(d), 'as-motd'); }
+  function motdAct(a, b) {
+    var d = motdNow(), M = asc.motd; if (!d) return;
+    if (a === 'who' || a === 'hide' || a === 'all' || a === 'retry') {
+      var y = b.getBoundingClientRect().top;
+      if (a === 'all') M.all = !M.all;
+      else if (a === 'retry') { M.nErr = false; motdNames(M); }
+      else { M.who = a === 'who' && !M.who; M.all = false; if (M.who) { track('as-motd-who'); if (!M.rows) motdNames(M); } }
+      if (M.who) motdScores(M);
+      renderClanBar();
+      var n = document.querySelector('#clanBar [data-motd="' + (a === 'all' ? 'all' : 'who') + '"]'); if (!n) return;
+      n.focus({ preventScroll: true }); if (a !== 'hide' && a !== 'retry') window.scrollBy(0, n.getBoundingClientRect().top - y);
+      else { var q = n.getBoundingClientRect().top; if (q < 90) window.scrollBy(0, q - 90); }
+      return;
+    }
+    if (a === 'add') asaAddEntry(motdEntry(d), 'as-motd'); else asaInfoEntry(motdEntry(d), 'as-motd');
+  }
   // The You side has two tabs: Missions (needs the AccSaber sign in) and Milestones (public, so it works without one).
   function asaYouSide() {
     var mi = asc.ytab === 'miles', M = asc.ms, d = M && M.list ? M.list.filter(function (x) { return x.completed; }).length : 0;
@@ -17314,7 +17424,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       awrPaint(); return;
     }
     var aa = e.target.closest('[data-asa]'); if (aa) { asaAct(aa.getAttribute('data-asa')); return; }
-    var md = e.target.closest('[data-motd]'); if (md) { motdAct(md.getAttribute('data-motd')); return; }
+    var md = e.target.closest('[data-motd]'); if (md) { motdAct(md.getAttribute('data-motd'), md); return; }
     var ad = e.target.closest('[data-asa-add]'); if (ad) { asaAddMap(ad.getAttribute('data-asa-add')); return; }
     var ai = e.target.closest('[data-asa-info]'); if (ai) { asaInfo(ai.getAttribute('data-asa-info')); return; }
     var sb = e.target.closest('[data-asa-sub]'); if (sb) { var sid = sb.getAttribute('data-asa-sub'); if (asa.sub !== sid) { asa.sub = sid; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-own-picks'); ascRebuild(); } asaToMaps(); return; }
