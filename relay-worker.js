@@ -22,7 +22,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/lib" || url.pathname.startsWith("/lib/") || url.pathname.startsWith("/link/")) {
       try { return await linked(request, env, ctx, url); }
-      catch (e) { return json({ error: "Server error" }, 500, libCors(request)); }
+      catch (e) { return e && e.kvBusy ? json({ error: "The server is busy saving. Try that again in a moment." }, 503, libCors(request)) : json({ error: "Server error" }, 500, libCors(request)); }
     }
     if (url.pathname === "/pub" || url.pathname.startsWith("/pub/") || url.pathname.startsWith("/p/")) {
       try { return await hosted(request, env, ctx, url); }
@@ -415,13 +415,31 @@ function adlKey(lib, dev) { return "adl:" + lib + ":" + dev; }
 // them all and clears the ones that are done. Records from before this keep chg:<lib>:<dev> and a full read.
 function chgKey(lib, dev) { return "chg:" + lib + ":" + dev; }
 const PEND_KINDS = ["ord", "cln", "adl", "gm", "favp"];
+// KV takes one write a second per key and refuses the rest (429). Quick changes to one headset all rewrite its waiting
+// list and its record, so those two wait and try again. make(i) builds the value for each try: after a wait it has to
+// start from what's saved now, or it would undo the write it lost to.
+const KV_WAITS = [1100, 1600, 2500];
+async function kvPutRetry(env, k, make) {
+  for (let i = 0; ; i++) {
+    const v = await make(i);
+    try { return await env.PLAYLISTS.put(k, v, { expirationTtl: LIB_TTL }); }
+    catch (e) {
+      if (!/\b429\b|too many/i.test(String((e && e.message) || e))) throw e;
+      if (i >= KV_WAITS.length) throw Object.assign(new Error("KV busy"), { kvBusy: true });
+      await new Promise((ok) => setTimeout(ok, KV_WAITS[i] + Math.random() * 200));
+    }
+  }
+}
 async function touch(env, lib, dev, kind, libObj) {
   const L = libObj || await env.PLAYLISTS.get("lib:" + lib, "json"), d = L && (L.devices || []).find((x) => x.id === dev), now = Date.now();
   const rec = d && d.th ? await env.PLAYLISTS.get("dev:" + d.th, "json") : null;
   if (!rec) return putTtl(env, chgKey(lib, dev), String(now));
-  rec.chg = Math.max(now, (rec.chg || 0) + 1);
-  if (kind) { rec.p = rec.p && typeof rec.p === "object" ? rec.p : {}; rec.p[kind] = now; }
-  await env.PLAYLISTS.put("dev:" + d.th, JSON.stringify(rec), { expirationTtl: LIB_TTL });
+  await kvPutRetry(env, "dev:" + d.th, async (i) => {
+    const cur = (i && await env.PLAYLISTS.get("dev:" + d.th, "json")) || rec;
+    cur.chg = Math.max(now, (cur.chg || 0) + 1);
+    if (kind) { cur.p = cur.p && typeof cur.p === "object" ? cur.p : {}; cur.p[kind] = now; }
+    return JSON.stringify(cur);
+  });
 }
 const FEATURES = ["restore", "delete", "delete-songs", "storage", "cleanup", "order", "missing", "autodl", "favorites"];
 // In-game favorites a headset shares (Studio Sync 0.9.2 and later): { shared, hs: song hashes, miss: the ones not
@@ -996,25 +1014,48 @@ async function linked(request, env, ctx, url) {
       return (item && item.have && item.v) || "";
     };
     const movedList = () => (out.moved || []).map((x) => ({ k: x.k, nk: x.nk, file: x.file }));
+    // Saves the waiting list. The copies it no longer names go only once it's saved, so if the save fails the old list
+    // still has everything it points at. If another change got in first, ours goes on top of the list as it is now;
+    // strict says no instead when that change was to the same playlist. A change marker that won't save isn't worth
+    // failing a saved change over: every sync reads this list anyway.
+    const outb = (w) => "outb:" + id + ":" + dv.id + ":" + w.id, stale = [], mine = [];
+    const drop = (ws) => Promise.all(ws.map((w) => env.PLAYLISTS.delete(outb(w)).catch(() => {})));
+    const saveOut = async (strict) => {
+      try {
+        await kvPutRetry(env, outKey(id, dv.id), async (i) => {
+          if (i) {
+            const cur = (await env.PLAYLISTS.get(outKey(id, dv.id), "json")) || { items: [] };
+            const items = await liveOut(env, id, dv.id, cur.items), gone = new Set(stale.map((x) => x.id)), files = new Set(mine.map((x) => x.file));
+            const other = items.filter((x) => files.has(x.file) && !gone.has(x.id));
+            if (other.length && strict) throw Object.assign(new Error("Changed meanwhile"), { changed: other[0].v || "" });
+            stale.push(...other);
+            Object.assign(out, cur, { items: items.filter((x) => !gone.has(x.id) && !files.has(x.file)).concat(mine) });
+          }
+          return JSON.stringify(out);
+        });
+      } catch (e) { await drop(mine); throw e; }
+      await drop(stale);
+      try { await touch(env, id, dv.id, "", lib); } catch (e) {}
+    };
     // opts: { restore: backup time } or { remove: true, songs }; neither carries a body. opts.later leaves
     // saving the list to the caller (deleting several at once writes it once).
     const queue = async (k, file, title, create, body, opts) => {
       opts = opts || {};
       // One pending write per playlist: a newer send replaces the older one (a create stays a create).
       const prev = out.items.filter((x) => x.file === file);
-      for (const w of prev) await env.PLAYLISTS.delete("outb:" + id + ":" + dv.id + ":" + w.id);
+      stale.push(...prev); mine.splice(0, mine.length, ...mine.filter((x) => x.file !== file));
       out.items = out.items.filter((x) => x.file !== file);
       const w = { id: randomId(10), k, file, title: String(title || "").slice(0, 200), create: create || prev.some((x) => x.create), at: nowSec() };
       if (opts.restore) w.restore = opts.restore;
       else if (opts.remove) { w.remove = true; if (opts.songs) w.songs = true; }
       else {
-        await putTtl(env, "outb:" + id + ":" + dv.id + ":" + w.id, JSON.stringify(body)); w.v = await plVersion(body);
+        await putTtl(env, outb(w), JSON.stringify(body)); w.v = await plVersion(body);
         // How many maps the waiting version has, so Studio's row can show "3 -> 4 maps" until the headset takes it.
         const songs = body && Array.isArray(body.songs) ? body.songs : null;
         if (songs) { w.maps = songs.length; w.uniq = new Set(songs.map((x) => String((x && x.hash) || "").toLowerCase()).filter(Boolean)).size; }
       }
-      out.items.push(w);
-      if (!opts.later) { await putTtl(env, outKey(id, dv.id), out); await touch(env, id, dv.id, "", lib); }
+      out.items.push(w); mine.push(w);
+      if (!opts.later) await saveOut(opts.strict);
       return w;
     };
     const noSongs = () => !(inv.features || []).includes("delete-songs");
@@ -1086,7 +1127,7 @@ async function linked(request, env, ctx, url) {
         await queue(hit.k, hit.file, hit.title, false, null, { remove: true, songs: !!body.songs, later: true });
         done.push(kk);
       }
-      if (done.length) { await putTtl(env, outKey(id, dv.id), out); await touch(env, id, dv.id, "", lib); }
+      if (done.length) await saveOut();
       return json({ deleted: done, missing, pending: pendingList() }, 200, cors);
     }
     let k = m[5] && m[5] !== "new" ? m[5] : "";
@@ -1100,10 +1141,9 @@ async function linked(request, env, ctx, url) {
     if (m[6] === "/cancel" && request.method === "POST") {
       const prev = out.items.filter((x) => x.k === k);
       if (!prev.length) return json({ error: "Nothing is waiting for that playlist" }, 404, cors);
-      for (const w of prev) await env.PLAYLISTS.delete("outb:" + id + ":" + dv.id + ":" + w.id);
+      stale.push(...prev);
       out.items = out.items.filter((x) => x.k !== k);
-      await putTtl(env, outKey(id, dv.id), out);
-      await touch(env, id, dv.id, "", lib);
+      await saveOut();
       return json({ pending: pendingList() }, 200, cors);
     }
     if (m[6] === "/restore" && request.method === "POST" && del) {
@@ -1156,15 +1196,19 @@ async function linked(request, env, ctx, url) {
         const cur = fetched ? null : await env.PLAYLISTS.get("invb:" + id + ":" + dv.id + ":" + it.k);
         if (cur && sameOnHeadset(cur, pl.value)) {
           if (prevW.length) {
-            for (const x of prevW) await env.PLAYLISTS.delete("outb:" + id + ":" + dv.id + ":" + x.id);
+            stale.push(...prevW);
             out.items = out.items.filter((x) => x.file !== target.file);
-            await putTtl(env, outKey(id, dv.id), out);
-            await touch(env, id, dv.id, "", lib);
+            await saveOut();
           }
           return json({ k: target.k, file: target.file, v: it.v || await plVersion(cur), same: true, pending: pendingList() }, 200, cors);
         }
       }
-      const w = await queue(target.k, target.file, pl.value.playlistTitle, false, pl.value);
+      let w;
+      try { w = await queue(target.k, target.file, pl.value.playlistTitle, false, pl.value, { strict: !!base }); }
+      catch (e) {
+        if (!e || e.changed === undefined) throw e;
+        return json({ error: "This playlist changed since you opened it", conflict: true, v: e.changed, pending: pendingList() }, 409, cors);
+      }
       return json({ k: target.k, file: target.file, v: w.v, pending: pendingList() }, 200, cors);
     }
     return json({ error: "Method not allowed" }, 405, cors);
