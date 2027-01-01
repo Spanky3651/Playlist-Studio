@@ -2449,13 +2449,24 @@ button.cp-more{width:100%;justify-content:center;min-height:44px;border:0;border
 .as-sw .play-chip{height:38px;font-size:14px;}
 .as-sw .play-chip .pc-n{font-size:12px;}
 /* The You side of the AccSaber view: missions as rows with a map cover or an icon tile, grouped by reset */
-/* Your AccSaber level on the You side: the same strip as the Clan side's, with an XP bar along the bottom (Dec 2026) */
 .cb-head.asa-hd{flex-wrap:nowrap;}
 .cb-head.asa-hd > .cb-who{flex:1 1 0;}
-.al-bx{border:1px solid var(--border-2);border-radius:12px;overflow:hidden;background:#060708;}
-.al-bx .ast-strip{border:0;border-radius:0;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);}   /* room for the longest rank names on small phones */
-.al-bx .ast-strip em{overflow-wrap:anywhere;}
-.al-bar{display:block;height:4px;background:#1b1f26;} .al-bar i{display:block;height:100%;background:var(--asc,#00a1d8);}
+/* You on the You side: a card with your level and XP over a blurred copy of your avatar (Jan 2027). The second copy,
+   al-dim, is a gray negative multiplied on top: bright spots go dark so the white text stays readable, and the colors keep their hue. */
+.al-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:16px 16px 15px;background:linear-gradient(120deg,color-mix(in srgb,var(--asc,#00a1d8) 42%,#0b0c0e),#0b0c0e 70%);}
+.al-card>*{position:relative;}
+.al-card>.al-bg,.al-card>.al-dim{position:absolute;inset:-46px;z-index:-3;width:calc(100% + 92px);height:calc(100% + 92px);max-width:none;object-fit:cover;filter:blur(26px) saturate(1.5);pointer-events:none;}
+.al-card>.al-dim{z-index:-2;mix-blend-mode:multiply;filter:blur(26px) grayscale(1) invert(.85) brightness(1.2);}
+.al-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.42));}
+.al-id{display:flex;align-items:center;gap:14px;}
+.al-id .cb-who{flex:1 1 0;}
+.al-id .cb-ic{width:58px;height:58px;border-radius:13px;border:1px solid rgba(255,255,255,.35);}
+.al-card .cb-kick,.al-card .cb-sub{color:rgba(255,255,255,.8);}
+.al-lv{flex:none;max-width:45%;text-align:right;}
+.al-lv b{display:block;font-size:34px;font-weight:800;line-height:1;color:#fff;}
+.al-lv span{display:block;margin-top:5px;font-size:13px;line-height:1.3;color:rgba(255,255,255,.84);}
+.al-bar{display:block;height:6px;margin:15px 0 8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;} .al-bar i{display:block;height:100%;border-radius:99px;background:#fff;}
+.al-xp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font:700 14px/1.3 var(--mono);color:#fff;} .al-xp em{font-style:normal;font-weight:600;color:rgba(255,255,255,.8);}
 /* Sideways drags over the AccSaber view switch tabs on phones (see clanSwipe), so the browser only keeps up/down, unless the page is zoomed in */
 @media(max-width:720px){.clan-bar.as-v:not(.zm){touch-action:pan-y pinch-zoom;}}
 .ym-gh{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:6px 2px 0;font:700 12.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:#afb6c1;}
@@ -4015,7 +4026,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-01T03:05Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-01T11:48Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -16190,20 +16201,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var link = asc.link, p = state.player || {}, lv = asc.lvl, c = link.clan, me = asc.me;
     var nOpen = asaState() === 'ok' ? asaMineList().filter(function (x) { return !ascDone(x); }).length + motdOpen() : 0;
     var sub = c ? esc(c.tag || '?') + (me && me.role ? ' · ' + esc(me.role.charAt(0).toUpperCase() + me.role.slice(1)) : '') : 'No clan', bar = '';
-    if (asc.side === 'you' && lv && lv.level != null) {   // level 0 is a real level
-      var lvN = +lv.level || 0, nx = Math.round(+lv.xpForNextLevel || 0), cur = Math.round(+lv.xpForCurrentLevel || 0), pct = nx > 0 ? Math.max(0, Math.min(100, cur / nx * 100)) : 0;
-      bar = '<div class="al-bx" style="--asc:' + esc(c ? ascColor(c) : '#00a1d8') + '"><div class="ast-strip"><div><small>Level</small><b>' + lvN + '</b>' + (lv.title ? '<em>' + esc(lv.title) + '</em>' : '') + '</div>' +
-        (nx > 0 ? '<div><small>XP</small><b>' + evNum(cur) + '</b><em>of ' + evNum(nx) + '</em></div><div><small>To ' + (lvN + 1) + '</small><b>' + evNum(Math.max(0, nx - cur)) + '</b><em>' + Math.floor(pct) + '% there</em></div>' : '') +
-        '</div>' + (nx > 0 ? '<span class="al-bar" aria-hidden="true"><i style="width:' + pct.toFixed(1) + '%"></i></span>' : '') + '</div>';
+    var who = '<div class="cb-who"><div class="cb-kick">AccSaber</div><div class="cb-name" style="color:#fff">' + esc(p.name || 'You') + '</div><div class="cb-sub">' + sub + '</div></div>', col = esc(c ? ascColor(c) : '#00a1d8');
+    var av = p.avatar ? '<img class="cb-ic" src="' + esc(p.avatar) + '" alt="" style="--cb:' + col + '" onerror="this.remove()">' : '', hd = '<div class="cb-head has-wa asa-hd">' + av + who + '</div>';
+    if (asc.side === 'you') {
+      if (lv && lv.level != null) {   // level 0 is a real level
+        var lvN = +lv.level || 0, nx = Math.round(+lv.xpForNextLevel || 0), cur = Math.round(+lv.xpForCurrentLevel || 0);
+        who += '<div class="al-lv" role="group" aria-label="Level ' + lvN + (lv.title ? ', ' + esc(lv.title) : '') + '"><b>' + lvN + '</b><span>' + (lv.title ? esc(lv.title) : 'Level') + '</span></div>';
+        if (nx > 0) bar = '<span class="al-bar" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, cur / nx * 100)).toFixed(1) + '%"></i></span><div class="al-xp"><span>' + evNum(cur) + ' / ' + evNum(nx) + ' <em>XP</em></span><em>' + evNum(Math.max(0, nx - cur)) + ' to ' + (lvN + 1) + '</em></div>';
+      }
+      hd = '<div class="al-card" style="--asc:' + col + '">' + (p.avatar ? ['al-bg', 'al-dim'].map(function (k) { return '<img class="' + k + '" src="' + esc(p.avatar) + '" alt="" onerror="this.remove()">'; }).join('') : '') + '<div class="al-id">' + av + who + '</div>' + bar + '</div>';
     }
-    var av = p.avatar ? '<img class="cb-ic" src="' + esc(p.avatar) + '" alt="" style="--cb:' + esc(c ? ascColor(c) : '#00a1d8') + '" onerror="this.remove()">' : '';
     var ic = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
     var ess = asaEssBtn();
     return '<div class="asa-top' + (ess ? ' has-es' : '') + '"><button type="button" class="asa-back" id="cbExit" aria-label="Back to search">' + ic('<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>') + '<span>Back<span class="asa-bs"> to search</span></span></button><span class="asa-tools">' + ess +
       '<button type="button" class="asa-tl' + (asc.busy ? ' busy' : '') + '" id="ascRecheck"' + (asc.busy ? ' disabled' : '') + ' title="Re-check: load the latest from AccSaber" aria-label="Re-check">' + ic('<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>') + '</button>' +
       '<a class="asa-tl" href="https://accsaber.com/players/' + encodeURIComponent(link.aid) + '" target="_blank" rel="noopener" title="' + esc(p.name || 'You') + ' on AccSaber" aria-label="' + esc(p.name || 'You') + ' on AccSaber">' + ic('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>') + '</a>' + waBtn() + '</span></div>' +
-      '<div class="cb-head has-wa asa-hd">' + av + '<div class="cb-who"><div class="cb-kick">AccSaber</div><div class="cb-name" style="color:#fff">' + esc(p.name || 'You') +
-      '</div><div class="cb-sub">' + sub + '</div></div></div>' + bar + waCard() +
+      hd + waCard() +
       '<div class="pb-seg as-sw" role="group" aria-label="Your missions or your clan"><button type="button" class="play-chip' + (asc.side === 'you' ? ' active' : '') + '" data-asa-side="you" aria-pressed="' + (asc.side === 'you') + '">You' + (nOpen ? '<span class="pc-n">' + nOpen + ' open</span>' : '') + '</button>' +
       '<button type="button" class="play-chip' + (asc.side === 'you' ? '' : ' active') + '" data-asa-side="clan" aria-pressed="' + (asc.side !== 'you') + '">Clan<span class="pc-n">' + (c ? esc(c.tag || '?') : 'none') + '</span></button></div>';
   }
@@ -16535,7 +16548,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var b = document.querySelector('#clanBar .wa-bell'); if (b) b.outerHTML = waBtn();
     var c = document.getElementById('waCard'), html = waCard();
     if (c) { if (html) c.outerHTML = html; else c.remove(); }
-    else if (html) { var hd = document.querySelector('#clanBar .al-bx') || document.querySelector('#clanBar .cb-head.has-wa'); if (hd) hd.insertAdjacentHTML('afterend', html); }
+    else if (html) { var hd = document.querySelector('#clanBar .al-card, #clanBar .cb-head.has-wa'); if (hd) hd.insertAdjacentHTML('afterend', html); }
   }
   function waReg() { return navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }); }
   function waOn() {
@@ -17488,7 +17501,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var ai = e.target.closest('[data-asa-info]'); if (ai) { asaInfo(ai.getAttribute('data-asa-info')); return; }
     var sb = e.target.closest('[data-asa-sub]'); if (sb) { var sid = sb.getAttribute('data-asa-sub'); if (asa.sub !== sid) { asa.sub = sid; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-own-picks'); ascRebuild(); } asaToMaps(); return; }
     if (e.target.closest('#asaEss')) { track('as-market'); return; }
-    var sw = e.target.closest('[data-asa-side]'); if (sw) { var sd = sw.getAttribute('data-asa-side') === 'clan' ? 'clan' : 'you'; if (sd !== asc.side) { var sy = sw.closest('.as-sw').getBoundingClientRect().top; asc.side = sd; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-side-' + sd); if (sd === 'you') { msLoad(); evLoad(); } ascRebuild(); var s2 = document.querySelector('#clanBar .as-sw'); if (s2) window.scrollBy({ top: s2.getBoundingClientRect().top - sy, behavior: 'instant' }); } return; }   // the level strip above the switch is only on the You side, so hold the switch in place
+    var sw = e.target.closest('[data-asa-side]'); if (sw) { var sd = sw.getAttribute('data-asa-side') === 'clan' ? 'clan' : 'you'; if (sd !== asc.side) { var sy = sw.closest('.as-sw').getBoundingClientRect().top; asc.side = sd; el.fSort.value = 'clanRank'; el.fOrder.value = 'asc'; track('as-side-' + sd); if (sd === 'you') { msLoad(); evLoad(); } ascRebuild(); var s2 = document.querySelector('#clanBar .as-sw'); if (s2) window.scrollBy({ top: s2.getBoundingClientRect().top - sy, behavior: 'instant' }); } return; }   // the top is taller on the You side (your level), so hold the switch in place
     var yt = e.target.closest('[data-asa-ytab]');
     if (yt) {
       var yn = yt.getAttribute('data-asa-ytab');
