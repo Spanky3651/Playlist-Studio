@@ -4020,7 +4020,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-01T02:48Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-01T02:52Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -15257,7 +15257,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // Phones: swipe left or right over the AccSaber view to change tabs (Missions / Milestones on the You side, Missions /
   // Roster / Wars on the Clan side). It taps the next tab, so both ways do the same thing. Ignored: drags from the screen
   // edges (the phone's back gesture), rows that scroll sideways themselves, slow or mostly up/down drags, and two fingers.
-  // It never crosses between You and Clan.
+  // The two sides join up: left from Milestones opens the Clan side's Missions, and right from there goes back.
   function clanSwipe(bar) {
     var s = null, TAB = '[data-asa-ytab],[data-asc-tab]';
     function scrolls(n) { for (; n && n !== bar; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true; return false; }
@@ -15275,12 +15275,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function end(e) {
       var o = s, t = e.changedTouches[0]; s = null; if (!o || !t || Date.now() - o.t > 800) return;
       var dx = t.clientX - o.x, dy = t.clientY - o.y; if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return;
-      var l = Array.prototype.slice.call(bar.querySelectorAll(TAB)), i = l.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; }), to = i < 0 ? null : l[i + (dx < 0 ? 1 : -1)];
-      if (!to) return;
+      var l = Array.prototype.slice.call(bar.querySelectorAll(TAB)), i = l.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; }), k = i + (dx < 0 ? 1 : -1), to = l[k], you = asc.side === 'you', side = '';
+      if (!to) {
+        if (you ? k >= l.length && asc.link && asc.link.clan : k < 0) side = you ? 'clan' : 'you';
+        to = side && bar.querySelector('[data-asa-side="' + side + '"]'); if (!to) return;
+        if (you) { asc.tab = 'missions'; asc.selTouched = true; } else asc.ytab = 'miles';   // the tab next door, not the one last open there
+      }
       var tb = document.querySelector('.topbar'), top = (tb ? tb.offsetHeight : 0) + 8, off = to.getBoundingClientRect().top < top;
       to.click(); track('as-swipe');
-      // From far down a list, start the new tab at its top
-      var n = off && bar.querySelector(TAB); if (n) window.scrollBy({ top: n.getBoundingClientRect().top - top, behavior: 'instant' });
+      // From far down a list, start the new tab at its top (at the You / Clan switch when the side changed)
+      var n = off && bar.querySelector(side ? '.as-sw' : TAB); if (n) window.scrollBy({ top: n.getBoundingClientRect().top - top, behavior: 'instant' });
     }
   }
   function setupClan() {
