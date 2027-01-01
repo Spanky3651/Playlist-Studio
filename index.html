@@ -2445,9 +2445,13 @@ button.cp-more{width:100%;justify-content:center;min-height:44px;border:0;border
 @keyframes as-spin{to{transform:rotate(360deg);}}
 .as-wait{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #2f7bff;border-top-color:transparent;animation:as-spin .8s linear infinite;flex:none;}
 .ra-hint{font-size:13px;color:var(--muted);} .ra-hint b{color:#e9edf5;font-weight:600;} .ra-hint[hidden]{display:none;}
-.clan-bar > .pb-seg.as-sw{flex:none;width:100%;margin:0;order:0 !important;}
-.as-sw .play-chip{height:38px;font-size:14px;}
-.as-sw .play-chip .pc-n{font-size:12px;}
+/* You / Clan: a soft grey switch, so it doesn't look like the tabs under it (Jan 2027) */
+.as-sw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px;padding:4px;border-radius:14px;background:#15181d;}
+.as-sw button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;height:38px;min-height:0;margin:0;padding:0 8px;border:0;border-radius:10px;background:none;box-shadow:none;transform:none;font:700 15px var(--sans);letter-spacing:0;text-transform:none;color:#9aa3b2;white-space:nowrap;cursor:pointer;}
+.as-sw button:hover{background:none;border:0;box-shadow:none;transform:none;color:#fff;}
+.as-sw button[aria-pressed="true"]{background:#2c313a;box-shadow:0 1px 3px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);color:#fff;}
+.as-sw button:focus-visible{outline:2px solid #5aa0ff;outline-offset:-2px;}
+.as-sw em.n,.ast-tabs em.n{display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font:700 12.5px/1 var(--sans);font-style:normal;}   /* open missions */
 /* The You side of the AccSaber view: missions as rows with a map cover or an icon tile, grouped by reset */
 .cb-head.asa-hd{flex-wrap:nowrap;}
 .cb-head.asa-hd > .cb-who{flex:1 1 0;}
@@ -2717,7 +2721,8 @@ button.ev-wb[aria-expanded="true"] svg{transform:rotate(180deg);color:#fff;}
 .ast-tabs button:hover{background:none;box-shadow:none;transform:none;border-color:transparent;color:#fff;}
 .ast-tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--asc,#e8335a);}
 .ast-tabs button:focus-visible{outline:2px solid #5aa0ff;outline-offset:-3px;border-radius:6px;}
-.ast-tabs em{font:600 12.5px var(--mono);font-style:normal;color:#808a9b;} .ast-tabs em.w{color:#ffb3c0;}
+.ast-tabs.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+.ast-tabs em{font:600 13px var(--sans);font-style:normal;font-variant-numeric:tabular-nums;color:#8a93a3;} .ast-tabs em.w{color:#ffb3c0;}
 .as-cl .asm-who-h b{font-size:17px;} .as-cl .asm-who-h span{font:500 13.5px var(--sans);}
 .ast-tab{display:flex;flex-direction:column;gap:12px;}
 .ast-help{display:flex;align-items:center;gap:12px;border:1px solid var(--border-2);border-radius:12px;background:#060708;padding:10px 12px 10px 16px;}
@@ -4026,7 +4031,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-01T11:48Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-01T11:55Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -16114,13 +16119,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     if (a === 'add') asaAddEntry(motdEntry(d), 'as-motd'); else asaInfoEntry(motdEntry(d), 'as-motd');
   }
+  // The blue dot with how many missions are open.
+  function asaOpenN(n) { return n ? '<em class="n" title="' + n + ' open" aria-label="' + n + ' open">' + n + '</em>' : ''; }
   // The You side has two tabs: Missions (needs the AccSaber sign in) and Milestones (public, so it works without one).
   function asaYouSide() {
     var mi = asc.ytab === 'miles', M = asc.ms, d = M && M.list ? M.list.filter(function (x) { return x.completed; }).length : 0;
     var nOpen = asaState() === 'ok' ? asaMineList().filter(function (x) { return !ascDone(x); }).length + motdOpen() : 0;
-    function tab(k, name, n) { return '<button type="button" class="cb-tab" role="tab" data-asa-ytab="' + k + '" aria-selected="' + ((k === 'miles') === mi) + '">' + name + (n ? '<span class="cb-n">' + n + '</span>' : '') + '</button>'; }
-    return '<div class="cb-tabs ch-tabs" role="tablist" aria-label="Missions or milestones">' + tab('missions', 'Missions', nOpen ? nOpen + ' open' : '') +
-      tab('miles', 'Milestones', M && M.list ? d + '<span class="ms-of"> of ' + M.list.length + '</span>' : '') + '</div>' + (mi ? msHtml() : asaYouMissions());
+    function tab(k, name, n) { return '<button type="button" role="tab" data-asa-ytab="' + k + '" aria-selected="' + ((k === 'miles') === mi) + '">' + name + n + '</button>'; }
+    return '<div class="ast-tabs two" role="tablist" aria-label="Missions or milestones" style="--asc:' + esc(asc.link && asc.link.clan ? ascColor(asc.link.clan) : '#00a1d8') + '">' + tab('missions', 'Missions', asaOpenN(nOpen)) +
+      tab('miles', 'Milestones', M && M.list ? '<em>' + d + '<span class="ms-of"> of ' + M.list.length + '</span></em>' : '') + '</div>' + (mi ? msHtml() : asaYouMissions());
   }
   // ---- AccSaber milestones: every milestone with your progress, from AccSaber's public API ----
   var MS_TIER = { bronze: '#d6935a', silver: '#c3ccd8', gold: '#ffd056', platinum: '#6fe0d2', diamond: '#6fb0ff', apex: '#ff5f9a' };
@@ -16217,8 +16224,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<button type="button" class="asa-tl' + (asc.busy ? ' busy' : '') + '" id="ascRecheck"' + (asc.busy ? ' disabled' : '') + ' title="Re-check: load the latest from AccSaber" aria-label="Re-check">' + ic('<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>') + '</button>' +
       '<a class="asa-tl" href="https://accsaber.com/players/' + encodeURIComponent(link.aid) + '" target="_blank" rel="noopener" title="' + esc(p.name || 'You') + ' on AccSaber" aria-label="' + esc(p.name || 'You') + ' on AccSaber">' + ic('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>') + '</a>' + waBtn() + '</span></div>' +
       hd + waCard() +
-      '<div class="pb-seg as-sw" role="group" aria-label="Your missions or your clan"><button type="button" class="play-chip' + (asc.side === 'you' ? ' active' : '') + '" data-asa-side="you" aria-pressed="' + (asc.side === 'you') + '">You' + (nOpen ? '<span class="pc-n">' + nOpen + ' open</span>' : '') + '</button>' +
-      '<button type="button" class="play-chip' + (asc.side === 'you' ? '' : ' active') + '" data-asa-side="clan" aria-pressed="' + (asc.side !== 'you') + '">Clan<span class="pc-n">' + (c ? esc(c.tag || '?') : 'none') + '</span></button></div>';
+      '<div class="as-sw" role="group" aria-label="Your missions or your clan"><button type="button" data-asa-side="you" aria-pressed="' + (asc.side === 'you') + '">You' + asaOpenN(nOpen) + '</button>' +
+      '<button type="button" data-asa-side="clan" aria-pressed="' + (asc.side !== 'you') + '">Clan</button></div>';
   }
   function asaNoClan() {
     return '<div class="cb-note soon">' + CLAN_SVG.info + '<span>You\'re not in an AccSaber clan, so this side is empty. Your own missions on the You side work without one. <a href="https://accsaber.com/clans" target="_blank" rel="noopener">Browse clans on AccSaber &#8599;</a></span></div>';
