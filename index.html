@@ -2466,6 +2466,7 @@ button.cp-more{width:100%;justify-content:center;min-height:44px;border:0;border
 .al-id .cb-who{flex:1 1 0;}
 .al-id .cb-ic{width:58px;height:58px;border-radius:13px;border:1px solid rgba(255,255,255,.35);}
 .al-card .cb-kick,.al-card .cb-sub{color:rgba(255,255,255,.8);}
+.al-rk{display:flex;flex-wrap:wrap;gap:0 8px;margin-top:3px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.8);} .al-rk span{white-space:nowrap;} .al-rk b{font-size:15px;font-weight:800;color:#fff;}   /* overall rank */
 .al-lv{flex:none;max-width:45%;text-align:right;}
 .al-lv b{display:block;font-size:34px;font-weight:800;line-height:1;color:#fff;}
 .al-lv span{display:block;margin-top:5px;font-size:13px;line-height:1.3;color:rgba(255,255,255,.84);}
@@ -4031,7 +4032,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-01T12:03Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-01T19:32Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -15339,7 +15340,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var ASC_HELP = { scores: '2 new scores', cat: '1 new score', plays: '4 plays', xp: '1,500 XP', grind: '2 of your own missions' };
   var ASC_HELP_N = { scores: 2, cat: 1, plays: 4, xp: 1500, grind: 2 };
   var ASC_UNIT = { scores: 'scores', cat: 'scores', card: 'members', plays: 'plays', xp: 'XP', grind: 'missions' };
-  var asc = { busy: false, token: 0, link: null, side: 'you', lvl: null, info: null, missions: [], season: null, me: null, scores: null, nScores: 0, model: null,
+  var asc = { busy: false, token: 0, link: null, side: 'you', lvl: null, info: null, missions: [], season: null, me: null, rk: null, cc: '', stP: null, scores: null, nScores: 0, model: null,
     sel: 0, picks: [], progress: '', err: '', t: 0, howOpen: false, selTouched: false, tab: 'missions', members: [],
     stand: null, nClans: 0, myIdx: -1, wars: null, war: null, skill: null, blWar: null, contrib: {}, whoAll: false, whoHide: false, ytab: 'missions', ms: null, msOpen: {}, ev: null };
 
@@ -16214,7 +16215,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var link = asc.link, p = state.player || {}, lv = asc.lvl, c = link.clan, me = asc.me;
     var nOpen = asaState() === 'ok' ? asaMineList().filter(function (x) { return !ascDone(x); }).length + motdOpen() : 0;
     var sub = c ? esc(c.tag || '?') + (me && me.role ? ' · ' + esc(me.role.charAt(0).toUpperCase() + me.role.slice(1)) : '') : 'No clan', bar = '';
-    var who = '<div class="cb-who"><div class="cb-kick">AccSaber</div><div class="cb-name" style="color:#fff">' + esc(p.name || 'You') + '</div><div class="cb-sub">' + sub + '</div></div>', col = esc(c ? ascColor(c) : '#00a1d8');
+    var rk = asc.side === 'you' && asc.rk ? '<div class="al-rk" title="Your overall AccSaber rank"><span><b>' + svRank(asc.rk.w) + '</b> world</span>' + (asc.rk.c > 0 && asc.cc ? '<span><b>' + svRank(asc.rk.c) + '</b> ' + esc(asc.cc) + '</span>' : '') + '</div>' : '';
+    var who = '<div class="cb-who"><div class="cb-kick">AccSaber</div><div class="cb-name" style="color:#fff">' + esc(p.name || 'You') + '</div><div class="cb-sub">' + sub + '</div>' + rk + '</div>', col = esc(c ? ascColor(c) : '#00a1d8');
     var av = p.avatar ? '<img class="cb-ic" src="' + esc(p.avatar) + '" alt="" style="--cb:' + col + '" onerror="this.remove()">' : '', hd = '<div class="cb-head has-wa asa-hd">' + av + who + '</div>';
     if (asc.side === 'you') {
       if (lv && lv.level != null) {   // level 0 is a real level
@@ -16753,7 +16755,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (bl.length) clan.clans = bl;
     clan.asLink = cid ? link : null; clan.kind = 'as'; clan.open = true; clan.token++; clan.busy = false;
     var same = !!asc.link && String(asc.link.aid) === String(link.aid) && (asc.link.clan ? asc.link.clan.id : null) === cid;
-    if (!same) { asc.info = null; asc.missions = []; asc.sel = 0; asc.war = null; asc.wars = null; asc.stand = null; asc.myIdx = -1; asc.blWar = null; asc.members = []; asc.contrib = {}; asc.lvl = null; asa.sub = ''; asc.ytab = 'missions'; asc.ms = null; asc.msOpen = {}; asc.motd = null; asc.ev = null; }
+    if (!same) { asc.info = null; asc.missions = []; asc.sel = 0; asc.war = null; asc.wars = null; asc.stand = null; asc.myIdx = -1; asc.blWar = null; asc.members = []; asc.contrib = {}; asc.lvl = null; asc.rk = null; asc.cc = ''; asa.sub = ''; asc.ytab = 'missions'; asc.ms = null; asc.msOpen = {}; asc.motd = null; asc.ev = null; }
     asc.selTouched = false;
     asc.tab = cid && pcc.war && pcc.as && pcc.as.id === cid ? 'wars' : 'missions';   // a live war opens on its tab
     asc.link = link;
@@ -16803,9 +16805,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // Your level for the top of the view, and for the AccSaber chip in Your Profile.
     soft(asGet('/users/' + encodeURIComponent(aid))).then(function (u) {
       if (!u || !live()) return;
-      asc.lvl = u.levelData || null;
+      asc.lvl = u.levelData || null; asc.cc = /^[A-Za-z]{2}$/.test(u.country || '') ? u.country.toUpperCase() : '';
       if (pcc.aid && String(pcc.aid) === String(aid)) { pcc.lv = asc.lvl; pcSave(); renderPcClans(); }
       renderClanBar();
+    });
+    // Your overall rank, for the card on the You side. The clan loads use the same answer, so it's only asked for once.
+    // A failed call keeps the rank that was showing.
+    var st = asc.stP = soft(asGet('/users/' + encodeURIComponent(aid) + '/statistics/all'));
+    st.then(function (j) {
+      if (!j || !j.categories || !live()) return;
+      var o = j.categories.filter(function (x) { return x.categoryId === AS_OVERALL && +x.ranking > 0; })[0];
+      asc.rk = o ? { w: +o.ranking, c: +o.countryRanking || 0 } : null; renderClanBar();
     });
     var head = !c ? Promise.resolve().then(function () {
       if (!live()) return false;
@@ -16906,13 +16916,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function aswSoft(p) { return p.then(function (x) { return x; }, function () { return null; }); }
   function aswLoad(live, q) {
     var link = asc.link; if (!link) return Promise.resolve();
-    var cid = link.clan.id, aid = link.aid, se = asc.season;
+    var cid = link.clan.id, aid = link.aid, se = asc.season, st = asc.stP; asc.stP = null;
     var seasonLive = se && se.id && new Date(se.startsAt).getTime() <= Date.now();
     return Promise.all([
       seasonLive ? aswSoft(asGet('/clans/seasons/' + encodeURIComponent(se.id) + '/standings?size=100')) : Promise.resolve(null),
       aswSoft(asGet('/clans/wars?size=100')),
       aswSoft(asGet('/users/' + encodeURIComponent(aid) + '/skill')),
-      aswSoft(asGet('/users/' + encodeURIComponent(aid) + '/statistics/all'))
+      st || aswSoft(asGet('/users/' + encodeURIComponent(aid) + '/statistics/all'))
     ]).then(function (r) {
       if (!live()) return null;
       if (q) { if (!r[0] && seasonLive) r[0] = { content: asc.stand, totalElements: asc.nClans }; if (!r[1]) r[1] = { content: asc.wars }; if (!r[2] && asc.skill) r[2] = 'keep'; if (!r[3] && asc.ranks) r[3] = 'keep'; }
