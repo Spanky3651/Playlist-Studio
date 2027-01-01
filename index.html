@@ -2471,8 +2471,8 @@ button.cp-more{width:100%;justify-content:center;min-height:44px;border:0;border
 .al-lv span{display:block;margin-top:5px;font-size:13px;line-height:1.3;color:rgba(255,255,255,.84);}
 .al-bar{display:block;height:6px;margin:15px 0 8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;} .al-bar i{display:block;height:100%;border-radius:99px;background:#fff;}
 .al-xp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font:700 14px/1.3 var(--mono);color:#fff;} .al-xp em{font-style:normal;font-weight:600;color:rgba(255,255,255,.8);}
-/* Sideways drags over the AccSaber view switch tabs on phones (see clanSwipe), so the browser only keeps up/down, unless the page is zoomed in */
-@media(max-width:720px){.clan-bar.as-v:not(.zm){touch-action:pan-y pinch-zoom;}}
+/* Sideways drags switch tabs on phones (see tabSwipe), so the browser only keeps up/down, unless the page is zoomed in */
+@media(max-width:720px){html:not(.zm) body{touch-action:pan-y pinch-zoom;}}
 .ym-gh{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:6px 2px 0;font:700 12.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:#afb6c1;}
 .ym-gh .xp{letter-spacing:0;text-transform:none;font:700 12.5px var(--mono);color:#ffd56b;}
 .ym-gh .r{margin-left:auto;display:inline-flex;align-items:center;gap:5px;text-transform:none;letter-spacing:0;font:600 12.5px var(--mono);color:#cccdd0;white-space:nowrap;}
@@ -4031,7 +4031,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-01T11:55Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-01T12:03Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -15201,7 +15201,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function renderClanBar() {
     var bar = document.getElementById('clanBar'); if (!bar) return;
-    ascNoListCls(); bar.classList.remove('as-cl'); bar.classList.toggle('as-v', clan.kind === 'as'); bar.style.removeProperty('--asc');
+    ascNoListCls(); bar.classList.remove('as-cl'); bar.style.removeProperty('--asc');
     if (clan.kind === 'as') { ascRenderBar(bar); return; }
     asaResetN();
     var on = state.viewMode === 'clan' && clan.open && !!clan.sel;
@@ -15265,28 +15265,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<p>Checked ' + clan.checked.def + ' thin-lead maps and ' + clan.checked.cap + ' capture targets in your range, and ' + clan.checked.pile + ' close maps for Pile on' + (clan.t ? ', ' + agoStr(clan.t / 1000) : '') + '. Your filters ' + (clan.tab === 'pile' ? 'don\'t apply to Pile on, so the whole clan sees the same maps' : 'still apply to this list') + '.</p></div></details>';
     bar.innerHTML = h;
   }
-  // Phones: swipe left or right over the AccSaber view to change tabs (Missions / Milestones on the You side, Missions /
-  // Roster / Wars on the Clan side). It taps the next tab, so both ways do the same thing. Ignored: drags from the screen
-  // edges (the phone's back gesture), rows that scroll sideways themselves, slow or mostly up/down drags, and two fingers.
-  // The two sides join up: left from Milestones opens the Clan side's Missions, and right from there goes back.
-  function clanSwipe(bar) {
+  // Phones: swipe left or right to change tabs. Normally that's the bottom bar (Filters / Results / Playlist). While the
+  // AccSaber view is open on Results, it moves through that view's tabs instead: Missions and Milestones on the You side,
+  // then Missions, Roster and Wars on the Clan side. It taps the next tab, so both ways do the same thing. Ignored: drags
+  // from the screen edges (the phone's back gesture), sliders and text boxes, rows that scroll sideways themselves, drag
+  // handles, anything over the page (menus, sheets, pop-ups), slow or mostly up/down drags, and two fingers.
+  function tabSwipe() {
     var s = null, TAB = '[data-asa-ytab],[data-asc-tab]';
-    function scrolls(n) { for (; n && n !== bar; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true; return false; }
+    function scrolls(n) { for (; n && n !== document.body; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true; return false; }
     function zoomed() { return !!window.visualViewport && window.visualViewport.scale > 1.01; }   // zoomed in, a sideways drag moves the page
-    if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { bar.classList.toggle('zm', zoomed()); });
-    bar.addEventListener('touchstart', function (e) {
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { document.documentElement.classList.toggle('zm', zoomed()); });
+    document.addEventListener('touchstart', function (e) {
       var t = e.touches[0], n = e.target; s = null;
-      if (zoomed() || clan.kind !== 'as' || e.touches.length !== 1 || !window.matchMedia('(max-width:720px)').matches || t.clientX < 32 || t.clientX > window.innerWidth - 32) return;
-      if (e.target.closest('input,select,textarea') || scrolls(e.target)) return;
+      if (zoomed() || e.touches.length !== 1 || !isMobileView() || !n.closest || t.clientX < 32 || t.clientX > window.innerWidth - 32) return;
+      if (n !== document.body && n !== document.documentElement && !n.closest('.layout,footer')) return;
+      if (n.closest('input,select,textarea,.slider-row,[class*="-grip"],[role="menu"],[role="listbox"],[role="dialog"]') || scrolls(n)) return;
       s = { x: t.clientX, y: t.clientY, t: Date.now() };
-      // On the touched element itself: a refresh can replace it mid-swipe, and then the bar never hears the end
+      // On the touched element itself: a refresh can replace it mid-swipe, and then the page never hears the end
       function off(ev) { n.removeEventListener('touchend', off); n.removeEventListener('touchcancel', off); if (ev.type === 'touchend') end(ev); else s = null; }
       n.addEventListener('touchend', off, { passive: true }); n.addEventListener('touchcancel', off);
     }, { passive: true });
     function end(e) {
       var o = s, t = e.changedTouches[0]; s = null; if (!o || !t || Date.now() - o.t > 800) return;
-      var dx = t.clientX - o.x, dy = t.clientY - o.y; if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return;
-      var l = Array.prototype.slice.call(bar.querySelectorAll(TAB)), i = l.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; }), k = i + (dx < 0 ? 1 : -1), to = l[k], you = asc.side === 'you', side = '';
+      var dx = t.clientX - o.x, dy = t.clientY - o.y, d = dx < 0 ? 1 : -1; if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+      var bar = document.getElementById('clanBar'), v = mobileView();
+      if (v === 'results' && bar && !bar.hidden && clan.open && clan.kind === 'as' && state.viewMode === 'clan') { asSwipe(bar, d); return; }
+      var to = M_VIEWS[M_VIEWS.indexOf(v) + d]; if (to) { setMobileView(to, true); track('m-swipe'); }
+    }
+    function asSwipe(bar, d) {
+      var l = Array.prototype.slice.call(bar.querySelectorAll(TAB)), i = l.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; }), k = i + d, to = l[k], you = asc.side === 'you', side = '';
       if (!to) {
         if (you ? k >= l.length && asc.link && asc.link.clan : k < 0) side = you ? 'clan' : 'you';
         to = side && bar.querySelector('[data-asa-side="' + side + '"]'); if (!to) return;
@@ -15300,7 +15307,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function setupClan() {
     var bar = document.getElementById('clanBar'); if (!bar) return;
-    clanSwipe(bar);
     bar.addEventListener('click', function (e) {
       if (clan.kind === 'as') { ascClick(e); return; }
       if (e.target.closest('#cbToAs')) { if (clan.asLink) { track('asclan-switch'); openAsClanView(clan.asLink, clan.clans, 'clan'); } return; }
@@ -18322,8 +18328,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // mobile tab bar
     if (el.mTabbar) {
       Array.prototype.forEach.call(el.mTabbar.querySelectorAll('.m-tab'), function (t) {
-        t.addEventListener('click', function () { setMobileView(t.dataset.view); });
+        t.addEventListener('click', function () { var v = t.dataset.view; setMobileView(v, v !== mobileView()); });   // tapping the open tab goes to its top
       });
+      tabSwipe();
     }
     document.body.classList.add('m-view-filters');
     fxInit();
@@ -18343,7 +18350,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function mvTop() { var tb = document.querySelector('.topbar'); return tb && /sticky|fixed/.test(getComputedStyle(tb).position) ? tb.getBoundingClientRect().bottom : 0; }
   function mvSave() {
     try {
-      var v = ['filters', 'results', 'playlist'].filter(function (x) { return document.body.classList.contains('m-view-' + x); })[0] || 'filters';
+      var v = mobileView();
       var top = mvTop() + 10, a = null;
       Array.prototype.forEach.call(document.querySelectorAll('.panel[id]'), function (el) {
         var r = el.getBoundingClientRect(); if (r.height && r.top <= top && r.bottom > top) a = { id: el.id, off: Math.round(top - r.top) };
@@ -18641,11 +18648,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     initKeys();
   }
-  function setMobileView(v) {
+  // Changing tabs yourself (the bottom bar or a swipe) comes back to where you were on that tab. When Studio opens a tab
+  // for you, like Results after a search, it starts at the top.
+  var M_VIEWS = ['filters', 'results', 'playlist'], mvY = {};
+  function mobileView() { return M_VIEWS.filter(function (x) { return document.body.classList.contains('m-view-' + x); })[0] || 'filters'; }
+  function setMobileView(v, keep) {
+    mvY[mobileView()] = window.scrollY;
     document.body.classList.remove('m-view-filters', 'm-view-results', 'm-view-playlist');
     document.body.classList.add('m-view-' + v);
     if (el.mTabbar) { Array.prototype.forEach.call(el.mTabbar.querySelectorAll('.m-tab'), function (t) { t.classList.toggle('active', t.dataset.view === v); }); }
-    window.scrollTo(0, 0);
+    window.scrollTo(0, keep && mvY[v] || 0);
   }
 
   document.addEventListener('DOMContentLoaded', init);
@@ -18751,7 +18763,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      file-import-<fresh|merge|replace>, share-import-<merge|replace>, combine-open-file;
      Share links carry utm_source=share-link with utm_campaign=playlist-share or stats-share;
      AccSaber clan: stats-asclan, asclan-open, asclan-scan, asclan-fail, asclan-recheck, asclan-switch,
-     asclan-pick-<scores|cat|card|plays|xp|grind>, asclan-add, as-market (tapped your essence), as-essence-no (AccSaber
+     asclan-pick-<scores|cat|card|plays|xp|grind>, asclan-add, as-swipe and m-swipe (changed tabs by swiping), as-market (tapped your essence), as-essence-no (AccSaber
      wouldn't share it with Studio);
      Send to Quest: export-tab-quest, quest-connect, quest-auth-wait, quest-no-answer, quest-cancel,
      quest-send, quest-picker-cancel, quest-error-<not-approved|no-answer|busy|blocked|disconnected|
