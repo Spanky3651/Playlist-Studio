@@ -2449,10 +2449,20 @@ button.cp-more{width:100%;justify-content:center;min-height:44px;border:0;border
 .as-sw .play-chip{height:38px;font-size:14px;}
 .as-sw .play-chip .pc-n{font-size:12px;}
 /* The You side of the AccSaber view: missions as rows with a map cover or an icon tile, grouped by reset */
-.ym-lv{display:flex;align-items:center;gap:10px;margin-top:6px;max-width:360px;}
-.ym-lv .bar{flex:1;min-width:60px;height:10px;border-radius:99px;background:#2a3039;overflow:hidden;}
-.ym-lv .bar i{display:block;height:100%;background:linear-gradient(90deg,#1fd48f,#7ff0c6);border-radius:99px;}
-.ym-lv span{font:600 12px var(--mono);color:#afb6c1;white-space:nowrap;}
+/* Your AccSaber level: a ring of XP around the avatar, the level on it, then the rank and XP beside it (Dec 2026) */
+.cb-head.asa-hd{flex-wrap:nowrap;gap:16px;}
+.cb-head.asa-hd > .cb-who{flex:1 1 0;}
+.al-rg{position:relative;width:88px;height:88px;flex:none;}
+.al-rg>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:6;}
+.al-rg .tk{stroke:#2a3039;} .al-rg .ac{stroke:var(--green);stroke-linecap:round;}
+.al-av{position:absolute;inset:11px;border-radius:50%;overflow:hidden;background:#060708;}
+.al-av img{width:100%;height:100%;object-fit:cover;display:block;}
+.al-lv{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);font:800 15px/1 var(--mono);color:#04140d;background:var(--green);border:3px solid #0c0d0f;border-radius:99px;padding:4px 9px;}
+.as-cl .al-lv{border-color:#000;}
+.al-rk{margin-top:7px;font-size:16px;font-weight:700;line-height:1.25;color:#9ff0c4;overflow-wrap:anywhere;}
+.al-xp{margin-top:2px;font:700 15px/1.3 var(--mono);color:#fff;} .al-xp em{font-style:normal;font-weight:600;color:#afb6c1;white-space:nowrap;}
+/* Sideways drags over the AccSaber view switch tabs on phones (see clanSwipe), so the browser only keeps up/down, unless the page is zoomed in */
+@media(max-width:720px){.clan-bar.as-v:not(.zm){touch-action:pan-y pinch-zoom;}}
 .ym-gh{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:6px 2px 0;font:700 12.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:#afb6c1;}
 .ym-gh .xp{letter-spacing:0;text-transform:none;font:700 12.5px var(--mono);color:#ffd56b;}
 .ym-gh .r{margin-left:auto;display:inline-flex;align-items:center;gap:5px;text-transform:none;letter-spacing:0;font:600 12.5px var(--mono);color:#cccdd0;white-space:nowrap;}
@@ -4010,7 +4020,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2026-12-31T20:43Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-01T02:48Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -15180,7 +15190,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function renderClanBar() {
     var bar = document.getElementById('clanBar'); if (!bar) return;
-    ascNoListCls(); bar.classList.remove('as-cl'); bar.style.removeProperty('--asc');
+    ascNoListCls(); bar.classList.remove('as-cl'); bar.classList.toggle('as-v', clan.kind === 'as'); bar.style.removeProperty('--asc');
     if (clan.kind === 'as') { ascRenderBar(bar); return; }
     asaResetN();
     var on = state.viewMode === 'clan' && clan.open && !!clan.sel;
@@ -15244,8 +15254,38 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<p>Checked ' + clan.checked.def + ' thin-lead maps and ' + clan.checked.cap + ' capture targets in your range, and ' + clan.checked.pile + ' close maps for Pile on' + (clan.t ? ', ' + agoStr(clan.t / 1000) : '') + '. Your filters ' + (clan.tab === 'pile' ? 'don\'t apply to Pile on, so the whole clan sees the same maps' : 'still apply to this list') + '.</p></div></details>';
     bar.innerHTML = h;
   }
+  // Phones: swipe left or right over the AccSaber view to change tabs (Missions / Milestones on the You side, Missions /
+  // Roster / Wars on the Clan side). It taps the next tab, so both ways do the same thing. Ignored: drags from the screen
+  // edges (the phone's back gesture), rows that scroll sideways themselves, slow or mostly up/down drags, and two fingers.
+  // It never crosses between You and Clan.
+  function clanSwipe(bar) {
+    var s = null, TAB = '[data-asa-ytab],[data-asc-tab]';
+    function scrolls(n) { for (; n && n !== bar; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true; return false; }
+    function zoomed() { return !!window.visualViewport && window.visualViewport.scale > 1.01; }   // zoomed in, a sideways drag moves the page
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { bar.classList.toggle('zm', zoomed()); });
+    bar.addEventListener('touchstart', function (e) {
+      var t = e.touches[0], n = e.target; s = null;
+      if (zoomed() || clan.kind !== 'as' || e.touches.length !== 1 || !window.matchMedia('(max-width:720px)').matches || t.clientX < 32 || t.clientX > window.innerWidth - 32) return;
+      if (e.target.closest('input,select,textarea') || scrolls(e.target)) return;
+      s = { x: t.clientX, y: t.clientY, t: Date.now() };
+      // On the touched element itself: a refresh can replace it mid-swipe, and then the bar never hears the end
+      function off(ev) { n.removeEventListener('touchend', off); n.removeEventListener('touchcancel', off); if (ev.type === 'touchend') end(ev); else s = null; }
+      n.addEventListener('touchend', off, { passive: true }); n.addEventListener('touchcancel', off);
+    }, { passive: true });
+    function end(e) {
+      var o = s, t = e.changedTouches[0]; s = null; if (!o || !t || Date.now() - o.t > 800) return;
+      var dx = t.clientX - o.x, dy = t.clientY - o.y; if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+      var l = Array.prototype.slice.call(bar.querySelectorAll(TAB)), i = l.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; }), to = i < 0 ? null : l[i + (dx < 0 ? 1 : -1)];
+      if (!to) return;
+      var tb = document.querySelector('.topbar'), top = (tb ? tb.offsetHeight : 0) + 8, off = to.getBoundingClientRect().top < top;
+      to.click(); track('as-swipe');
+      // From far down a list, start the new tab at its top
+      var n = off && bar.querySelector(TAB); if (n) window.scrollBy({ top: n.getBoundingClientRect().top - top, behavior: 'instant' });
+    }
+  }
   function setupClan() {
     var bar = document.getElementById('clanBar'); if (!bar) return;
+    clanSwipe(bar);
     bar.addEventListener('click', function (e) {
       if (clan.kind === 'as') { ascClick(e); return; }
       if (e.target.closest('#cbToAs')) { if (clan.asLink) { track('asclan-switch'); openAsClanView(clan.asLink, clan.clans, 'clan'); } return; }
@@ -15787,7 +15827,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return asGet('/missions/community/' + encodeURIComponent(x.id) + '/contributors?page=' + p + '&size=200').then(function (j) {
           asaList(j).forEach(function (r) {
             var q = r && r.player, c = q && q.clan; if (!q || q.id == null) return;
-            rows.push({ n: +r.contribution || 0, player: { id: q.id, name: q.name, avatarUrl: q.avatarUrl, cdnAvatarUrl: q.cdnAvatarUrl }, tag: c && c.tag, color: c ? ascColor(c) : '' });
+            rows.push({ n: +r.contribution || 0, player: { id: q.id, name: q.name, avatarUrl: q.avatarUrl, cdnAvatarUrl: q.cdnAvatarUrl }, tag: c && c.tag, cid: c ? String(c.id) : '', color: c ? ascColor(c) : '' });
           });
           return j && j.last === false && p < 4 ? page(p + 1) : null;
         });
@@ -15823,36 +15863,44 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var rp = x.repeatable === true || (m && m.repeatable === true) || /\brepeats\b/i.test(x.description || '');
     return { week: w, key: rp ? 'r|' + (x.code || (m && m.code) || w + '|' + x.name) : 'i|' + x.id };   // only runs of a repeating mission share one
   }
-  // One community mission: the bar with your part of it in gold, who helped, and your share. Over ones are dimmed.
+  // Your AccSaber clan's id and tag for the who helped lists, or null without a clan.
+  function evClan() { var c = asc.link && asc.link.clan; return c ? { id: String(c.id), tag: (asc.info && asc.info.clan && asc.info.clan.tag) || c.tag || 'Your clan' } : null; }
+  // One community mission: the bar with your part of it in gold, who helped, how many are clanmates, and your share. Over ones are dimmed.
   function evCom(x) {
     var E = asc.ev, st = evState(x), id = String(x.id), con = E.con[id], rows = con && !con.err ? con.rows : null, on = E.who === id, tg = ascTarget(x), v = ascValue(x), xp = +x.xpReward || 0, me = 0, at = 0;
     if (rows) rows.forEach(function (r, i) { if (ascIsMe(r.player)) { me = r.n; at = i + 1; } });
-    var n = Math.max(rows ? rows.length : 0, +x.contributors || 0), it = x.itemReward || {}, img = /^https:\/\//.test(it.iconUrl || '') ? it.iconUrl : '';
+    var n = Math.max(rows ? rows.length : 0, +x.contributors || 0), it = x.itemReward || {}, cl = rows && evClan(), img = /^https:\/\//.test(it.iconUrl || '') ? it.iconUrl : '';
     var share = me ? 'Your share <b>' + evNum(me) + '</b> · #' + at : rows && rows.length >= n ? (st ? 'You didn\'t help here' : 'You haven\'t helped yet') : con ? '' : 'Your share …';
     var h = '<div class="ym-row ev-c' + (st ? ' ym-x ' + st : '') + '">' + asaIcon(x, st === 'dn') + '<span class="t"><span class="nm">' + esc(x.name || 'Community mission') + '</span><small>' + esc(x.description || '') +
       (st ? ' · <b>' + evNum(Math.min(v, tg)) + ' of ' + evNum(tg) + '</b>' + evUnit(x) + (st === 'dn' ? ' <span class="ym-ck">' + asaSvg('check') + (x.completedAt ? esc(asaWhen(x.completedAt)) : 'Done') + '</span>' : ' <span class="ev-no">Ended short ' + esc(ascDay(x.expiresAt)) + '</span>') : '') + '</small>';
     if (!st) h += '<div class="ym-pg ev-pg"><span class="bar"><i style="width:' + Math.min(100, v / tg * 100).toFixed(1) + '%"></i>' + (me ? '<i class="mi" title="Your share" style="width:' + Math.min(100, me / tg * 100).toFixed(1) + '%"></i>' : '') + '</span>' + asaPc(v, tg) + '<span>' + evNum(v) + ' / ' + evNum(tg) + evUnit(x) + '</span></div>';
     h += '<span class="ev-ft">' + (n ? '<button type="button" class="ghost ev-wb' + (st || !rows ? ' noav' : '') + '" data-ev="who" data-id="' + esc(id) + '" aria-expanded="' + on + '" aria-label="' + n + ' helped with ' + esc(x.name || 'this mission') + ', see who">' +
-      (!st && rows ? ascStack(rows.slice(0, 3).map(function (r) { return r.player; }), 3, 'xs') : '') + '<span><b>' + evNum(n) + '</b> helped</span>' + EV_CH + '</button>' : '<span class="ev-you">Nobody has helped yet</span>') + (n && share ? '<span class="ev-you">' + share + '</span>' : '') + '</span></span>';
+      (!st && rows ? ascStack(rows.slice(0, 3).map(function (r) { return r.player; }), 3, 'xs') : '') + '<span><b>' + evNum(n) + '</b> helped</span>' + EV_CH + '</button>' : '<span class="ev-you">Nobody has helped yet</span>') + (n && cl ? '<span class="ev-you"><b>' + evNum(rows.filter(function (r) { return r.cid === cl.id; }).length) + '</b> from ' + esc(cl.tag) + '</span>' : '') + (n && share ? '<span class="ev-you">' + share + '</span>' : '') + '</span></span>';
     h += '<span class="ym-rt">' + (xp ? '<span class="ym-xp">' + (st === 'ex' ? '<s>+' + evNum(xp) + '</s>' : '+' + evNum(xp)) + (st ? '' : '<small>XP</small>') + '</span>' : '') +
       (img ? '<span class="ev-cr" title="' + esc(it.name || 'Item reward') + '"><img src="' + esc(img) + '" alt="' + esc(it.name || 'Item reward') + '" loading="lazy" onerror="this.parentNode.remove()"></span>' : '') +
       (st ? '' : '<span class="ev-lf" title="Time left">' + asaSvg('clock') + esc(ascLeft(x.expiresAt)) + '</span>') + '</span></div>';
     return h + (on ? '<div class="ev-wi">' + evWho(x, rows, con) + '</div>' : '');
   }
-  // Who helped, like on the Clan side: the top 8 and you, or everyone. Players come from any clan, so it shows theirs.
+  // Who helped: clanmates first, then everyone else, the top 8 of each and you, or everyone. The number is the place overall.
   function evWho(x, rows, con) {
     var id = esc(String(x.id)), hide = '<button type="button" class="asm-who-more" data-ev="hide" data-id="' + id + '">Hide</button>';
     if (!rows) return '<div class="asm-who"><p class="ev-msg">' + (con ? 'AccSaber didn\'t answer for who helped.' : 'Loading who helped…') + '</p><div class="ast-btns">' + (con ? '<button type="button" class="asm-who-more" data-ev="retry" data-id="' + id + '">Try again</button>' : '') + hide + '</div></div>';
-    var n = rows.length, all = asc.ev.all, cut = all ? n : 8, mx = Math.max(1, rows[0] ? rows[0].n : 0), mine = -1;
+    var n = rows.length, all = asc.ev.all, cl = evClan(), mx = Math.max(1, rows[0] ? rows[0].n : 0), mine = -1;
     rows.forEach(function (r, i) { if (ascIsMe(r.player)) mine = i; });
     function row(r, i) {
       var me = i === mine;
-      return '<div class="asm-who-r ev-wr' + (me ? ' me' : '') + '"><span class="k">' + (i + 1) + '</span>' + ascAv(r.player) + '<span class="cn"><span class="n">' + esc(r.player.name || '') + '</span>' + (me ? '<em>you</em>' : '') + (r.tag ? '<i style="--c:' + esc(r.color) + '">' + esc(r.tag) + '</i>' : '') + '</span>' +
+      return '<div class="asm-who-r ev-wr' + (me ? ' me' : '') + '"><span class="k">' + (i + 1) + '</span>' + ascAv(r.player) + '<span class="cn"><span class="n">' + esc(r.player.name || '') + '</span>' + (me ? '<em>you</em>' : '') + (r.tag && !(cl && r.cid === cl.id) ? '<i style="--c:' + esc(r.color) + '">' + esc(r.tag) + '</i>' : '') + '</span>' +
         '<span class="bar"><span style="width:' + Math.max(2, r.n / mx * 100).toFixed(0) + '%"></span></span><b>' + evNum(r.n) + '</b></div>';
     }
-    var l = rows.slice(0, cut).map(row); if (mine >= cut) l.push(row(rows[mine], mine));
-    return '<div class="asm-who"><div class="asm-who-h"><b>Who helped</b><span>' + evNum(n) + (n === 1 ? ' player' : ' players') + ' &middot; ' + evNum(ascValue(x)) + evUnit(x) + '</span></div><div class="asm-who-l">' + l.join('') + '</div>' +
-      '<div class="ast-btns">' + (n > 8 ? '<button type="button" class="asm-who-more" data-ev="all" data-id="' + id + '">' + (all ? 'Show top 8' : 'Show all ' + n) + '</button>' : '') + hide + '</div></div>';
+    var ca = [], ot = [], mem = (asc.info && +asc.info.memberCount) || (asc.members || []).length;
+    rows.forEach(function (r, i) { (cl && r.cid === cl.id ? ca : ot).push(i); });
+    function list(l) {
+      var s = all ? l : l.slice(0, 8); if (mine >= 0 && l.indexOf(mine) >= s.length) s = s.concat(mine);
+      return l.length ? '<div class="asm-who-l">' + s.map(function (i) { return row(rows[i], i); }).join('') + '</div>' : '';
+    }
+    return '<div class="asm-who"><div class="asm-who-h"><b>Who helped</b><span>' + evNum(n) + (n === 1 ? ' player' : ' players') + ' &middot; ' + evNum(ascValue(x)) + evUnit(x) + '</span></div>' +
+      (cl ? '<div class="md-g">' + esc(cl.tag) + '<span>' + ca.length + (mem ? ' of ' + mem : '') + '</span></div>' + (list(ca) || '<p class="ev-msg">' + (evState(x) ? 'No clanmates helped.' : 'No clanmates yet.') + '</p>') + (ot.length ? '<div class="md-g">Everyone else<span>' + evNum(ot.length) + '</span></div>' : '') : '') + list(ot) +
+      '<div class="ast-btns">' + (ca.length > 8 || ot.length > 8 ? '<button type="button" class="asm-who-more" data-ev="all" data-id="' + id + '">' + (all ? 'Show fewer' : 'Show all ' + n) + '</button>' : '') + hide + '</div></div>';
   }
   var EV_CH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   // The Event group: your open missions, the community's, then everything finished behind one row that opens to the
@@ -16143,19 +16191,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var link = asc.link, p = state.player || {}, lv = asc.lvl, c = link.clan, me = asc.me;
     var nOpen = asaState() === 'ok' ? asaMineList().filter(function (x) { return !ascDone(x); }).length + motdOpen() : 0;
     var sub = c ? esc(c.tag || '?') + (me && me.role ? ' · ' + esc(me.role.charAt(0).toUpperCase() + me.role.slice(1)) : '') : 'No clan', bar = '';
-    if (lv && +lv.xpForNextLevel > 0) {
+    var hasLv = !!lv && lv.level != null, lvN = hasLv ? +lv.level || 0 : 0, pct = 0, tip = hasLv ? 'Level ' + lvN : '';   // level 0 is a real level
+    if (hasLv && +lv.xpForNextLevel > 0) {
       var cur = Math.round(+lv.xpForCurrentLevel || 0), nx = Math.round(+lv.xpForNextLevel);
-      bar = '<div class="ym-lv" title="' + cur.toLocaleString('en-US') + ' of ' + nx.toLocaleString('en-US') + ' XP to level ' + ((+lv.level || 0) + 1) + '"><span class="bar"><i style="width:' + Math.max(1, Math.min(100, cur / nx * 100)).toFixed(1) + '%"></i></span><span>' +
-        cur.toLocaleString('en-US') + ' / ' + nx.toLocaleString('en-US') + ' XP to ' + ((+lv.level || 0) + 1) + '</span></div>';
+      pct = Math.max(0, Math.min(100, cur / nx * 100)); tip += ', ' + evNum(cur) + ' of ' + evNum(nx) + ' XP to level ' + (lvN + 1);
+      bar = '<div class="al-xp">' + evNum(cur) + ' / ' + evNum(nx) + ' XP <em>to ' + (lvN + 1) + '</em></div>';
     }
-    var av = p.avatar ? '<img class="cb-ic" src="' + esc(p.avatar) + '" alt="" style="--cb:' + esc(c ? ascColor(c) : '#00a1d8') + '" onerror="this.remove()">' : '';
+    var av = '<div class="al-rg"' + (tip ? ' role="img" aria-label="' + tip + '" title="' + tip + '"' : '') + '><svg viewBox="0 0 88 88" aria-hidden="true"><circle class="tk" cx="44" cy="44" r="41"/>' +
+      (pct > 0 ? '<circle class="ac" cx="44" cy="44" r="41" pathLength="100" stroke-dasharray="' + pct.toFixed(1) + ' 100"/>' : '') + '</svg><span class="al-av">' + (p.avatar ? '<img src="' + esc(p.avatar) + '" alt="" onerror="this.remove()">' : '') + '</span>' +
+      (hasLv ? '<span class="al-lv">' + lvN + '</span>' : '') + '</div>';
     var ic = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
     var ess = asaEssBtn();
     return '<div class="asa-top' + (ess ? ' has-es' : '') + '"><button type="button" class="asa-back" id="cbExit" aria-label="Back to search">' + ic('<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>') + '<span>Back<span class="asa-bs"> to search</span></span></button><span class="asa-tools">' + ess +
       '<button type="button" class="asa-tl' + (asc.busy ? ' busy' : '') + '" id="ascRecheck"' + (asc.busy ? ' disabled' : '') + ' title="Re-check: load the latest from AccSaber" aria-label="Re-check">' + ic('<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>') + '</button>' +
       '<a class="asa-tl" href="https://accsaber.com/players/' + encodeURIComponent(link.aid) + '" target="_blank" rel="noopener" title="' + esc(p.name || 'You') + ' on AccSaber" aria-label="' + esc(p.name || 'You') + ' on AccSaber">' + ic('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>') + '</a>' + waBtn() + '</span></div>' +
       '<div class="cb-head has-wa asa-hd">' + av + '<div class="cb-who"><div class="cb-kick">AccSaber</div><div class="cb-name" style="color:#fff">' + esc(p.name || 'You') +
-      (lv && lv.level ? ' <span class="asw-pill ok">Level ' + esc(lv.level) + (lv.title ? ' · ' + esc(lv.title) : '') + '</span>' : '') + '</div><div class="cb-sub">' + sub + '</div>' + bar + '</div></div>' + waCard() +
+      '</div><div class="cb-sub">' + sub + '</div>' + (lv && lv.title ? '<div class="al-rk">' + esc(lv.title) + '</div>' : '') + bar + '</div></div>' + waCard() +
       '<div class="pb-seg as-sw" role="group" aria-label="Your missions or your clan"><button type="button" class="play-chip' + (asc.side === 'you' ? ' active' : '') + '" data-asa-side="you" aria-pressed="' + (asc.side === 'you') + '">You' + (nOpen ? '<span class="pc-n">' + nOpen + ' open</span>' : '') + '</button>' +
       '<button type="button" class="play-chip' + (asc.side === 'you' ? '' : ' active') + '" data-asa-side="clan" aria-pressed="' + (asc.side !== 'you') + '">Clan<span class="pc-n">' + (c ? esc(c.tag || '?') : 'none') + '</span></button></div>';
   }
