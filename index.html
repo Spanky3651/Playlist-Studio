@@ -4032,7 +4032,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-01T19:32Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-02T01:22Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -15361,7 +15361,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     signin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>',
     eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
   };
-  var asa = { tok: null, lost: '', mine: null, done: null, ess: null, busy: false, err: false, wait: false, waitT: 0, pop: null, ref: null, tokn: 0, want: null, sub: '', autoN: null };
+  var asa = { tok: null, lost: '', mine: null, done: null, busy: false, err: false, wait: false, waitT: 0, pop: null, ref: null, tokn: 0, want: null, sub: '', autoN: null };
   function asaOn() { return !!ASA_CLIENT && location.href.indexOf(ASA_HOME) === 0 && !!(window.crypto && crypto.subtle && window.TextEncoder); }
   function asaSave() {
     try {
@@ -15477,12 +15477,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   }
   function asaDrop(why) {
-    asa.tok = null; asa.mine = null; asa.done = null; asa.ess = null; asa.sub = ''; asa.lost = why || ''; asaSave(); asaMenu();
+    asa.tok = null; asa.mine = null; asa.done = null; asa.sub = ''; asa.lost = why || ''; asaSave(); asaMenu();
     if (state.viewMode === 'clan' && clan.kind === 'as') ascRebuild(); else asaResetN();
   }
   function asaSignOut(quiet) {
     var had = !!asa.tok;
-    asa.tok = null; asa.mine = null; asa.done = null; asa.ess = null; asa.lost = ''; asa.err = false; asa.sub = ''; asaSave(); asaMenu();
+    asa.tok = null; asa.mine = null; asa.done = null; asa.lost = ''; asa.err = false; asa.sub = ''; asaSave(); asaMenu();
     if (!quiet && had) { toast('Signed out of AccSaber.', 'ok'); track('as-signout'); }
     if (state.viewMode === 'clan' && clan.kind === 'as') ascRebuild(); else asaResetN();
   }
@@ -15508,32 +15508,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).then(function () {
       if (tk !== asa.tokn) return; asa.busy = false;
       if (asa.mine && !(asc.motd && asc.motd.mine)) motdLoad();   // just signed in: now AccSaber can say if you've passed it
-      if (asa.mine) { asaEssLoad(); evLoad(true); }
+      if (asa.mine) evLoad(true);
       if (state.viewMode === 'clan' && clan.kind === 'as') ascRebuild();
     }, function (e) {
       if (tk !== asa.tokn) return; asa.busy = false; if (q) return; asa.err = !(e && e.asa); if (asa.err) track('as-mine-fail');
       if (state.viewMode === 'clan' && clan.kind === 'as') ascRebuild();
     });
   }
-  // Your essence (what the AccSaber market runs on). Only the signed-in player can read it, and AccSaber lists no app
-  // permission for it, so a refusal just leaves the count out: it never signs you out, and it isn't asked again for a
-  // day. A failed refresh keeps the last count.
-  function asaEssLoad() {
-    var t = asa.tok; if (!t || !t.uid || !asc.link || t.uid !== String(asc.link.aid) || Date.now() - (t.noEss || 0) < 86400000) return;
-    asaAt().then(function (at) { return fetch(AS_API + '/users/me/essence', { headers: { Authorization: 'Bearer ' + at } }); }).then(function (r) {
-      if (asa.tok !== t) return null;
-      if (r.status === 401 || r.status === 403) { t.noEss = Date.now(); asaSave(); track('as-essence-no'); if (asa.ess) { asa.ess = null; if (state.viewMode === 'clan' && clan.kind === 'as') renderClanBar(); } return null; }
-      if (!r.ok) return null;
-      return r.json().then(function (j) {
-        if (asa.tok !== t || !j || !(+j.balance >= 0)) return;
-        asa.ess = { uid: t.uid, n: Math.floor(+j.balance), held: Math.max(0, Math.floor(+j.reserved || 0)) };
-        if (state.viewMode === 'clan' && clan.kind === 'as') renderClanBar();
-      });
-    }).catch(function () {});
-  }
+  // Essence, what the AccSaber market runs on. Anyone's count is public on AccSaber, so this needs no sign in.
   function asaEssBtn() {
-    var e = asa.ess; if (!e || !asa.tok || !asc.link || e.uid !== String(asc.link.aid)) return '';
-    var n = e.n.toLocaleString('en-US'), tip = n + ' essence' + (e.held ? ', ' + e.held.toLocaleString('en-US') + ' held for bids' : '') + '. Opens the AccSaber market';
+    if (!asc.ess) return '';
+    var n = asc.ess.n.toLocaleString('en-US'), tip = n + ' essence. Opens the AccSaber market';
     return '<a class="asa-tl asa-es" id="asaEss" href="https://accsaber.com/market" target="_blank" rel="noopener" title="' + tip + '" aria-label="' + tip + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7L12 22.5l-2.7-7.8L1.5 12l7.8-2.7z"/></svg>' + n + '<em>essence</em></a>';
   }
   // Where the signed-in player stands for the open clan view: off (sign in unavailable here), out, later
@@ -16755,7 +16740,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (bl.length) clan.clans = bl;
     clan.asLink = cid ? link : null; clan.kind = 'as'; clan.open = true; clan.token++; clan.busy = false;
     var same = !!asc.link && String(asc.link.aid) === String(link.aid) && (asc.link.clan ? asc.link.clan.id : null) === cid;
-    if (!same) { asc.info = null; asc.missions = []; asc.sel = 0; asc.war = null; asc.wars = null; asc.stand = null; asc.myIdx = -1; asc.blWar = null; asc.members = []; asc.contrib = {}; asc.lvl = null; asc.rk = null; asc.cc = ''; asa.sub = ''; asc.ytab = 'missions'; asc.ms = null; asc.msOpen = {}; asc.motd = null; asc.ev = null; }
+    if (!same) { asc.info = null; asc.missions = []; asc.sel = 0; asc.war = null; asc.wars = null; asc.stand = null; asc.myIdx = -1; asc.blWar = null; asc.members = []; asc.contrib = {}; asc.lvl = null; asc.rk = null; asc.ess = null; asc.cc = ''; asa.sub = ''; asc.ytab = 'missions'; asc.ms = null; asc.msOpen = {}; asc.motd = null; asc.ev = null; }
     asc.selTouched = false;
     asc.tab = cid && pcc.war && pcc.as && pcc.as.id === cid ? 'wars' : 'missions';   // a live war opens on its tab
     asc.link = link;
@@ -16808,6 +16793,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       asc.lvl = u.levelData || null; asc.cc = /^[A-Za-z]{2}$/.test(u.country || '') ? u.country.toUpperCase() : '';
       if (pcc.aid && String(pcc.aid) === String(aid)) { pcc.lv = asc.lvl; pcSave(); renderPcClans(); }
       renderClanBar();
+    });
+    // Your essence, for the button at the top. A failed call keeps the count that was showing.
+    soft(asGet('/users/' + encodeURIComponent(aid) + '/essence')).then(function (j) {
+      if (!j || typeof j.balance !== 'number' || !(j.balance >= 0) || !live()) return;
+      asc.ess = { n: Math.floor(j.balance) }; renderClanBar();
     });
     // Your overall rank, for the card on the You side. The clan loads use the same answer, so it's only asked for once.
     // A failed call keeps the rank that was showing.
@@ -18773,8 +18763,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      file-import-<fresh|merge|replace>, share-import-<merge|replace>, combine-open-file;
      Share links carry utm_source=share-link with utm_campaign=playlist-share or stats-share;
      AccSaber clan: stats-asclan, asclan-open, asclan-scan, asclan-fail, asclan-recheck, asclan-switch,
-     asclan-pick-<scores|cat|card|plays|xp|grind>, asclan-add, as-swipe and m-swipe (changed tabs by swiping), as-market (tapped your essence), as-essence-no (AccSaber
-     wouldn't share it with Studio);
+     asclan-pick-<scores|cat|card|plays|xp|grind>, asclan-add, as-swipe and m-swipe (changed tabs by swiping), as-market (tapped your essence);
      Send to Quest: export-tab-quest, quest-connect, quest-auth-wait, quest-no-answer, quest-cancel,
      quest-send, quest-picker-cancel, quest-error-<not-approved|no-answer|busy|blocked|disconnected|
      no-folder|connect|send>)

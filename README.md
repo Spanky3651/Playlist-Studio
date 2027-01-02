@@ -115,7 +115,7 @@ The AccSaber view has two sides, **You** and **Clan**. Open it from the AccSaber
 
 - Your card at the top shows your level, your XP to the next one, and your overall rank in the world and your country.
 - **Sign in to AccSaber** (optional) to see your own dailies, weeklies, event missions and clan mission card, grouped by when they reset, with the XP each one pays and how hard AccSaber rates it (Easy to Extreme). It's a read-only sign in through accsaber.com. Sign out, or remove Studio's access, from the menu on your name.
-- Signed in, your **essence** shows at the top of both sides if AccSaber shares it with Studio. Tap it to open the AccSaber market.
+- Your **essence** shows at the top of both sides, no sign in needed. Tap it to open the AccSaber market.
 - Missions that name a map show your best next to the score to beat, with a **Likely / Stretch / Long shot** call, and **+** adds the map to your playlist. The others offer map picks that count toward them.
 - **Milestones** has its own tab: how many you've finished, the five closest to done, and every milestone by set with your progress and XP. On a phone you can swipe through the tabs, from **You** on into the **Clan** side and back.
 - During an AccSaber event, the **Event** list also shows the community missions (optional), with everyone's progress, your share, how many of your clan helped and who helped with each, clanmates first. Finished missions fold into one **Finished** row that opens to the full list by week, and a repeating mission counts its runs in one entry.
