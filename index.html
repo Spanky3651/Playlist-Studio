@@ -2450,28 +2450,40 @@ button.cp-more{width:100%;justify-content:center;min-height:44px;border:0;border
 .as-sw button[aria-pressed="true"]{background:#2c313a;box-shadow:0 1px 3px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);color:#fff;}
 .as-sw button:focus-visible{outline:2px solid #5aa0ff;outline-offset:-2px;}
 .as-sw em.n,.ast-tabs em.n{display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font:700 12.5px/1 var(--sans);font-style:normal;}   /* open missions */
-/* You, at the top of both sides: name and ranks over a dimmed, blurred copy of your avatar, then your level and XP (Jan 2027).
-   The second copy, al-dim, is a gray negative multiplied on top: bright spots go dark so the white text stays readable, and the colors keep their hue. */
-.al-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #262b34;border-radius:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--asc,#00a1d8) 26%,#0c0e12),#0c0e12 70%);font-variant-numeric:tabular-nums;color:#fff;}
-.al-card>.al-bg,.al-card>.al-dim{position:absolute;inset:-50px;z-index:-3;width:calc(100% + 100px);height:calc(100% + 100px);max-width:none;object-fit:cover;filter:blur(34px) saturate(1.3);opacity:.6;pointer-events:none;}
-.al-card>.al-dim{z-index:-2;mix-blend-mode:multiply;filter:blur(34px) grayscale(1) invert(.85) brightness(1.2);opacity:1;}
-.al-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(9,11,14,.25),rgba(9,11,14,.65));}
-.al-id{display:flex;align-items:center;gap:14px;padding:16px;}
-.al-id .cb-who{flex:1 1 0;}
-.al-id .cb-ic{width:60px;height:60px;border:1px solid rgba(255,255,255,.25);border-radius:14px;}
-.al-card .cb-sub{margin-top:2px;font-size:14.5px;color:#c3c9d4;}
-.al-rk{flex:none;text-align:right;font-size:14px;line-height:1.55;color:#c3c9d4;white-space:nowrap;} .al-rk div>b{margin-right:5px;font-size:16px;font-weight:800;color:#fff;}   /* overall rank */
-.al-lv{padding:13px 16px 16px;border-top:1px solid rgba(255,255,255,.09);background:rgba(0,0,0,.34);}
-.al-r{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:15px;font-weight:700;line-height:1.3;}
-.al-r>b{flex:none;font-size:36px;font-weight:800;line-height:1;letter-spacing:-.5px;}
-.al-r em{display:block;font-style:normal;font-size:13.5px;font-weight:500;color:#c3c9d4;}
-.al-t{flex:1 0 auto;max-width:100%;} .al-x{flex:none;margin-left:auto;text-align:right;white-space:nowrap;}
-.al-bar{display:block;height:8px;margin-top:12px;border-radius:99px;background:rgba(255,255,255,.17);overflow:hidden;} .al-bar i{display:block;height:100%;border-radius:99px;background:#fff;}
-@media(max-width:560px){.al-r{gap:8px 10px;font-size:14.5px;} .al-r>b{font-size:34px;}
-  /* a long name gets the whole line, with the ranks in a row under it */
-  .al-id.lg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;} .al-id.lg .cb-ic{grid-row:1/3;} .al-id.lg .cb-name{font-size:19px;} .al-id.lg .al-rk{display:flex;gap:12px;text-align:left;} .al-id.lg .al-rk div>b{margin-right:4px;font-size:15px;}}
-@media(max-width:380px){.al-id{padding:14px 12px;} .al-id,.al-id.lg{column-gap:10px;} .al-id .cb-ic{width:50px;height:50px;} .al-card .cb-name{font-size:21px;} .al-id:not(.lg) .cb-sub{font-size:14px;} .al-rk div>b{font-size:15px;} .al-lv{padding:12px 12px 14px;} .al-r{column-gap:8px;font-size:13.5px;} .al-r em{font-size:13px;} .al-r>b{font-size:30px;}}
-@media(max-width:345px){.al-id .cb-ic{width:40px;height:40px;border-radius:10px;} .al-card .cb-name{font-size:18px;} .al-id:not(.lg) .cb-sub{font-size:13px;} .al-rk{font-size:13px;} .al-id.lg .al-rk{flex-wrap:wrap;gap:0 10px;} .al-r{column-gap:7px;font-size:13px;} .al-r em{font-size:12px;} .al-r>b{font-size:26px;}}
+/* You, at the top of both sides: the buttons, your card, You / Clan and the tabs in one panel (Jan 2027). The frame around
+   your avatar and your title are what you have equipped on AccSaber (see alFrame). --ah is your clan's color. */
+.ah-w{container-type:inline-size;min-width:0;}
+.ah{display:flex;flex-direction:column;gap:14px;padding:12px 20px 0;border:1px solid #2a2e36;border-radius:20px;background:#121418;overflow:hidden;color:#fff;}
+.ah .asa-top{margin:0;} .ah .asa-tools{gap:6px;}
+.ah .asa-tl,.ah .wa-bell{height:44px;min-width:44px;border-color:transparent;background:#1d2026;} .ah .asa-tl:hover{border-color:var(--blue);}
+.ah .wa-bell.on{border-color:#1f6b4f;background:rgba(34,224,161,.1);} .ah .wa-bell:not(.on){color:#dfe8fb;}
+.ah button.asa-back{min-height:44px;font-size:15px;color:#c3c9d4;} .ah button.asa-back:hover{color:#fff;}
+.al-card{display:flex;flex-direction:column;gap:16px;margin-top:-2px;font-variant-numeric:tabular-nums;}
+.al-id{display:flex;align-items:center;gap:18px;}
+.al-fr{position:relative;flex:none;width:92px;height:92px;} .al-fr>svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.al-fr>.al-av{position:absolute;inset:8px;display:grid;place-items:center;width:calc(100% - 16px);height:calc(100% - 16px);border-radius:16px;object-fit:cover;background:#1b1f27;color:#c3c9d4;font-size:30px;font-weight:800;}
+.al-w{flex:1;min-width:0;}
+.al-nm{display:flex;align-items:center;gap:9px;font-size:28px;font-weight:800;line-height:1.14;letter-spacing:-.4px;} .al-nm>span:first-child{min-width:0;overflow-wrap:anywhere;}
+.lg .al-nm{font-size:23px;}
+.al-tag{flex:none;padding:6px 7px;border-radius:6px;font-size:13px;font-weight:800;line-height:1;letter-spacing:.4px;background:color-mix(in srgb,var(--ah) 20%,transparent);color:color-mix(in srgb,var(--ah) 72%,#fff);}
+.al-tl{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px;margin-top:4px;}
+.al-tt{font-size:13px;font-weight:800;line-height:1.35;letter-spacing:1px;text-transform:uppercase;color:#c3cad6;} .al-tt.g{background:var(--tt);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.al-rk{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:5px;font-size:15px;line-height:1.4;color:#b4bcc9;} .al-rk span{white-space:nowrap;} .al-rk b{font-size:17px;font-weight:800;color:#fff;}   /* overall rank */
+.al-lv{display:flex;align-items:center;gap:14px;} .al-lv>b{flex:none;font-size:56px;font-weight:800;line-height:.85;letter-spacing:-1px;}
+.al-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px;font-size:15px;line-height:1.3;color:#b4bcc9;} .al-f b{font-weight:700;color:#fff;} .al-f span{white-space:nowrap;} .al-f .up b{color:#ffd56b;}
+.al-bar{display:block;height:10px;margin:5px 0;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;} .al-bar i{display:block;height:100%;border-radius:99px;background:var(--ah);}
+.al-tw{animation:al-tw 2.6s ease-in-out infinite;} @keyframes al-tw{50%{opacity:.3;}} @media(prefers-reduced-motion:reduce){.al-tw{animation:none;}}
+.ah .as-sw{margin-top:2px;background:#08090b;} .ah .as-sw button{height:44px;}
+.ah .as-sw em.n,.ah .ast-tabs em.n{background:var(--ah);color:var(--ahk,#fff);}
+@supports (text-box:trim-both cap alphabetic){.ah .as-sw em.n,.ah .ast-tabs em.n{display:block;height:auto;padding:5.5px 6px;text-align:center;text-box:trim-both cap alphabetic;} .al-tag{text-box:trim-both cap alphabetic;}}   /* centers the capitals and digits */
+.ah .ast-tabs{margin:-10px -20px 0;padding:0 30px;border-bottom:0;} .ah .ast-tabs button{min-height:48px;margin:0;} .ah .ast-tabs button[aria-selected="true"]{border-bottom-color:var(--ah);}
+@container (max-width:479px){.al-id{gap:14px;} .al-nm{font-size:25px;} .lg .al-nm{font-size:20px;}}
+@container (max-width:350px){.ah{padding:8px 14px 0;} .al-id{gap:11px;} .al-fr{width:76px;height:76px;} .al-fr>.al-av{inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:13px;} .al-nm{font-size:23px;} .lg .al-nm{font-size:19px;} .al-tt{font-size:12.5px;letter-spacing:.6px;} .lg .al-tag{font-size:12px;padding:5px 6px;}
+  .al-rk{gap:0 10px;font-size:13.5px;} .al-rk b{font-size:15px;} .al-lv{gap:10px;} .al-lv>b{font-size:48px;} .al-lv.l3>b{font-size:38px;} .al-f{font-size:13.5px;gap:0 6px;}
+  .ah .asa-tl:not(.asa-es),.ah .wa-bell{width:40px;min-width:40px;} .ah a.asa-tl.asa-es{padding:0 6px;gap:5px;font-size:14px;} .ah .asa-bs{display:none;} .ah .ast-tabs{margin:-10px -14px 0;padding:0 24px;}
+  .ah .cb-head .cb-name{font-size:21px;} .ah .cb-head.one .cb-name{white-space:nowrap;} .ah .cb-head .asw-pill{font-size:12px;padding-left:7px;padding-right:7px;} .ah .cb-acts .cb-link{font-size:13px;padding-left:9px;padding-right:9px;}}
+@container (max-width:315px){.ah .asa-tools{gap:3px;} .lg .al-tl{column-gap:7px;} .lg .al-tt{font-size:12px;letter-spacing:.3px;} .lg .al-rk{gap:0 8px;font-size:12.5px;} .lg .al-rk b{font-size:14px;} .ah .cb-head{gap:8px;} .ah .cb-head .asw-pill{margin-left:3px;} .ah .cb-head .cb-name{font-size:19px;} .ah .cb-head .asw-pill{padding-left:6px;padding-right:6px;} .ah .cb-acts .cb-link{font-size:12.5px;padding-left:7px;padding-right:7px;}}
+@container (max-width:285px){.ah .cb-head.one .cb-name{white-space:normal;} .ah{padding:6px 10px 0;} .ah .asa-tools{gap:2px;} .ah .asa-tl:not(.asa-es),.ah .wa-bell{width:34px;min-width:34px;height:40px;} .ah a.asa-tl.asa-es{height:40px;padding:0 3px;font-size:13px;} .ah button.asa-back{font-size:13.5px;gap:4px;} .al-fr{width:62px;height:62px;} .al-nm{font-size:20px;gap:6px;} .al-f{font-size:12.5px;} .al-lv>b{font-size:42px;} .ah .ast-tabs{margin:-10px -10px 0;padding:0 18px;}}
 /* Sideways drags switch tabs on phones (see tabSwipe), so the browser only keeps up/down, unless the page is zoomed in */
 @media(max-width:720px){html:not(.zm) body{touch-action:pan-y pinch-zoom;}}
 .ym-gh{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:6px 2px 0;font:700 12.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:#afb6c1;}
@@ -2710,7 +2722,7 @@ button.ev-wb[aria-expanded="true"] svg{transform:rotate(180deg);color:#fff;}
 .cb-note.soon b{color:#fff;}
 @media (max-width:620px){.asw-me{gap:12px;}.asw-stake{grid-template-columns:1fr;}}
 /* The Clan side of the AccSaber view: a strip of standings, then Missions, Roster and Wars tabs (Dec 2026) */
-.clan-bar.as-cl{background:#000;gap:14px;} .as-cl .asa-top{margin-bottom:-4px;} .as-cl .al-card{margin-bottom:-2px;}   /* same spot as the You side, so switching doesn't move them */
+.clan-bar.as-cl{background:#000;gap:14px;}
 .as-nolist > .list-actions,.as-nolist > .play-bar,.as-nolist > .sort-bar,.as-nolist > .newbie-hint,.as-nolist > .list-body,.as-nolist > .add-line,.as-nolist > .panel-head .ra-head-btn,.as-nolist:not(.cp-on) > .panel-head .add-to{display:none !important;}
 .ast-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));border:1px solid var(--border-2);border-radius:12px;background:#060708;}
 .ast-strip div{padding:11px 14px;min-width:0;} .ast-strip div+div{border-left:1px solid var(--border-2);}
@@ -4032,7 +4044,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-02T11:52Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-02T12:50Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -15340,7 +15352,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var ASC_HELP = { scores: '2 new scores', cat: '1 new score', plays: '4 plays', xp: '1,500 XP', grind: '2 of your own missions' };
   var ASC_HELP_N = { scores: 2, cat: 1, plays: 4, xp: 1500, grind: 2 };
   var ASC_UNIT = { scores: 'scores', cat: 'scores', card: 'members', plays: 'plays', xp: 'XP', grind: 'missions' };
-  var asc = { busy: false, token: 0, link: null, side: 'you', lvl: null, info: null, missions: [], season: null, me: null, rk: null, cc: '', stP: null, scores: null, nScores: 0, model: null,
+  var asc = { busy: false, token: 0, link: null, side: 'you', lvl: null, info: null, missions: [], season: null, gear: null, gain: 0, rk: null, cc: '', stP: null, scores: null, nScores: 0, model: null,
     sel: 0, picks: [], progress: '', err: '', t: 0, howOpen: false, selTouched: false, tab: 'missions', members: [],
     stand: null, nClans: 0, myIdx: -1, wars: null, war: null, skill: null, blWar: null, contrib: {}, whoAll: false, whoHide: false, ytab: 'missions', ms: null, msOpen: {}, ev: null };
 
@@ -16118,8 +16130,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var mi = asc.ytab === 'miles', M = asc.ms, d = M && M.list ? M.list.filter(function (x) { return x.completed; }).length : 0;
     var nOpen = asaState() === 'ok' ? asaMineList().filter(function (x) { return !ascDone(x); }).length + motdOpen() : 0;
     function tab(k, name, n) { return '<button type="button" role="tab" data-asa-ytab="' + k + '" aria-selected="' + ((k === 'miles') === mi) + '">' + name + n + '</button>'; }
-    return '<div class="ast-tabs two" role="tablist" aria-label="Missions or milestones" style="--asc:' + esc(asc.link && asc.link.clan ? ascColor(asc.link.clan) : '#00a1d8') + '">' + tab('missions', 'Missions', asaOpenN(nOpen)) +
-      tab('miles', 'Milestones', M && M.list ? '<em>' + d + '<span class="ms-of"> of ' + M.list.length + '</span></em>' : '') + '</div>' + (mi ? msHtml() : asaYouMissions());
+    return ['<div class="ast-tabs two" role="tablist" aria-label="Missions or milestones" style="--asc:' + esc(asc.link && asc.link.clan ? ascColor(asc.link.clan) : '#00a1d8') + '">' + tab('missions', 'Missions', asaOpenN(nOpen)) +
+      tab('miles', 'Milestones', M && M.list ? '<em>' + d + '<span class="ms-of"> of ' + M.list.length + '</span></em>' : '') + '</div>', mi ? msHtml() : asaYouMissions()];
   }
   // ---- AccSaber milestones: every milestone with your progress, from AccSaber's public API ----
   var MS_TIER = { bronze: '#d6935a', silver: '#c3ccd8', gold: '#ffd056', platinum: '#6fe0d2', diamond: '#6fb0ff', apex: '#ff5f9a' };
@@ -16195,31 +16207,129 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     grp('More', Object.keys(sets).filter(function (id) { return !used[id]; }));
     return h;
   }
-  // Top of the AccSaber view: who you are on AccSaber, then the You / Clan switch.
-  function asaTop() {
-    var link = asc.link, p = state.player || {}, lv = asc.lvl, c = link.clan, me = asc.me;
+  // ---- The avatar frame and title, from what the player has equipped on AccSaber ----
+  // AccSaber describes a border color as a fill: plain colors and gradients, or a named pattern (fairy lights, candles, knit...)
+  // with its own colors. Each one is drawn here as an SVG ring. Only checked hex colors and numbers from AccSaber go into the SVG.
+  // A pattern Studio doesn't know yet turns into a gradient of its colors.
+  var AL_LEN = 335.7;   // length of the ring's middle line
+  function alHex(x, d) { return /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(x || '') ? x : d || '#6b7280'; }
+  function alRgb(h) { h = alHex(h).slice(1); if (h.length === 3) h = h.replace(/./g, '$&$&'); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function alLum(h) { var v = alRgb(h).map(function (x) { x /= 255; return x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }
+  // Lightens a color until it reads on the dark panel.
+  function alLift(h) { h = alHex(h); for (var g = 0; alLum(h) < .24 && g < 30; g++) h = '#' + alRgb(h).map(function (x) { return Math.round(x + (255 - x) * .08).toString(16).padStart(2, '0'); }).join(''); return h; }
+  function alRing(paint, w, x) { return '<rect x="3.75" y="3.75" width="92.5" height="92.5" rx="20" fill="none" stroke="' + paint + '" stroke-width="' + (w || 7.5) + '"' + (x || '') + '/>'; }
+  function alDash(paint, w, a, x) { return alRing(paint, w, ' stroke-dasharray="' + a + '"' + (x || '')); }
+  // Dots spaced evenly around the ring, one color after another. o: op (opacity), tw (twinkle), sq (square)
+  function alDots(cols, n, size, o) {
+    o = o || {}; n = Math.max(1, Math.round(n / cols.length)) * cols.length; var s = AL_LEN / n, on = o.sq ? size : .01;
+    return cols.map(function (c, i) {
+      return alDash(c, size, on + ' ' + (s * cols.length - on).toFixed(3), ' stroke-dashoffset="' + (-(i + (o.at || 0)) * s).toFixed(3) + '"' + (o.sq ? '' : ' stroke-linecap="round"') + (o.op ? ' opacity="' + o.op + '"' : '') + (o.tw ? ' class="al-tw" style="animation-delay:-' + (i * 2.6 / cols.length).toFixed(2) + 's"' : ''));
+    }).join('');
+  }
+  function alStops(a) { return (Array.isArray(a) ? a : []).filter(function (s) { return s && /^#/.test(s.hex || ''); }).slice(0, 40).map(function (s, i, l) { var at = parseFloat(s.atPct); return { c: alHex(s.hex), at: isFinite(at) ? Math.max(0, Math.min(100, at)) : i / Math.max(1, l.length - 1) * 100 }; }); }
+  function alMix(cols) { return cols.map(function (c, i) { return { c: c, at: i / Math.max(1, cols.length - 1) * 100 }; }); }
+  // A gradient for the ring. anim = {v: the same stops at each step, t: key times, d: seconds}
+  function alGrad(stops, deg, radial, anim) {
+    if (!stops.length) stops = alMix(['#6b7280']);
+    var a = (isFinite(+deg) ? +deg : 135) * Math.PI / 180, s = Math.sin(a), c = -Math.cos(a), L = 50 * (Math.abs(s) + Math.abs(c)), f = function (x) { return x.toFixed(2); };
+    var body = stops.map(function (x, i) {
+      return '<stop offset="' + f(x.at) + '%" stop-color="' + x.c + '">' + (anim ? '<animate attributeName="stop-color" dur="' + anim.d + 's" repeatCount="indefinite" keyTimes="' + anim.t.join(';') + '" values="' + anim.v.map(function (v) { return v[i].c; }).join(';') + '"/>' : '') + '</stop>';
+    }).join('');
+    return '<defs>' + (radial ? '<radialGradient id="alG" gradientUnits="userSpaceOnUse" cx="50" cy="50" r="62">' + body + '</radialGradient>' : '<linearGradient id="alG" gradientUnits="userSpaceOnUse" x1="' + f(50 - s * L) + '" y1="' + f(50 - c * L) + '" x2="' + f(50 + s * L) + '" y2="' + f(50 + c * L) + '">' + body + '</linearGradient>') + '</defs>' + alRing('url(#alG)');
+  }
+  function alTile(w, h, rot, body) { return '<defs><pattern id="alG" patternUnits="userSpaceOnUse" width="' + w + '" height="' + h + '"' + (rot ? ' patternTransform="rotate(' + rot + ')"' : '') + '>' + body + '</pattern></defs>' + alRing('url(#alG)'); }
+  function alBox(c, x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>'; }
+  var AL_ART = {
+    solid: function (c) { return alRing(c('hex')); },
+    pixel_metal: function (c) { return alGrad(alMix([c('highlight'), c('base'), c('shadow'), c('base'), c('highlight')]), 135) + alDash(c('highlight'), 1.6, '5 ' + (AL_LEN / 8 - 5).toFixed(3), ' opacity=".7"'); },
+    toon: function (c) { return alRing(c('line')) + alRing(c('ink'), 4.4); },
+    candle: function (c) { return alRing(c('dark')) + alDots([c('glow')], 12, 15, { op: .28 }) + alDots([c('glow')], 12, 8, { op: .6 }) + alDots([c('flame')], 12, 4, { tw: 1 }); },
+    lights: function (c, l) { var b = l('colors'); return alRing(c('base')) + alRing(c('wire'), 1) + alDots(b, 20, 9, { op: .3 }) + alDots(b, 20, 5.2, { tw: 1 }); },
+    jewel: function (c, l, f) { var n = Math.max(8, Math.min(26, +f.count || 18)); return alRing(c('velvet')) + alDots(l('gems'), n, 6) + alDots([c('glint')], Math.round(n / 2), 1.8, { tw: 1, at: -.06 }); },
+    confetti: function (c, l) { return alRing(c('dark')) + alDots(l('colors'), 39, 3.4, { sq: 1 }) + alDots([c('flash')], 7, 2, { tw: 1, at: .5 }); },
+    starshine: function (c) { return alGrad(alMix([c('deep'), c('base'), c('light'), c('base'), c('deep')]), 135) + alDots([c('light')], 24, 1.4, { at: .5 }) + alDots([c('glint')], 9, 3, { tw: 1 }); },
+    cosmic: function (c, l) { var n = l('nebulas'), s = c('space'); return alGrad(alMix([s, n[0], s, n[1] || n[0], s, n[2] || n[0]]), 135) + alDots([c('star')], 29, 1.3) + alDots([c('accent')], 7, 2.6, { tw: 1, at: .4 }); },
+    knit: function (c) { return alTile(5, 4, 0, alBox(c('wool'), 0, 0, 5, 4) + '<path d="M0 .4 2.5 3.2 5 .4M0 4.4 2.5 7.2 5 4.4M0-3.6 2.5-.8 5-3.6" fill="none" stroke="' + c('shade') + '" stroke-width="1"/>') + alDots([c('motif')], 24, 2.8, { sq: 1 }); },
+    wood: function (c) { return alTile(34, 7.5, 8, alBox(c('base'), 0, 0, 34, 7.5) + '<path d="M0 1.6Q9 .2 17 1.6T34 1.6M0 5.4Q9 6.8 17 5.4T34 5.4" fill="none" stroke="' + c('dark') + '" stroke-width="1"/><path d="M0 3.4Q9 4.4 17 3.4T34 3.4" fill="none" stroke="' + c('light') + '" stroke-width=".8"/>') + alRing(c('dark'), .8, ' opacity=".6"'); },
+    hazard: function (c) { return alTile(12, 12, 45, alBox(c('a'), 0, 0, 6, 12) + alBox(c('b'), 6, 0, 6, 12)) + alDots([c('alarm')], 4, 3, { tw: 1, at: .5 }); },
+    laser: function (c) { return alRing(c('dark')) + alRing(c('glow'), 6, ' opacity=".4"') + alRing(c('glow'), 3.2) + alRing(c('core'), 1.3) + alDots([c('spark')], 6, 3, { tw: 1 }); },
+    prism: function (c, l, f) { var lo = c('lo', alHex(f.edge)), hi = c('hi', alHex(f.rose)), e = c('edge'); return alGrad(alMix([lo, hi, lo, e, lo, c('rose'), lo]), 120); },
+    retro: function (c, l) { return alGrad(alMix(l('tones')), 180) + alRing(c('outline'), .9, ' opacity=".55"') + alDots([c('spark')], 5, 2.6, { tw: 1 }); },
+    eclipse: function (c) { return alGrad(alMix([c('sky'), c('dusk'), c('shadow')]), 160) + alRing(c('corona'), 1.2) + alDots([c('prominence')], 7, 2.8, { tw: 1 }); },
+    warp: function (c) { return alRing(c('space')) + alDash(c('tint'), 1.2, '8 ' + (AL_LEN / 14 - 8).toFixed(3)) + alDash(c('streak'), 2, '6 ' + (AL_LEN / 9 - 6).toFixed(3), ' stroke-dashoffset="5"') + alDash(c('core'), 3.2, '5 ' + (AL_LEN / 6 - 5).toFixed(3)); },
+    chart: function (c) { return alRing(c('paper')) + alDash(c('ink'), 7.5, '.6 ' + (AL_LEN / 24 - .6).toFixed(3), ' opacity=".4"') + alDash(c('route'), 1.9, '5 ' + (AL_LEN / 36 - 5).toFixed(3)); },
+    brew: function (c, l) { var b = l('colors'); return alGrad(alMix(b.concat(b[0])), 135) + alDots([c('bone')], 12, 2, { tw: 1 }); },
+    dominion: function (c, l) { return alRing(c('body')) + alRing(c('space'), 5) + alDots(l('colors'), 20, 3.2, { tw: 1 }); },
+    regalia: function (c) { return alGrad(alMix([c('silver'), c('body'), c('shadow'), c('silver'), c('steel'), c('sheen'), c('silver')]), 135) + alRing(c('core'), .8, ' opacity=".7"'); },
+    stolenflame: function (c) { return alGrad(alMix([c('flame'), c('flameDeep'), c('ember'), c('night'), c('night')]), 0) + alDots([c('flame')], 11, 1.8, { tw: 1 }); },
+    grove: function (c, l) { return alGrad(alMix([c('deep'), c('moss'), c('deep')]), 135) + alRing(c('vine'), 1.8) + alDots(l('fruits'), 16, 4) + alDots([c('firefly')], 8, 2, { tw: 1, at: .25 }); },
+    colossus: function (c) { var s = AL_LEN / 24; return alRing(c('seam')) + alDash(c('stoneA'), 7.5, (s - 1.2).toFixed(3) + ' ' + (s + 1.2).toFixed(3)) + alDash(c('stoneB'), 7.5, (s - 1.2).toFixed(3) + ' ' + (s + 1.2).toFixed(3), ' stroke-dashoffset="' + (-s).toFixed(3) + '"'); }
+  };
+  // The look the player picked for an item that comes in several: its own states, or the normal ones recolored.
+  function alLook(u) {
+    var v = (u && u.item && u.item.value) || {}, k = u && u.variantKey, a = (k && Array.isArray(v.variants) && v.variants.filter(function (x) { return x && x.key === k; })[0]) || {};
+    var st = Array.isArray(a.states) && a.states.length ? a.states : Array.isArray(v.states) ? v.states : [], rc = a.recolor;
+    if (rc) st = JSON.parse(JSON.stringify(st), function (key, x) { return typeof x === 'string' && typeof rc[x] === 'string' ? rc[x] : x; });
+    return { st: st, text: typeof v.text === 'string' ? v.text : '', dur: +v.durationMs || 0, pong: v.loop === 'pingpong' };
+  }
+  function alFill(u) {
+    var K = alLook(u), f = K.st[0] && K.st[0].fill; if (!f || typeof f !== 'object') return '';
+    if (Array.isArray(f.stops)) {
+      var all = K.st.map(function (s) { return alStops(s.fill && s.fill.stops); }), n = all[0].length, an = null;
+      var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!still && K.dur > 400 && all.length > 1 && n && all.every(function (x) { return x.length === n; })) {
+        var t = K.st.map(function (s) { return Math.max(0, Math.min(1, (+s.atMs || 0) / K.dur)); }); t[0] = 0;
+        if (t[t.length - 1] < 1) { t.push(1); all.push(K.pong ? all[all.length - 1] : all[0]); }
+        if (K.pong) { var q = t.length; for (var i = q - 2; i >= 0; i--) { t.push(2 - t[i]); all.push(all[i]); } t = t.map(function (x) { return x / 2; }); }
+        if (t.every(function (x, j) { return !j || x >= t[j - 1]; })) an = { v: all, t: t.map(function (x) { return +x.toFixed(4); }), d: (K.dur * (K.pong ? 2 : 1) / 1000).toFixed(2) };
+      }
+      return alGrad(all[0], f.angleDeg, f.type === 'radial', an);
+    }
+    var hexes = []; JSON.stringify(f, function (k, x) { if (typeof x === 'string' && /^#[0-9a-f]{3,8}$/i.test(x)) hexes.push(alHex(x)); return x; });
+    var art = Object.prototype.hasOwnProperty.call(AL_ART, f.type) && AL_ART[f.type];
+    if (!art) return hexes.length ? alGrad(alMix(hexes.slice(0, 8)), 135) : '';
+    return art(function (k, d) { return alHex(f[k], d || hexes[0]); }, function (k) { var a = (Array.isArray(f[k]) ? f[k] : []).slice(0, 12).map(function (x) { return alHex(x); }); return a.length ? a : [hexes[0] || '#6b7280']; }, f);
+  }
+  // The title's gradient, lightened where it would be too dark to read. '' = plain grey.
+  function alTitleCss(u) {
+    var s = alLook(u).st[0]; if (!s) return '';
+    var st = alStops(s.gradient && s.gradient.stops); if (!st.length && /^#/.test(s.color || '')) st = alMix([alHex(s.color)]);
+    if (!st.length || (st.length === 1 && Math.max.apply(0, alRgb(st[0].c)) - Math.min.apply(0, alRgb(st[0].c)) < 40)) return '';
+    return 'linear-gradient(90deg,' + (st.length > 1 ? st : [st[0], st[0]]).map(function (x) { return alLift(x.c) + ' ' + x.at.toFixed(1) + '%'; }).join(',') + ')';
+  }
+  // No border equipped: the title's colors, or the clan's.
+  function alFrame(G, col) {
+    var b = G && alFill(G.profile_border_color), ts = G && !b && G.title && alTitleCss(G.title) ? alLook(G.title).st[0] : null;
+    if (!b) b = ts ? alGrad(alStops(ts.gradient && ts.gradient.stops).length ? alStops(ts.gradient.stops) : alMix([alHex(ts.color)]), 90) : alRing(col);
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">' + b + '<rect x=".4" y=".4" width="99.2" height="99.2" rx="23.4" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width=".8"/></svg>';
+  }
+  // Top of the AccSaber view, one panel: the buttons, who you are on AccSaber, You / Clan, then that side's tabs (inner).
+  function asaTop(inner) {
+    var link = asc.link, p = state.player || {}, lv = asc.lvl, c = link.clan, G = asc.gear;
     var nOpen = asaState() === 'ok' ? asaMineList().filter(function (x) { return !ascDone(x); }).length + motdOpen() : 0;
-    var sub = c ? esc(c.tag || '?') + (me && me.role ? ' · ' + esc(me.role.charAt(0).toUpperCase() + me.role.slice(1)) : '') : 'No clan', col = esc(c ? ascColor(c) : '#00a1d8'), lvl = '';
-    var rk = asc.rk ? '<div class="al-rk" title="Your overall AccSaber rank"><div><b>' + svRank(asc.rk.w) + '</b>world</div>' + (asc.rk.c > 0 && asc.cc ? '<div><b>' + svRank(asc.rk.c) + '</b>' + esc(asc.cc) + '</div>' : '') + '</div>' : '';
+    var col = alLift(c ? ascColor(c) : '#00a1d8'), name = String(p.name || 'You'), lg = name.length > 10, lvl = '', tt = '', tx = G && G.title ? alLook(G.title).text : '';
+    var tag = c ? '<span class="al-tag">' + esc(c.tag || '?') + '</span>' : '';
+    if (tx || (lv && lv.title)) { var g = tx ? alTitleCss(G.title) : ''; tt = '<span class="al-tt' + (g ? ' g" style="--tt:' + g : '') + '"' + (tx ? ' title="Your equipped AccSaber title"' : '') + '>' + esc(tx || lv.title) + '</span>'; }
+    var rk = asc.rk ? '<div class="al-rk" title="Your overall AccSaber rank"><span><b>' + svRank(asc.rk.w) + '</b> world</span>' + (asc.rk.c > 0 && asc.cc ? '<span><b>' + svRank(asc.rk.c) + '</b> ' + esc(asc.cc) + '</span>' : '') + '</div>' : '';
     if (lv && lv.level != null) {   // level 0 is a real level
       var lvN = +lv.level || 0, nx = Math.round(+lv.xpForNextLevel || 0), cur = Math.round(+lv.xpForCurrentLevel || 0);
-      lvl = '<div class="al-lv" role="group" aria-label="Your AccSaber level"><div class="al-r"><b>' + lvN + '</b><div class="al-t">' + (lv.title ? esc(lv.title) + '<em>Level</em>' : 'Level') + '</div>' +
-        (nx > 0 ? '<div class="al-x">' + evNum(cur) + ' / ' + evNum(nx) + '<em>' + evNum(Math.max(0, nx - cur)) + ' XP to ' + (lvN + 1) + '</em></div>' : '') + '</div>' +
-        (nx > 0 ? '<span class="al-bar" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, cur / nx * 100)).toFixed(1) + '%"></i></span>' : '') + '</div>';
+      lvl = '<div class="al-lv' + (lvN > 99 ? ' l3' : '') + '" role="group" aria-label="Your AccSaber level"><b>' + lvN + '</b><div class="al-w"><div class="al-f"><b>Level</b>' + (asc.gain > 0 ? '<span class="up" title="XP AccSaber counts for your last 24 hours"><b>+' + evNum(asc.gain) + ' XP</b> in 24h</span>' : '') + '</div>' +
+        (nx > 0 ? '<span class="al-bar" aria-hidden="true"><i style="width:' + Math.max(cur > 0 ? 1.5 : 0, Math.min(100, cur / nx * 100)).toFixed(1) + '%"></i></span><div class="al-f" title="' + evNum(cur) + ' of ' + evNum(nx) + ' XP"><span><b>' + evNum(Math.max(0, nx - cur)) + '</b> XP to ' + (lvN + 1) + '</span></div>' : '') + '</div></div>';
     }
-    var img = function (k) { return p.avatar ? '<img class="' + k + '" src="' + esc(p.avatar) + '" alt="" onerror="this.remove()">' : ''; };
-    var hd = '<div class="al-card" style="--asc:' + col + '">' + img('al-bg') + img('al-dim') + '<div class="al-id' + (String(p.name || '').length > 10 ? ' lg' : '') + '">' + img('cb-ic') + '<div class="cb-who"><div class="cb-name" style="color:#fff">' + esc(p.name || 'You') + '</div><div class="cb-sub">' + sub + '</div></div>' + rk + '</div>' + lvl + '</div>';
+    var av = '<span class="al-av" aria-hidden="true">' + esc(name.charAt(0).toUpperCase()) + '</span>' + (p.avatar ? '<img class="al-av" src="' + esc(p.avatar) + '" alt="" onerror="this.remove()">' : '');
+    var hd = '<div class="al-card"><div class="al-id' + (lg ? ' lg' : '') + '"><div class="al-fr">' + alFrame(G, col) + av + '</div><div class="al-w"><div class="al-nm"><span>' + esc(name).replace(/([_.\-])/g, '$1<wbr>') + '</span>' + (lg ? '' : tag) + '</div>' +
+      (tt || (lg && tag) ? '<div class="al-tl">' + tt + (lg ? tag : '') + '</div>' : '') + rk + '</div></div>' + lvl + '</div>';
     var ic = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
     var ess = asaEssBtn();
-    return '<div class="asa-top' + (ess ? ' has-es' : '') + '"><button type="button" class="asa-back" id="cbExit" aria-label="Back to search">' + ic('<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>') + '<span>Back<span class="asa-bs"> to search</span></span></button><span class="asa-tools">' + ess +
+    return '<div class="ah-w"><div class="ah" style="--ah:' + col + ';--ahk:' + (alLum(col) > .18 ? '#06090d' : '#fff') + '"><div class="asa-top' + (ess ? ' has-es' : '') + '"><button type="button" class="asa-back" id="cbExit" aria-label="Back to search">' + ic('<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>') + '<span>Back<span class="asa-bs"> to search</span></span></button><span class="asa-tools">' + ess +
       '<button type="button" class="asa-tl' + (asc.busy ? ' busy' : '') + '" id="ascRecheck"' + (asc.busy ? ' disabled' : '') + ' title="Re-check: load the latest from AccSaber" aria-label="Re-check">' + ic('<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>') + '</button>' +
       '<a class="asa-tl" href="https://accsaber.com/players/' + encodeURIComponent(link.aid) + '" target="_blank" rel="noopener" title="' + esc(p.name || 'You') + ' on AccSaber" aria-label="' + esc(p.name || 'You') + ' on AccSaber">' + ic('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>') + '</a>' + waBtn() + '</span></div>' +
       hd + waCard() +
       '<div class="as-sw" role="group" aria-label="Your missions or your clan"><button type="button" data-asa-side="you" aria-pressed="' + (asc.side === 'you') + '">You' + asaOpenN(nOpen) + '</button>' +
-      '<button type="button" data-asa-side="clan" aria-pressed="' + (asc.side !== 'you') + '">Clan</button></div>';
+      '<button type="button" data-asa-side="clan" aria-pressed="' + (asc.side !== 'you') + '">Clan</button></div>' + (inner || '<span></span>') + '</div></div>';
   }
   function asaNoClan() {
-    return '<div class="cb-note soon">' + CLAN_SVG.info + '<span>You\'re not in an AccSaber clan, so this side is empty. Your own missions on the You side work without one. <a href="https://accsaber.com/clans" target="_blank" rel="noopener">Browse clans on AccSaber &#8599;</a></span></div>';
+    return ['', '<div class="cb-note soon">' + CLAN_SVG.info + '<span>You\'re not in an AccSaber clan, so this side is empty. Your own missions on the You side work without one. <a href="https://accsaber.com/clans" target="_blank" rel="noopener">Browse clans on AccSaber &#8599;</a></span></div>'];
   }
   function asaBusy() {
     return (asc.busy && asc.progress ? '<div class="cb-progress"><div class="bar"><div class="bar-fill" style="width:' + (asc.info || !asc.link.clan ? 55 : 15) + '%"></div></div><span>' + esc(asc.progress) + '</span></div>' : '') + (asc.err ? '<p class="cb-err">' + esc(asc.err) + '</p>' : '');
@@ -16738,7 +16848,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (bl.length) clan.clans = bl;
     clan.asLink = cid ? link : null; clan.kind = 'as'; clan.open = true; clan.token++; clan.busy = false;
     var same = !!asc.link && String(asc.link.aid) === String(link.aid) && (asc.link.clan ? asc.link.clan.id : null) === cid;
-    if (!same) { asc.info = null; asc.missions = []; asc.sel = 0; asc.war = null; asc.wars = null; asc.stand = null; asc.myIdx = -1; asc.blWar = null; asc.members = []; asc.contrib = {}; asc.lvl = null; asc.rk = null; asc.ess = null; asc.cc = ''; asa.sub = ''; asc.ytab = 'missions'; asc.ms = null; asc.msOpen = {}; asc.motd = null; asc.ev = null; }
+    if (!same) { asc.info = null; asc.missions = []; asc.sel = 0; asc.war = null; asc.wars = null; asc.stand = null; asc.myIdx = -1; asc.blWar = null; asc.members = []; asc.contrib = {}; asc.lvl = null; asc.rk = null; asc.ess = null; asc.gear = null; asc.gain = 0; asc.cc = ''; asa.sub = ''; asc.ytab = 'missions'; asc.ms = null; asc.msOpen = {}; asc.motd = null; asc.ev = null; }
     asc.selTouched = false;
     asc.tab = cid && pcc.war && pcc.as && pcc.as.id === cid ? 'wars' : 'missions';   // a live war opens on its tab
     asc.link = link;
@@ -16792,6 +16902,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (pcc.aid && String(pcc.aid) === String(aid)) { pcc.lv = asc.lvl; pcSave(); renderPcClans(); }
       renderClanBar();
     });
+    // Your equipped border and title, for the card, and the XP AccSaber counts for your last 24 hours. Its numbers stay put
+    // while you don't play, so an old answer isn't shown.
+    soft(asGet('/users/' + encodeURIComponent(aid) + '/items/equipped')).then(function (j) { if (!j || typeof j !== 'object' || !live()) return; asc.gear = j; renderClanBar(); });
+    soft(asGet('/users/' + encodeURIComponent(aid) + '/stats-diff?category=overall')).then(function (j) {
+      if (!j || !live()) return; var n = 0;
+      ['scoreXpDiff', 'milestoneXpDiff', 'milestoneSetBonusXpDiff', 'missionXpDiff', 'campaignXpDiff', 'eventXpDiff', 'clanXpDiff'].forEach(function (k) { n += +j[k] || 0; });
+      asc.gain = Date.now() - new Date(j.to).getTime() < 36 * 3600000 ? Math.round(n) : 0; renderClanBar();
+    });
     // Your essence, for the button at the top. A failed call keeps the count that was showing.
     soft(asGet('/users/' + encodeURIComponent(aid) + '/essence')).then(function (j) {
       if (!j || typeof j.balance !== 'number' || !(j.balance >= 0) || !live()) return;
@@ -16807,7 +16925,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     var head = !c ? Promise.resolve().then(function () {
       if (!live()) return false;
-      asc.info = null; asc.missions = []; asc.me = null; asc.members = []; asc.season = null; asc.sel = 0; asa.want = null;
+      asc.info = null; asc.missions = []; asc.members = []; asc.season = null; asc.sel = 0; asa.want = null;
       if (asa.tok) asaMine(q);
       return true;
     }) : Promise.all([asGet('/clans/' + cid), asGet('/clans/' + cid + '/missions?size=20'), soft(asGet('/clans/' + cid + '/members?size=50')), soft(asGet('/clans/seasons'))]).then(function (r) {
@@ -16815,10 +16933,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var keep = asc.sel === -1 ? 'war' : asc.missions[asc.sel] && asc.missions[asc.sel].id;
       asc.info = r[0] || null;
       asc.missions = ((r[1] && r[1].content) || []).filter(function (m) { return m && m.name; });
-      asc.me = null;
       if (r[2] || !q) asc.members = (r[2] && r[2].content) || [];
       ascContribLoad(cid, live, q);
-      asc.members.forEach(function (x) { if (x && String(x.id) === String(aid)) asc.me = x.membership || null; });
       var now = Date.now(), seasons = (r[3] && r[3].content) || [];
       if (r[3] || !q) asc.season = null;
       seasons.forEach(function (s) { var a = new Date(s.startsAt).getTime(), b = new Date(s.endsAt).getTime(); if (b > now && (!asc.season || a < new Date(asc.season.startsAt).getTime())) asc.season = s; });
@@ -17415,9 +17531,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function ascRenderBar(bar) {
     var link = asc.link, on = state.viewMode === 'clan' && clan.open && !!link;
     bar.hidden = !on; if (!on) { bar.innerHTML = ''; asaResetN(); return; }
-    var you = asc.side === 'you', h = asaTop();
+    var you = asc.side === 'you', sd = you ? asaYouSide() : link.clan ? ascClanSide() : asaNoClan(), h = asaTop(sd[0]);
     if (!you && link.clan) { var ic = asc.info && asc.info.clan; bar.classList.add('as-cl'); bar.style.setProperty('--asc', ascColor(ic && ic.tag ? ic : link.clan)); }
-    h += you ? asaYouSide() : link.clan ? ascClanSide() : asaNoClan();
+    h += sd[1];
     h += asaBusy();
     var nHid = state.raw.length - state.filtered.length;
     h += '<p class="cb-since-diff" id="cbHidden"' + (nHid > 0 ? '' : ' hidden') + '>' + (nHid > 0 ? nHid + (nHid === 1 ? ' map is' : ' maps are') + ' hidden by your filters (for example the Mode chips in Ranked Status &amp; Sort).' : '') + '</p>';
@@ -17475,7 +17591,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ? esc(se.name) + ' is live until ' + esc(ascDay(se.endsAt)) + '. Each finished clan mission also adds 100 standing.'
         : esc(se.name) + ' starts ' + esc(ascWhen(se.startsAt)) + '. From then on, each finished clan mission also adds 100 standing.') + '</span></div>';
     }
-    return h + ascTabs() + '<div class="ast-tab" role="tabpanel">' + (asc.tab === 'roster' ? ascRoster(color) || (asc.busy ? '' : '<p class="asw-note" style="margin:0">The roster didn\'t load. Try Re-check in a moment.</p>') : asc.tab === 'wars' ? ascTabWars() : ascTabMissions(color)) + '</div>';
+    return [h + ascTabs(), '<div class="ast-tab" role="tabpanel">' + (asc.tab === 'roster' ? ascRoster(color) || (asc.busy ? '' : '<p class="asw-note" style="margin:0">The roster didn\'t load. Try Re-check in a moment.</p>') : asc.tab === 'wars' ? ascTabWars() : ascTabMissions(color)) + '</div>'];
   }
   function ascHow(you) {
     var grid = '', M = asc.model;
