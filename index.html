@@ -2343,8 +2343,6 @@ button.asa-back:focus-visible{outline:2px solid #5aa0ff;outline-offset:2px;borde
 .asa-tl.busy svg{animation:pcs-spin 1s linear infinite;}
 @media(prefers-reduced-motion:reduce){.asa-tl.busy svg{animation:none;}}
 .asa-tools .wa-bell{position:relative;top:auto;right:auto;}
-.cb-head.has-wa.asa-hd{padding-right:0;}
-.cb-head.has-wa.asa-hd > .cb-who{padding-right:0;}
 /* Dec 20 2026 (Matt): BeatLeader clan view header, option A (Your clan chip, stat chips, one since card, full-width Defend / Capture) */
 button.asa-tl.asa-tx{width:auto;display:inline-flex;align-items:center;gap:7px;padding:0 12px;font:600 13.5px var(--sans);color:#e9edf5;}
 /* Your essence, beside the buttons in the AccSaber view (Dec 2026) */
@@ -2452,26 +2450,28 @@ button.cp-more{width:100%;justify-content:center;min-height:44px;border:0;border
 .as-sw button[aria-pressed="true"]{background:#2c313a;box-shadow:0 1px 3px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);color:#fff;}
 .as-sw button:focus-visible{outline:2px solid #5aa0ff;outline-offset:-2px;}
 .as-sw em.n,.ast-tabs em.n{display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font:700 12.5px/1 var(--sans);font-style:normal;}   /* open missions */
-/* The You side of the AccSaber view: missions as rows with a map cover or an icon tile, grouped by reset */
-.cb-head.asa-hd{flex-wrap:nowrap;}
-.cb-head.asa-hd > .cb-who{flex:1 1 0;}
-/* You on the You side: a card with your level and XP over a blurred copy of your avatar (Jan 2027). The second copy,
-   al-dim, is a gray negative multiplied on top: bright spots go dark so the white text stays readable, and the colors keep their hue. */
-.al-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:16px 16px 15px;background:linear-gradient(120deg,color-mix(in srgb,var(--asc,#00a1d8) 42%,#0b0c0e),#0b0c0e 70%);}
-.al-card>*{position:relative;}
-.al-card>.al-bg,.al-card>.al-dim{position:absolute;inset:-46px;z-index:-3;width:calc(100% + 92px);height:calc(100% + 92px);max-width:none;object-fit:cover;filter:blur(26px) saturate(1.5);pointer-events:none;}
-.al-card>.al-dim{z-index:-2;mix-blend-mode:multiply;filter:blur(26px) grayscale(1) invert(.85) brightness(1.2);}
-.al-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.42));}
-.al-id{display:flex;align-items:center;gap:14px;}
+/* You, at the top of both sides: name and ranks over a dimmed, blurred copy of your avatar, then your level and XP (Jan 2027).
+   The second copy, al-dim, is a gray negative multiplied on top: bright spots go dark so the white text stays readable, and the colors keep their hue. */
+.al-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #262b34;border-radius:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--asc,#00a1d8) 26%,#0c0e12),#0c0e12 70%);font-variant-numeric:tabular-nums;color:#fff;}
+.al-card>.al-bg,.al-card>.al-dim{position:absolute;inset:-50px;z-index:-3;width:calc(100% + 100px);height:calc(100% + 100px);max-width:none;object-fit:cover;filter:blur(34px) saturate(1.3);opacity:.6;pointer-events:none;}
+.al-card>.al-dim{z-index:-2;mix-blend-mode:multiply;filter:blur(34px) grayscale(1) invert(.85) brightness(1.2);opacity:1;}
+.al-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(9,11,14,.25),rgba(9,11,14,.65));}
+.al-id{display:flex;align-items:center;gap:14px;padding:16px;}
 .al-id .cb-who{flex:1 1 0;}
-.al-id .cb-ic{width:58px;height:58px;border-radius:13px;border:1px solid rgba(255,255,255,.35);}
-.al-card .cb-kick,.al-card .cb-sub{color:rgba(255,255,255,.8);}
-.al-rk{display:flex;flex-wrap:wrap;gap:0 8px;margin-top:3px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.8);} .al-rk span{white-space:nowrap;} .al-rk b{font-size:15px;font-weight:800;color:#fff;}   /* overall rank */
-.al-lv{flex:none;max-width:45%;text-align:right;}
-.al-lv b{display:block;font-size:34px;font-weight:800;line-height:1;color:#fff;}
-.al-lv span{display:block;margin-top:5px;font-size:13px;line-height:1.3;color:rgba(255,255,255,.84);}
-.al-bar{display:block;height:6px;margin:15px 0 8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;} .al-bar i{display:block;height:100%;border-radius:99px;background:#fff;}
-.al-xp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font:700 14px/1.3 var(--mono);color:#fff;} .al-xp em{font-style:normal;font-weight:600;color:rgba(255,255,255,.8);}
+.al-id .cb-ic{width:60px;height:60px;border:1px solid rgba(255,255,255,.25);border-radius:14px;}
+.al-card .cb-sub{margin-top:2px;font-size:14.5px;color:#c3c9d4;}
+.al-rk{flex:none;text-align:right;font-size:14px;line-height:1.55;color:#c3c9d4;white-space:nowrap;} .al-rk div>b{margin-right:5px;font-size:16px;font-weight:800;color:#fff;}   /* overall rank */
+.al-lv{padding:13px 16px 16px;border-top:1px solid rgba(255,255,255,.09);background:rgba(0,0,0,.34);}
+.al-r{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:15px;font-weight:700;line-height:1.3;}
+.al-r>b{flex:none;font-size:36px;font-weight:800;line-height:1;letter-spacing:-.5px;}
+.al-r em{display:block;font-style:normal;font-size:13.5px;font-weight:500;color:#c3c9d4;}
+.al-t{flex:1 0 auto;max-width:100%;} .al-x{flex:none;margin-left:auto;text-align:right;white-space:nowrap;}
+.al-bar{display:block;height:8px;margin-top:12px;border-radius:99px;background:rgba(255,255,255,.17);overflow:hidden;} .al-bar i{display:block;height:100%;border-radius:99px;background:#fff;}
+@media(max-width:560px){.al-r{gap:8px 10px;font-size:14.5px;} .al-r>b{font-size:34px;}
+  /* a long name gets the whole line, with the ranks in a row under it */
+  .al-id.lg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;} .al-id.lg .cb-ic{grid-row:1/3;} .al-id.lg .cb-name{font-size:19px;} .al-id.lg .al-rk{display:flex;gap:12px;text-align:left;} .al-id.lg .al-rk div>b{margin-right:4px;font-size:15px;}}
+@media(max-width:380px){.al-id{padding:14px 12px;} .al-id,.al-id.lg{column-gap:10px;} .al-id .cb-ic{width:50px;height:50px;} .al-card .cb-name{font-size:21px;} .al-id:not(.lg) .cb-sub{font-size:14px;} .al-rk div>b{font-size:15px;} .al-lv{padding:12px 12px 14px;} .al-r{column-gap:8px;font-size:13.5px;} .al-r em{font-size:13px;} .al-r>b{font-size:30px;}}
+@media(max-width:345px){.al-id .cb-ic{width:40px;height:40px;border-radius:10px;} .al-card .cb-name{font-size:18px;} .al-id:not(.lg) .cb-sub{font-size:13px;} .al-rk{font-size:13px;} .al-id.lg .al-rk{flex-wrap:wrap;gap:0 10px;} .al-r{column-gap:7px;font-size:13px;} .al-r em{font-size:12px;} .al-r>b{font-size:26px;}}
 /* Sideways drags switch tabs on phones (see tabSwipe), so the browser only keeps up/down, unless the page is zoomed in */
 @media(max-width:720px){html:not(.zm) body{touch-action:pan-y pinch-zoom;}}
 .ym-gh{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:6px 2px 0;font:700 12.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:#afb6c1;}
@@ -2710,7 +2710,7 @@ button.ev-wb[aria-expanded="true"] svg{transform:rotate(180deg);color:#fff;}
 .cb-note.soon b{color:#fff;}
 @media (max-width:620px){.asw-me{gap:12px;}.asw-stake{grid-template-columns:1fr;}}
 /* The Clan side of the AccSaber view: a strip of standings, then Missions, Roster and Wars tabs (Dec 2026) */
-.clan-bar.as-cl{background:#000;gap:14px;}
+.clan-bar.as-cl{background:#000;gap:14px;} .as-cl .asa-top{margin-bottom:-4px;} .as-cl .al-card{margin-bottom:-2px;}   /* same spot as the You side, so switching doesn't move them */
 .as-nolist > .list-actions,.as-nolist > .play-bar,.as-nolist > .sort-bar,.as-nolist > .newbie-hint,.as-nolist > .list-body,.as-nolist > .add-line,.as-nolist > .panel-head .ra-head-btn,.as-nolist:not(.cp-on) > .panel-head .add-to{display:none !important;}
 .ast-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));border:1px solid var(--border-2);border-radius:12px;background:#060708;}
 .ast-strip div{padding:11px 14px;min-width:0;} .ast-strip div+div{border-left:1px solid var(--border-2);}
@@ -4032,7 +4032,7 @@ body.egg-halloween .fy-btn::before{content:'';position:absolute;top:0;right:0;wi
     </a><a class="kofi-support nf-kofi" data-gc="kofi-click" href="https://ko-fi.com/msploit21?utm_source=playlist-studio&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">❤️</span>Support me</a></div>
   </div>
   <div class="nf-strip">
-    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-02T01:22Z">Updated recently</span></div>
+    <div class="nf-sl"><span class="nf-map">Map data &copy; BeatLeader</span><span class="nf-dot">&middot;</span><span class="nf-upd" id="footUpdated" data-updated="2027-01-02T11:52Z">Updated recently</span></div>
     <div class="nf-sr"><div class="foot-count" id="footCount" hidden></div><button type="button" class="fxsw" id="blocksSw" role="switch" aria-checked="false"><span class="fxsw-track"><span class="fxsw-knob"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" class="k-body"/><path d="M3.3 3.3h13.4v1.9L10 8.3 3.3 5.2z" class="k-arrow"/></svg></span></span><span>Falling blocks</span></button></div>
   </div>
 </footer>
@@ -16199,18 +16199,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function asaTop() {
     var link = asc.link, p = state.player || {}, lv = asc.lvl, c = link.clan, me = asc.me;
     var nOpen = asaState() === 'ok' ? asaMineList().filter(function (x) { return !ascDone(x); }).length + motdOpen() : 0;
-    var sub = c ? esc(c.tag || '?') + (me && me.role ? ' · ' + esc(me.role.charAt(0).toUpperCase() + me.role.slice(1)) : '') : 'No clan', bar = '';
-    var rk = asc.side === 'you' && asc.rk ? '<div class="al-rk" title="Your overall AccSaber rank"><span><b>' + svRank(asc.rk.w) + '</b> world</span>' + (asc.rk.c > 0 && asc.cc ? '<span><b>' + svRank(asc.rk.c) + '</b> ' + esc(asc.cc) + '</span>' : '') + '</div>' : '';
-    var who = '<div class="cb-who"><div class="cb-kick">AccSaber</div><div class="cb-name" style="color:#fff">' + esc(p.name || 'You') + '</div><div class="cb-sub">' + sub + '</div>' + rk + '</div>', col = esc(c ? ascColor(c) : '#00a1d8');
-    var av = p.avatar ? '<img class="cb-ic" src="' + esc(p.avatar) + '" alt="" style="--cb:' + col + '" onerror="this.remove()">' : '', hd = '<div class="cb-head has-wa asa-hd">' + av + who + '</div>';
-    if (asc.side === 'you') {
-      if (lv && lv.level != null) {   // level 0 is a real level
-        var lvN = +lv.level || 0, nx = Math.round(+lv.xpForNextLevel || 0), cur = Math.round(+lv.xpForCurrentLevel || 0);
-        who += '<div class="al-lv" role="group" aria-label="Level ' + lvN + (lv.title ? ', ' + esc(lv.title) : '') + '"><b>' + lvN + '</b><span>' + (lv.title ? esc(lv.title) : 'Level') + '</span></div>';
-        if (nx > 0) bar = '<span class="al-bar" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, cur / nx * 100)).toFixed(1) + '%"></i></span><div class="al-xp"><span>' + evNum(cur) + ' / ' + evNum(nx) + ' <em>XP</em></span><em>' + evNum(Math.max(0, nx - cur)) + ' to ' + (lvN + 1) + '</em></div>';
-      }
-      hd = '<div class="al-card" style="--asc:' + col + '">' + (p.avatar ? ['al-bg', 'al-dim'].map(function (k) { return '<img class="' + k + '" src="' + esc(p.avatar) + '" alt="" onerror="this.remove()">'; }).join('') : '') + '<div class="al-id">' + av + who + '</div>' + bar + '</div>';
+    var sub = c ? esc(c.tag || '?') + (me && me.role ? ' · ' + esc(me.role.charAt(0).toUpperCase() + me.role.slice(1)) : '') : 'No clan', col = esc(c ? ascColor(c) : '#00a1d8'), lvl = '';
+    var rk = asc.rk ? '<div class="al-rk" title="Your overall AccSaber rank"><div><b>' + svRank(asc.rk.w) + '</b>world</div>' + (asc.rk.c > 0 && asc.cc ? '<div><b>' + svRank(asc.rk.c) + '</b>' + esc(asc.cc) + '</div>' : '') + '</div>' : '';
+    if (lv && lv.level != null) {   // level 0 is a real level
+      var lvN = +lv.level || 0, nx = Math.round(+lv.xpForNextLevel || 0), cur = Math.round(+lv.xpForCurrentLevel || 0);
+      lvl = '<div class="al-lv" role="group" aria-label="Your AccSaber level"><div class="al-r"><b>' + lvN + '</b><div class="al-t">' + (lv.title ? esc(lv.title) + '<em>Level</em>' : 'Level') + '</div>' +
+        (nx > 0 ? '<div class="al-x">' + evNum(cur) + ' / ' + evNum(nx) + '<em>' + evNum(Math.max(0, nx - cur)) + ' XP to ' + (lvN + 1) + '</em></div>' : '') + '</div>' +
+        (nx > 0 ? '<span class="al-bar" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, cur / nx * 100)).toFixed(1) + '%"></i></span>' : '') + '</div>';
     }
+    var img = function (k) { return p.avatar ? '<img class="' + k + '" src="' + esc(p.avatar) + '" alt="" onerror="this.remove()">' : ''; };
+    var hd = '<div class="al-card" style="--asc:' + col + '">' + img('al-bg') + img('al-dim') + '<div class="al-id' + (String(p.name || '').length > 10 ? ' lg' : '') + '">' + img('cb-ic') + '<div class="cb-who"><div class="cb-name" style="color:#fff">' + esc(p.name || 'You') + '</div><div class="cb-sub">' + sub + '</div></div>' + rk + '</div>' + lvl + '</div>';
     var ic = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
     var ess = asaEssBtn();
     return '<div class="asa-top' + (ess ? ' has-es' : '') + '"><button type="button" class="asa-back" id="cbExit" aria-label="Back to search">' + ic('<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>') + '<span>Back<span class="asa-bs"> to search</span></span></button><span class="asa-tools">' + ess +
@@ -16799,7 +16797,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!j || typeof j.balance !== 'number' || !(j.balance >= 0) || !live()) return;
       asc.ess = { n: Math.floor(j.balance) }; renderClanBar();
     });
-    // Your overall rank, for the card on the You side. The clan loads use the same answer, so it's only asked for once.
+    // Your overall rank, for the card at the top. The clan loads use the same answer, so it's only asked for once.
     // A failed call keeps the rank that was showing.
     var st = asc.stP = soft(asGet('/users/' + encodeURIComponent(aid) + '/statistics/all'));
     st.then(function (j) {
